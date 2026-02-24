@@ -1,3 +1,15 @@
+import { formatInTimeZone } from "date-fns-tz";
+import { ptBR } from "date-fns/locale";
+
+const TIMEZONE = "America/Sao_Paulo";
+
+export function formatDate(dateStr?: string, format = "dd/MM/yyyy") {
+  if (!dateStr) return "N/A";
+  return formatInTimeZone(dateStr, TIMEZONE, format, {
+    locale: ptBR,
+  });
+}
+
 export function validateDate(
   value?: string,
   message?: string,
@@ -25,3 +37,25 @@ export function validateDate(
 
   return true;
 }
+
+
+const now = new Date();
+
+export const startOfDay = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate(),
+  0,
+  0,
+  0,
+  0,
+);
+export const endOfDay = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate(),
+  23,
+  59,
+  59,
+  999,
+);
