@@ -1,21 +1,31 @@
-export interface User extends Address {
+export interface User {
   id: string;
+  customerId?: string;
   name: string;
   email: string;
   phone: string;
   password: string;
   cpf: string;
-  cnpj: string | null;
+  imageUrl: string | null;
+  role: "admin" | "professional" | "client";
+  company: {
+    bannerUrl: string | null;
+    name: string;
+    phone: string;
+    cnpj: string | null;
+    address: Address;
+    instagram: string | null;
+    facebook: string | null;
+  };
 
   active: boolean;
+
   subscription: Subscription;
-  customerId?: string;
-  imageUrl?: string | null;
-  link?: string;
+  link: string; // Link público para orçamentos
   instance?: string;
 
   createdAt: Date;
-  updatedAt: Date;
+  updatedAt: Date | null;
 }
 
 export type CreateUser = Omit<User, "id" | "createdAt">;

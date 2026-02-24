@@ -2,19 +2,7 @@
 import { getStorage } from "firebase-admin/storage";
 import { randomUUID } from "crypto";
 import sharp from "sharp";
-
-type UploadImageParams = {
-  base64: string;
-  folder: string; // ex: "employees", "spaces", "users"
-  userId: string;
-  width?: number;
-  quality?: number;
-};
-
-type UploadImageResult = {
-  path: string;
-  url: string;
-};
+import { UploadImageParams, UploadImage } from "./types";
 
 const storage = getStorage().bucket();
 
@@ -24,7 +12,7 @@ export async function uploadImage({
   userId,
   width = 900,
   quality = 60,
-}: UploadImageParams): Promise<UploadImageResult | null> {
+}: UploadImageParams): Promise<UploadImage | null> {
   if (!base64) return null;
 
   const buffer = Buffer.from(
@@ -37,7 +25,7 @@ export async function uploadImage({
     .webp({ quality })
     .toBuffer();
 
-  const path = `rentz/${userId}/${folder}/${randomUUID()}.webp`;
+  const path = `artattoo/${userId}/${folder}/${randomUUID()}.webp`;
 
   const file = storage.file(path);
 
@@ -58,26 +46,18 @@ export async function uploadImage({
 }
 
 export async function deleteImage(url: string) {
-  if (!url) return;
-
   try {
-    // 1. Remove query params
     const cleanUrl = decodeURIComponent(url.split("?")[0]);
-
-    // 2. Remove domínio e bucket
     const path = cleanUrl.replace(
       /^https:\/\/storage\.googleapis\.com\/[^/]+\//,
       "",
     );
-
     if (!path) {
       console.error("Path inválido para delete");
       return;
     }
-
     await storage.file(path).delete();
   } catch (error) {
     console.error("Erro ao deletar imagem:", error);
   }
 }
-

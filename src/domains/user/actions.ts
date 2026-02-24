@@ -4,7 +4,6 @@ import { StatusServer } from "@/api/types";
 import { getUser } from "@/domains/user/server";
 import { db, firebaseAdmin } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
-import { deleteImage, uploadImage } from "@/utils/file";
 import { auth } from "firebase-admin";
 import { Timestamp } from "firebase/firestore";
 import { CreateUser, UpdateUser } from "./types";
@@ -12,6 +11,7 @@ import {
   FirebaseAuthError,
   handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
+import { deleteImage, uploadImage } from "../storage/actions";
 
 export async function createUser(data: CreateUser) {
   try {

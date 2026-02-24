@@ -1,7 +1,9 @@
 export enum Collections {
   users = "users",
-  contracts = "contracts",
-  properties = "properties",
+  appointments = "appointments",
+  budgets = "budgets",
   clients = "clients",
+  expenses = "expenses",
+  profissionals = "professionals",
   deleted = "deleted",
 }
