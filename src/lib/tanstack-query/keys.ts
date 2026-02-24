@@ -1,0 +1,27 @@
+
+
+export enum QueryKeys {
+  User = "user",
+  UserLimits = "userLimits",
+  Company = "company",
+  Spaces = "spaces",
+  Space = "space",
+  Reservations = "reservations",
+  ReservationsBySpaceAndDate = "reservationsBySpaceAndDate",
+  Clients = "clients",
+  ClientsWithReservations = "clientWithReservations",
+  ClientsPagination = "clientsPagination",
+  Services = "services",
+  Employees = "employees",
+  Overview = "overview",
+  AnnualGains = "annualGains",
+  RecentReservations = "recentReservations",
+  TopSellingSpaces = "topSellingSpaces",
+  PeakHours = "peakHours",
+  DashboardSummaryClient = "dashboardSummaryClient",
+  AverageTicket = "averageTicket",
+  WhatsappMessages = "whatsappMessages",
+  TopClientsRevenue = "topClientsRevenue",
+  TopClientsReservations = "topClientsReservations",
+  RevenueComparison = "revenueComparison",
+}
