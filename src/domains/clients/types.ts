@@ -7,12 +7,11 @@ export interface Client {
   email: string;
   phone: string;
 
-  contracts: {
+  appointments: {
     id: string;
-    name: string
+    name: string;
     price: number;
   }[];
-
 
   createdAt: Date;
   updatedAt: Date;

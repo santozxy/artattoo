@@ -3,22 +3,22 @@ import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Imóveis",
-  description: "Gerencie seus imóveis cadastrados",
+  title: "Orçamentos",
+  description: "Gerencie seus orçamentos cadastrados",
 };
 
-export default async function Properties() {
+export default async function Budgets() {
   const user = await getUser();
 
- if (!user?.subscription.isTrial && !user?.subscription.isSubscribed) {
+  if (!user?.subscription.isTrial && !user?.subscription.isSubscribed) {
     return <CardsSubscriptions />;
   }
 
   return (
     <>
       <div className="flex flex-col gap-6 p-6">
-        <h1 className="text-2xl font-bold">Meus Imóveis</h1>
-        <p>Aqui você pode gerenciar seus imóveis cadastrados.</p>
+        <h1 className="text-2xl font-bold">Meus Orçamentos</h1>
+        <p>Aqui você pode gerenciar seus orçamentos cadastrados.</p>
       </div>
     </>
   );

@@ -13,11 +13,11 @@ export async function createClient(
       .collection(Collections.users)
       .doc(userId)
       .collection(Collections.clients)
-      .where("cpf", "==", client.cpf)
+      .where("phone", "==", client.phone)
       .get();
 
     if (!clientsRef.empty) {
-      throw new Error("Um cliente com esse cpf já existe");
+      throw new Error("Um cliente com esse telefone já existe");
     }
 
     const body = {
@@ -56,7 +56,7 @@ export async function createClientPublic(
       .collection(Collections.users)
       .doc(userId)
       .collection(Collections.clients)
-      .where("cpf", "==", client.cpf)
+      .where("phone", "==", client.phone)
       .get();
 
     if (!clientsRef.empty) {
@@ -129,7 +129,7 @@ export async function updateClient(
       .collection(Collections.users)
       .doc(userId)
       .collection(Collections.clients)
-      .where("cpf", "==", client.cpf)
+      .where("phone", "==", client.phone)
       .get();
 
     const clients = clientsRef.docs.map((doc) => {

@@ -58,28 +58,6 @@ export function CreateClient({ userId, onSuccess }: CreateClientProps) {
           control={control}
           label="Email"
           placeholder="Digite o email do cliente"
-          rules={{
-            required: "O email é obrigatório",
-          }}
-        />
-      </div>
-      <div className="grid sm:grid-cols-2 grid-cols-1 gap-6">
-        <ControlledInput
-          name="cpf"
-          control={control}
-          label="CPF"
-          placeholder="Digite o CPF do cliente"
-          maskType="cpf"
-          rules={{
-            required: "O CPF é obrigatório",
-          }}
-        />
-        <ControlledInput
-          name="rg"
-          control={control}
-          label="RG"
-          placeholder="Digite o RG do cliente"
-          maskType="rg"
         />
       </div>
       <Button

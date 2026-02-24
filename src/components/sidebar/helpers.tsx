@@ -1,4 +1,11 @@
-import { BarChart, BarChart3, Building2, File, Users } from "lucide-react";
+import {
+  ArrowDownWideNarrow,
+  BadgeDollarSign,
+  BarChart,
+  BarChart3,
+  CalendarCheck,
+  Users
+} from "lucide-react";
 
 const year = new Date().getFullYear();
 const month = new Date().getMonth();
@@ -10,19 +17,24 @@ export const navItems = [
     href: "/dashboard",
   },
   {
-    title: "Contratos",
-    icon: <File />,
-    href: "/contracts",
+    title: "Agendamentos",
+    icon: <CalendarCheck />,
+    href: "/appointments",
   },
   {
-    title: "Propriedades",
-    icon: <Building2 />,
-    href: "/properties",
+    title: "Orçamentos",
+    icon: <BadgeDollarSign />,
+    href: "/budgets",
   },
   {
     title: "Clientes",
     icon: <Users />,
     href: "/clients",
+  },
+  {
+    title: "Despesas",
+    icon: <ArrowDownWideNarrow />,
+    href: "/expenses",
   },
   {
     title: "Relatórios",
@@ -31,11 +43,11 @@ export const navItems = [
   },
 ];
 
-
 export const identifierLinks: { [key: string]: string } = {
   "/dashboard": "Dashboard",
-  "/contracts": "Contratos",
-  "/properties": "Propriedades",
+  "/appointments": "Agendamentos",
+  "/budgets": "Orçamentos",
   "/clients": "Clientes",
+  "/expenses": "Despesas",
   "/reports": "Relatórios",
 };
