@@ -2,14 +2,13 @@
 
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { getAddressByCep } from "@/domains/cep/client";
-import { Address } from "@/domains/user/types";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 
 export function AddressForm() {
-  const { control, watch, setValue } = useFormContext<Address>();
-  const zipCode = watch("zipCode");
+  const { control, watch, setValue } = useFormContext();
+  const zipCode = watch("company.address.zipCode");
 
   const { data: address, isLoading } = useQuery({
     queryKey: ["cep", zipCode],
@@ -19,10 +18,10 @@ export function AddressForm() {
 
   useEffect(() => {
     if (address) {
-      setValue("street", address.street);
-      setValue("city", address.city);
-      setValue("neighborhood", address.neighborhood);
-      setValue("state", address.state);
+      setValue("company.address.street", address.street);
+      setValue("company.address.city", address.city);
+      setValue("company.address.neighborhood", address.neighborhood);
+      setValue("company.address.state", address.state);
     }
   }, [address, setValue]);
 
@@ -31,7 +30,7 @@ export function AddressForm() {
       <div className="grid sm:grid-cols-2 grid-cols-1 gap-4">
         <ControlledInput
           control={control}
-          name="zipCode"
+          name="company.address.zipCode"
           label="CEP"
           required
           rules={{ required: "CEP é obrigatório" }}
@@ -41,7 +40,7 @@ export function AddressForm() {
         />
         <ControlledInput
           control={control}
-          name="neighborhood"
+          name="company.address.neighborhood"
           label="Bairro"
           required
           rules={{ required: "Bairro é obrigatório" }}
@@ -52,7 +51,7 @@ export function AddressForm() {
       <div className="grid sm:grid-cols-2 grid-cols-1 gap-4">
         <ControlledInput
           control={control}
-          name="street"
+          name="company.address.street"
           label="Rua"
           required
           rules={{ required: "Rua é obrigatória" }}
@@ -61,7 +60,7 @@ export function AddressForm() {
         />
         <ControlledInput
           control={control}
-          name="number"
+          name="company.address.number"
           label="Número"
           required
           rules={{ required: "Número é obrigatório" }}
@@ -71,7 +70,7 @@ export function AddressForm() {
       </div>
       <ControlledInput
         control={control}
-        name="city"
+        name="company.address.city"
         label="Cidade"
         required
         rules={{ required: "Cidade é obrigatória" }}
@@ -80,7 +79,7 @@ export function AddressForm() {
       />
       <ControlledInput
         control={control}
-        name="state"
+        name="company.address.state"
         label="Estado"
         required
         rules={{ required: "Estado é obrigatório" }}

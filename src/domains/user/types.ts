@@ -9,13 +9,12 @@ export interface User {
   imageUrl: string | null;
   role: "admin" | "professional" | "client";
   company: {
-    bannerUrl: string | null;
     name: string;
     phone: string;
     cnpj: string | null;
-    address: Address;
     instagram: string | null;
     facebook: string | null;
+    address: Address;
   };
 
   active: boolean;

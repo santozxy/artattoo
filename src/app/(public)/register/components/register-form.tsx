@@ -5,16 +5,16 @@ import { Step } from "@/components/form/containers/step-progress-bar";
 import { createUser } from "@/domains/user/actions";
 import { CreateUser } from "@/domains/user/types";
 import { useServerAction } from "@/lib/tanstack-query/hooks";
-import { Building, Check, User } from "lucide-react";
+import { Building, MapPinHouseIcon, User } from "lucide-react";
 import Link from "next/link";
 import { AddressForm } from "./steps/address";
-import { Confirmation } from "./steps/confirmation";
-import { InformationsForm } from "./steps/informations";
+import { CompanyForm } from "./steps/company";
+import { UserForm } from "./steps/user";
 
 const steps: Step[] = [
-  { id: 1, name: "Informações", icon: User },
-  { id: 2, name: "Endereço", icon: Building },
-  { id: 3, name: "Finalizar", icon: Check },
+  { id: 1, name: "Dados pessoais", icon: User },
+  { id: 2, name: "Dados empresariais", icon: Building },
+  { id: 3, name: "Endereço", icon: MapPinHouseIcon },
 ];
 
 export function RegisterForm() {
@@ -25,9 +25,9 @@ export function RegisterForm() {
   return (
     <>
       <GlobalForm reset={false} steps={steps} onSubmit={mutateAsync}>
-        <InformationsForm />
+        <UserForm />
+        <CompanyForm />
         <AddressForm />
-        <Confirmation />
       </GlobalForm>
 
       <div className="text-center text-sm">

@@ -3,7 +3,7 @@
 import { useFormContext } from "react-hook-form";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 
-export function InformationsForm() {
+export function UserForm() {
   const { control } = useFormContext();
   return (
     <div className="flex flex-col gap-6">
@@ -22,14 +22,12 @@ export function InformationsForm() {
           label="Telefone"
           placeholder="Telefone"
           maskType="phoneMobile"
-          required
           rules={{ required: "Telefone é obrigatório" }}
         />
         <ControlledInput
           control={control}
           name="email"
           label="Email"
-          required
           rules={{ required: "Email é obrigatório" }}
           placeholder="Email"
           type="email"
@@ -42,16 +40,14 @@ export function InformationsForm() {
           label="CPF"
           placeholder="Digite apenas números"
           maskType="cpf"
-          required
           rules={{ required: "CPF é obrigatório" }}
         />
         <ControlledInput
           control={control}
-          name="cnpj"
-          label="CNPJ"
-          maskType="cnpj"
-          required
-          placeholder="Digite apenas números"
+          name="birthday"
+          label="Data de nascimento"
+          maskType="date"
+          placeholder="DD/MM/AAAA"
         />
       </div>
 
@@ -60,7 +56,6 @@ export function InformationsForm() {
           control={control}
           name="password"
           label="Senha"
-          required
           rules={{ required: "Senha é obrigatória" }}
           placeholder="Senha"
           type="password"
@@ -71,8 +66,11 @@ export function InformationsForm() {
           name="confirmPassword"
           label="Confirmar senha"
           placeholder="Confirmar senha"
-          required
-          rules={{ required: "Confirme sua senha" }}
+          rules={{
+            required: "Confirme sua senha",
+            validate: (value, formValues) =>
+              value === formValues.password || "As senhas não coincidem",
+          }}
           type="password"
         />
       </div>
