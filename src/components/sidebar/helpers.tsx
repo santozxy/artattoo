@@ -4,7 +4,7 @@ import {
   BarChart,
   BarChart3,
   CalendarCheck,
-  Users
+  Users,
 } from "lucide-react";
 
 const year = new Date().getFullYear();
