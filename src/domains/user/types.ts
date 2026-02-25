@@ -7,7 +7,7 @@ export interface User {
   password: string;
   cpf: string;
   imageUrl: string | null;
-  role: "admin" | "professional" | "client";
+  role: "admin" | "employee";
   company: {
     name: string;
     phone: string;

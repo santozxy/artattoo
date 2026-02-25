@@ -19,6 +19,8 @@ export default async function PrivateLayout({
 }) {
   const user = await getUser();
 
+  console.log("User in layout:", user);
+
   if (!user) {
     return (
       <div className="w-full h-screen flex flex-col items-center justify-center">

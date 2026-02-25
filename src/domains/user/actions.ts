@@ -21,6 +21,7 @@ export async function createUser(data: CreateUser) {
     });
     const body: CreateUser = {
       ...data,
+      active: true,
       subscription: {
         isTrial: true,
         isSubscribed: false,

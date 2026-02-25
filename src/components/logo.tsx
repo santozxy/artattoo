@@ -1,30 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
-import { images } from "../../public/assets";
 
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2 font-medium">
-      <div className="flex items-center space-x-2">
-        <Image
-          src={images.logoDark}
-          alt="Rentz Logo"
-          width={32}
-          height={32}
-          className="dark:block hidden"
-        />
-        <Image
-          src={images.logoLight}
-          alt="Rentz Logo"
-          width={32}
-          height={32}
-          className="block dark:hidden"
-        />
-        <span className="font-medium text-lg">
-          Rent
-          <span className="font-bold text-lg text-primary">z</span>
-        </span>
-      </div>
+      <span className="font-(family-name:--font-unbounded) text-xl font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
+        Artattoo
+      </span>
     </Link>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import { Menu, Snail, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const navLinks = [
   { label: "Funcionalidades", href: "#funcionalidades" },
@@ -31,12 +32,7 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a href="#" className="flex items-center gap-2.5">
-          <Snail className="h-6 w-6 text-primary" />
-          <span className="font-(family-name:--font-unbounded) text-xl font-bold tracking-tight text-foreground">
-            Artattoo
-          </span>
-        </a>
+        <Logo />
 
         <div className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
@@ -60,8 +56,8 @@ export function Navbar() {
             </Button>
           </Link>
           <Link href="/login">
-          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Comece grátis
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+              Comece grátis
             </Button>
           </Link>
         </div>
