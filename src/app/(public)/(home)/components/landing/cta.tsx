@@ -1,47 +1,57 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 
 export function CTA() {
   return (
-    <section id="comecar" className="py-20 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="relative overflow-hidden rounded-2xl bg-primary px-8 py-16 lg:px-16 lg:py-24 text-center">
-          {/* Decorative elements */}
-          <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-primary-foreground/5 -translate-x-1/2 -translate-y-1/2" />
-          <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-primary-foreground/5 translate-x-1/3 translate-y-1/3" />
+    <section className="relative border-t border-border/30 py-24 md:py-32">
+      {/* Background */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute bottom-0 left-1/2 h-100 w-150 -translate-x-1/2 rounded-full bg-primary/5 blur-[120px]" />
+        {/* Tattoo-like decorative lines */}
+        <svg
+          className="absolute bottom-0 left-0 w-full opacity-[0.03]"
+          height="200"
+          viewBox="0 0 1200 200"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path d="M0 100 Q300 50 600 100 Q900 150 1200 100" stroke="currentColor" strokeWidth="1" className="text-primary" fill="none" />
+          <path d="M0 120 Q300 70 600 120 Q900 170 1200 120" stroke="currentColor" strokeWidth="0.5" className="text-primary" fill="none" />
+          <path d="M0 80 Q300 30 600 80 Q900 130 1200 80" stroke="currentColor" strokeWidth="0.5" className="text-primary" fill="none" />
+        </svg>
+      </div>
 
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-3xl lg:text-5xl font-bold text-primary-foreground text-balance">
-              Pronto para simplificar seus alugueis?
-            </h2>
-            <p className="mt-4 text-lg text-primary-foreground/80 text-pretty">
-              Junte-se a milhares de proprietarios que ja economizam tempo e
-              dinheiro com o Rentz. Comece gratis, sem cartao de credito.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-              <Button
-                size="lg"
-                variant="secondary"
-                className="text-base px-8 h-12 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
-                asChild
-              >
-                <Link href="#comecar">
-                  Criar conta gratuita
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="text-base px-8 h-12 border-primary-foreground/20 text-primary-foreground bg-transparent hover:bg-primary-foreground/10 hover:text-primary-foreground"
-                asChild
-              >
-                <Link href="#como-funciona">Agendar demonstracao</Link>
-              </Button>
-            </div>
-          </div>
+      <div className="relative mx-auto max-w-4xl px-6 text-center">
+        <h2 className="text-balance font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
+          Pronto para transformar seu studio?
+        </h2>
+        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
+          Junte-se a mais de 2.500 tatuadores que ja usam o Artattoo para
+          profissionalizar e escalar seus negocios. Comece gratis hoje.
+        </p>
+
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Button
+            size="lg"
+            className="group h-14 gap-2 rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary/90 hover:shadow-primary/30"
+          >
+            Comece Gratis por 15 Dias
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
+            className="h-14 gap-2 rounded-xl border-border/60 px-8 text-base text-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5"
+          >
+            Falar com um Especialista
+          </Button>
         </div>
+
+        <p className="mt-6 text-xs text-muted-foreground">
+          Sem cartao de credito. Sem compromisso. Configure em 2 minutos.
+        </p>
       </div>
     </section>
   );

@@ -1,67 +1,109 @@
-import { Building2, FileText, Rocket } from "lucide-react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { UserPlus, Settings, Rocket } from "lucide-react";
 
 const steps = [
   {
-    number: "01",
-    icon: Building2,
-    title: "Cadastre imoveis e clientes",
+    icon: UserPlus,
+    step: "01",
+    title: "Crie sua Conta",
     description:
-      "Adicione seus imoveis com detalhes e valores. Cadastre seus clientes com documentos e historico completo.",
+      "Cadastre-se em menos de 2 minutos. Sem cartao de credito, sem compromisso. Teste gratis por 15 dias.",
   },
   {
-    number: "02",
-    icon: FileText,
-    title: "Crie contratos com cobranca automatica",
+    icon: Settings,
+    step: "02",
+    title: "Configure seu Studio",
     description:
-      "Configure contratos digitais e o Rentz gera as cobranças automaticamente. Sem planilhas, sem esquecimentos.",
+      "Adicione seus servicos, horarios de atendimento, precos e personalize o perfil do seu studio.",
   },
   {
-    number: "03",
     icon: Rocket,
-    title: "Acompanhe tudo com relatorios com IA",
+    step: "03",
+    title: "Comece a Faturar",
     description:
-      "Visualize o desempenho no dashboard e receba insights inteligentes da IA para tomar decisoes melhores.",
+      "Envie orcamentos, receba agendamentos e gerencie tudo em um so lugar. Simples assim.",
   },
 ];
 
 export function HowItWorks() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      { threshold: 0.2 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="como-funciona" className="py-20 lg:py-32 bg-muted/50">
+    <section id="como-funciona" className="py-24 md:py-32" ref={ref}>
       <div className="mx-auto max-w-7xl px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">
-            Como funciona
+        {/* Header */}
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-medium tracking-wider text-primary uppercase">
+            Como Funciona
           </p>
-          <h2 className="text-3xl lg:text-5xl font-bold text-foreground text-balance">
-            Simples de comecar, poderoso de usar
+          <h2 className="mt-4 text-balance font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
+            Comece em 3 passos simples
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground text-pretty">
-            Em tres passos voce ja esta no controle total dos seus alugueis.
+          <p className="mt-4 text-pretty text-lg text-muted-foreground">
+            Nao precisa ser complicado. Configure seu studio e comece a atender profissionalmente.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-          {steps.map((step, index) => (
+        {/* Steps */}
+        <div className="relative mt-16 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
+          {/* Connecting line */}
+          <div className="pointer-events-none absolute top-14 left-[16.6%] right-[16.6%] hidden md:block">
             <div
-              key={step.number}
-              className="relative flex flex-col items-center text-center"
-            >
-              {/* Connector line */}
-              {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-10 left-[calc(50%+40px)] w-[calc(100%-80px)] h-px bg-border" />
-              )}
+              className={`h-px bg-linear-to-r from-primary/20 via-primary/50 to-primary/20 transition-all duration-1000 ${
+                isVisible ? "w-full opacity-100" : "w-0 opacity-0"
+              }`}
+            />
+          </div>
 
-              <div className="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-primary/10 mb-6">
-                <step.icon className="w-8 h-8 text-primary" />
-                <span className="absolute -top-2 -right-2 flex items-center justify-center w-7 h-7 rounded-full bg-primary text-primary-foreground text-xs font-bold">
-                  {step.number}
-                </span>
+          {steps.map((step, i) => (
+            <div
+              key={step.step}
+              className={`relative text-center transition-all duration-700 ${
+                isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+              }`}
+              style={{ transitionDelay: `${i * 200}ms` }}
+            >
+              {/* Icon circle */}
+              <div className="relative mx-auto mb-6 flex h-28 w-28 items-center justify-center">
+                <div
+                  className={`absolute inset-0 rounded-full transition-all duration-700 ${
+                    isVisible ? "scale-100 bg-primary/10" : "scale-0 bg-primary/0"
+                  }`}
+                  style={{ transitionDelay: `${i * 200 + 100}ms` }}
+                />
+                <div
+                  className={`relative flex h-16 w-16 items-center justify-center rounded-full border border-primary/30 bg-background transition-all duration-500 ${
+                    isVisible ? "scale-100" : "scale-0"
+                  }`}
+                  style={{ transitionDelay: `${i * 200 + 200}ms` }}
+                >
+                  <step.icon className="h-7 w-7 text-primary" />
+                </div>
               </div>
 
-              <h3 className="text-xl font-semibold text-foreground mb-3">
+              {/* Step number */}
+              <span className="mb-2 inline-block font-(family-name:--font-unbounded) text-sm font-bold text-primary">
+                {step.step}
+              </span>
+
+              <h3 className="mt-1 text-xl font-semibold text-foreground">
                 {step.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed max-w-xs">
+              <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
                 {step.description}
               </p>
             </div>

@@ -1,88 +1,148 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/card";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 
 const testimonials = [
   {
+    name: "Lucas Mendes",
+    role: "Tatuador, 8 anos de experiencia",
+    location: "Sao Paulo, SP",
+    text: "O Artattoo mudou completamente a forma como gerencio meu studio. Antes eu perdia horas organizando agenda no papel. Agora tudo e automatico e profissional.",
+    stars: 5,
+  },
+  {
+    name: "Camila Torres",
+    role: "Proprietaria do Ink Studio",
+    location: "Rio de Janeiro, RJ",
+    text: "A integracao com WhatsApp reduziu minhas faltas em 65%. Os clientes recebem lembretes automaticos e eu nao preciso ficar mandando mensagem um por um.",
+    stars: 5,
+  },
+  {
+    name: "Rafael Costa",
+    role: "Tatuador freelancer",
+    location: "Curitiba, PR",
+    text: "A funcao de orcamento com IA e incrivel. Ela sugere precos baseados no tamanho, complexidade e localizacao. Me ajudou a precificar melhor meu trabalho.",
+    stars: 5,
+  },
+  {
+    name: "Juliana Alves",
+    role: "Gestora, Black Art Tattoo",
+    location: "Belo Horizonte, MG",
+    text: "Os relatorios com IA me mostraram que eu estava gastando demais com materiais. Consegui reduzir custos em 30% nos primeiros 3 meses.",
+    stars: 5,
+  },
+  {
+    name: "Diego Ferreira",
+    role: "Tatuador e piercings",
+    location: "Florianopolis, SC",
+    text: "Atendo sozinho e o Artattoo e como ter um assistente 24h. O link de orcamento publico facilitou muito a vida dos meus clientes. Recomendo demais!",
+    stars: 5,
+  },
+  {
     name: "Mariana Silva",
-    role: "Proprietaria de 12 imoveis",
-    content:
-      "O Rentz transformou a forma como eu administro meus alugueis. Antes perdia horas com planilhas, agora tenho tudo na palma da mao.",
-    rating: 5,
-  },
-  {
-    name: "Carlos Eduardo",
-    role: "Gestor imobiliario",
-    content:
-      "A gestao de contratos digitais e incrivel. Reduzi o tempo de assinatura de 5 dias para menos de 24 horas. Recomendo demais.",
-    rating: 5,
-  },
-  {
-    name: "Ana Beatriz",
-    role: "Proprietaria de coworking",
-    content:
-      "O sistema de reservas automaticas me ajudou a aumentar a ocupacao do espaco em 40%. Interface limpa e muito facil de usar.",
-    rating: 5,
+    role: "Proprietaria, Studio M Ink",
+    location: "Brasilia, DF",
+    text: "Gerencio 5 tatuadores no meu studio e o controle de despesas e faturamento ficou transparente. Cada artista consegue ver seu proprio desempenho.",
+    stars: 5,
   },
 ];
 
+function TestimonialCard({
+  testimonial,
+  index,
+}: {
+  testimonial: (typeof testimonials)[0];
+  index: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      { threshold: 0.15 },
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={`flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-600 hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5 ${
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+      }`}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      {/* Stars */}
+      <div className="mb-4 flex gap-1">
+        {Array.from({ length: testimonial.stars }).map((_, j) => (
+          <Star key={j} className="h-4 w-4 fill-primary text-primary" />
+        ))}
+      </div>
+
+      {/* Quote */}
+      <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
+        {`"${testimonial.text}"`}
+      </p>
+
+      {/* Author */}
+      <div className="mt-6 flex items-center gap-3 border-t border-border/50 pt-4">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+          {testimonial.name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")}
+        </div>
+        <div>
+          <p className="text-sm font-medium text-foreground">
+            {testimonial.name}
+          </p>
+          <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+          <p className="text-xs text-muted-foreground/60">
+            {testimonial.location}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Testimonials() {
   return (
-    <section id="depoimentos" className="py-20 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">
+    <section
+      id="depoimentos"
+      className="relative border-y border-border/30 bg-secondary/20 py-24 md:py-32"
+    >
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute bottom-0 right-0 h-75 w-75 rounded-full bg-primary/5 blur-[120px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-6">
+        {/* Header */}
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-medium tracking-wider text-primary uppercase">
             Depoimentos
           </p>
-          <h2 className="text-3xl lg:text-5xl font-bold text-foreground text-balance">
+          <h2 className="mt-4 text-balance font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
             Quem usa, recomenda
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground text-pretty">
-            Veja o que nossos clientes dizem sobre como o Rentz simplificou a
-            gestao dos seus alugueis.
+          <p className="mt-4 text-pretty text-lg text-muted-foreground">
+            Veja o que tatuadores e donos de studio falam sobre o Artattoo.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map((testimonial) => (
-            <Card key={testimonial.name} className="border-border">
-              <CardHeader>
-                <div className="flex items-center gap-1 mb-2">
-                  {Array.from({ length: testimonial.rating }).map((_, i) => (
-                    <Star
-                      key={`star-${testimonial.name}-${i}`}
-                      className="w-4 h-4 fill-primary text-primary"
-                    />
-                  ))}
-                </div>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <p className="text-foreground leading-relaxed">
-                  {`"${testimonial.content}"`}
-                </p>
-                <div className="flex items-center gap-3 pt-2 border-t border-border">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10">
-                    <span className="text-sm font-semibold text-primary">
-                      {testimonial.name
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {testimonial.role}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+        {/* Grid */}
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((testimonial, i) => (
+            <TestimonialCard
+              key={testimonial.name}
+              testimonial={testimonial}
+              index={i}
+            />
           ))}
         </div>
       </div>

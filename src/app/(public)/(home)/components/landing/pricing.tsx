@@ -1,142 +1,220 @@
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Check, X } from "lucide-react";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
+  CheckSquareIcon,
+  Sparkles,
+  X
+} from "lucide-react";
 
 interface PlanFeature {
   text: string;
   included: boolean;
+  limit?: string;
 }
 
-const plans = [
+interface Plan {
+  name: string;
+  price: string;
+  originalPrice?: string;
+  period: string;
+  description: string;
+  badge?: string;
+  popular?: boolean;
+  cta: string;
+  features: PlanFeature[];
+}
+
+const plans: Plan[] = [
   {
-    name: "Trial",
-    price: "Gratis",
-    period: "por 10 dias",
-    description: "Explore todas as funcionalidades do Rentz sem compromisso.",
+    name: "Starter",
+    price: "Grátis",
+    period: "por 15 dias",
+    description:
+      "Ideal para conhecer a plataforma e testar todas as funcionalidades essenciais.",
+    cta: "Começar agora",
     features: [
-      { text: "Dashboard completo", included: true },
-      { text: "Até 5 clientes", included: true },
-      { text: "Até 3 imóveis", included: true },
-      { text: "Contratos básicos", included: true },
-      { text: "Cobrança automática", included: false },
+      { text: "Dashboard básico", included: true },
+      { text: "Até 10 orçamentos", included: true, limit: "10/mês" },
+      { text: "Até 15 agendamentos", included: true, limit: "15/mês" },
+      { text: "Até 20 clientes", included: true, limit: "20" },
+      { text: "Link público de orçamento", included: true },
+      { text: "Análise de preço com IA", included: false },
+      { text: "Controle de despesas", included: false },
       { text: "Relatórios com IA", included: false },
+      { text: "Integração WhatsApp", included: false },
       { text: "Suporte prioritário", included: false },
-    ] as PlanFeature[],
-    highlighted: false,
-    cta: "Começar grátis",
+    ],
   },
   {
-    name: "Profissional",
-    price: "R$ 49,99",
-    period: "/mes",
-    description: "Acesso completo a tudo que o Rentz oferece, sem limites.",
+    name: "Basic",
+    price: "R$ 49,90",
+    period: "/mês",
+    description:
+      "Para tatuadores que querem profissionalizar a gestão do dia a dia.",
+    badge: "Popular",
+
+    cta: "Assinar Basic",
     features: [
       { text: "Dashboard completo", included: true },
+      { text: "Até 60 orçamentos", included: true, limit: "60/mês" },
+      { text: "Até 60 agendamentos", included: true, limit: "60/mês" },
+      { text: "Até 200 clientes", included: true, limit: "200" },
+      { text: "Até 1 funcionário", included: true },
+      { text: "Link público de orçamento", included: true },
+      { text: "Controle de despesas", included: true },
+      { text: "Relatórios básicos", included: true },
+      { text: "Análise de preço com IA", included: false },
+      { text: "Integração WhatsApp", included: false },
+      { text: "Suporte prioritário", included: false },
+    ],
+  },
+  {
+    name: "Pro",
+    popular: true,
+    price: "R$ 79,90",
+    originalPrice: "R$ 89,90",
+    period: "/mês",
+    description:
+      "Para studios e tatuadores que querem o máximo de performance e automação.",
+    badge: "Melhor Custo",
+    cta: "Assinar Pro",
+    features: [
+      { text: "Dashboard completo + insights IA", included: true },
+      { text: "Orçamentos ilimitados", included: true },
+      { text: "Agendamentos ilimitados", included: true },
       { text: "Clientes ilimitados", included: true },
-      { text: "Imóveis ilimitados", included: true },
-      { text: "Contratos com cobrança automática", included: true },
-      { text: "Relatórios inteligentes com IA", included: true },
-      { text: "Notificações por e-mail e WhatsApp", included: true },
+      { text: "Até 10 funcionários", included: true },
+      { text: "Link público de orçamento", included: true },
+      { text: "Análise de preço com IA ilimitada", included: true },
+      { text: "Controle de despesas completo", included: true },
+      { text: "Relatórios avançados com IA", included: true },
+      {
+        text: "Integração WhatsApp completa",
+        included: true,
+        limit: "Automações",
+      },
       { text: "Suporte prioritário", included: true },
-    ] as PlanFeature[],
-    highlighted: true,
-    cta: "Assinar agora",
+    ],
   },
 ];
 
 export function Pricing() {
   return (
-    <section id="precos" className="py-20 lg:py-32 bg-muted/50">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">
-            Preços
+    <section id="planos" className="relative py-24 md:py-32">
+      {/* Background accent */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute top-1/2 left-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[150px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-6">
+        {/* Header */}
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-medium tracking-wider text-primary uppercase">
+            Planos
           </p>
-          <h2 className="text-3xl lg:text-5xl font-bold text-foreground text-balance">
-            Simples, transparente e acessível
+          <h2 className="mt-4 text-balance font-serif text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
+            Escolha o plano ideal para voce
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground text-pretty">
-            Teste grátis por 14 dias. Depois, um único plano com tudo incluso.
-            Sem surpresas, sem taxas escondidas.
+          <p className="mt-4 text-pretty text-lg text-muted-foreground">
+            Comece gratis e evolua conforme seu negocio cresce. Sem surpresas,
+            sem taxas escondidas.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
-          {plans.map((plan) => (
-            <Card
-              key={plan.name}
-              className={cn(
-                "relative flex flex-col border-border",
-                plan.highlighted &&
-                  "border-primary shadow-lg shadow-primary/10 scale-[1.02]",
-              )}
+        {/* Cards */}
+        <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {plans.map((plan, i) => (
+            <div
+              key={i}
+              className={`relative flex flex-col rounded-2xl border p-8 transition-all ${
+                plan.popular
+                  ? "border-primary/50 bg-primary/5 shadow-lg shadow-primary/5"
+                  : "border-border bg-card"
+              }`}
             >
-              {plan.highlighted && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <Badge className="px-4 py-1">Recomendado</Badge>
+              {/* Badge */}
+              {plan.badge && (
+                <div className="absolute -top-3 left-8">
+                  <Badge
+                    className={`px-3 py-1 text-xs font-semibold ${
+                      plan.popular
+                        ? "bg-primary text-primary-foreground border border-border hover:bg-primary/50"
+                        : "bg-secondary text-secondary-foreground border border-border hover:bg-secondary/50"
+                    }`}
+                  >
+                    {plan.badge}
+                  </Badge>
                 </div>
               )}
 
-              <CardHeader className="pb-4">
-                <CardTitle className="text-xl">{plan.name}</CardTitle>
-                <CardDescription className="text-sm">
-                  {plan.description}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="flex-1">
-                <div className="flex items-baseline gap-2 mb-8">
-                  <span className="text-4xl font-bold text-foreground">
+              {/* Plan Header */}
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold text-foreground">
+                  {plan.name}
+                </h3>
+                <div className="mt-4 flex items-baseline gap-2">
+                  <span className="font-serif text-4xl font-bold text-foreground">
                     {plan.price}
                   </span>
-                  <span className="text-muted-foreground text-sm">
+                  {plan.originalPrice && (
+                    <span className="text-sm text-muted-foreground line-through">
+                      {plan.originalPrice}
+                    </span>
+                  )}
+                  <span className="text-sm text-muted-foreground">
                     {plan.period}
                   </span>
                 </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {plan.description}
+                </p>
+              </div>
 
-                <ul className="flex flex-col gap-3">
-                  {plan.features.map((feature) => (
-                    <li key={feature.text} className="flex items-start gap-2">
-                      {feature.included ? (
-                        <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                      ) : (
-                        <X className="w-4 h-4 text-muted-foreground/40 mt-0.5 shrink-0" />
-                      )}
+              {/* CTA */}
+              <Button
+                className={`mb-8 w-full ${
+                  plan.popular
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                }`}
+                size="lg"
+              >
+                {plan.name === "Pro" && <Sparkles className="mr-2 h-4 w-4" />}
+                {plan.cta}
+              </Button>
+
+              {/* Features */}
+              <div className="flex-1 space-y-3">
+                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  O que esta incluso
+                </p>
+                {plan.features.map((feature, j) => (
+                  <div key={j} className="flex items-start gap-3">
+                    {feature.included ? (
+                      <CheckSquareIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    ) : (
+                      <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/40" />
+                    )}
+                    <div className="flex flex-1 items-center justify-between gap-2">
                       <span
-                        className={cn(
-                          "text-sm",
+                        className={`text-sm ${
                           feature.included
-                            ? "text-muted-foreground"
-                            : "text-muted-foreground/40",
-                        )}
+                            ? "text-foreground"
+                            : "text-muted-foreground/50"
+                        }`}
                       >
                         {feature.text}
                       </span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-
-              <CardFooter>
-                <Button
-                  className="w-full"
-                  variant={plan.highlighted ? "default" : "outline"}
-                  asChild
-                >
-                  <Link href="/login">{plan.cta}</Link>
-                </Button>
-              </CardFooter>
-            </Card>
+                      {feature.limit && feature.included && (
+                        <Badge variant={"secondary"}>
+                          {feature.limit}
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>

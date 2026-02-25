@@ -1,25 +1,28 @@
-import { Header } from "./components/landing/header";
+import { Navbar } from "./components/landing/navbar";
 import { Hero } from "./components/landing/hero";
+import { Stats } from "./components/landing/stats";
 import { Features } from "./components/landing/features";
+import { AIShowcase } from "./components/landing/ai-showcase";
 import { HowItWorks } from "./components/landing/how-it-works";
-import { Testimonials } from "./components/landing/testimonials";
 import { Pricing } from "./components/landing/pricing";
+import { FAQ } from "./components/landing/faq";
 import { CTA } from "./components/landing/cta";
 import { Footer } from "./components/landing/footer";
 
-export default function Page() {
+export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <main>
-        <Hero />
-        <Features />
-        <HowItWorks />
-        <Testimonials />
-        <Pricing />
-        <CTA />
-      </main>
+    <main className="min-h-screen bg-background">
+      <Navbar />
+      <Hero />
+      <Stats />
+      <Features />
+      <AIShowcase />
+      <HowItWorks />
+      <Pricing />
+      {/* <Testimonials /> */}
+      <FAQ />
+      <CTA />
       <Footer />
-    </div>
+    </main>
   );
 }

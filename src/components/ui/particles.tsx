@@ -13,7 +13,7 @@ interface ParticlesProps {
 export function Particles({
   className = "",
   quantity = 30,
-  staticity = 50,
+  staticity = 50, // higher means less movement
   ease = 50,
   refresh = false,
 }: ParticlesProps) {
@@ -26,6 +26,7 @@ export function Particles({
   const mouse = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio : 1;
+   const color = "rgb(185, 138, 6,";
 
   const onMouseMove = useCallback(() => {
     if (canvasRef.current) {
@@ -99,7 +100,7 @@ export function Particles({
         context.current.translate(translateX, translateY);
         context.current.beginPath();
         context.current.arc(x, y, size, 0, 2 * Math.PI);
-        context.current.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+        context.current.fillStyle = `${color}${alpha})`;
         context.current.fill();
         context.current.setTransform(dpr, 0, 0, dpr, 0, 0);
 
