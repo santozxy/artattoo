@@ -74,7 +74,7 @@ export default async function PrivateLayout({
     >
       <AppSidebar />
       <Toaster />
-      <SidebarInset className="border">
+      <SidebarInset>
         <Header user={user} />
         {children}
       </SidebarInset>

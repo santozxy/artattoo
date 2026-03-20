@@ -9,6 +9,7 @@ import { Building, MapPinHouseIcon, User } from "lucide-react";
 import { AddressForm } from "./steps/address";
 import { CompanyForm } from "./steps/company";
 import { UserForm } from "./steps/user";
+import { redirect } from "next/navigation";
 
 const steps: Step[] = [
   { id: 1, name: "Dados pessoais", icon: User },
@@ -18,7 +19,10 @@ const steps: Step[] = [
 
 export function RegisterForm() {
   const { mutateAsync } = useServerAction<CreateUser>({
-    mutationFn: async (data) => createUser(data),
+    mutationFn: async (data) => {
+      await createUser(data);
+      redirect("/login");
+    },
   });
 
   return (

@@ -17,7 +17,7 @@ export async function AppSidebar() {
   }
 
   return (
-    <Sidebar collapsible="offcanvas" variant="inset">
+    <Sidebar collapsible="offcanvas" variant="floating">
       <SidebarHeader className="h-16 flex justify-center items-center">
         <Logo />
       </SidebarHeader>
@@ -27,7 +27,7 @@ export async function AppSidebar() {
       <SidebarFooter className="flex flex-col">
         <div className="flex items-center justify-center h-10">
           <span className="text-xs text-muted-foreground">
-            © 2026 - Rentz
+            © 2026 - Artattoo
           </span>
         </div>
       </SidebarFooter>
