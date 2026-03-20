@@ -2,9 +2,10 @@
 
 import { useFormContext } from "react-hook-form";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
+import { CreateUser } from "@/domains/user/types";
 
 export function UserForm() {
-  const { control } = useFormContext();
+  const { control } = useFormContext<CreateUser>();
   return (
     <div className="flex flex-col gap-6">
       <ControlledInput

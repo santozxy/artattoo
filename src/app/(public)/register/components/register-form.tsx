@@ -6,7 +6,6 @@ import { createUser } from "@/domains/user/actions";
 import { CreateUser } from "@/domains/user/types";
 import { useServerAction } from "@/lib/tanstack-query/hooks";
 import { Building, MapPinHouseIcon, User } from "lucide-react";
-import Link from "next/link";
 import { AddressForm } from "./steps/address";
 import { CompanyForm } from "./steps/company";
 import { UserForm } from "./steps/user";
@@ -23,19 +22,10 @@ export function RegisterForm() {
   });
 
   return (
-    <>
-      <GlobalForm reset={false} steps={steps} onSubmit={mutateAsync}>
-        <UserForm />
-        <CompanyForm />
-        <AddressForm />
-      </GlobalForm>
-
-      <div className="text-center text-sm">
-        Já tem uma conta?{" "}
-        <Link href="/login" className="underline underline-offset-4">
-          Faça login
-        </Link>
-      </div>
-    </>
+    <GlobalForm recaptcha steps={steps} onSubmit={mutateAsync}>
+      <UserForm />
+      <CompanyForm />
+      <AddressForm />
+    </GlobalForm>
   );
 }

@@ -15,7 +15,6 @@ interface FormProps<T, R> {
   initialData?: Partial<T>;
   buttonTitle?: string;
   reset?: boolean;
-  recapcha?: boolean;
   recaptcha?: boolean;
 }
 
@@ -30,7 +29,6 @@ export function GlobalForm<
   initialData,
   buttonTitle = "Finalizar",
   reset = true,
-  recapcha = false,
   recaptcha = false,
 }: FormProps<T, R>) {
   const [loading, setLoading] = useState(false);
@@ -38,7 +36,7 @@ export function GlobalForm<
   const [isRecapchaVerified, setIsRecapchaVerified] = useState(false);
   const [submitWaitingRecapcha, setSubmitWaitingRecapcha] = useState(false);
 
-  const shouldUseRecapcha = recapcha || recaptcha;
+  const shouldUseRecapcha = recaptcha;
   const methods = useForm<T>({
     defaultValues: initialData as DefaultValues<T>,
     mode: "onChange",
@@ -165,8 +163,6 @@ export function GlobalForm<
       )}
     </div>
   );
-
-  // 17em = altura do header + footer no layout mobile, garantindo que o conteúdo fique visível sem ser cortado em pixels equivalentes (16em * 16px = 256px)
 
   return (
     <>
