@@ -19,7 +19,7 @@ export type WeekDay =
   | "saturday"
   | "sunday";
 
-export type BodyPlacement =
+export type BodyPlacementTattoo =
   | "arm" // braço
   | "leg" // perna
   | "back" // costas
@@ -32,21 +32,36 @@ export type BodyPlacement =
   | "foot" // pé
   | "rib" // costela
   | "shoulder" // ombro
-  | "waist" // cintura
-  | "other"; // outra parte do corpo
+  | "waist"; // cintura
+
+export type BodyPlacementPiercing =
+  | "ear" // orelha
+  | "nose" // nariz
+  | "lip" // lábio
+  | "eyebrow" // sobrancelha
+  | "tongue" // língua
+  | "navel" // umbigo
+  | "nipple" // mamilo
+  | "genital"; // genital
+
+export type BodyPlacement =
+  | BodyPlacementTattoo
+  | BodyPlacementPiercing
+  | "other";
 
 export interface Budget {
   id: string;
   status: BudgetStatus;
+  type: BudgetType;
   bodyPlacement: BodyPlacement;
-  referenceImages: string[];
-  width: number; // largura da tatuagem em cm, se aplicável
-  height: number; // altura da tatuagem em cm, se aplicável
+  referenceImages?: string[];
+  width?: number; // largura da tatuagem em cm, se aplicável
+  height?: number; // altura da tatuagem em cm, se aplicável
   style?: string; // estilo da tatuagem, se aplicável
   description?: string;
   preferredShifts: PreferredShift[];
   preferredWeekDays?: WeekDay[];
-  price?: number;
+  price?: number; // Preço colocado depois pelo profissional, se orçamento aprovado
   responsible: {
     id: string;
     name: string;
@@ -59,9 +74,10 @@ export interface Budget {
   updatedAt: Date | null;
 }
 
-export interface CreateBudget {
+export interface CreateBudgetForm {
   id: string;
   status: BudgetStatus;
+  type: BudgetType;
   bodyPlacement: BodyPlacement;
   referenceImages: string[];
   width: number; // largura da tatuagem em cm, se aplicável
@@ -77,6 +93,14 @@ export interface CreateBudget {
   updatedAt: Date | null;
 }
 
-export interface UpdateBudget extends Partial<CreateBudget> {
+export interface CreateBudgetFirestore extends Omit<
+  Budget,
+  "id" | "createdAt" | "updatedAt"
+> {
+  createdAt: FirebaseFirestore.Timestamp;
+  updatedAt: FirebaseFirestore.Timestamp;
+}
+
+export interface UpdateBudget extends Partial<CreateBudgetForm> {
   id: string;
 }

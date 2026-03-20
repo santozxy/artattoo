@@ -22,7 +22,28 @@ export async function getUser() {
       start: user.subscription?.start.toDate(),
     },
     createdAt: user.createdAt.toDate(),
-    updatedAt: user.updatedAt ? user.updatedAt.toDate() : user.createdAt.toDate(),
+    updatedAt: user.updatedAt
+      ? user.updatedAt.toDate()
+      : user.createdAt.toDate(),
+  } as User;
+}
 
+export async function getUserById(userId: string) {
+  const userRef = db.collection(Collections.users).doc(userId);
+  const userDoc = await userRef.get();
+
+  if (!userDoc.exists) return null;
+  const user = userDoc.data();
+  if (!user) return null;
+  return {
+    ...user,
+    subscription: {
+      ...user.subscription,
+      start: user.subscription?.start.toDate(),
+    },
+    createdAt: user.createdAt.toDate(),
+    updatedAt: user.updatedAt
+      ? user.updatedAt.toDate()
+      : user.createdAt.toDate(),
   } as User;
 }

@@ -1,5 +1,16 @@
 export type Role = "admin" | "employee";
 
+
+export interface Company {
+  id: string; // ID da empresa, igual ao ID do usuário
+  name: string;
+  phone: string;
+  cnpj: string | null;
+  instagram: string | null;
+  facebook: string | null;
+  address: Address;
+}
+
 export interface User {
   id: string;
   customerId?: string;
@@ -11,15 +22,7 @@ export interface User {
   birthday: string | null;
   imageUrl: string | null;
   role: Role;
-  company: {
-    id: string; // ID da empresa, igual ao ID do usuário
-    name: string;
-    phone: string;
-    cnpj: string | null;
-    instagram: string | null;
-    facebook: string | null;
-    address: Address;
-  };
+  company: Company;
   subscription: Subscription;
   link: string; // Link público para orçamentos
   instance?: string;
