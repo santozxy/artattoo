@@ -15,7 +15,7 @@ import { VariantProps } from "class-variance-authority";
 import { useState } from "react";
 import { PenBoxIcon } from "lucide-react";
 
-interface FormSheetProps {
+interface SheetFormProps {
   title: string;
   buttonText?: string;
   buttonVariant?: VariantProps<typeof buttonVariants>["variant"];
@@ -31,7 +31,7 @@ interface FormSheetProps {
   customButton?: React.ReactNode;
 }
 
-export function FormSheet({
+export function SheetForm({
   title,
   buttonText = "Cadastrar",
   buttonVariant = "default",
@@ -44,7 +44,7 @@ export function FormSheet({
   side = "right",
   customButton,
   onOpenChange,
-}: FormSheetProps) {
+}: SheetFormProps) {
   const [open, setOpen] = useState(false);
 
   const handleSuccess = () => {
