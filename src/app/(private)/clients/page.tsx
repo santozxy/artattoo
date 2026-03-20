@@ -1,10 +1,10 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
-import { CardsSubscriptions } from "@/components/subscription/cards-subscriptions";
+import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
 import { getUser } from "@/domains/user/server";
 import { Plus } from "lucide-react";
+import { Metadata } from "next";
 import { CreateClient } from "./components/form/create";
 import { ListClients } from "./components/list";
-import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Clientes",

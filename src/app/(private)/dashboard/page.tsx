@@ -1,4 +1,4 @@
-import { CardsSubscriptions } from "@/components/subscription/cards-subscriptions";
+import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
 import { validateIsTrial } from "@/domains/subscription/requests";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";

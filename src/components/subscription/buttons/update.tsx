@@ -3,15 +3,15 @@
 import { updatePlan } from "@/domains/stripe/actions";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { SecurityDialog } from "../security-dialog/security-dialog";
-import { Button, ButtonProps } from "../ui/button";
+import { SecurityDialog } from "../../security-dialog/security-dialog";
+import { Button, ButtonProps } from "../../ui/button";
 
 interface ButtonUpdateProps extends ButtonProps {
   priceId: string;
   password: string;
 }
 
-export default function ButtonUpdate({
+export  function ButtonUpdate({
   priceId,
   password,
   ...props
