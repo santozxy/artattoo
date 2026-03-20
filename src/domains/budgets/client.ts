@@ -14,44 +14,6 @@ import {
 } from "firebase/firestore";
 import { Budget, BudgetStatus } from "./types";
 
-interface TimestampLike {
-  toDate: () => Date;
-}
-
-interface FirestoreBudgetData extends Omit<
-  Budget,
-  "id" | "createdAt" | "updatedAt"
-> {
-  createdAt: TimestampLike;
-  updatedAt?: TimestampLike;
-}
-
-function isTimestampLike(value: unknown): value is TimestampLike {
-  if (typeof value !== "object" || value === null) return false;
-  if (!("toDate" in value)) return false;
-  return typeof (value as { toDate?: unknown }).toDate === "function";
-}
-
-function parseDate(value: unknown, fallback: Date): Date {
-  if (isTimestampLike(value)) {
-    return value.toDate();
-  }
-
-  return fallback;
-}
-
-function mapBudgetFromDoc(id: string, data: FirestoreBudgetData): Budget {
-  const createdAt = parseDate(data.createdAt, new Date());
-  const updatedAt = parseDate(data.updatedAt, createdAt);
-
-  return {
-    ...data,
-    id,
-    createdAt,
-    updatedAt,
-  };
-}
-
 export async function getBudgets(userId: string, status?: BudgetStatus) {
   try {
     const budgetsRef = collection(
@@ -105,10 +67,14 @@ export async function getBudgetById(userId: string, budgetId: string) {
       return null;
     }
 
-    return mapBudgetFromDoc(
-      budgetDoc.id,
-      budgetDoc.data() as FirestoreBudgetData,
-    );
+    return {
+      ...budgetDoc.data(),
+      id: budgetDoc.id,
+      createdAt: budgetDoc.data().createdAt.toDate(),
+      updatedAt: budgetDoc.data().updatedAt
+        ? budgetDoc.data().updatedAt.toDate()
+        : budgetDoc.data().createdAt.toDate(),
+    } as Budget;
   } catch (error) {
     console.error("Error getting budget by id", error);
     return null;

@@ -6,7 +6,7 @@ import { Collections } from "@/lib/firebase/collections";
 import { BudgetStatus, CreateBudget, UpdateBudget } from "./types";
 
 export async function createBudget(
-  userId: string,
+  companyId: string,
   budget: CreateBudget,
 ): Promise<ResponseServerAction<{ budgetId: string }>> {
   try {
@@ -18,7 +18,7 @@ export async function createBudget(
 
     const docRef = await db
       .collection(Collections.users)
-      .doc(userId)
+      .doc(companyId)
       .collection(Collections.budgets)
       .add(body);
 
