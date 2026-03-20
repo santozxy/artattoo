@@ -17,6 +17,12 @@ export async function getUser() {
   if (!user) return null;
   return {
     ...user,
+    subscription: {
+      ...user.subscription,
+      start: user.subscription?.start.toDate(),
+    },
     createdAt: user.createdAt.toDate(),
+    updatedAt: user.updatedAt ? user.updatedAt.toDate() : user.createdAt.toDate(),
+
   } as User;
 }

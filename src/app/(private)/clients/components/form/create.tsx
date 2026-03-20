@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { createClient } from "@/domains/clients/actions";
 import type { CreateClient } from "@/domains/clients/types";
 import { useServerAction } from "@/lib/tanstack-query/hooks";
+import { queryKeys } from "@/lib/tanstack-query/keys";
 import { useForm } from "react-hook-form";
 
 interface CreateClientProps {
@@ -18,6 +19,7 @@ export function CreateClient({ companyId, onSuccess }: CreateClientProps) {
 
   const { mutateAsync, isPending } = useServerAction<CreateClient>({
     mutationFn: (data) => createClient(companyId, data),
+    queryKeys: [queryKeys.clients.lists()],
   });
 
   const onSubmit = async (data: CreateClient) => {

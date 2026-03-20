@@ -54,6 +54,9 @@ export async function getExpenses(
         id: doc.id,
         date: data.date.toDate(),
         createdAt: data.createdAt.toDate(),
+        updatedAt: data.updatedAt
+          ? data.updatedAt.toDate()
+          : data.createdAt.toDate(),
       } as Expense;
     });
   } catch (error) {
