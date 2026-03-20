@@ -11,6 +11,7 @@ import {
   UpdateBudget,
 } from "./types";
 import { Company } from "../user/types";
+import { getUserById } from "../user/server";
 
 export async function createPublicBudget(
   company: Company,
@@ -18,26 +19,11 @@ export async function createPublicBudget(
 ): Promise<ResponseServerAction<{ budgetId: string }>> {
   try {
     const client = await createClientPublic(company.id, budget.client);
-    let responsible =
+    const responsible =
       company.id === budget.responsibleId
         ? { id: company.id, name: company.name }
-        : null;
+        : await getUserById(budget.responsibleId, true);
 
-    if (!responsible) {
-      responsible = await db
-        .collection(Collections.users)
-        .doc(company.id)
-        .collection(Collections.profissionals)
-        .doc(budget.responsibleId)
-        .get()
-        .then((doc) => {
-          if (doc.exists) {
-            const data = doc.data();
-            return { id: doc.id, name: data?.name || "Responsável" };
-          }
-          return null;
-        });
-    }
     const body: CreateBudgetFirestore = {
       bodyPlacement: budget.bodyPlacement,
       description: budget.description,
