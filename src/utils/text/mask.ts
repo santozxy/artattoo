@@ -1,4 +1,3 @@
-
 export type MaskType = (string | RegExp)[];
 
 export type MaskKey =
@@ -9,6 +8,7 @@ export type MaskKey =
   | "cep"
   | "phoneFixed"
   | "phoneMobile"
+  | "birthday"
   | "date"
   | "time"
   | "creditCard"
@@ -129,6 +129,7 @@ export const mask: { [key in MaskKey]: MaskType } = {
     /\d/,
   ],
   date: [/\d/, /\d/, "/", /\d/, /\d/, "/", /\d/, /\d/, /\d/, /\d/],
+  birthday: [/\d/, /\d/, "/", /\d/, /\d/],
   time: [/[0-2]/, /\d/, ":", /[0-5]/, /\d/],
   creditCard: [
     /\d/,
