@@ -63,7 +63,7 @@ export function ControlledSelect<FormType extends FieldValues>({
             <SelectTrigger
               id={name}
               ref={ref}
-              className={`${error ? "border-destructive" : ""} ${
+              className={`${error ? "border-destructive" : "focus-visible:border-ring focus-visible:ring-primary/50"} ${
                 className || ""
               }`}
             >

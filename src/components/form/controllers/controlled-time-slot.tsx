@@ -26,6 +26,7 @@ interface ControlledTimeSlotPickerProps<
   placeholder?: string;
   options: Option[];
   loading?: boolean;
+  multiple?: boolean;
 }
 
 export function ControlledTimeSlotPicker<FormType extends FieldValues>({
@@ -40,6 +41,7 @@ export function ControlledTimeSlotPicker<FormType extends FieldValues>({
   placeholder = "Nenhum horário disponível",
   options,
   loading = false,
+  multiple = false,
 }: ControlledTimeSlotPickerProps<FormType>) {
   return (
     <Controller
@@ -47,14 +49,29 @@ export function ControlledTimeSlotPicker<FormType extends FieldValues>({
       name={name}
       rules={rules}
       render={({ field: { onChange, value }, fieldState: { error } }) => {
-        const selectedOptions: string[] = value || [];
+        const selectedOptions = multiple
+          ? Array.isArray(value)
+            ? value
+            : []
+          : value
+            ? [value as string]
+            : [];
 
         const toggleOption = (optionId: string) => {
           if (disabled) return;
-          if (selectedOptions.includes(optionId)) {
-            onChange(selectedOptions.filter((id) => id !== optionId));
+
+          if (multiple) {
+            if (selectedOptions.includes(optionId)) {
+              onChange(selectedOptions.filter((id) => id !== optionId));
+            } else {
+              onChange([...selectedOptions, optionId]);
+            }
           } else {
-            onChange([...selectedOptions, optionId]);
+            if (selectedOptions.includes(optionId)) {
+              onChange(null);
+            } else {
+              onChange(optionId);
+            }
           }
         };
 
@@ -87,7 +104,7 @@ export function ControlledTimeSlotPicker<FormType extends FieldValues>({
               hasError={!!error}
             />
 
-            {selectedOptions.length > 0 && (
+            {selectedOptions.length > 0 && multiple && (
               <div className="flex items-center gap-2 pt-1 text-xs text-muted-foreground">
                 <div className="flex items-center gap-1.5">
                   <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />

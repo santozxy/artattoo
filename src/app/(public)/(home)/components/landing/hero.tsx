@@ -6,7 +6,7 @@ import { ArrowRight, Play } from "lucide-react";
 
 export function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const color = "rgb(185, 138, 6,"
+  const color = "rgb(185, 138, 6,";
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -197,7 +197,7 @@ export function Hero() {
           <span className="text-balance">Sua arte merece</span>
           <br />
           <span className="relative mt-2 inline-block">
-            <span className="bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent font-(family-name:--font-irish-grover)">
               Artattoo
             </span>
             <svg

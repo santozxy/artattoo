@@ -23,6 +23,7 @@ interface ControlledWeekNavigatorProps<
   daysToShow?: number;
   locale?: string;
   disablePastDays?: boolean;
+  onSelectDate?: (date: Date) => void;
 }
 
 export function ControlledWeekNavigator<FormType extends FieldValues>({
@@ -37,6 +38,7 @@ export function ControlledWeekNavigator<FormType extends FieldValues>({
   daysToShow = 7,
   locale = "pt-BR",
   disablePastDays = true,
+  onSelectDate,
 }: ControlledWeekNavigatorProps<FormType>) {
   return (
     <Controller
@@ -66,7 +68,12 @@ export function ControlledWeekNavigator<FormType extends FieldValues>({
             )}
             <WeekNavigatorContent
               selectedDate={selectedDate}
-              onSelectDate={(date) => onChange(date)}
+              onSelectDate={(date) => {
+                onChange(date);
+                if (onSelectDate) {
+                  onSelectDate(date);
+                }
+              }}
               daysToShow={daysToShow}
               locale={locale}
               disabled={disabled}
@@ -198,7 +205,7 @@ function WeekNavigatorContent({
         <h3 className="font-semibold text-foreground">
           {formatMonthYear(selectedDate)}
         </h3>
-        <div className="flex gap-1">
+        <div className="flex gap-2 max-sm:gap-4">
           <Button
             type="button"
             variant="outline"

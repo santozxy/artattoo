@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { X } from "lucide-react";
 import Image from "next/image";
@@ -9,14 +15,8 @@ import {
   type FieldValues,
   type UseControllerProps,
 } from "react-hook-form";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
-interface ControlledImageUploadProps<FormType extends FieldValues>
+interface ControlledImagesProps<FormType extends FieldValues>
   extends UseControllerProps<FormType> {
   label: string;
   placeholder?: string;
@@ -27,7 +27,7 @@ interface ControlledImageUploadProps<FormType extends FieldValues>
   limit?: number;
 }
 
-export function ControlledImageUpload<FormType extends FieldValues>({
+export function ControlledImages<FormType extends FieldValues>({
   control,
   name,
   rules,
@@ -38,7 +38,7 @@ export function ControlledImageUpload<FormType extends FieldValues>({
   className,
   rightComponent,
   limit = 5,
-}: ControlledImageUploadProps<FormType>) {
+}: ControlledImagesProps<FormType>) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
 

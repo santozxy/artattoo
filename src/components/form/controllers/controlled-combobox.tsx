@@ -25,12 +25,13 @@ import {
 import { Label } from "@/components/ui/label";
 
 interface ComboboxOption {
-  id: string;
+  id: string | number;
   name: string;
 }
 
-interface ControlledComboboxProps<FormType extends FieldValues>
-  extends UseControllerProps<FormType> {
+interface ControlledComboboxProps<
+  FormType extends FieldValues,
+> extends UseControllerProps<FormType> {
   label: string;
   placeholder: string;
   searchPlaceholder?: string;
@@ -90,7 +91,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
                   className={cn(
                     "text-muted-foreground justify-between",
                     error ? "border-destructive" : "",
-                    className
+                    className,
                   )}
                   style={{ width: width }}
                 >
@@ -118,7 +119,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
                           <Check
                             className={cn(
                               "mr-2 h-4 w-4",
-                              value === option.id ? "opacity-100" : "opacity-0"
+                              value === option.id ? "opacity-100" : "opacity-0",
                             )}
                           />
                           {option.name}

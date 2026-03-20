@@ -1,26 +1,24 @@
 "use client";
 
 import type React from "react";
-
+import { format } from "date-fns";
+import { CalendarIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 import {
   Controller,
   FieldError,
   type FieldValues,
   type UseControllerProps,
 } from "react-hook-form";
-import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
-import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { Label } from "@/components/ui/label";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Label } from "@/components/ui/label";
-import { ptBR } from "date-fns/locale";
 import {
   Select,
   SelectContent,
@@ -29,6 +27,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/shadcn/utils";
+import { ptBR } from "date-fns/locale";
+import { Matcher } from "react-day-picker";
 
 interface ControlledDatePickerProps<
   FormType extends FieldValues,
@@ -40,9 +40,55 @@ interface ControlledDatePickerProps<
   format?: string;
   showTime?: boolean;
   numberOfMonths?: number;
+  disabledDate?: Matcher;
 }
 
-// Separate component for the date picker UI
+export function ControlledDatePicker<FormType extends FieldValues>({
+  control,
+  name,
+  rules,
+  label,
+  description,
+  placeholder = "Selecione uma data e hora",
+  className,
+  numberOfMonths = 1,
+  disabledDate,
+}: ControlledDatePickerProps<FormType>) {
+  return (
+    <Controller
+      control={control}
+      name={name}
+      rules={rules}
+      render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+        <div className={cn("flex flex-col gap-1", className)}>
+          <Label className="block text-sm font-medium">
+            {label.replace("*", "")}
+            {label.includes("*") && (
+              <span className="text-destructive ml-1">*</span>
+            )}
+          </Label>
+          <DatePicker
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            numberOfMonths={numberOfMonths}
+            error={error}
+            inputRef={ref}
+            name={name}
+            disabledDate={disabledDate}
+          />
+          {description && !error && (
+            <p className="text-muted-foreground text-sm">{description}</p>
+          )}
+          {error?.message && (
+            <p className="text-destructive text-sm">{error.message}</p>
+          )}
+        </div>
+      )}
+    />
+  );
+}
+
 function DatePicker({
   value,
   onChange,
@@ -51,6 +97,7 @@ function DatePicker({
   error,
   inputRef,
   name,
+  disabledDate,
 }: {
   value: Date | undefined;
   onChange: (date: Date | undefined) => void;
@@ -60,6 +107,7 @@ function DatePicker({
   inputRef: React.Ref<HTMLButtonElement>;
   name: string;
   minDate?: Date;
+  disabledDate?: Matcher;
 }) {
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
   const [selectedValue, setSelectedValue] = useState<Date | undefined>(
@@ -68,7 +116,6 @@ function DatePicker({
 
   useEffect(() => {
     if (value) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCurrentMonth(value);
       setSelectedValue(value);
     } else {
@@ -126,7 +173,6 @@ function DatePicker({
           ref={inputRef}
           type="button"
           variant={"outline"}
-          size={"lg"}
           className={cn(
             "hover:bg-muted w-full pl-3 text-left font-normal",
             !selectedValue && "text-muted-foreground",
@@ -167,59 +213,14 @@ function DatePicker({
               onSelect={handleDateSelect}
               month={currentMonth}
               onMonthChange={setCurrentMonth}
-              disabled={{ before: new Date() }}
               initialFocus
               numberOfMonths={numberOfMonths}
               locale={ptBR}
-              showOutsideDays
+              disabled={disabledDate}
             />
           </div>
         </div>
       </PopoverContent>
     </Popover>
-  );
-}
-
-export function ControlledDatePicker<FormType extends FieldValues>({
-  control,
-  name,
-  rules,
-  label,
-  description,
-  placeholder = "Selecione uma data e hora",
-  className,
-  numberOfMonths = 1,
-}: ControlledDatePickerProps<FormType>) {
-  return (
-    <Controller
-      control={control}
-      name={name}
-      rules={rules}
-      render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
-        <div className={cn("flex flex-col gap-1", className)}>
-          <Label className="block text-sm font-medium">
-            {label.replace("*", "")}
-            {label.includes("*") && (
-              <span className="text-destructive ml-1">*</span>
-            )}
-          </Label>
-          <DatePicker
-            value={value}
-            onChange={onChange}
-            placeholder={placeholder}
-            numberOfMonths={numberOfMonths}
-            error={error}
-            inputRef={ref}
-            name={name}
-          />
-          {description && !error && (
-            <p className="text-muted-foreground text-sm">{description}</p>
-          )}
-          {error?.message && (
-            <p className="text-destructive text-sm">{error.message}</p>
-          )}
-        </div>
-      )}
-    />
   );
 }
