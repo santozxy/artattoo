@@ -1,7 +1,4 @@
-export enum Role {
-  Admin = "admin",
-  Employee = "employee",
-}
+export type Role = "admin" | "employee";
 
 export interface User {
   id: string;

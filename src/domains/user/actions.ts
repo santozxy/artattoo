@@ -2,16 +2,16 @@
 
 import { StatusServer } from "@/api/types";
 import { getUser } from "@/domains/user/server";
-import { db, firebaseAdmin } from "@/lib/firebase/admin";
+import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
-import { auth } from "firebase-admin";
-import { Timestamp } from "firebase/firestore";
-import { CreateUser, Role, UpdateUser } from "./types";
 import {
   FirebaseAuthError,
   handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
+import { auth } from "firebase-admin";
+import { Timestamp } from "firebase/firestore";
 import { deleteImage, uploadImage } from "../storage/actions";
+import { CreateUser, UpdateUser } from "./types";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -21,7 +21,7 @@ export async function createUser(data: CreateUser) {
     });
     const body: CreateUser = {
       ...data,
-      role: Role.Admin,
+      role: "admin",
       active: true,
       birthday: data.birthday
         ? data.birthday.split("/").reverse().join("-")
@@ -51,7 +51,7 @@ export async function createUser(data: CreateUser) {
           id: create.uid,
         },
         id: create.uid,
-        createdAt: firebaseAdmin.firestore.Timestamp.now(),
+        createdAt: firestore.Timestamp.now(),
       });
     return {
       status: StatusServer.success,

@@ -1,6 +1,6 @@
 "use server";
 import { ResponseServerAction, StatusServer } from "@/api/types";
-import { db, firebaseAdmin } from "@/lib/firebase/admin";
+import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { CreateExpense, UpdateExpense } from "./types";
 
@@ -8,8 +8,8 @@ export async function createExpense(userId: string, expense: CreateExpense) {
   try {
     const body = {
       ...expense,
-      date: firebaseAdmin.firestore.Timestamp.fromDate(expense.date),
-      createdAt: firebaseAdmin.firestore.Timestamp.now(),
+      date: firestore.Timestamp.fromDate(expense.date),
+      createdAt: firestore.Timestamp.now(),
     };
     console.log("Creating expense with data:", body);
     await db
@@ -45,10 +45,10 @@ export async function updateExpense(
       .doc(expenseId)
       .update({
         ...expense,
-        date: firebaseAdmin.firestore.Timestamp.fromDate(
+        date: firestore.Timestamp.fromDate(
           expense.date ?? new Date(),
         ),
-        updatedAt: firebaseAdmin.firestore.Timestamp.now(),
+        updatedAt: firestore.Timestamp.now(),
       });
 
     return {
