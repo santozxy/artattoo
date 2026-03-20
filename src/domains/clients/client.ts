@@ -20,10 +20,8 @@ export async function getClients(userId: string) {
   );
   const q = query(clientsRef, orderBy("createdAt", "desc"));
   const querySnapshot = await getDocs(q);
-    return querySnapshot.docs.map((doc) => {
-      console.log("Client doc data:", doc.data());
+  return querySnapshot.docs.map((doc) => {
     const data = doc.data();
-
     return {
       ...data,
       createdAt: data.createdAt.toDate(),

@@ -5,13 +5,13 @@ import { Collections } from "@/lib/firebase/collections";
 import { CreateClient, UpdateClient } from "./types";
 
 export async function createClient(
-  userId: string,
+  companyId: string,
   client: CreateClient,
 ): Promise<ResponseServerAction<{ clientId: string }>> {
   try {
     const clientsRef = await db
       .collection(Collections.users)
-      .doc(userId)
+      .doc(companyId)
       .collection(Collections.clients)
       .where("phone", "==", client.phone)
       .get();
@@ -26,7 +26,7 @@ export async function createClient(
     };
     const docRef = await db
       .collection(Collections.users)
-      .doc(userId)
+      .doc(companyId)
       .collection(Collections.clients)
       .add(body);
 
@@ -48,13 +48,13 @@ export async function createClient(
 }
 
 export async function createClientPublic(
-  userId: string,
+  companyId: string,
   client: CreateClient,
 ): Promise<ResponseServerAction<{ clientId: string }>> {
   try {
     const clientsRef = await db
       .collection(Collections.users)
-      .doc(userId)
+      .doc(companyId)
       .collection(Collections.clients)
       .where("phone", "==", client.phone)
       .get();
@@ -66,7 +66,7 @@ export async function createClientPublic(
 
       await db
         .collection(Collections.users)
-        .doc(userId)
+        .doc(companyId)
         .collection(Collections.clients)
         .doc(clientsRef.docs[0].id)
         .update({
@@ -89,7 +89,7 @@ export async function createClientPublic(
       };
       const docRef = await db
         .collection(Collections.users)
-        .doc(userId)
+        .doc(companyId)
         .collection(Collections.clients)
         .add(body);
 
@@ -120,14 +120,14 @@ export async function createClientPublic(
 }
 
 export async function updateClient(
-  userId: string,
+  companyId: string,
   clientId: string,
   client: UpdateClient,
 ): Promise<ResponseServerAction> {
   try {
     const clientsRef = await db
       .collection(Collections.users)
-      .doc(userId)
+      .doc(companyId)
       .collection(Collections.clients)
       .where("phone", "==", client.phone)
       .get();
@@ -150,7 +150,7 @@ export async function updateClient(
 
     await db
       .collection(Collections.users)
-      .doc(userId)
+      .doc(companyId)
       .collection(Collections.clients)
       .doc(clientId)
       .update(body);
@@ -170,13 +170,13 @@ export async function updateClient(
 }
 
 export async function deleteClient(
-  userId: string,
+  companyId: string,
   clientId: string,
 ): Promise<ResponseServerAction> {
   try {
     await db
       .collection(Collections.users)
-      .doc(userId)
+      .doc(companyId)
       .collection(Collections.clients)
       .doc(clientId)
       .delete();

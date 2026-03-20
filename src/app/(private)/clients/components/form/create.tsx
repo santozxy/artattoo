@@ -9,15 +9,15 @@ import { useServerAction } from "@/lib/tanstack-query/hooks";
 import { useForm } from "react-hook-form";
 
 interface CreateClientProps {
-  userId: string;
+  companyId: string;
   onSuccess: () => void;
 }
 
-export function CreateClient({ userId, onSuccess }: CreateClientProps) {
+export function CreateClient({ companyId, onSuccess }: CreateClientProps) {
   const { control, handleSubmit, reset } = useForm<CreateClient>();
-  
+
   const { mutateAsync, isPending } = useServerAction<CreateClient>({
-    mutationFn: (data) => createClient(userId, data),
+    mutationFn: (data) => createClient(companyId, data),
   });
 
   const onSubmit = async (data: CreateClient) => {
@@ -54,12 +54,26 @@ export function CreateClient({ userId, onSuccess }: CreateClientProps) {
           }}
         />
         <ControlledInput
-          name="email"
+          name="birthday"
           control={control}
-          label="Email"
-          placeholder="Digite o email do cliente"
+          label="Data de Nascimento"
+          placeholder="Digite a data de nascimento"
+          maskType="date"
         />
       </div>
+
+      <ControlledInput
+        name="email"
+        control={control}
+        label="Email"
+        placeholder="Digite o email do cliente"
+        rules={{
+          pattern: {
+            value: /^\S+@\S+$/i,
+            message: "Email inválido",
+          },
+        }}
+      />
       <Button
         onClick={handleSubmit(onSubmit)}
         loading={isPending}

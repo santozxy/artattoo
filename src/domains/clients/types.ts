@@ -1,37 +1,24 @@
 export interface Client {
   id: string;
   name: string;
-  cpf: string;
-  cnpj: string | null;
-  rg: string;
-  email: string;
   phone: string;
-
+  birthday: string;
   appointments: {
     id: string;
     name: string;
     price: number;
   }[];
-
   createdAt: Date;
   updatedAt: Date;
 }
 
 export interface CreateClient {
   name: string;
-  cpf: string;
-  cnpj?: string;
-  rg: string;
   email: string;
   phone: string;
+  birthday: string;
 }
 
-export interface UpdateClient {
+export interface UpdateClient extends Partial<CreateClient> {
   id: string;
-  name?: string;
-  cpf?: string;
-  cnpj?: string;
-  rg?: string;
-  email?: string;
-  phone?: string;
 }
