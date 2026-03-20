@@ -4,13 +4,16 @@ export interface Client {
   email: string;
   phone: string;
   birthday: string;
-  appointments: {
-    id: string;
-    name: string;
-    price: number;
-  }[];
+  appointments: ClientAppointment[];
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface ClientAppointment {
+  id: string;
+  name: string;
+  date: Date;
+  price: number;
 }
 
 export interface CreateClient {
