@@ -6,7 +6,7 @@ import { db, firebaseAdmin } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { auth } from "firebase-admin";
 import { Timestamp } from "firebase/firestore";
-import { CreateUser, UpdateUser } from "./types";
+import { CreateUser, Role, UpdateUser } from "./types";
 import {
   FirebaseAuthError,
   handleFirebaseAuthError,
@@ -21,7 +21,11 @@ export async function createUser(data: CreateUser) {
     });
     const body: CreateUser = {
       ...data,
+      role: Role.Admin,
       active: true,
+      birthday: data.birthday
+        ? data.birthday.split("/").reverse().join("-")
+        : null,
       subscription: {
         isTrial: true,
         isSubscribed: false,
@@ -34,11 +38,18 @@ export async function createUser(data: CreateUser) {
       },
     };
 
+    if (body.confirmPassword) {
+      delete body.confirmPassword;
+    }
     await db
       .collection(Collections.users)
       .doc(create.uid)
       .set({
         ...body,
+        company: {
+          ...body.company,
+          id: create.uid,
+        },
         id: create.uid,
         createdAt: firebaseAdmin.firestore.Timestamp.now(),
       });

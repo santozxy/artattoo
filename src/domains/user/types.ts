@@ -1,3 +1,8 @@
+export enum Role {
+  Admin = "admin",
+  Employee = "employee",
+}
+
 export interface User {
   id: string;
   customerId?: string;
@@ -6,9 +11,11 @@ export interface User {
   phone: string;
   password: string;
   cpf: string;
+  birthday: string | null;
   imageUrl: string | null;
-  role: "admin" | "employee";
+  role: Role;
   company: {
+    id: string; // ID da empresa, igual ao ID do usuário
     name: string;
     phone: string;
     cnpj: string | null;
@@ -16,18 +23,17 @@ export interface User {
     facebook: string | null;
     address: Address;
   };
-
-  active: boolean;
-
   subscription: Subscription;
   link: string; // Link público para orçamentos
   instance?: string;
-
   createdAt: Date;
   updatedAt: Date | null;
+  active: boolean;
 }
 
-export type CreateUser = Omit<User, "id" | "createdAt">;
+export interface CreateUser extends Omit<User, "id" | "createdAt"> {
+  confirmPassword?: string;
+}
 
 export type UpdateUser = Partial<CreateUser>;
 

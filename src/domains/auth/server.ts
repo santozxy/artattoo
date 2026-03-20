@@ -2,11 +2,7 @@
 import { auth } from "@/lib/firebase/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { verifyExistUser } from "@/lib/firebase/requests";
-
-interface Credentials {
-  email: string;
-  password: string;
-}
+import { Credentials } from "./types";
 
 export async function login(credentials: Credentials) {
   try {
