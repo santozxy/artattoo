@@ -28,7 +28,30 @@ export async function getUser() {
   } as User;
 }
 
-export async function getUserById(userId: string) {
+export async function getUserById(userId: string, isProfessional = false) {
+  if (isProfessional) {
+    const professionalRef = db
+      .collection(Collections.users)
+      .doc(userId)
+      .collection(Collections.profissionals)
+      .doc(userId);
+    const professionalDoc = await professionalRef.get();
+
+    if (!professionalDoc.exists) return null;
+    const professional = professionalDoc.data();
+    if (!professional) return null;
+    return {
+      ...professional,
+      subscription: {
+        ...professional.subscription,
+        start: professional.subscription?.start.toDate(),
+      },
+      createdAt: professional.createdAt.toDate(),
+      updatedAt: professional.updatedAt
+        ? professional.updatedAt.toDate()
+        : professional.createdAt.toDate(),
+    } as User;
+  }
   const userRef = db.collection(Collections.users).doc(userId);
   const userDoc = await userRef.get();
 
