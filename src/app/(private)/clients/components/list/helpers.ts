@@ -8,6 +8,7 @@ export const columns: ColumnDef<Client>[] = [
     header: "Nome",
     className: "w-60 max-w-48 truncate",
   },
+  { key: "email", header: "Email", className: "w-60 max-w-48 truncate" },
   {
     key: "phone",
     header: "Telefone",
@@ -19,9 +20,15 @@ export const columns: ColumnDef<Client>[] = [
     className: "w-40 max-w-32",
   },
   {
+    key: "appointments",
+    header: "Agendamentos",
+    className: "w-40 max-w-32",
+    render: (_, row) => row.appointments?.length || 0,
+  },
+  {
     key: "createdAt",
     header: "Criado em",
     className: "w-40 max-w-32",
-    render: (value) => formatDate(value as Date, "dd/MM/yyyy"),
+    render: (_, row) => formatDate(row.createdAt, "dd/MM/yyyy"),
   },
 ];

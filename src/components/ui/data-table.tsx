@@ -2,83 +2,40 @@
 
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/shadcn/utils";
 import type { ReactNode } from "react";
 import { LoadMore } from "../pagination/load-more";
 
-/** Describes how a single column is mapped from the data to the table. */
-export interface ColumnDef<T> {
-  /** Unique key used to read the value from each row (supports nested via dot-notation). */
-  key: string;
-  /** Header label shown in <th>. */
+export interface ColumnDef<T, K extends keyof T = keyof T> {
+  key: K;
   header: string;
-  /** Optional custom render function – receives the value and the full row. */
-  render?: (value: unknown, row: T) => ReactNode;
-  /** Optional className applied to both <th> and <td>. */
-  className?: string;
+  render?: (value: T[K], row: T) => ReactNode;
+  className?: HTMLTableCellElement["className"];
 }
 
-/** Props for the reusable DataTable component. */
 export interface DataTableProps<T> {
-  /** Array of data objects to display. */
   data: T[];
-  /** Column definitions that map each field to the table. */
   columns: ColumnDef<T>[];
-  /**
-   * Render function for custom action buttons on each row.
-   * Receives the row data and should return the JSX for the actions cell.
-   */
   actions?: (row: T) => ReactNode;
-  /** Header label for the actions column. @default "Ações" */
   actionsHeader?: string;
-  /** className applied to the actions <th> and <td>. */
   actionsClassName?: string;
-  /** When true, shows skeleton placeholders instead of data. */
   loading?: boolean;
-  /** Number of skeleton rows to display while loading. @default 10 */
   loadingRows?: number;
-  /** Optional unique key extractor for each row (defaults to index). */
   getRowKey?: (row: T, index: number) => string | number;
-  /** Message shown when data is empty and not loading. */
   emptyMessage?: string;
-  /** Optional className applied to the wrapper. */
   className?: string;
-
-  // Infinite scroll
-  /** Enables infinite scroll behavior. */
   infiniteScroll?: boolean;
-  /** Whether there is another page available. */
   hasNextPage?: boolean;
-  /** Whether the next page is currently being fetched. */
   isFetchingNextPage?: boolean;
-  /** Function called when the table reaches the end. */
   onLoadMore?: () => void;
 }
-
-
-function getNestedValue(obj: unknown, path: string): unknown {
-  return path.split(".").reduce((acc: unknown, key: string) => {
-    if (
-      acc &&
-      typeof acc === "object" &&
-      key in (acc as Record<string, unknown>)
-    ) {
-      return (acc as Record<string, unknown>)[key];
-    }
-    return undefined;
-  }, obj);
-}
-
-// ---------------------------------------------------------------------------
-// Component
-// ---------------------------------------------------------------------------
 
 export function DataTable<T>({
   data,
@@ -106,7 +63,7 @@ export function DataTable<T>({
           <TableRow>
             {columns.map((col) => (
               <TableHead
-                key={col.key}
+                key={String(col.key)}
                 className={cn("font-semibold", col.className)}
               >
                 {col.header}
@@ -126,7 +83,7 @@ export function DataTable<T>({
             Array.from({ length: loadingRows }).map((_, rowIdx) => (
               <TableRow key={`skeleton-${rowIdx}`}>
                 {columns.map((col) => (
-                  <TableCell key={col.key} className={col.className}>
+                  <TableCell key={String(col.key)} className={col.className}>
                     <Skeleton className="h-4 w-[60%] rounded" />
                   </TableCell>
                 ))}
@@ -160,10 +117,13 @@ export function DataTable<T>({
               return (
                 <TableRow key={key}>
                   {columns.map((col) => {
-                    const value = getNestedValue(row, col.key);
+                    const value = row[col.key];
 
                     return (
-                      <TableCell key={col.key} className={col.className}>
+                      <TableCell
+                        key={String(col.key)}
+                        className={col.className}
+                      >
                         {col.render
                           ? col.render(value, row)
                           : String(value ?? "")}

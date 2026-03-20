@@ -100,7 +100,6 @@ export function ExpensesList({ user }: ExpensesListProps) {
             </div>
           </div>
         </CardHeader>
-
         <CardContent>
           <ScrollArea className="pr-4 h-120">
             <DataTable<Expense>
@@ -124,7 +123,6 @@ export function ExpensesList({ user }: ExpensesListProps) {
               loading={isLoading}
               getRowKey={(row) => row.id}
               emptyMessage="Nenhuma despesa encontrada"
-              className=" h-120"
             />
             <ScrollBar orientation="horizontal" />
           </ScrollArea>
