@@ -4,6 +4,6 @@ export enum Collections {
   budgets = "budgets",
   clients = "clients",
   expenses = "expenses",
-  profissionals = "professionals",
+  professionals = "professionals",
   deleted = "deleted",
 }

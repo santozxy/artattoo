@@ -2,19 +2,16 @@
 import { getStorage } from "firebase-admin/storage";
 import { randomUUID } from "crypto";
 import sharp from "sharp";
-import { UploadImageParams, UploadImage } from "./types";
+import { UploadImageParams } from "./types";
 
 const storage = getStorage().bucket();
 
 export async function uploadImage({
   base64,
   folder,
-  userId,
   width = 900,
   quality = 60,
-}: UploadImageParams): Promise<UploadImage | null> {
-  if (!base64) return null;
-
+}: UploadImageParams) {
   const buffer = Buffer.from(
     base64.replace(/^data:image\/\w+;base64,/, ""),
     "base64",
@@ -25,7 +22,7 @@ export async function uploadImage({
     .webp({ quality })
     .toBuffer();
 
-  const path = `artattoo/${userId}/${folder}/${randomUUID()}.webp`;
+  const path = `artattoo/${folder}/${randomUUID()}.webp`;
 
   const file = storage.file(path);
 

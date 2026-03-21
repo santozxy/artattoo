@@ -12,43 +12,52 @@ import {
 } from "./types";
 import { Company } from "../user/types";
 import { getUserById } from "../user/server";
+import { uploadImage } from "../storage/actions";
+import { getProfessionalById } from "../professionals/server";
 
 export async function createPublicBudget(
   company: Company,
   budget: CreateBudgetForm,
-): Promise<ResponseServerAction<{ budgetId: string }>> {
+) {
   try {
     const client = await createClientPublic(company.id, budget.client);
     const responsible =
       company.id === budget.responsibleId
-        ? { id: company.id, name: company.name }
-        : await getUserById(budget.responsibleId, true);
+        ? await getUserById(budget.responsibleId)
+        : await getProfessionalById(budget.responsibleId);
+
+    const imagesURL = await Promise.all(
+      budget.referenceImages.map((base64) =>
+        uploadImage({
+          base64,
+          folder: `${company.id}/budgets`,
+        }),
+      ),
+    );
 
     const body: CreateBudgetFirestore = {
       bodyPlacement: budget.bodyPlacement,
       description: budget.description,
-      height: budget.height,
       preferredShifts: budget.preferredShifts,
       preferredWeekDays: budget.preferredWeekDays,
-      price: budget.price,
-      style: budget.style,
-      width: budget.width,
-      status: budget.status,
-      type: budget.type,
-      referenceImages: budget.referenceImages,
+      price: budget.price || null,
+      size: budget.size,
+      status: "pending",
+      serviceType: budget.serviceType,
+      referenceImages: imagesURL.map((img) => img.url) || [],
       responsible: {
         id: responsible?.id || "",
-        name: responsible?.name || "Responsável não encontrado",
+        name: responsible?.name || "Responsável desconhecido",
       },
       client: {
-        id: client.data?.clientId || "",
-        name: budget.client.name,
+        id: client.data?.id || "",
+        name: client.data?.name || "Cliente desconhecido",
       },
       createdAt: firestore.Timestamp.now(),
       updatedAt: firestore.Timestamp.now(),
     };
 
-    const docRef = await db
+    await db
       .collection(Collections.users)
       .doc(company.id)
       .collection(Collections.budgets)
@@ -57,14 +66,10 @@ export async function createPublicBudget(
     return {
       status: StatusServer.success,
       message: "Orçamento criado com sucesso",
-      data: {
-        budgetId: docRef.id,
-      },
     };
   } catch (error) {
     console.error("Error creating budget", error);
     const err = error as Error;
-
     return {
       status: StatusServer.error,
       message: err.message,

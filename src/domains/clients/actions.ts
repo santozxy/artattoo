@@ -2,7 +2,7 @@
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
-import { CreateClient, UpdateClient } from "./types";
+import { Client, CreateClient, UpdateClient } from "./types";
 
 export async function createClient(
   companyId: string,
@@ -50,7 +50,7 @@ export async function createClient(
 export async function createClientPublic(
   companyId: string,
   client: CreateClient,
-): Promise<ResponseServerAction<{ clientId: string }>> {
+): Promise<ResponseServerAction<{ id: string; name: string }>> {
   try {
     const clientsRef = await db
       .collection(Collections.users)
@@ -60,7 +60,7 @@ export async function createClientPublic(
       .get();
 
     if (!clientsRef.empty) {
-      const clientExist = clientsRef.docs[0].data();
+      const clientExist = clientsRef.docs[0].data() as Client;
       const name =
         client.name === clientExist.name ? clientExist.name : client.name;
 
@@ -77,40 +77,31 @@ export async function createClientPublic(
         status: StatusServer.empty,
         message: "",
         data: {
-          clientId: clientsRef.docs[0].id,
+          id: clientsRef.docs[0].id,
+          name,
         },
       };
     }
 
-    if (clientsRef.empty) {
-      const body = {
-        ...client,
-        createdAt: firestore.Timestamp.now(),
-      };
-      const docRef = await db
-        .collection(Collections.users)
-        .doc(companyId)
-        .collection(Collections.clients)
-        .add(body);
-
-      return {
-        status: StatusServer.empty,
-        message: "",
-        data: {
-          clientId: docRef.id,
-        },
-      };
-    }
+    const body = {
+      ...client,
+      createdAt: firestore.Timestamp.now(),
+    };
+    const docRef = await db
+      .collection(Collections.users)
+      .doc(companyId)
+      .collection(Collections.clients)
+      .add(body);
 
     return {
       status: StatusServer.empty,
       message: "",
       data: {
-        clientId: clientsRef.docs[0].id,
+        id: docRef.id,
+        name: client.name,
       },
     };
   } catch (error) {
-    console.error("Error creating client", error);
     const err = error as Error;
     return {
       status: StatusServer.error,

@@ -1,7 +1,7 @@
+import { Badge } from "@/components/ui/badge";
 import { ColumnDef } from "@/components/ui/data-table";
 import { Expense } from "@/domains/expenses/types";
-import { formatCurrency } from "@/utils/text/format";
-import { Badge } from "@/components/ui/badge";
+import { formatCurrency } from "@/utils/text";
 
 export const columns: ColumnDef<Expense>[] = [
   {

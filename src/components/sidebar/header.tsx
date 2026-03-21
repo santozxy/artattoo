@@ -1,4 +1,5 @@
 import { User } from "@/domains/user/types";
+import { getUserInitials } from "@/utils/text";
 import Link from "next/link";
 import type React from "react";
 import { ToggleTheme } from "../toggle-theme/toggle-theme";
@@ -15,7 +16,6 @@ import {
 import { SidebarTrigger } from "../ui/sidebar";
 import { ButtonLogout } from "./button-logout";
 import { Pathname } from "./pathname";
-import { getUserInitials } from "@/utils/text/format";
 
 interface HeaderProps {
   children?: React.ReactNode;

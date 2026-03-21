@@ -1,11 +1,12 @@
 export type Role = "admin" | "employee";
 
-
 export interface Company {
   id: string; // ID da empresa, igual ao ID do usuário
   name: string;
+  email: string;
   phone: string;
   cnpj: string | null;
+  slug: string; // URL personalizada para a empresa
   instagram: string | null;
   facebook: string | null;
   address: Address;
@@ -19,6 +20,7 @@ export interface User {
   phone: string;
   password: string;
   cpf: string;
+  bio: string | null;
   birthday: string | null;
   imageUrl: string | null;
   role: Role;
@@ -29,6 +31,7 @@ export interface User {
   createdAt: Date;
   updatedAt: Date | null;
   active: boolean;
+  services: "tattoo" | "piercing" | "micropigmentation" | "removal"  | "creativeConsultation"[]; // Serviços oferecidos pela empresa
 }
 
 export interface CreateUser extends Omit<User, "id" | "createdAt"> {

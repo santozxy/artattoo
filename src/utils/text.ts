@@ -1,5 +1,3 @@
-import { differenceInDays, differenceInHours, format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 
 export function formatCurrency(value?: number | string): string {
   if (!value) return "R$ 0,00";
@@ -7,24 +5,6 @@ export function formatCurrency(value?: number | string): string {
     style: "currency",
     currency: "BRL",
   }).format(Number(value));
-}
-
-export function formatDifferenceDate(date: Date | null) {
-  if (!date) return "Nenhum reserva ";
-
-  if (differenceInHours(new Date(), date) < 24) {
-    return `${differenceInHours(new Date(), date)} hora(s) atrás`;
-  }
-  if (differenceInDays(new Date(), date) < 30) {
-    return `${differenceInDays(new Date(), date)} dia(s) atrás`;
-  }
-
-  if (differenceInDays(new Date(), date) >= 30) {
-    const months = Math.floor(differenceInDays(new Date(), date) / 30);
-    return `${months} mês(es) atrás`;
-  }
-
-  return format(date, "dd 'de' MMM 'de' yyyy", { locale: ptBR });
 }
 
 export function correctionObject(values: Record<string, string | number>) {
@@ -83,4 +63,16 @@ export function getUserInitials(fullName: string): string {
   }
 
   return names[0].substring(0, 2).toUpperCase();
+}
+
+export function createSlug(name: string): string {
+  // Example: "Tatuagem de Flor" -> "tatuagem-de-flor"
+  return name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/--+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }

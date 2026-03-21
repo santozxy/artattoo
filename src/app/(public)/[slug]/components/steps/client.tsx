@@ -1,0 +1,68 @@
+import { ControlledInput } from "@/components/form/controllers/controlled-input";
+import { validateDate } from "@/utils/date";
+import { useEffect } from "react";
+import { useFormContext, useWatch } from "react-hook-form";
+
+export function ClientsStep() {
+  const { control, setValue } = useFormContext();
+
+  const name = useWatch({ control, name: "name" });
+  const phone = useWatch({ control, name: "phone" });
+  const email = useWatch({ control, name: "email" });
+  const birthday = useWatch({ control, name: "birthday" });
+  useEffect(() => {
+    if (name || phone || email || birthday) {
+      localStorage.setItem(
+        "client",
+        JSON.stringify({ name, phone, email, birthday }),
+      );
+    }
+  }, [name, phone, email, birthday]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("client");
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (data.name) setValue("name", data.name);
+      if (data.phone) setValue("phone", data.phone);
+      if (data.email) setValue("email", data.email);
+      if (data.birthday) setValue("birthday", data.birthday);
+    }
+  }, [setValue]);
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <ControlledInput
+        control={control}
+        name="name"
+        label="Nome"
+        placeholder="Nome completo"
+        rules={{ required: "Nome é obrigatório" }}
+      />
+
+      <ControlledInput
+        control={control}
+        name="phone"
+        label="Telefone (Whatsapp)"
+        placeholder="(99) 99999-9999"
+        maskType="phoneMobile"
+        rules={{ required: "Telefone é obrigatório" }}
+      />
+
+      <ControlledInput
+        control={control}
+        name="email"
+        label="Email"
+        placeholder="Digite seu email"
+      />
+
+      <ControlledInput
+        control={control}
+        name="birthday"
+        maskType="date"
+        label="Data de nascimento"
+        placeholder="DD/MM/AAAA"
+        rules={{ validate: validateDate }}
+      />
+    </div>
+  );
+}

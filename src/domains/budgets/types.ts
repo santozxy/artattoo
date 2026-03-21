@@ -1,7 +1,7 @@
+import { Services } from "@/utils/services";
 import { CreateClient } from "../clients/types";
 
 export type BudgetStatus = "pending" | "approved" | "rejected" | "canceled";
-export type BudgetType = "tattoo" | "piercing" | "other";
 
 export type PreferredShift =
   | "morning"
@@ -52,16 +52,14 @@ export type BodyPlacement =
 export interface Budget {
   id: string;
   status: BudgetStatus;
-  type: BudgetType;
+  serviceType: Services;
   bodyPlacement: BodyPlacement;
   referenceImages?: string[];
-  width?: number; // largura da tatuagem em cm, se aplicável
-  height?: number; // altura da tatuagem em cm, se aplicável
-  style?: string; // estilo da tatuagem, se aplicável
-  description?: string;
+  size: number | null; // tamanho da tatuagem em cm, se aplicável
+  description: string | null;
   preferredShifts: PreferredShift[];
   preferredWeekDays?: WeekDay[];
-  price?: number; // Preço colocado depois pelo profissional, se orçamento aprovado
+  price: number | null; // Preço colocado depois pelo profissional, se orçamento aprovado
   responsible: {
     id: string;
     name: string;
@@ -75,18 +73,15 @@ export interface Budget {
 }
 
 export interface CreateBudgetForm {
-  id: string;
   status: BudgetStatus;
-  type: BudgetType;
+  serviceType: Services;
   bodyPlacement: BodyPlacement;
   referenceImages: string[];
-  width: number; // largura da tatuagem em cm, se aplicável
-  height: number; // altura da tatuagem em cm, se aplicável
-  style?: string; // estilo da tatuagem, se aplicável
-  description?: string;
+  size: number | null; // tamanho da tatuagem em cm, se aplicável
+  description: string | null;
   preferredShifts: PreferredShift[];
-  preferredWeekDays?: WeekDay[];
-  price?: number;
+  preferredWeekDays: WeekDay[];
+  price: number | null;
   responsibleId: string;
   client: CreateClient;
   createdAt: Date;

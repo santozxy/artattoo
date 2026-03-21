@@ -15,8 +15,9 @@ interface CheckboxOption {
   name: string;
 }
 
-interface ControlledCheckboxGroupProps<FormType extends FieldValues>
-  extends UseControllerProps<FormType> {
+interface ControlledCheckboxGroupProps<
+  FormType extends FieldValues,
+> extends UseControllerProps<FormType> {
   label: string;
   options: CheckboxOption[];
   className?: string;
@@ -44,7 +45,7 @@ export function ControlledCheckbox<FormType extends FieldValues>({
       render={({ field: { onChange, value = 0 }, fieldState: { error } }) => {
         const handleCheckedChange = (
           checked: boolean,
-          option: CheckboxOption
+          option: CheckboxOption,
         ) => {
           onChange(checked ? option.id : null);
         };

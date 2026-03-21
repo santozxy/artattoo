@@ -1,6 +1,6 @@
 import { SimpleMetric } from "@/components/ui/simple-metric";
 import { Expense } from "@/domains/expenses/types";
-import { formatCurrency } from "@/utils/text/format";
+import { formatCurrency } from "@/utils/text";
 import { DollarSign, ListOrdered, Pin, TrendingUpDown } from "lucide-react";
 
 interface OverviewProps {

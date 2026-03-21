@@ -26,7 +26,11 @@ export function RegisterForm() {
   });
 
   return (
-    <GlobalForm recaptcha steps={steps} onSubmit={mutateAsync}>
+    <GlobalForm
+      recaptcha
+      steps={steps}
+      onSubmit={mutateAsync}
+    >
       <UserForm />
       <CompanyForm />
       <AddressForm />

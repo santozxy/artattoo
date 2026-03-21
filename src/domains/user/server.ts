@@ -28,30 +28,7 @@ export async function getUser() {
   } as User;
 }
 
-export async function getUserById(userId: string, isProfessional = false) {
-  if (isProfessional) {
-    const professionalRef = db
-      .collection(Collections.users)
-      .doc(userId)
-      .collection(Collections.profissionals)
-      .doc(userId);
-    const professionalDoc = await professionalRef.get();
-
-    if (!professionalDoc.exists) return null;
-    const professional = professionalDoc.data();
-    if (!professional) return null;
-    return {
-      ...professional,
-      subscription: {
-        ...professional.subscription,
-        start: professional.subscription?.start.toDate(),
-      },
-      createdAt: professional.createdAt.toDate(),
-      updatedAt: professional.updatedAt
-        ? professional.updatedAt.toDate()
-        : professional.createdAt.toDate(),
-    } as User;
-  }
+export async function getUserById(userId: string) {
   const userRef = db.collection(Collections.users).doc(userId);
   const userDoc = await userRef.get();
 
@@ -60,6 +37,38 @@ export async function getUserById(userId: string, isProfessional = false) {
   if (!user) return null;
   return {
     ...user,
+    subscription: {
+      ...user.subscription,
+      start: user.subscription?.start.toDate(),
+    },
+    createdAt: user.createdAt.toDate(),
+    updatedAt: user.updatedAt
+      ? user.updatedAt.toDate()
+      : user.createdAt.toDate(),
+  } as User;
+}
+
+export async function getUserBySlugCompany(slug: string) {
+  const querySnapshot = await db
+    .collection(Collections.users)
+    .where("slugCompany", "==", slug)
+    .get();
+
+  if (querySnapshot.empty) {
+    return null;
+  }
+
+  const userDoc = querySnapshot.docs[0];
+  const user = userDoc.data();
+  if (!user) return null;
+  return {
+    id: userDoc.id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone,
+    imageUrl: user.imageUrl,
+    bio: user.bio,
+    company: user.company,
     subscription: {
       ...user.subscription,
       start: user.subscription?.start.toDate(),

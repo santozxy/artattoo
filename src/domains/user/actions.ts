@@ -12,6 +12,7 @@ import { auth } from "firebase-admin";
 import { Timestamp } from "firebase/firestore";
 import { deleteImage, uploadImage } from "../storage/actions";
 import { CreateUser, UpdateUser } from "./types";
+import { createSlug } from "@/utils/text";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -23,9 +24,10 @@ export async function createUser(data: CreateUser) {
       ...data,
       role: "admin",
       active: true,
-      birthday: data.birthday
-        ? data.birthday.split("/").reverse().join("-")
-        : null,
+      company: {
+        ...data.company,
+        slug: createSlug(data.company.name),
+      },
       subscription: {
         isTrial: true,
         isSubscribed: false,
@@ -81,8 +83,7 @@ export async function updateUser(data: UpdateUser) {
     if (hasNewImage) {
       newImage = await uploadImage({
         base64: data.imageUrl || "",
-        folder: "profile",
-        userId: userId,
+        folder: `${userId}/profile`,
       });
     }
 
@@ -96,12 +97,22 @@ export async function updateUser(data: UpdateUser) {
         ? user.imageUrl
         : null;
 
-    await db.collection(Collections.users).doc(userId).update({
-      name: data.name,
-      phone: data.phone,
-      imageUrl: imageUrl,
-      updatedAt: Timestamp.now().toMillis(),
-    });
+    await db
+      .collection(Collections.users)
+      .doc(userId)
+      .update({
+        name: data.name,
+        birthday: data.birthday,
+        phone: data.phone,
+        imageUrl: imageUrl,
+        updatedAt: Timestamp.now().toMillis(),
+        "company.name": data.company?.name,
+        "company.slug": createSlug(data.company?.name || ""),
+        "company.email": data.company?.email,
+        "company.phone": data.company?.phone,
+        "company.address": data.company?.address,
+        "company.cnpj": data.company?.cnpj,
+      });
 
     return true;
   } catch (error) {
