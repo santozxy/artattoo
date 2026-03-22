@@ -16,9 +16,6 @@ const reservedSingleSegments = new Set(
     .filter((segment): segment is string => Boolean(segment)),
 );
 
-console.log("Rotas configuradas no proxy:", routes);
-console.log("Segmentos únicos reservados:", reservedSingleSegments);
-
 const REDIRECT_WHEN_UNAUTHED = "/login";
 
 export default async function proxy(request: NextRequest) {
@@ -31,6 +28,11 @@ export default async function proxy(request: NextRequest) {
     !!firstSegment &&
     reservedSingleSegments.has(firstSegment);
   const isPublicSlugCandidate = isSingleSegment && !isReservedSingleSegment;
+  const isPublicSlugBudgetCandidate =
+    segments.length === 2 &&
+    segments[1]?.toLowerCase() === "budget" &&
+    !!firstSegment &&
+    !reservedSingleSegments.has(firstSegment);
 
   const route = routeByPath.get(path);
 
@@ -41,7 +43,7 @@ export default async function proxy(request: NextRequest) {
 
   // Usuário não autenticado
   if (!token) {
-    if (route?.isPublic || isPublicSlugCandidate) {
+    if (route?.isPublic || isPublicSlugCandidate || isPublicSlugBudgetCandidate) {
       return NextResponse.next();
     } else {
       const redirectUrl = request.nextUrl.clone();
