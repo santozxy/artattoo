@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProfessionalOption } from "@/domains/professionals/types";
 import { serviceLabel } from "@/utils/services";
-import { getUserInitials } from "@/utils/text";
+import { getFirstAndLastName, getUserInitials } from "@/utils/text";
 import { WorkImagesGrid } from "./grid-images";
 
 interface ProfessionalsSectionProps {
@@ -47,7 +47,7 @@ export function ProfessionalsSection({
 
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-foreground">
-                      {professional.name}
+                      {getFirstAndLastName(professional.name)}
                     </p>
                     <p className="mt-1 text-sm text-muted-foreground">
                       {professional.bio ||

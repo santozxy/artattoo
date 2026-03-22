@@ -18,23 +18,6 @@ import {
   UpdateProfile,
 } from "./types";
 
-async function resolveCatalogImages(images: string[], folder: string) {
-  const uploaded = await Promise.all(
-    images.map(async (image) => {
-      if (!image.startsWith("https:")) {
-        const uploadedImage = await uploadImage({
-          base64: image,
-          folder,
-        });
-        return uploadedImage.url;
-      }
-      return image;
-    }),
-  );
-
-  return uploaded;
-}
-
 export async function createUser(data: CreateUser) {
   try {
     const create = await auth().createUser({
@@ -58,6 +41,13 @@ export async function createUser(data: CreateUser) {
         start: new Date(),
         plan: "Teste",
         cycle: "Modo teste",
+        limits: {
+          appointments: 60,
+          budgets: 60,
+          professionals: 0,
+          clients: 60,
+          catalogs: false,
+        },
       },
     };
 
@@ -227,11 +217,20 @@ export async function updateCatalog(
       }
     }
 
-    const normalizedWorkImages = data.workImages;
+    const hasBase64Image = data.workImages.some((image) =>
+      image.startsWith("data:"),
+    );
 
-    const workImages = await resolveCatalogImages(
-      normalizedWorkImages,
-      `${user.company.id}/catalog/${user.id}`,
+    if (hasBase64Image) {
+      return {
+        status: StatusServer.error,
+        message:
+          "Foram encontradas imagens não enviadas. Faça o upload antes de salvar o catálogo.",
+      };
+    }
+
+    const workImages = data.workImages.filter((image) =>
+      image.startsWith("https:"),
     );
 
     const nextImagesSet = new Set(workImages);

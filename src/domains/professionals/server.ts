@@ -29,7 +29,9 @@ export async function getActiveProfessionalsByCompanyId(companyId: string) {
     .doc(companyId)
     .collection(Collections.professionals);
 
-  const querySnapshot = await professionalsRef.where("active", "==", true).get();
+  const querySnapshot = await professionalsRef
+    .where("active", "==", true)
+    .get();
 
   return querySnapshot.docs.map((doc) => {
     const data = doc.data();

@@ -9,6 +9,7 @@ import Link from "next/link";
 import { CompanySection } from "./company";
 import { LocalizationSection } from "./localization";
 import { ProfessionalsSection } from "./professionals";
+import { ServicesSection } from "./services";
 
 export interface CatalogPagePreviewData {
   slug: string;
@@ -70,7 +71,7 @@ export function CatalogPreview({
               </Avatar>
 
               <div>
-                <h1 className="text-2xl font-bold capitalize sm:text-3xl font-(family-name:--font-unbounded) text-primary">
+                <h1 className="text-2xl font-bold capitalize sm:text-3xl font-(family-name:--font-unbounded)">
                   {companyName}
                 </h1>
                 <p className="mt-1 flex items-start gap-1.5 text-sm text-primary-foreground/90">
@@ -85,7 +86,7 @@ export function CatalogPreview({
                 services.map((service) => (
                   <Badge
                     key={service}
-                    className="border-white/35 bg-white/15 text-primary-foreground"
+                    variant={"secondary"}
                   >
                     {serviceLabel[service] || service}
                   </Badge>
@@ -136,10 +137,9 @@ export function CatalogPreview({
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <CompanySection about={about} />
-        <LocalizationSection companyName={companyName} address={address} />
-      </div>
+      <CompanySection about={about} />
+
+      <ServicesSection services={services} />
 
       <ProfessionalsSection professionals={professionals} />
 
@@ -159,6 +159,7 @@ export function CatalogPreview({
           </div>
         </Link>
       )}
+      <LocalizationSection companyName={companyName} address={address} />
     </div>
   );
 }

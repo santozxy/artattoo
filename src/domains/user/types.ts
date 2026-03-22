@@ -93,6 +93,13 @@ export interface Subscription {
   price: number;
   cycle: string;
   plan: string;
+  limits: {
+    appointments: number;
+    budgets: number;
+    professionals: number;
+    clients: number;
+    catalogs: boolean;
+  };
 }
 
 export interface UserBySlugCompany {
