@@ -98,7 +98,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
                   {loading
                     ? "Carregando..."
                     : selectedOption?.name || placeholder}
-                  <ChevronsUpDown className="h-4 w-4 shrink-0" />
+                  <ChevronsUpDown className="text-primary h-4 w-4 shrink-0" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="p-0" style={{ width: width }}>
@@ -119,7 +119,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
                           <Check
                             className={cn(
                               "mr-2 h-4 w-4",
-                              value === option.id ? "opacity-100" : "opacity-0",
+                              value === option.id ? "opacity-100 text-primary" : "opacity-0",
                             )}
                           />
                           {option.name}

@@ -103,7 +103,7 @@ export async function updateUser(
         ? user.imageUrl
         : null;
 
-    const payload: Record<string, unknown> = {
+    const body = {
       name: data.name,
       birthday: data.birthday,
       phone: data.phone,
@@ -113,7 +113,7 @@ export async function updateUser(
       updatedAt: firestore.Timestamp.now(),
     };
 
-    await db.collection(Collections.users).doc(userId).update(payload);
+    await db.collection(Collections.users).doc(userId).update(body);
 
     return {
       status: StatusServer.success,

@@ -2,7 +2,7 @@
 
 import { CreateBudgetForm } from "@/domains/budgets/types";
 import { ProfessionalOption } from "@/domains/professionals/types";
-import { getUserInitials } from "@/utils/text";
+import { getFirstAndLastName, getUserInitials } from "@/utils/text";
 import { useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 
@@ -57,7 +57,6 @@ export function ProfessionalStep({
         <div className="grid gap-3 sm:grid-cols-2">
           {professionals?.map((professional, index) => {
             const isSelected = selectedProfessionalId === professional.id;
-
             return (
               <button
                 key={professional.id}
@@ -93,7 +92,7 @@ export function ProfessionalStep({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <p className="truncate font-semibold text-foreground">
-                        {professional.name}
+                        {getFirstAndLastName(professional.name)}
                       </p>
                       {index === 0 && (
                         <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">

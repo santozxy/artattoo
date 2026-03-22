@@ -69,6 +69,7 @@ export async function getUserBySlugCompany(slug: string) {
     imageUrl: user.imageUrl,
     bio: user.bio,
     company: user.company,
+    services: user.services,
     subscription: {
       isSubscribed: user.subscription?.isSubscribed,
       isTrial: user.subscription?.isTrial,

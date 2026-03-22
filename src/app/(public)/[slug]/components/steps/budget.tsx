@@ -7,26 +7,43 @@ import { ControlledMultiSelect } from "@/components/form/controllers/controlled-
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { CreateBudgetForm } from "@/domains/budgets/types";
 import { useFormContext } from "react-hook-form";
-import { bodyPlacements } from "../helpers";
+import { bodyPlacements } from "@/utils/budget";
 import { ProfessionalOption } from "@/domains/professionals/types";
 import { services } from "@/utils/services";
+import { useEffect } from "react";
 
 interface BudgetStepFormProps {
   professionals?: ProfessionalOption[];
 }
 
 export function BudgetStep({ professionals }: BudgetStepFormProps) {
-  const { control, watch } = useFormContext<CreateBudgetForm>();
-
-  const selectedProfessionalId = watch("professionalId");
-  const selectedProfessional = professionals?.find(
-    (prof) => prof.id === selectedProfessionalId,
+  const { control, watch, setValue } = useFormContext<CreateBudgetForm>();
+  const professionalId = watch("professionalId");
+  const professional = professionals?.find(
+    (prof) => prof.id === professionalId,
   );
-
-  // Mostra apenas os serviços que o profissional selecionado oferece.
+  const service = watch("service");
   const servicesOptions = services.filter((service) =>
-    selectedProfessional?.services.includes(service.id),
+    professional?.services.includes(service.id),
   );
+  const isTattoo =
+    service === "tattoo" ||
+    service === "micropigmentation" ||
+    service === "removal";
+
+  useEffect(() => {
+    if (professional && service && !professional.services.includes(service)) {
+      setValue("service", null);
+    }
+  }, [service, professional, setValue]);
+
+  useEffect(() => {
+    if (!isTattoo) {
+      setValue("bodyPlacement", null);
+      setValue("size", null);
+      setValue("referenceImages", []);
+    }
+  }, [isTattoo, setValue]);
 
   return (
     <>
@@ -36,44 +53,55 @@ export function BudgetStep({ professionals }: BudgetStepFormProps) {
         label="Escolha o serviço que deseja"
         options={servicesOptions}
         orientation="horizontal"
+        single
       />
-      <ControlledCombobox
-        control={control}
-        name="bodyPlacement"
-        label="Local do corpo onde deseja a tatuagem"
-        placeholder="Selecione o local do corpo onde deseja a tatuagem"
-        options={bodyPlacements.map((placement) => ({
-          id: placement.id,
-          name: placement.name,
-        }))}
-        rules={{ required: "Local do corpo é obrigatório" }}
-      />
+      {isTattoo && (
+        <>
+          <ControlledCombobox
+            control={control}
+            name="bodyPlacement"
+            label="Qual local do corpo você deseja a tatuagem?"
+            placeholder="Selecione o local do corpo"
+            options={bodyPlacements[service]}
+            rules={{ required: "Local do corpo é obrigatório" }}
+          />
 
-      <ControlledInput
-        control={control}
-        name="size"
-        label="Largura (cm)"
-        placeholder="Largura da tatuagem em cm"
-        type="number"
-        rules={{
-          required: "Largura é obrigatória",
-          min: { value: 1, message: "A largura deve ser no mínimo 1 cm" },
-        }}
-      />
+          <ControlledInput
+            control={control}
+            name="size"
+            label="Tamanho (cm)"
+            placeholder="Tamanho da tatuagem em cm"
+            type="number"
+            rules={{
+              required: "Tamanho é obrigatório",
+              min: { value: 1, message: "O tamanho deve ser no mínimo 1 cm" },
+            }}
+          />
+          <ControlledImages
+            control={control}
+            name="referenceImages"
+            label="Fotos da referência"
+            placeholder={`Envie até 2 fotos da tatuagem que deseja, as fotos ajudam o tatuador a entender melhor o que você quer!`}
+            multiple
+            limit={2}
+          />
+        </>
+      )}
 
-      <ControlledImages
-        control={control}
-        name="referenceImages"
-        label="Fotos da referência"
-        placeholder={`Envie até 2 fotos da tatuagem que deseja, as fotos ajudam o tatuador a entender melhor o que você quer!`}
-        multiple
-        limit={2}
-      />
+      {!isTattoo && (
+        <ControlledImages
+          control={control}
+          name="referenceImages"
+          label="Foto de referência"
+          placeholder={`Envie uma foto de referência do que deseja, isso ajuda o profissional a entender melhor o que você quer!`}
+        />
+      )}
+
       <ControlledTextarea
         control={control}
         name="description"
         label="Descrição detalhada do que deseja"
-        placeholder={`Descreva detalhadamente a tatuagem que deseja, incluindo estilo, cores, elementos, etc. Quanto mais detalhes, melhor!`}
+        placeholder={`Descreva detalhadamente o que deseja, incluindo estilo, cores, elementos, etc. Quanto mais detalhes, melhor!`}
       />
       <ControlledMultiSelect
         control={control}

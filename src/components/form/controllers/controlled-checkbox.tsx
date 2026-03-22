@@ -21,6 +21,7 @@ interface ControlledCheckboxGroupProps<
 > extends UseControllerProps<FormType> {
   label: string;
   options: CheckboxOption[];
+  single?: boolean;
   className?: string;
   disabled?: boolean;
   rightComponent?: React.ReactNode;
@@ -34,6 +35,7 @@ export function ControlledCheckbox<FormType extends FieldValues>({
   rules,
   label,
   options,
+  single = false,
   className,
   disabled,
   rightComponent,
@@ -46,16 +48,29 @@ export function ControlledCheckbox<FormType extends FieldValues>({
       name={name}
       rules={rules}
       render={({ field: { onChange, value }, fieldState: { error } }) => {
-        const selectedValues: CheckboxOption["id"][] = Array.isArray(value)
-          ? (value as CheckboxOption["id"][])
-          : value != null
-            ? [value as CheckboxOption["id"]]
-            : [];
+        const selectedValues: CheckboxOption["id"][] = single
+          ? value != null
+            ? [
+                Array.isArray(value)
+                  ? (value[0] as CheckboxOption["id"])
+                  : (value as CheckboxOption["id"]),
+              ]
+            : []
+          : Array.isArray(value)
+            ? (value as CheckboxOption["id"][])
+            : value != null
+              ? [value as CheckboxOption["id"]]
+              : [];
 
         const handleCheckedChange = (
           checked: boolean,
           option: CheckboxOption,
         ) => {
+          if (single) {
+            onChange(checked ? option.id : undefined);
+            return;
+          }
+
           if (checked) {
             if (!selectedValues.includes(option.id)) {
               onChange([...selectedValues, option.id]);

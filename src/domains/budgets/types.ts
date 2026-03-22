@@ -20,34 +20,61 @@ export type WeekDay =
   | "sunday";
 
 export type BodyPlacementTattoo =
-  | "arm" // braço
-  | "leg" // perna
-  | "back" // costas
-  | "chest" // peito
-  | "stomach" // barriga
-  | "neck" // pescoço
-  | "face" // rosto
-  | "head" // cabeça
-  | "hand" // mão
-  | "foot" // pé
-  | "rib" // costela
-  | "shoulder" // ombro
-  | "waist"; // cintura
+  | "arm"
+  | "upperArm"
+  | "forearm"
+  | "innerArm"
+  | "outerArm"
+  | "elbow"
+  | "wrist"
+  | "ear"
+  | "leg"
+  | "thigh"
+  | "calf"
+  | "knee"
+  | "ankle"
+  | "back"
+  | "upperBack"
+  | "lowerBack"
+  | "chest"
+  | "sternum"
+  | "stomach"
+  | "abdomen"
+  | "neck"
+  | "neckFront"
+  | "neckBack"
+  | "face"
+  | "forehead"
+  | "cheek"
+  | "jaw"
+  | "head"
+  | "hand"
+  | "fingers"
+  | "palm"
+  | "foot"
+  | "toes"
+  | "rib"
+  | "shoulder"
+  | "waist"
+  | "hip"
+  | "genital"
+  | "other";
 
 export type BodyPlacementPiercing =
-  | "ear" // orelha
-  | "nose" // nariz
-  | "lip" // lábio
-  | "eyebrow" // sobrancelha
-  | "tongue" // língua
-  | "navel" // umbigo
-  | "nipple" // mamilo
-  | "genital"; // genital
-
-export type BodyPlacement =
-  | BodyPlacementTattoo
-  | BodyPlacementPiercing
+  | "ear"
+  | "earLobe"
+  | "earHelix"
+  | "nose"
+  | "noseSeptum"
+  | "lip"
+  | "eyebrow"
+  | "tongue"
+  | "navel"
+  | "nipple"
+  | "genital"
   | "other";
+
+export type BodyPlacement = BodyPlacementTattoo | BodyPlacementPiercing;
 
 export interface Budget {
   id: string;
@@ -74,8 +101,8 @@ export interface Budget {
 
 export interface CreateBudgetForm {
   status: BudgetStatus;
-  service: Service;
-  bodyPlacement: BodyPlacement;
+  service: Service | null;
+  bodyPlacement: BodyPlacement | null;
   referenceImages: string[];
   size: number | null; // tamanho da tatuagem em cm, se aplicável
   description: string | null;

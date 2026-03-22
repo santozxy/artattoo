@@ -22,7 +22,7 @@ export const haversineDistance = (
 };
 
 export const formatAddress = (address?: Address) => {
-  if (!address) return "";
+  if (!address) return "Endereço não disponível";
   const parts = [
     address.street,
     address.number,

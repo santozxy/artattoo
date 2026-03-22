@@ -10,15 +10,14 @@ import Link from "next/link";
 import { CreatePublicBudget } from "./components/form/create-public-budget";
 import { notFound } from "next/navigation";
 
-export default async function Slug({
+export default async function PublicBudget({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
   const user = await getUserBySlugCompany(slug);
-  const address =
-    formatAddress(user?.company.address) || "Endereço não disponível";
+  const address = formatAddress(user?.company.address);
 
   if (!user) {
     return notFound();

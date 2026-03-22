@@ -40,11 +40,12 @@ const multiSelectVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  }
+  },
 );
 
 interface MultiSelectProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof multiSelectVariants> {
   options: {
     name: string;
@@ -76,7 +77,7 @@ export const MultiSelect = React.forwardRef<
       className,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [selectedValues, setSelectedValues] =
       useState<string[]>(defaultValue);
@@ -84,7 +85,7 @@ export const MultiSelect = React.forwardRef<
     const clearButtonRef = useRef<HTMLDivElement>(null);
 
     const handleInputKeyDown = (
-      event: React.KeyboardEvent<HTMLInputElement>
+      event: React.KeyboardEvent<HTMLInputElement>,
     ) => {
       if (event.key === "Enter") {
         setIsPopoverOpen(true);
@@ -150,8 +151,8 @@ export const MultiSelect = React.forwardRef<
             {...props}
             onClick={handleTogglePopover}
             className={cn(
-              "border-border bg-card hover:bg-card/80 flex h-auto min-h-10 w-full items-center justify-between rounded-md border p-1",
-              className
+              "border-border bg-secondary hover:bg-secondary/80 flex h-auto min-h-10 w-full items-center justify-between rounded-md border p-1",
+              className,
             )}
           >
             {selectedValues.length > 0 ? (
@@ -177,7 +178,7 @@ export const MultiSelect = React.forwardRef<
                     <Badge
                       className={cn(
                         "text-foreground border-foreground/1 cursor-pointer bg-transparent hover:bg-transparent",
-                        multiSelectVariants({ variant })
+                        multiSelectVariants({ variant }),
                       )}
                       onClick={clearExtraOptions}
                     >
@@ -197,7 +198,7 @@ export const MultiSelect = React.forwardRef<
                     orientation="vertical"
                     className="flex h-full min-h-6"
                   />
-                  <ChevronDown className="text-muted-foreground mx-2 h-4 cursor-pointer" />
+                  <ChevronDown className="text-primary mx-2 h-4 cursor-pointer" />
                 </div>
               </div>
             ) : (
@@ -205,7 +206,7 @@ export const MultiSelect = React.forwardRef<
                 <span className="text-muted-foreground mx-3 text-sm">
                   {placeholder}
                 </span>
-                <ChevronDown className="text-muted-foreground mx-2 h-4 cursor-pointer" />
+                <ChevronDown className="text-primary mx-2 h-4 cursor-pointer" />
               </div>
             )}
           </Button>
@@ -235,7 +236,7 @@ export const MultiSelect = React.forwardRef<
                       "border-primary mr-2 flex h-4 w-4 items-center justify-center rounded-sm border",
                       selectedValues.length === options.length
                         ? "bg-primary text-primary-foreground"
-                        : "opacity-50 [&_svg]:invisible"
+                        : "opacity-50 [&_svg]:invisible",
                     )}
                   >
                     <CheckIcon className="h-4 w-4" />
@@ -255,7 +256,7 @@ export const MultiSelect = React.forwardRef<
                           "border-primary mr-2 flex h-4 w-4 items-center justify-center rounded-sm border",
                           isSelected
                             ? "bg-primary text-primary-foreground"
-                            : "opacity-50 [&_svg]:invisible"
+                            : "opacity-50 [&_svg]:invisible",
                         )}
                       >
                         <CheckIcon className="h-4 w-4" />
@@ -274,7 +275,7 @@ export const MultiSelect = React.forwardRef<
         </PopoverContent>
       </Popover>
     );
-  }
+  },
 );
 
 MultiSelect.displayName = "MultiSelect";
