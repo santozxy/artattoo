@@ -33,7 +33,7 @@ export function ClientList({ companyId }: { companyId: string }) {
         client.name.toLowerCase().includes(searchLower) ||
         client.phone.toLowerCase().includes(searchLower) ||
         client.email?.toLowerCase().includes(searchLower) ||
-        client.birthday.toLowerCase().includes(searchLower)
+        client.birthday?.toLowerCase().includes(searchLower)
       );
     }) || [];
 

@@ -1,6 +1,7 @@
 import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
+import { BudgetList } from "./components/list";
 
 export const metadata: Metadata = {
   title: "Orçamentos",
@@ -16,9 +17,13 @@ export default async function Budgets() {
 
   return (
     <>
-      <div className="flex flex-col gap-6 p-6">
-        <h1 className="text-2xl font-bold">Meus Orçamentos</h1>
-        <p>Aqui você pode gerenciar seus orçamentos cadastrados.</p>
+      <div className="p-6 flex flex-col gap-6">
+        <div className="flex justify-between items-center max-sm:gap-6">
+          <p className="text-muted-foreground max-sm:text-center">
+            Gerencie, edite e envie orçamentos para seus clientes.
+          </p>
+        </div>
+        <BudgetList user={user} />
       </div>
     </>
   );

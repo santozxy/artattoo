@@ -1,12 +1,12 @@
 export interface Client {
   id: string;
   name: string;
-  email: string;
+  email?: string;
   phone: string;
-  birthday: string;
+  birthday?: string;
   appointments: ClientAppointment[];
   createdAt: Date;
-  updatedAt: Date;
+  updatedAt: Date | null;
 }
 
 export interface ClientAppointment {
@@ -18,9 +18,9 @@ export interface ClientAppointment {
 
 export interface CreateClient {
   name: string;
-  email: string;
+  email?: string;
   phone: string;
-  birthday: string;
+  birthday?: string;
 }
 
 export type UpdateClient = Partial<CreateClient>

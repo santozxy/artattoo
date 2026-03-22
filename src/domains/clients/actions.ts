@@ -2,7 +2,7 @@
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
-import { Client, CreateClient, UpdateClient } from "./types";
+import { CreateClient, UpdateClient } from "./types";
 
 export async function createClient(
   companyId: string,
@@ -50,7 +50,7 @@ export async function createClient(
 export async function createClientPublic(
   companyId: string,
   client: CreateClient,
-): Promise<ResponseServerAction<{ id: string; name: string }>> {
+): Promise<ResponseServerAction<{ id: string }>> {
   try {
     const clientsRef = await db
       .collection(Collections.users)
@@ -60,25 +60,19 @@ export async function createClientPublic(
       .get();
 
     if (!clientsRef.empty) {
-      const clientExist = clientsRef.docs[0].data() as Client;
-      const name =
-        client.name === clientExist.name ? clientExist.name : client.name;
-
       await db
         .collection(Collections.users)
         .doc(companyId)
         .collection(Collections.clients)
         .doc(clientsRef.docs[0].id)
         .update({
-          phone: client.phone,
-          name,
+          ...client,
         });
       return {
         status: StatusServer.empty,
         message: "",
         data: {
           id: clientsRef.docs[0].id,
-          name,
         },
       };
     }
@@ -98,7 +92,6 @@ export async function createClientPublic(
       message: "",
       data: {
         id: docRef.id,
-        name: client.name,
       },
     };
   } catch (error) {

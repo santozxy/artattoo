@@ -76,6 +76,13 @@ export type BodyPlacementPiercing =
 
 export type BodyPlacement = BodyPlacementTattoo | BodyPlacementPiercing;
 
+export interface BudgetClient {
+  id: string;
+  name: string;
+  email?: string;
+  phone: string;
+}
+
 export interface Budget {
   id: string;
   status: BudgetStatus;
@@ -91,10 +98,7 @@ export interface Budget {
     id: string;
     name: string;
   };
-  client: {
-    id: string;
-    name: string;
-  };
+  client: BudgetClient;
   createdAt: Date;
   updatedAt: Date | null;
 }
@@ -117,12 +121,12 @@ export interface CreateBudgetForm {
 
 export interface CreateBudgetFirestore extends Omit<
   Budget,
-  "id" | "createdAt" | "updatedAt"
+  "id" | "createdAt" | "updatedAt" | "bodyPlacement" | "service"
 > {
   createdAt: FirebaseFirestore.Timestamp;
   updatedAt: FirebaseFirestore.Timestamp;
+  bodyPlacement: string | null;
+  service: Service | null;
 }
 
-export interface UpdateBudget extends Partial<CreateBudgetForm> {
-  id: string;
-}
+export type UpdateBudget = Partial<CreateBudgetForm>;

@@ -4,7 +4,6 @@ import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { createClientPublic } from "../clients/actions";
-import { getProfessionalById } from "../professionals/server";
 import { uploadImage } from "../storage/actions";
 import { getUserById } from "../user/server";
 import { Company } from "../user/types";
@@ -14,17 +13,30 @@ import {
   CreateBudgetForm,
   UpdateBudget,
 } from "./types";
+import { getClientById } from "../clients/client";
 
 export async function createPublicBudget(
   company: Company,
   budget: CreateBudgetForm,
 ) {
   try {
-    const client = await createClientPublic(company.id, budget.client);
-    const responsible =
-      company.id === budget.professionalId
-        ? await getUserById(budget.professionalId)
-        : await getProfessionalById(budget.professionalId);
+    const createClient = await createClientPublic(company.id, budget.client);
+    const clientId = createClient.data?.id || "";
+    const client = await getClientById(company.id, clientId);
+    if (!client) {
+      return {
+        status: StatusServer.error,
+        message: "Cliente não foi encontrado",
+      };
+    }
+
+    const responsible = await getUserById(company.id);
+    if (!responsible) {
+      return {
+        status: StatusServer.error,
+        message: "Responsável não encontrado",
+      };
+    }
 
     const imagesURL = await Promise.all(
       budget.referenceImages.map((base64) =>
@@ -46,12 +58,14 @@ export async function createPublicBudget(
       service: budget.service,
       referenceImages: imagesURL.map((img) => img.url) || [],
       responsible: {
-        id: responsible?.id || "",
-        name: responsible?.name || "Responsável desconhecido",
+        id: responsible.id,
+        name: responsible.name,
       },
       client: {
-        id: client.data?.id || "",
-        name: client.data?.name || "Cliente desconhecido",
+        id: client.id,
+        name: client.name,
+        email: client.email,
+        phone: client.phone,
       },
       createdAt: firestore.Timestamp.now(),
       updatedAt: firestore.Timestamp.now(),
@@ -83,10 +97,24 @@ export async function updateBudget(
   budget: UpdateBudget,
 ): Promise<ResponseServerAction> {
   try {
+    const { professionalId, ...budgetData } = budget;
+
     const body = {
-      ...budget,
+      ...budgetData,
       updatedAt: firestore.Timestamp.now(),
-    };
+    } as Record<string, unknown>;
+
+    if (professionalId) {
+      const responsible = await getUserById(professionalId);
+      if (!responsible) {
+        return {
+          status: StatusServer.error,
+          message: "Profissional responsável não encontrado",
+        };
+      }
+
+      body.responsible = responsible;
+    }
 
     await db
       .collection(Collections.users)

@@ -94,3 +94,11 @@ export const bodyPlacements = {
   [Service.removal]: tattooPlacements,
   [Service.piercing]: piercingPlacements,
 };
+
+const bodyPlacementOptions = [...tattooPlacements, ...piercingPlacements];
+
+export function getBodyPlacementLabel(value?: string | null) {
+  if (!value) return "-";
+
+  return bodyPlacementOptions.find((placement) => placement.id === value)?.name;
+}

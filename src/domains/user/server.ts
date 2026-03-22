@@ -15,14 +15,8 @@ export async function getUser() {
   if (!userDoc.exists) return null;
   const user = userDoc.data();
   if (!user) return null;
-  const companyWithLegacyCatalog = user.company as {
-    about?: string | null;
-    catalog?: { about?: string | null };
-  };
-  const legacyWorkImages = (user.workImages as string[] | undefined) || [];
   const catalog = {
-    workImages:
-      ((user.catalog?.workImages as string[] | undefined) || legacyWorkImages),
+    workImages: (user.catalog?.workImages as string[] | undefined) || [],
     primaryColor:
       (user.catalog?.primaryColor as string | null | undefined) || "#B98A06",
   };
@@ -32,10 +26,7 @@ export async function getUser() {
     catalog,
     company: {
       ...user.company,
-      about:
-        companyWithLegacyCatalog.about ??
-        companyWithLegacyCatalog.catalog?.about ??
-        null,
+      about: (user.company?.about as string | null | undefined) ?? null,
     },
     subscription: {
       ...user.subscription,
@@ -52,31 +43,37 @@ export async function getUserById(userId: string) {
   const userRef = db.collection(Collections.users).doc(userId);
   const userDoc = await userRef.get();
 
-  if (!userDoc.exists) return null;
+  if (!userDoc.exists) {
+    const professionalRef = db
+      .collection(Collections.users)
+      .doc(userId)
+      .collection(Collections.professionals)
+      .doc(userId);
+    const professionalDoc = await professionalRef.get();
+    if (!professionalDoc.exists) {
+      return null;
+    }
+    const professional = professionalDoc.data();
+    if (!professional) {
+      return null;
+    }
+    return {
+      ...professional,
+      subscription: {
+        ...professional.subscription,
+        start: professional.subscription?.start.toDate(),
+      },
+      createdAt: professional.createdAt.toDate(),
+      updatedAt: professional.updatedAt
+        ? professional.updatedAt.toDate()
+        : professional.createdAt.toDate(),
+    } as User;
+  }
   const user = userDoc.data();
   if (!user) return null;
-  const companyWithLegacyCatalog = user.company as {
-    about?: string | null;
-    catalog?: { about?: string | null };
-  };
-  const legacyWorkImages = (user.workImages as string[] | undefined) || [];
-  const catalog = {
-    workImages:
-      ((user.catalog?.workImages as string[] | undefined) || legacyWorkImages),
-    primaryColor:
-      (user.catalog?.primaryColor as string | null | undefined) || "#B98A06",
-  };
 
   return {
     ...user,
-    catalog,
-    company: {
-      ...user.company,
-      about:
-        companyWithLegacyCatalog.about ??
-        companyWithLegacyCatalog.catalog?.about ??
-        null,
-    },
     subscription: {
       ...user.subscription,
       start: user.subscription?.start.toDate(),
@@ -101,11 +98,6 @@ export async function getUserBySlugCompany(slug: string) {
   const userDoc = querySnapshot.docs[0];
   const user = userDoc.data();
   if (!user) return null;
-  const companyWithLegacyCatalog = user.company as {
-    about?: string | null;
-    catalog?: { about?: string | null };
-  };
-  const legacyWorkImages = (user.workImages as string[] | undefined) || [];
 
   return {
     id: userDoc.id,
@@ -114,18 +106,10 @@ export async function getUserBySlugCompany(slug: string) {
     phone: user.phone,
     imageUrl: user.imageUrl,
     bio: user.bio,
-    catalog: {
-      workImages:
-        ((user.catalog?.workImages as string[] | undefined) || legacyWorkImages),
-      primaryColor:
-        (user.catalog?.primaryColor as string | null | undefined) || "#B98A06",
-    },
+    catalog: user.catalog,
     company: {
       ...user.company,
-      about:
-        companyWithLegacyCatalog.about ??
-        companyWithLegacyCatalog.catalog?.about ??
-        null,
+      about: (user.company?.about as string | null | undefined) ?? null,
     },
     services: user.services,
     subscription: {
