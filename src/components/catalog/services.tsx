@@ -1,13 +1,17 @@
+import Micropigmentation from "@/assets/micropigmentation.png";
+import Piercing from "@/assets/piercing.png";
+import Removal from "@/assets/removal.png";
+import Tattoo from "@/assets/tattoo.png";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Service, serviceLabel } from "@/utils/services";
 import Image from "next/image";
-import Tattoo from "@/assets/tattoo.png";
-import Piercing from "@/assets/piercing.png";
-import Micropigmentation from "@/assets/micropigmentation.png";
-import Removal from "@/assets/removal.png";
+import Link from "next/link";
 
 interface ServicesSectionProps {
   services: Service[];
+  slug: string;
+  previewMode?: boolean;
 }
 
 const serviceDescriptions: Record<Service, string> = {
@@ -29,11 +33,24 @@ const serviceImages = {
   [Service.removal]: Removal,
 };
 
-export function ServicesSection({ services }: ServicesSectionProps) {
+export function ServicesSection({
+  services,
+  slug,
+  previewMode,
+}: ServicesSectionProps) {
   return (
     <Card className="border-border/70 shadow-sm">
-      <CardHeader>
-        <CardTitle>Serviços</CardTitle>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <CardTitle className="font-(family-name:--font-unbounded) text-primary">
+          Serviços
+        </CardTitle>
+        <Link
+          href={`/` + slug + `/budget`}
+          target={previewMode ? "_blank" : undefined}
+          rel={previewMode ? "noreferrer" : undefined}
+        >
+          <Button>Solicitar orçamento</Button>
+        </Link>
       </CardHeader>
       <CardContent>
         {services.length === 0 ? (
@@ -48,7 +65,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
               return (
                 <article
                   key={service}
-                  className="grid overflow-hidden rounded-2xl border border-border/60 bg-card/60 md:grid-cols-[240px_1fr]"
+                  className="grid overflow-hidden rounded-2xl border border-primary/25 bg-card/60 md:grid-cols-[240px_1fr]"
                 >
                   <div className="relative h-44 md:h-full">
                     {imageUrl ? (
@@ -67,7 +84,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                   </div>
 
                   <div className="p-4 sm:p-5">
-                    <h3 className="text-base font-semibold text-foreground sm:text-lg">
+                    <h3 className="text-base font-semibold text-primary sm:text-lg">
                       {serviceLabel[service]}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">

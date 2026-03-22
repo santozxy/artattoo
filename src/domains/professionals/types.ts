@@ -15,11 +15,15 @@ export type UpdateProfessional = Partial<CreateProfessional> & {
   id: string;
 };
 
+export interface ProfessionalCatalog {
+  workImages: string[];
+}
+
 export interface ProfessionalOption {
   id: string;
   name: string;
   imageUrl: string | null;
   bio: string | null;
   services: Service[]; // Lista de serviços oferecidos pelo profissional
-  workImages: string[];
+  catalog: ProfessionalCatalog;
 }

@@ -49,7 +49,9 @@ export async function getProfessionalsForSelect(companyId: string) {
       imageUrl: data.imageUrl || null,
       bio: data.bio || null,
       services: data.services || [],
-      workImages: data.workImages || [],
+      catalog: {
+        workImages: data.catalog?.workImages || data.workImages || [],
+      },
     } as ProfessionalOption;
   });
 }

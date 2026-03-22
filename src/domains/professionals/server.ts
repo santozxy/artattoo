@@ -1,7 +1,7 @@
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
-import { Professional } from "./types";
 import { Service } from "@/utils/services";
+import { Professional } from "./types";
 
 export async function getProfessionalById(userId: string) {
   const userRef = db.collection(Collections.users).doc(userId);
@@ -42,7 +42,12 @@ export async function getActiveProfessionalsByCompanyId(companyId: string) {
       imageUrl: (data.imageUrl as string | null) || null,
       bio: (data.bio as string | null) || null,
       services: (data.services as Service[]) || [],
-      workImages: (data.workImages as string[]) || [],
+      catalog: {
+        workImages:
+          (data.catalog?.workImages as string[]) ||
+          (data.workImages as string[]) ||
+          [],
+      },
     };
   });
 }

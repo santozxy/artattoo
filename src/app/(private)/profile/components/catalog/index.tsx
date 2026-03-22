@@ -2,6 +2,7 @@
 
 import { CatalogPreview } from "@/components/catalog/preview";
 import { ControlledImages } from "@/components/form/controllers/controlled-images";
+import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -18,6 +19,7 @@ import {
 } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
+import { getStyleForCatalogColor } from "@/utils/calalog";
 import { formatAddress } from "@/utils/location";
 import { useQuery } from "@tanstack/react-query";
 import { UsersIcon } from "lucide-react";
@@ -46,7 +48,10 @@ export function CatalogSettings({ user }: { user: User }) {
     formState: { isDirty, isSubmitting },
   } = useForm<UpdateCatalogSettingsData>({
     defaultValues: {
-      workImages: user.workImages || [],
+      catalog: {
+        workImages: user.catalog?.workImages || [],
+        primaryColor: user.catalog?.primaryColor || "#B98A06",
+      },
     },
   });
 
@@ -57,14 +62,20 @@ export function CatalogSettings({ user }: { user: User }) {
 
   const workImagesPreview = useWatch({
     control,
-    name: "workImages",
+    name: "catalog.workImages",
   });
+  const primaryColorPreview = useWatch({
+    control,
+    name: "catalog.primaryColor",
+  });
+  
+  const previewThemeStyle = getStyleForCatalogColor(primaryColorPreview);
 
   const onSubmit = async (data: UpdateCatalogSettingsData) => {
-    const existingUrls = data.workImages.filter((image) =>
+    const existingUrls = data.catalog.workImages.filter((image) =>
       image.startsWith("https:"),
     );
-    const newBase64Images = data.workImages.filter((image) =>
+    const newBase64Images = data.catalog.workImages.filter((image) =>
       image.startsWith("data:"),
     );
     const uploadedUrls: string[] = [];
@@ -75,7 +86,10 @@ export function CatalogSettings({ user }: { user: User }) {
       }
     }
     await mutateAsync({
-      workImages: [...existingUrls, ...uploadedUrls],
+      catalog: {
+        workImages: [...existingUrls, ...uploadedUrls],
+        primaryColor: data.catalog.primaryColor,
+      },
     });
   };
 
@@ -86,7 +100,9 @@ export function CatalogSettings({ user }: { user: User }) {
       bio: user.bio,
       imageUrl: user.imageUrl,
       services: user.services || [],
-      workImages: workImagesPreview || [],
+      catalog: {
+        workImages: workImagesPreview || [],
+      },
     },
     ...professionals
       .filter((professional) => professional.id !== user.id)
@@ -96,7 +112,9 @@ export function CatalogSettings({ user }: { user: User }) {
         bio: professional.bio,
         imageUrl: professional.imageUrl,
         services: professional.services || [],
-        workImages: professional.workImages || [],
+        catalog: {
+          workImages: professional.catalog?.workImages || [],
+        },
       })),
   ];
 
@@ -117,12 +135,38 @@ export function CatalogSettings({ user }: { user: User }) {
 
               <ControlledImages
                 control={control}
-                name="workImages"
+                name="catalog.workImages"
                 label="Imagens do seu portfólio"
                 placeholder="Adicione imagens dos seus trabalhos para aparecer no catálogo"
                 multiple
                 limit={12}
               />
+
+              {user.role === "admin" && (
+                <div className="grid gap-2 sm:max-w-xs">
+                  <ControlledInput
+                    control={control}
+                    name="catalog.primaryColor"
+                    type="color"
+                    label="Cor primária do catálogo"
+                    placeholder="#B98A06"
+                    rules={{
+                      validate: (value) => {
+                        if (!value || typeof value !== "string") return true;
+                        return (
+                          /^#[0-9A-Fa-f]{6}$/.test(value) ||
+                          "Selecione uma cor hexadecimal válida"
+                        );
+                      },
+                    }}
+                    className="h-11 w-full cursor-pointer p-1"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Esta cor será usada no destaque principal da página do seu
+                    catálogo público.
+                  </p>
+                </div>
+              )}
             </div>
 
             {isDirty && (
@@ -157,7 +201,7 @@ export function CatalogSettings({ user }: { user: User }) {
             de salvar.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent style={previewThemeStyle}>
           <CatalogPreview
             previewMode
             slug={user.company.slug}

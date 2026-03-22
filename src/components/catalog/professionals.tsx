@@ -8,6 +8,8 @@ import { WorkImagesGrid } from "./grid-images";
 
 interface ProfessionalsSectionProps {
   professionals: ProfessionalOption[];
+  primaryColor?: string;
+  borderColor?: string;
 }
 
 export function ProfessionalsSection({
@@ -16,7 +18,7 @@ export function ProfessionalsSection({
   return (
     <Card className="border-border/70 shadow-sm">
       <CardHeader>
-        <CardTitle className="font-(family-name:--font-unbounded) text-primary text-lg">
+        <CardTitle className="font-(family-name:--font-unbounded) text-lg text-primary">
           Profissionais
         </CardTitle>
       </CardHeader>
@@ -30,7 +32,7 @@ export function ProfessionalsSection({
             {professionals.map((professional) => (
               <div
                 key={professional.id}
-                className="space-y-4 rounded-2xl border border-border/60 bg-card/60 p-4"
+                className="space-y-4 rounded-2xl border p-4"
               >
                 <div className="flex items-start gap-3">
                   <Avatar className="h-14 w-14 border border-border/70">
@@ -68,7 +70,7 @@ export function ProfessionalsSection({
                 </div>
 
                 <WorkImagesGrid
-                  images={professional.workImages}
+                  images={professional.catalog.workImages}
                   emptyMessage="Nenhum trabalho deste profissional foi adicionado ainda."
                 />
               </div>

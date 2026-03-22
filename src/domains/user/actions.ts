@@ -17,6 +17,10 @@ import {
   UpdateCompanyData,
   UpdateProfile,
 } from "./types";
+import {
+  DEFAULT_CATALOG_PRIMARY_COLOR,
+  normalizeHexColor,
+} from "@/utils/calalog";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -28,6 +32,10 @@ export async function createUser(data: CreateUser) {
       ...data,
       role: "admin",
       active: true,
+      catalog: {
+        workImages: [],
+        primaryColor: DEFAULT_CATALOG_PRIMARY_COLOR,
+      },
       company: {
         ...data.company,
         slug: createSlug(data.company.name),
@@ -201,7 +209,7 @@ export async function updateCatalog(
   }
 
   try {
-    let previousWorkImages = user.workImages || [];
+    let previousWorkImages = user.catalog?.workImages || [];
 
     if (user.role !== "admin") {
       const professionalDoc = await db
@@ -213,11 +221,14 @@ export async function updateCatalog(
 
       if (professionalDoc.exists) {
         const professionalData = professionalDoc.data();
-        previousWorkImages = (professionalData?.workImages as string[]) || [];
+        previousWorkImages =
+          (professionalData?.catalog?.workImages as string[]) ||
+          (professionalData?.workImages as string[]) ||
+          [];
       }
     }
 
-    const hasBase64Image = data.workImages.some((image) =>
+    const hasBase64Image = data.catalog.workImages.some((image) =>
       image.startsWith("data:"),
     );
 
@@ -229,9 +240,16 @@ export async function updateCatalog(
       };
     }
 
-    const workImages = data.workImages.filter((image) =>
+    const workImages = data.catalog.workImages.filter((image) =>
       image.startsWith("https:"),
     );
+    const currentPrimaryColor =
+      user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR;
+    const requestedPrimaryColor = normalizeHexColor(data.catalog.primaryColor);
+    const nextPrimaryColor =
+      user.role === "admin"
+        ? requestedPrimaryColor || currentPrimaryColor
+        : currentPrimaryColor;
 
     const nextImagesSet = new Set(workImages);
     const imagesToDelete = previousWorkImages.filter(
@@ -246,13 +264,16 @@ export async function updateCatalog(
 
     if (user.role === "admin") {
       await db.collection(Collections.users).doc(user.id).update({
-        workImages,
+        "catalog.workImages": workImages,
+        "catalog.primaryColor": nextPrimaryColor,
         updatedAt: firestore.Timestamp.now(),
       });
     } else {
       await db.collection(Collections.users).doc(user.id).set(
         {
-          workImages,
+          catalog: {
+            workImages,
+          },
           updatedAt: firestore.Timestamp.now(),
         },
         { merge: true },
@@ -265,7 +286,9 @@ export async function updateCatalog(
         .doc(user.id)
         .set(
           {
-            workImages,
+            catalog: {
+              workImages,
+            },
             updatedAt: firestore.Timestamp.now(),
           },
           { merge: true },
@@ -276,7 +299,10 @@ export async function updateCatalog(
       status: StatusServer.success,
       message: "Configurações do catálogo atualizadas com sucesso!",
       data: {
-        workImages,
+        catalog: {
+          workImages,
+          primaryColor: nextPrimaryColor,
+        },
       },
     };
   } catch (error) {

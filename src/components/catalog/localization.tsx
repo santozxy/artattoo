@@ -18,7 +18,7 @@ export function LocalizationSection({
   return (
     <Card className="border-border/70 shadow-sm">
       <CardHeader>
-        <CardTitle className="font-(family-name:--font-unbounded) text-lg text-primary">
+        <CardTitle className="font-(family-name:--font-unbounded) text-primary text-lg">
           Localização
         </CardTitle>
       </CardHeader>
@@ -39,7 +39,9 @@ export function LocalizationSection({
           rel="noreferrer"
           className="inline-flex"
         >
-          <Button variant="outline" className="gap-2">
+          <Button
+            variant="outline"
+          >
             Abrir no Google Maps
             <ExternalLinkIcon className="size-4" />
           </Button>

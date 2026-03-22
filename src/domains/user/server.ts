@@ -19,9 +19,17 @@ export async function getUser() {
     about?: string | null;
     catalog?: { about?: string | null };
   };
+  const legacyWorkImages = (user.workImages as string[] | undefined) || [];
+  const catalog = {
+    workImages:
+      ((user.catalog?.workImages as string[] | undefined) || legacyWorkImages),
+    primaryColor:
+      (user.catalog?.primaryColor as string | null | undefined) || "#B98A06",
+  };
 
   return {
     ...user,
+    catalog,
     company: {
       ...user.company,
       about:
@@ -51,9 +59,17 @@ export async function getUserById(userId: string) {
     about?: string | null;
     catalog?: { about?: string | null };
   };
+  const legacyWorkImages = (user.workImages as string[] | undefined) || [];
+  const catalog = {
+    workImages:
+      ((user.catalog?.workImages as string[] | undefined) || legacyWorkImages),
+    primaryColor:
+      (user.catalog?.primaryColor as string | null | undefined) || "#B98A06",
+  };
 
   return {
     ...user,
+    catalog,
     company: {
       ...user.company,
       about:
@@ -89,6 +105,7 @@ export async function getUserBySlugCompany(slug: string) {
     about?: string | null;
     catalog?: { about?: string | null };
   };
+  const legacyWorkImages = (user.workImages as string[] | undefined) || [];
 
   return {
     id: userDoc.id,
@@ -97,7 +114,12 @@ export async function getUserBySlugCompany(slug: string) {
     phone: user.phone,
     imageUrl: user.imageUrl,
     bio: user.bio,
-    workImages: user.workImages || [],
+    catalog: {
+      workImages:
+        ((user.catalog?.workImages as string[] | undefined) || legacyWorkImages),
+      primaryColor:
+        (user.catalog?.primaryColor as string | null | undefined) || "#B98A06",
+    },
     company: {
       ...user.company,
       about:

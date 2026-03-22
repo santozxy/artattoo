@@ -15,6 +15,11 @@ export interface Company {
   about?: string | null;
 }
 
+export interface CatalogSettings {
+  workImages: string[];
+  primaryColor: string | null;
+}
+
 export interface User {
   id: string;
   customerId?: string;
@@ -35,7 +40,7 @@ export interface User {
   updatedAt: Date | null;
   active: boolean;
   services: Service[]; // Serviços oferecidos pela empresa
-  workImages?: string[];
+  catalog?: CatalogSettings;
 }
 
 export interface CreateUser extends Omit<User, "id" | "createdAt"> {
@@ -64,7 +69,10 @@ export interface UpdateCompanyData {
 }
 
 export interface UpdateCatalogSettingsData {
-  workImages: string[];
+  catalog: {
+    workImages: string[];
+    primaryColor?: string | null;
+  };
 }
 
 export interface ChangePassword {
@@ -110,7 +118,7 @@ export interface UserBySlugCompany {
   imageUrl: string | null;
   bio: string | null;
   services: Service[];
-  workImages?: string[];
+  catalog?: CatalogSettings;
   company: Company;
   subscription: {
     isSubscribed: boolean;
