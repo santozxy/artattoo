@@ -1,8 +1,9 @@
 "use client";
+import { ControlledCheckbox } from "@/components/form/controllers/controlled-checkbox";
+import { ControlledCombobox } from "@/components/form/controllers/controlled-combobox";
 import { ControlledImages } from "@/components/form/controllers/controlled-images";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { ControlledMultiSelect } from "@/components/form/controllers/controlled-multi-select";
-import { ControlledSelect } from "@/components/form/controllers/controlled-select";
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { CreateBudgetForm } from "@/domains/budgets/types";
 import { useFormContext } from "react-hook-form";
@@ -13,7 +14,7 @@ export function BudgetStep() {
 
   return (
     <>
-      <ControlledSelect
+      <ControlledCombobox
         control={control}
         name="bodyPlacement"
         label="Local do corpo onde deseja a tatuagem"
@@ -24,21 +25,25 @@ export function BudgetStep() {
         }))}
         rules={{ required: "Local do corpo é obrigatório" }}
       />
-     
-        <ControlledInput
-          control={control}
-          name="size"
-          label="Largura (cm)"
-          placeholder="Largura da tatuagem em cm"
-          type="number"
-          min={1}
-        />
-     
+
+      <ControlledInput
+        control={control}
+        name="size"
+        label="Largura (cm)"
+        placeholder="Largura da tatuagem em cm"
+        type="number"
+        rules={{
+          required: "Largura é obrigatória",
+          min: { value: 1, message: "A largura deve ser no mínimo 1 cm" },
+        }}
+      />
+
       <ControlledImages
         control={control}
         name="referenceImages"
         label="Fotos da referência"
         placeholder={`Envie até 2 fotos da tatuagem que deseja, as fotos ajudam o tatuador a entender melhor o que você quer!`}
+        multiple
         limit={2}
       />
       <ControlledTextarea
@@ -50,8 +55,8 @@ export function BudgetStep() {
       <ControlledMultiSelect
         control={control}
         name="preferredWeekDays"
-        label="Dias da semana preferidos para a realização da tatuagem"
-        placeholder="Selecione os dias da semana preferidos para a realização da tatuagem"
+        label="Quais dias da semana são melhores para você?"
+        placeholder="Selecione os dias da semana"
         options={[
           { id: "sunday", name: "Domingo" },
           { id: "monday", name: "Segunda-feira" },
@@ -62,16 +67,16 @@ export function BudgetStep() {
           { id: "saturday", name: "Sábado" },
         ]}
       />
-      <ControlledMultiSelect
+      <ControlledCheckbox
         control={control}
         name="preferredShifts"
-        label="Turnos preferidos para a realização da tatuagem"
-        placeholder="Selecione os turnos preferidos para a realização da tatuagem"
+        label="Qual turno é melhor para você?"
         options={[
           { id: "morning", name: "Manhã" },
           { id: "afternoon", name: "Tarde" },
           { id: "evening", name: "Noite" },
         ]}
+        orientation="horizontal"
         rules={{ required: "Turno preferido é obrigatório" }}
       />
     </>

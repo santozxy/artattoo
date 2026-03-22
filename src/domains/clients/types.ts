@@ -23,6 +23,4 @@ export interface CreateClient {
   birthday: string;
 }
 
-export interface UpdateClient extends Partial<CreateClient> {
-  id: string;
-}
+export type UpdateClient = Partial<CreateClient>

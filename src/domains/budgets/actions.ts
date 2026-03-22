@@ -4,16 +4,16 @@ import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { createClientPublic } from "../clients/actions";
+import { getProfessionalById } from "../professionals/server";
+import { uploadImage } from "../storage/actions";
+import { getUserById } from "../user/server";
+import { Company } from "../user/types";
 import {
   BudgetStatus,
   CreateBudgetFirestore,
   CreateBudgetForm,
   UpdateBudget,
 } from "./types";
-import { Company } from "../user/types";
-import { getUserById } from "../user/server";
-import { uploadImage } from "../storage/actions";
-import { getProfessionalById } from "../professionals/server";
 
 export async function createPublicBudget(
   company: Company,
@@ -22,9 +22,9 @@ export async function createPublicBudget(
   try {
     const client = await createClientPublic(company.id, budget.client);
     const responsible =
-      company.id === budget.responsibleId
-        ? await getUserById(budget.responsibleId)
-        : await getProfessionalById(budget.responsibleId);
+      company.id === budget.professionalId
+        ? await getUserById(budget.professionalId)
+        : await getProfessionalById(budget.professionalId);
 
     const imagesURL = await Promise.all(
       budget.referenceImages.map((base64) =>

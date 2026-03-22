@@ -82,7 +82,7 @@ export interface CreateBudgetForm {
   preferredShifts: PreferredShift[];
   preferredWeekDays: WeekDay[];
   price: number | null;
-  responsibleId: string;
+  professionalId: string;
   client: CreateClient;
   createdAt: Date;
   updatedAt: Date | null;

@@ -16,14 +16,15 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Search } from "lucide-react";
 import { useState } from "react";
+import { SheetForm } from "@/components/form/containers/sheet-form";
+import { ClientUpdate } from "../form/update";
 
 export function ClientList({ companyId }: { companyId: string }) {
+  const [search, setSearch] = useState("");
   const { data: clients, isLoading } = useQuery({
     queryKey: [queryKeys.clients.list({ companyId })],
     queryFn: () => getClients(companyId),
   });
-
-  const [search, setSearch] = useState("");
 
   const filteredClients =
     clients?.filter((client) => {
@@ -65,6 +66,18 @@ export function ClientList({ companyId }: { companyId: string }) {
             columns={columns}
             getRowKey={(client) => client.id}
             loading={isLoading}
+            emptyMessage="Nenhum cliente encontrado."
+            actions={(client) => (
+              <>
+                <SheetForm
+                  title="Editar cliente"
+                  description="Atualize as informações do cliente."
+                  formComponent={ClientUpdate}
+                  formProps={{ companyId, onSuccess: () => {}, client }}
+                  isEdit
+                />
+              </>
+            )}
           />
           <ScrollBar orientation="horizontal" />
         </ScrollArea>

@@ -1,12 +1,12 @@
 "use client";
 
-import { StatusServer } from "@/api/types";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/domains/clients/actions";
 import type { CreateClient } from "@/domains/clients/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
+import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { useForm } from "react-hook-form";
 
 interface CreateClientProps {
@@ -19,18 +19,15 @@ export function CreateClient({ companyId, onSuccess }: CreateClientProps) {
 
   const { mutateAsync, isPending } = useServerAction<CreateClient>({
     mutationFn: (data) => createClient(companyId, data),
-    queryKeys: [queryKeys.clients.lists()],
+    onSuccess: async () => {
+      await refetchQuery([queryKeys.clients.lists()]);
+      onSuccess();
+      reset();
+    },
   });
 
   const onSubmit = async (data: CreateClient) => {
-    await mutateAsync(data, {
-      onSuccess: (data) => {
-        if (data.status === StatusServer.success) {
-          onSuccess();
-          reset();
-        }
-      },
-    });
+    await mutateAsync(data);
   };
 
   return (

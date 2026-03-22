@@ -167,17 +167,14 @@ export function GlobalForm<
     <>
       {/* Mobile Layout - App-like experience dentro do container */}
       <div className="flex flex-col  max-sm:h-[calc(100dvh-15em)]  md:hidden">
-        {/* Header fixo com steps */}
         {steps.length > 0 && (
           <header className="flex-none sticky top-0 z-10 border-b bg-card px-4 py-3">
             <StepProgressBar currentStep={currentStep + 1} steps={steps} />
           </header>
         )}
-
-        {/* Conteúdo scrollável */}
         <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
           <FormProvider {...methods}>
-            <div className="px-4 py-4">
+            <div className="px-4 py-4 gap-4 flex-col flex">
               {React.Children.toArray(children)[currentStep]}
             </div>
           </FormProvider>

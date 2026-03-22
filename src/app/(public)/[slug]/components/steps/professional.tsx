@@ -1,65 +1,46 @@
 "use client";
 
+import { CreateBudgetForm } from "@/domains/budgets/types";
 import { getProfessionalsForSelect } from "@/domains/professionals/client";
 import { User } from "@/domains/user/types";
 import { queryKeys } from "@/lib/tanstack-query/keys";
+import { getUserInitials } from "@/utils/text";
 import { useQuery } from "@tanstack/react-query";
-import { useFormContext } from "react-hook-form";
 import { useEffect } from "react";
+import { useFormContext } from "react-hook-form";
 
 interface ProfessionalStepFormProps {
   user: User;
 }
 
-type ProfessionalSelectItem = {
-  id: string | number;
-  name: string;
-  imageUrl?: string | null;
-  bio?: string | null;
-};
-
 export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
-  const { setValue, watch } = useFormContext();
-
-  const { data, isLoading } = useQuery({
-    queryKey: [queryKeys.professionals.list(), user.company.id],
-    queryFn: async () => getProfessionalsForSelect(user.company.id),
-  });
-
-  const owner: ProfessionalSelectItem = {
+  const owner = {
     id: user.id,
     name: user.name,
     imageUrl: user.imageUrl,
     bio: user.bio,
   };
 
-  const professionals: ProfessionalSelectItem[] = [
-    ...(data || []),
-    owner,
-  ].filter(
-    (professional, index, array) =>
-      array.findIndex((item) => String(item.id) === String(professional.id)) ===
-      index,
-  );
+  const { setValue, watch } = useFormContext<CreateBudgetForm>();
+
+  const { data: professionals, isLoading } = useQuery({
+    queryKey: [queryKeys.professionals.list(), user.company.id],
+    queryFn: async () => getProfessionalsForSelect(user.company.id),
+    select: (data) => {
+      return [owner, ...data];
+    },
+  });
 
   const selectedProfessionalId = watch("professionalId");
 
   useEffect(() => {
-    if (!selectedProfessionalId && professionals.length > 0) {
+    if (!selectedProfessionalId && professionals?.length && professionals[0]) {
       setValue("professionalId", professionals[0].id, {
         shouldValidate: true,
         shouldDirty: false,
       });
     }
   }, [professionals, selectedProfessionalId, setValue]);
-
-  const getInitials = (name: string) =>
-    name
-      .split(" ")
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join("");
 
   return (
     <div className="space-y-4">
@@ -82,19 +63,18 @@ export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
             />
           ))}
         </div>
-      ) : professionals.length === 0 ? (
+      ) : professionals?.length === 0 ? (
         <div className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
           Nenhum profissional disponível no momento.
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
-          {professionals.map((professional) => {
-            const isSelected =
-              String(selectedProfessionalId ?? "") === String(professional.id);
+          {professionals?.map((professional) => {
+            const isSelected = selectedProfessionalId === professional.id;
 
             return (
               <button
-                key={String(professional.id)}
+                key={professional.id}
                 type="button"
                 onClick={() =>
                   setValue("professionalId", professional.id, {
@@ -120,7 +100,8 @@ export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
                         : undefined
                     }
                   >
-                    {!professional.imageUrl && getInitials(professional.name)}
+                    {!professional.imageUrl &&
+                      getUserInitials(professional.name)}
                   </div>
 
                   <div className="min-w-0 flex-1">
@@ -128,7 +109,7 @@ export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
                       <p className="truncate font-semibold text-foreground">
                         {professional.name}
                       </p>
-                      {String(professional.id) === String(user.id) && (
+                      {professional.id === user.id && (
                         <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
                           Dono
                         </span>

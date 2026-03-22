@@ -51,7 +51,7 @@ export async function getUserById(userId: string) {
 export async function getUserBySlugCompany(slug: string) {
   const querySnapshot = await db
     .collection(Collections.users)
-    .where("slugCompany", "==", slug)
+    .where("company.slug", "==", slug)
     .get();
 
   if (querySnapshot.empty) {
