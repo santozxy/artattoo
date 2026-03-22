@@ -1,67 +1,67 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import {
-  LayoutDashboard,
-  FileText,
-  CalendarCheck,
-  Users,
-  Receipt,
   BarChart3,
+  CalendarCheck,
+  FileText,
+  LayoutDashboard,
   MessageSquare,
+  Receipt,
   Sparkles,
+  Users,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const features = [
   {
     icon: LayoutDashboard,
     title: "Dashboard Inteligente",
     description:
-      "Visao geral completa do seu negocio com metricas em tempo real, graficos de faturamento e indicadores de performance.",
+      "Visão geral completa do seu negócio com métricas em tempo real, gráficos de faturamento e indicadores de performance.",
   },
   {
     icon: FileText,
-    title: "Orcamentos com IA",
+    title: "Orçamentos com IA",
     description:
-      "Crie orcamentos profissionais com link publico. A IA analisa o projeto e sugere o preco ideal baseado no mercado.",
+      "Crie orçamentos profissionais com link público. A IA analisa o projeto e sugere o preço ideal baseado no mercado.",
     highlight: true,
   },
   {
     icon: CalendarCheck,
     title: "Agendamentos",
     description:
-      "Agenda visual e intuitiva com confirmacao automatica por WhatsApp. Nunca mais perca um horario.",
+      "Agenda visual e intuitiva com confirmação automática por WhatsApp. Nunca mais perca um horário.",
   },
   {
     icon: Users,
-    title: "Gestao de Clientes",
+    title: "Gestão de Clientes",
     description:
-      "Cadastro completo com historico de tatuagens, preferencias, alergias e todo o relacionamento.",
+      "Cadastro completo com histórico de tatuagens, preferências, alergias e todo o relacionamento.",
   },
   {
     icon: Receipt,
     title: "Controle de Despesas",
     description:
-      "Registre todas as despesas do studio: materiais, aluguel, tintas, agulhas. Controle total do lucro real.",
+      "Registre todas as despesas do estúdio: materiais, aluguel, tintas, agulhas. Controle total do lucro real.",
   },
   {
     icon: BarChart3,
-    title: "Relatorios com IA",
+    title: "Relatórios com IA",
     description:
-      "Relatorios inteligentes que identificam tendencias, sugerem melhorias e ajudam a tomar decisoes lucrativas.",
+      "Relatórios inteligentes que identificam tendências, sugerem melhorias e ajudam a tomar decisões lucrativas.",
     highlight: true,
   },
   {
     icon: MessageSquare,
-    title: "Integracao WhatsApp",
+    title: "Integração WhatsApp",
     description:
-      "Envie confirmacoes, lembretes e mensagens automaticas. Reduza faltas em ate 70%.",
+      "Envie confirmações, lembretes e mensagens automáticas. Reduza faltas em até 70%.",
   },
   {
     icon: Sparkles,
-    title: "Inteligencia Artificial",
+    title: "Inteligência Artificial",
     description:
-      "IA integrada: precificacao, relatorios preditivos, sugestoes de horarios e analise de desempenho.",
+      "IA integrada: precificação, relatórios preditivos, sugestões de horários e análise de desempenho.",
     highlight: true,
   },
 ];
@@ -129,10 +129,10 @@ export function Features() {
             Funcionalidades
           </p>
           <h2 className="mt-4 text-balance font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-            Tudo que voce precisa em um so lugar
+            Tudo que você precisa em um só lugar
           </h2>
           <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-            Do primeiro contato ao pos-atendimento, o Artattoo cuida de cada
+            Do primeiro contato ao pós-atendimento, o Artattoo cuida de cada
             etapa do seu trabalho como tatuador.
           </p>
         </div>

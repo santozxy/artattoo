@@ -9,36 +9,36 @@ import {
 
 const faqs = [
   {
-    q: "Preciso de cartao de credito para comecar?",
-    a: "Nao! O plano Starter e totalmente gratis por 15 dias. Voce pode testar todas as funcionalidades basicas sem precisar cadastrar nenhum cartao.",
+    q: "Preciso de cartão de crédito para começar?",
+    a: "Não! O plano Starter é totalmente grátis por 15 dias. Você pode testar todas as funcionalidades básicas sem precisar cadastrar nenhum cartão.",
   },
   {
     q: "Posso cancelar meu plano a qualquer momento?",
-    a: "Sim, todos os planos podem ser cancelados a qualquer momento sem multas ou taxas adicionais. Seu acesso continua ate o fim do periodo ja pago.",
+    a: "Sim, todos os planos podem ser cancelados a qualquer momento sem multas ou taxas adicionais. Seu acesso continua até o fim do período já pago.",
   },
   {
-    q: "Como funciona a analise de preco com IA?",
-    a: "Nossa IA analisa diversos fatores como tamanho da tatuagem, complexidade do design, regiao do corpo, tempo estimado e valores praticados no mercado da sua regiao para sugerir um preco justo e competitivo.",
+    q: "Como funciona a análise de preço com IA?",
+    a: "Nossa IA analisa diversos fatores como tamanho da tatuagem, complexidade do design, região do corpo, tempo estimado e valores praticados no mercado da sua região para sugerir um preço justo e competitivo.",
   },
   {
-    q: "A integracao com WhatsApp e automatica?",
-    a: "Sim! Apos configurar a integracao, o sistema envia automaticamente confirmacoes de agendamento, lembretes 24h antes e mensagens de pos-atendimento. No plano Pro, voce pode personalizar todas as automacoes.",
+    q: "A integração com WhatsApp é automática?",
+    a: "Sim! Após configurar a integração, o sistema envia automaticamente confirmações de agendamento, lembretes 24h antes e mensagens de pós-atendimento. No plano Pro, você pode personalizar todas as automações.",
   },
   {
     q: "Meus clientes conseguem agendar sozinhos?",
-    a: "Sim! Voce pode compartilhar um link publico de agendamento. O cliente escolhe o horario disponivel, preenche as informacoes e o agendamento aparece automaticamente na sua agenda.",
+    a: "Sim! Você pode compartilhar um link público de agendamento. O cliente escolhe o horário disponível, preenche as informações e o agendamento aparece automaticamente na sua agenda.",
   },
   {
     q: "O sistema funciona no celular?",
-    a: "Com certeza! O Artattoo e 100% responsivo e funciona perfeitamente em smartphones, tablets e computadores. Voce pode gerenciar tudo de qualquer dispositivo.",
+    a: "Com certeza! O Artattoo é 100% responsivo e funciona perfeitamente em smartphones, tablets e computadores. Você pode gerenciar tudo de qualquer dispositivo.",
   },
   {
     q: "Posso migrar meus dados de outra plataforma?",
-    a: "Sim, oferecemos suporte para importacao de dados de outras ferramentas. Nossa equipe pode ajudar na migracao para que voce nao perca nenhuma informacao importante.",
+    a: "Sim, oferecemos suporte para importação de dados de outras ferramentas. Nossa equipe pode ajudar na migração para que você não perca nenhuma informação importante.",
   },
   {
-    q: "Os relatorios com IA sao confiaveis?",
-    a: "Nossos relatorios sao baseados em dados reais do seu negocio. A IA identifica padroes, tendencias de faturamento, horarios mais rentaveis e sugere acoes concretas para aumentar seus resultados.",
+    q: "Os relatórios com IA são confiáveis?",
+    a: "Nossos relatórios são baseados em dados reais do seu negócio. A IA identifica padrões, tendências de faturamento, horários mais rentáveis e sugere ações concretas para aumentar seus resultados.",
   },
 ];
 
@@ -55,7 +55,7 @@ export function FAQ() {
             Perguntas Frequentes
           </p>
           <h2 className="mt-4 text-balance font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Tudo o que voce precisa saber
+            Tudo o que você precisa saber
           </h2>
         </div>
 

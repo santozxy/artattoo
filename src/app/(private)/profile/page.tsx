@@ -28,7 +28,7 @@ export default async function ProfilePage() {
         <Tabs defaultValue="profile">
           <TabsList>
             <TabsTrigger value="profile">Perfil</TabsTrigger>
-            <TabsTrigger value="catalog">Catalogo</TabsTrigger>
+            <TabsTrigger value="catalog">Catálogo</TabsTrigger>
             {user.role === "admin" && (
               <>
                 <TabsTrigger value="company">Empresa</TabsTrigger>

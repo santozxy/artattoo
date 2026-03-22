@@ -1,6 +1,6 @@
 "use client";
 
-import { CatalogPagePreview } from "@/components/catalog/catalog-page-preview";
+import { CatalogPreview } from "@/components/catalog/preview";
 import { ControlledImages } from "@/components/form/controllers/controlled-images";
 import { Button } from "@/components/ui/button";
 import {
@@ -104,9 +104,9 @@ export function CatalogSettings({ user }: { user: User }) {
     <div className="space-y-6">
       <Card className="w-full border-border/70 shadow-sm">
         <CardHeader className="space-y-1">
-          <CardTitle>Configuracoes do catalogo</CardTitle>
+          <CardTitle>Configurações do catálogo</CardTitle>
           <CardDescription>
-            Personalize o catalogo publico com as imagens dos seus trabalhos.
+            Personalize o catálogo público com as imagens dos seus trabalhos.
           </CardDescription>
         </CardHeader>
 
@@ -118,8 +118,8 @@ export function CatalogSettings({ user }: { user: User }) {
               <ControlledImages
                 control={control}
                 name="workImages"
-                label="Imagens do seu portfolio"
-                placeholder="Adicione imagens dos seus trabalhos para aparecer no catalogo"
+                label="Imagens do seu portfólio"
+                placeholder="Adicione imagens dos seus trabalhos para aparecer no catálogo"
                 multiple
                 limit={12}
               />
@@ -137,7 +137,7 @@ export function CatalogSettings({ user }: { user: User }) {
                 >
                   {isSubmitting || isPending || isUploading
                     ? "Salvando..."
-                    : "Salvar configuracoes"}
+                    : "Salvar configurações"}
                 </Button>
               </div>
             )}
@@ -149,16 +149,16 @@ export function CatalogSettings({ user }: { user: User }) {
         <CardHeader className="space-y-1">
           <div className="flex items-center gap-2">
             <UsersIcon className="size-4 text-primary" />
-            <CardTitle>Preview da pagina de catalogo</CardTitle>
+            <CardTitle>Preview da página de catálogo</CardTitle>
           </div>
           <CardDescription>
-            Visualizacao da pagina publica {`/`}
-            {user.company.slug}. As alteracoes do formulario refletem aqui antes
+            Visualização da página pública {`/`}
+            {user.company.slug}. As alterações do formulário refletem aqui antes
             de salvar.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <CatalogPagePreview
+          <CatalogPreview
             previewMode
             slug={user.company.slug}
             companyName={user.company.name}

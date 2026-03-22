@@ -17,7 +17,12 @@ const stats = [
     prefix: "R$ ",
     decimal: false,
   },
-  { label: "Satisfacao dos Usuarios", target: 98, suffix: "%", decimal: false },
+  {
+    label: "Satisfação dos Usuários",
+    target: 98,
+    suffix: "%",
+    decimal: false,
+  },
 ];
 
 function useCountUp(target: number, duration: number, isVisible: boolean) {

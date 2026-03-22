@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 export function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -220,8 +220,9 @@ export function Hero() {
 
         {/* Subtitle */}
         <p className="mx-auto mt-8 max-w-2xl animate-fade-in-up text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl [animation-delay:200ms]">
-          O sistema completo de agendamento para tatuadores e studios. Gerencie
-          orcamentos, clientes, agenda, financeiro e automacoes em uma unica
+          O sistema completo de agendamento para tatuadores e estúdios.
+          Gerencie orçamentos, clientes, agenda, financeiro e automações em
+          uma única
           plataforma.
         </p>
 
@@ -231,7 +232,7 @@ export function Hero() {
             size="lg"
             className="group h-14 gap-2 rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary/90 hover:shadow-primary/30"
           >
-            Comece Gratis
+            Comece Grátis
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Button>
           <Button
@@ -248,8 +249,8 @@ export function Hero() {
         <div className="mt-20 grid animate-fade-in-up grid-cols-3 gap-8 border-t border-border/30 pt-10 [animation-delay:600ms]">
           {[
             { value: "10+", label: "Tatuadores ativos" },
-            { value: "1k+", label: "Agendamentos/mes" },
-            { value: "98%", label: "Satisfacao" },
+            { value: "1k+", label: "Agendamentos/mês" },
+            { value: "98%", label: "Satisfação" },
           ].map((stat) => (
             <div key={stat.label}>
               <p className="font-(family-name:--font-unbounded) text-2xl font-bold text-foreground md:text-4xl">

@@ -1,8 +1,12 @@
+import { Service } from "@/utils/services";
 import { User } from "next-auth";
 
 export type Professional = User;
 
-export interface CreateProfessional extends Omit<Professional, "id" | "createdAt"> {
+export interface CreateProfessional extends Omit<
+  Professional,
+  "id" | "createdAt"
+> {
   password: string;
   confirmPassword: string;
 }
@@ -16,6 +20,6 @@ export interface ProfessionalOption {
   name: string;
   imageUrl: string | null;
   bio: string | null;
-  services: string[]; // Lista de serviços oferecidos pelo profissional
+  services: Service[]; // Lista de serviços oferecidos pelo profissional
   workImages: string[];
 }

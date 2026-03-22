@@ -1,7 +1,7 @@
 "use client";
 
+import { Rocket, Settings, UserPlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { UserPlus, Settings, Rocket } from "lucide-react";
 
 const steps = [
   {
@@ -9,21 +9,21 @@ const steps = [
     step: "01",
     title: "Crie sua Conta",
     description:
-      "Cadastre-se em menos de 2 minutos. Sem cartao de credito, sem compromisso. Teste gratis por 15 dias.",
+      "Cadastre-se em menos de 2 minutos. Sem cartão de crédito, sem compromisso. Teste grátis por 15 dias.",
   },
   {
     icon: Settings,
     step: "02",
-    title: "Configure seu Studio",
+    title: "Configure seu Estúdio",
     description:
-      "Adicione seus servicos, horarios de atendimento, precos e personalize o perfil do seu studio.",
+      "Adicione seus serviços, horários de atendimento, preços e personalize o perfil do seu estúdio.",
   },
   {
     icon: Rocket,
     step: "03",
     title: "Comece a Faturar",
     description:
-      "Envie orcamentos, receba agendamentos e gerencie tudo em um so lugar. Simples assim.",
+      "Envie orçamentos, receba agendamentos e gerencie tudo em um só lugar. Simples assim.",
   },
 ];
 
@@ -54,7 +54,8 @@ export function HowItWorks() {
             Comece em 3 passos simples
           </h2>
           <p className="mt-4 text-pretty text-lg text-muted-foreground">
-            Nao precisa ser complicado. Configure seu studio e comece a atender profissionalmente.
+            Não precisa ser complicado. Configure seu estúdio e comece a
+            atender profissionalmente.
           </p>
         </div>
 

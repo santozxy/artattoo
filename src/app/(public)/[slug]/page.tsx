@@ -1,4 +1,4 @@
-import { CatalogPagePreview } from "@/components/catalog/catalog-page-preview";
+import { CatalogPreview } from "@/components/catalog/preview";
 import { getActiveProfessionalsByCompanyId } from "@/domains/professionals/server";
 import { getUserBySlugCompany } from "@/domains/user/server";
 import { formatAddress } from "@/utils/location";
@@ -34,7 +34,7 @@ export default async function Catalog({
   return (
     <main className="min-h-screen bg-linear-to-b from-muted/40 via-background to-background px-4 py-8">
       <div className="mx-auto w-full max-w-6xl">
-        <CatalogPagePreview
+        <CatalogPreview
           slug={owner.company.slug}
           companyName={owner.company.name}
           companyPhone={owner.company.phone || owner.phone}

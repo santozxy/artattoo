@@ -25,11 +25,11 @@ export function CTA() {
 
       <div className="relative mx-auto max-w-4xl px-6 text-center">
         <h2 className="text-balance font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-          Pronto para transformar seu studio?
+          Pronto para transformar seu estúdio?
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
-          Junte-se a mais de 2.500 tatuadores que ja usam o Artattoo para
-          profissionalizar e escalar seus negocios. Comece gratis hoje.
+          Junte-se a mais de 2.500 tatuadores que já usam o Artattoo para
+          profissionalizar e escalar seus negócios. Comece grátis hoje.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -37,7 +37,7 @@ export function CTA() {
             size="lg"
             className="group h-14 gap-2 rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary/90 hover:shadow-primary/30"
           >
-            Comece Gratis por 15 Dias
+            Comece Grátis por 15 Dias
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Button>
           <Button
@@ -50,7 +50,7 @@ export function CTA() {
         </div>
 
         <p className="mt-6 text-xs text-muted-foreground">
-          Sem cartao de credito. Sem compromisso. Configure em 2 minutos.
+          Sem cartão de crédito. Sem compromisso. Configure em 2 minutos.
         </p>
       </div>
     </section>

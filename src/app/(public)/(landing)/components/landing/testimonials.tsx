@@ -1,49 +1,49 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const testimonials = [
   {
     name: "Lucas Mendes",
-    role: "Tatuador, 8 anos de experiencia",
-    location: "Sao Paulo, SP",
-    text: "O Artattoo mudou completamente a forma como gerencio meu studio. Antes eu perdia horas organizando agenda no papel. Agora tudo e automatico e profissional.",
+    role: "Tatuador, 8 anos de experiência",
+    location: "São Paulo, SP",
+    text: "O Artattoo mudou completamente a forma como gerencio meu estúdio. Antes eu perdia horas organizando agenda no papel. Agora tudo é automático e profissional.",
     stars: 5,
   },
   {
     name: "Camila Torres",
-    role: "Proprietaria do Ink Studio",
+    role: "Proprietária do Ink Studio",
     location: "Rio de Janeiro, RJ",
-    text: "A integracao com WhatsApp reduziu minhas faltas em 65%. Os clientes recebem lembretes automaticos e eu nao preciso ficar mandando mensagem um por um.",
+    text: "A integração com WhatsApp reduziu minhas faltas em 65%. Os clientes recebem lembretes automáticos e eu não preciso ficar mandando mensagem um por um.",
     stars: 5,
   },
   {
     name: "Rafael Costa",
     role: "Tatuador freelancer",
     location: "Curitiba, PR",
-    text: "A funcao de orcamento com IA e incrivel. Ela sugere precos baseados no tamanho, complexidade e localizacao. Me ajudou a precificar melhor meu trabalho.",
+    text: "A função de orçamento com IA é incrível. Ela sugere preços baseados no tamanho, complexidade e localização. Me ajudou a precificar melhor meu trabalho.",
     stars: 5,
   },
   {
     name: "Juliana Alves",
     role: "Gestora, Black Art Tattoo",
     location: "Belo Horizonte, MG",
-    text: "Os relatorios com IA me mostraram que eu estava gastando demais com materiais. Consegui reduzir custos em 30% nos primeiros 3 meses.",
+    text: "Os relatórios com IA me mostraram que eu estava gastando demais com materiais. Consegui reduzir custos em 30% nos primeiros 3 meses.",
     stars: 5,
   },
   {
     name: "Diego Ferreira",
     role: "Tatuador e piercings",
-    location: "Florianopolis, SC",
-    text: "Atendo sozinho e o Artattoo e como ter um assistente 24h. O link de orcamento publico facilitou muito a vida dos meus clientes. Recomendo demais!",
+    location: "Florianópolis, SC",
+    text: "Atendo sozinho e o Artattoo é como ter um assistente 24h. O link de orçamento público facilitou muito a vida dos meus clientes. Recomendo demais!",
     stars: 5,
   },
   {
     name: "Mariana Silva",
-    role: "Proprietaria, Studio M Ink",
-    location: "Brasilia, DF",
-    text: "Gerencio 5 tatuadores no meu studio e o controle de despesas e faturamento ficou transparente. Cada artista consegue ver seu proprio desempenho.",
+    role: "Proprietária, Studio M Ink",
+    location: "Brasília, DF",
+    text: "Gerencio 5 tatuadores no meu estúdio e o controle de despesas e faturamento ficou transparente. Cada artista consegue ver seu próprio desempenho.",
     stars: 5,
   },
 ];
@@ -131,7 +131,7 @@ export function Testimonials() {
             Quem usa, recomenda
           </h2>
           <p className="mt-4 text-pretty text-lg text-muted-foreground">
-            Veja o que tatuadores e donos de studio falam sobre o Artattoo.
+            Veja o que tatuadores e donos de estúdio falam sobre o Artattoo.
           </p>
         </div>
 

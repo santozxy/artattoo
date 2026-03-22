@@ -4,11 +4,11 @@ const footerLinks = {
   Produto: [
     { label: "Funcionalidades", href: "#funcionalidades" },
     { label: "Planos", href: "#planos" },
-    { label: "Integracao WhatsApp", href: "#funcionalidades" },
-    { label: "IA e Relatorios", href: "#funcionalidades" },
+    { label: "Integração WhatsApp", href: "#funcionalidades" },
+    { label: "IA e Relatórios", href: "#funcionalidades" },
   ],
   Empresa: [
-    { label: "Sobre Nos", href: "#" },
+    { label: "Sobre Nós", href: "#" },
     { label: "Blog", href: "#" },
     { label: "Carreiras", href: "#" },
     { label: "Contato", href: "#" },
@@ -45,8 +45,9 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              O sistema completo de agendamento e gestao para tatuadores e
-              studios. Profissionalize seu negocio com inteligencia artificial.
+              O sistema completo de agendamento e gestão para tatuadores e
+              estúdios. Profissionalize seu negócio com inteligência
+              artificial.
             </p>
             {/* Social */}
             <div className="mt-6 flex gap-4">

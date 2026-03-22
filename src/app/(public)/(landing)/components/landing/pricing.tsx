@@ -75,7 +75,7 @@ const plans: Plan[] = [
     originalPrice: "R$ 89,90",
     period: "/mês",
     description:
-      "Para studios e tatuadores que querem o máximo de performance e automação.",
+      "Para estúdios e tatuadores que querem o máximo de performance e automação.",
     badge: "Melhor Custo",
     cta: "Assinar Pro",
     features: [
@@ -113,10 +113,10 @@ export function Pricing() {
             Planos
           </p>
           <h2 className="mt-4 text-balance font-serif text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-            Escolha o plano ideal para voce
+            Escolha o plano ideal para você
           </h2>
           <p className="mt-4 text-pretty text-lg text-muted-foreground">
-            Comece gratis e evolua conforme seu negocio cresce. Sem surpresas,
+            Comece grátis e evolua conforme seu negócio cresce. Sem surpresas,
             sem taxas escondidas.
           </p>
         </div>
@@ -186,7 +186,7 @@ export function Pricing() {
               {/* Features */}
               <div className="flex-1 space-y-3">
                 <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  O que esta incluso
+                  O que está incluso
                 </p>
                 {plan.features.map((feature, j) => (
                   <div key={j} className="flex items-start gap-3">

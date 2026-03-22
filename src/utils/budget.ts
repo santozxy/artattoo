@@ -89,8 +89,8 @@ export const piercingPlacements: {
 ];
 
 export const bodyPlacements = {
-  [Service.Tattoo]: tattooPlacements,
-  [Service.Micropigmentation]: tattooPlacements,
-  [Service.Removal]: tattooPlacements,
-  [Service.Piercing]: piercingPlacements,
+  [Service.tattoo]: tattooPlacements,
+  [Service.micropigmentation]: tattooPlacements,
+  [Service.removal]: tattooPlacements,
+  [Service.piercing]: piercingPlacements,
 };

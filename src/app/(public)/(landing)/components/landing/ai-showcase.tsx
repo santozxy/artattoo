@@ -1,37 +1,37 @@
 "use client";
 
+import { Brain, DollarSign, Sparkles, TrendingUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Sparkles, TrendingUp, DollarSign, Brain } from "lucide-react";
 
 const aiFeatures = [
   {
     icon: DollarSign,
-    title: "Precificacao Inteligente",
+    title: "Precificação Inteligente",
     description:
-      "A IA analisa tamanho, complexidade, cores, regiao do corpo e compara com precos do mercado local.",
+      "A IA analisa tamanho, complexidade, cores, região do corpo e compara com preços do mercado local.",
     example: {
       input: "Tattoo realista, 15cm, braco, preto e cinza",
-      output: "Sugestao: R$ 800 - R$ 1.200",
+      output: "Sugestão: R$ 800 - R$ 1.200",
     },
   },
   {
     icon: TrendingUp,
-    title: "Relatorios Preditivos",
+    title: "Relatórios Preditivos",
     description:
-      "Identifica tendencias de faturamento, periodos de baixa e sugere acoes para maximizar lucros.",
+      "Identifica tendências de faturamento, períodos de baixa e sugere ações para maximizar lucros.",
     example: {
-      input: "Historico de 6 meses analisado",
-      output: "Previsao: +18% no proximo trimestre",
+      input: "Histórico de 6 meses analisado",
+      output: "Previsão: +18% no próximo trimestre",
     },
   },
   {
     icon: Brain,
-    title: "Insights Automaticos",
+    title: "Insights Automáticos",
     description:
-      "Sugestoes sobre melhor horario de atendimento, servicos mais rentaveis e oportunidades de upsell.",
+      "Sugestões sobre melhor horário de atendimento, serviços mais rentáveis e oportunidades de upsell.",
     example: {
-      input: "Analise de 342 atendimentos",
-      output: "Insight: Terca-feira e seu dia mais lucrativo",
+      input: "Análise de 342 atendimentos",
+      output: "Insight: Terça-feira é seu dia mais lucrativo",
     },
   },
 ];
@@ -108,11 +108,11 @@ export function AIShowcase() {
               </span>
             </div>
             <h2 className="text-balance font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Inteligencia artificial trabalhando por voce
+              Inteligência artificial trabalhando por você
             </h2>
             <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
               Nossa IA foi treinada com dados do mercado de tatuagem brasileiro
-              para oferecer insights precisos e relevantes para o seu negocio.
+              para oferecer insights precisos e relevantes para o seu negócio.
             </p>
 
             <div className="mt-10 flex flex-col gap-6">
