@@ -1,15 +1,25 @@
-export enum Services {
+
+
+export enum ServiceType {
   tattoo = "tattoo",
   piercing = "piercing",
   micropigmentation = "micropigmentation",
   removal = "removal",
-  creativeConsultation = "creativeConsultation",
 }
 
-export const serviceOptions = [
-  { name: "Tatuagem", id: Services.tattoo },
-  { name: "Piercing", id: Services.piercing },
-  { name: "Micropigmentação", id: Services.micropigmentation },
-  { name: "Remoção", id: Services.removal },
-  { name: "Consultoria Criativa", id: Services.creativeConsultation },
+export const serviceLabel = {
+  [ServiceType.tattoo]: "Tatuagem",
+  [ServiceType.piercing]: "Piercing",
+  [ServiceType.micropigmentation]: "Micropigmentação",
+  [ServiceType.removal]: "Remoção",
+};
+
+export const servicesTypes = [
+  { name: serviceLabel[ServiceType.tattoo], id: ServiceType.tattoo },
+  { name: serviceLabel[ServiceType.piercing], id: ServiceType.piercing },
+  {
+    name: serviceLabel[ServiceType.micropigmentation],
+    id: ServiceType.micropigmentation,
+  },
+  { name: serviceLabel[ServiceType.removal], id: ServiceType.removal },
 ];

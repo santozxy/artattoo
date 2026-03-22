@@ -8,8 +8,9 @@ import { MapPinHouseIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { CreatePublicBudget } from "./components/form/create-public-budget";
+import { notFound } from "next/navigation";
 
-export default async function Home({
+export default async function Slug({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -20,23 +21,7 @@ export default async function Home({
     formatAddress(user?.company.address) || "Endereço não disponível";
 
   if (!user) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-linear-to-br from-background to-muted/30 p-4 shadow-md">
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-4">
-            <span className="text-3xl font-bold text-muted-foreground">
-              404
-            </span>
-          </div>
-          <h1 className="text-2xl font-semibold text-foreground">
-            Página não encontrada
-          </h1>
-          <p className="text-muted-foreground max-w-sm">
-            O link que você acessou não existe ou foi removido.
-          </p>
-        </div>
-      </div>
-    );
+    return notFound();
   }
 
   if (!user.subscription.isTrial && !user.subscription.isSubscribed) {

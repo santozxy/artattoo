@@ -2,13 +2,14 @@
 
 import type React from "react";
 
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 import {
   Controller,
   type FieldValues,
   type UseControllerProps,
 } from "react-hook-form";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 
 interface CheckboxOption {
   id: string | number;
@@ -24,6 +25,7 @@ interface ControlledCheckboxGroupProps<
   disabled?: boolean;
   rightComponent?: React.ReactNode;
   description?: string;
+  orientation?: "horizontal" | "vertical";
 }
 
 export function ControlledCheckbox<FormType extends FieldValues>({
@@ -36,18 +38,34 @@ export function ControlledCheckbox<FormType extends FieldValues>({
   disabled,
   rightComponent,
   description,
+  orientation = "vertical",
 }: ControlledCheckboxGroupProps<FormType>) {
   return (
     <Controller
       control={control}
       name={name}
       rules={rules}
-      render={({ field: { onChange, value = 0 }, fieldState: { error } }) => {
+      render={({ field: { onChange, value }, fieldState: { error } }) => {
+        const selectedValues: CheckboxOption["id"][] = Array.isArray(value)
+          ? (value as CheckboxOption["id"][])
+          : value != null
+            ? [value as CheckboxOption["id"]]
+            : [];
+
         const handleCheckedChange = (
           checked: boolean,
           option: CheckboxOption,
         ) => {
-          onChange(checked ? option.id : null);
+          if (checked) {
+            if (!selectedValues.includes(option.id)) {
+              onChange([...selectedValues, option.id]);
+            }
+            return;
+          }
+
+          onChange(
+            selectedValues.filter((selectedId) => selectedId !== option.id),
+          );
         };
 
         return (
@@ -55,7 +73,7 @@ export function ControlledCheckbox<FormType extends FieldValues>({
             <div className="flex items-center justify-between">
               <Label htmlFor={name} className="block text-sm font-medium">
                 {label.replace("*", "")}
-                {label.includes("*") && (
+                {rules?.required && (
                   <span className="text-destructive ml-1">*</span>
                 )}
               </Label>
@@ -66,14 +84,21 @@ export function ControlledCheckbox<FormType extends FieldValues>({
                 {description}
               </p>
             )}
-            <div className="flex flex-col flex-wrap gap-1">
+            <div
+              className={cn(
+                "flex flex-wrap",
+                orientation === "horizontal"
+                  ? "flex-row gap-2 items-center"
+                  : "flex-col  gap-1",
+              )}
+            >
               {options.map((option) => (
-                <div key={option.id} className="flex items-start space-x-2">
+                <div key={option.id} className="flex items-center gap-2">
                   <Checkbox
                     id={`${name}-${option.id}`}
-                    checked={value === option.id}
+                    checked={selectedValues.includes(option.id)}
                     onCheckedChange={(checked) =>
-                      handleCheckedChange(checked as boolean, option)
+                      handleCheckedChange(checked === true, option)
                     }
                     disabled={disabled}
                     className={`${error ? "border-destructive" : ""} ${

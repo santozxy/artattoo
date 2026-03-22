@@ -1,3 +1,5 @@
+import { ServiceType } from "@/utils/services";
+
 export type Role = "admin" | "employee";
 
 export interface Company {
@@ -31,7 +33,7 @@ export interface User {
   createdAt: Date;
   updatedAt: Date | null;
   active: boolean;
-  services: "tattoo" | "piercing" | "micropigmentation" | "removal"  | "creativeConsultation"[]; // Serviços oferecidos pela empresa
+  services: ServiceType[]; // Serviços oferecidos pela empresa
 }
 
 export interface CreateUser extends Omit<User, "id" | "createdAt"> {
@@ -39,6 +41,24 @@ export interface CreateUser extends Omit<User, "id" | "createdAt"> {
 }
 
 export type UpdateUser = Partial<CreateUser>;
+
+export interface UpdateProfile {
+  name: string;
+  email: string;
+  phone: string;
+  imageUrl: string | null;
+  bio: string | null;
+  birthday: string | null;
+  services: ServiceType[];
+}
+
+export interface UpdateCompanyData {
+  name: string;
+  email: string;
+  phone: string;
+  cnpj: string | null;
+  address: Address;
+}
 
 export interface ChangePassword {
   currentPassword: string;

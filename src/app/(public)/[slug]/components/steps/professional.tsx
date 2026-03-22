@@ -69,7 +69,7 @@ export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
         </h2>
         <p className="text-muted-foreground">
           Veja os profissionais disponíveis e selecione quem você prefere para o
-          seu agendamento.
+          seu orçamento.
         </p>
       </div>
 

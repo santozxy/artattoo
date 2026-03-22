@@ -91,7 +91,6 @@ export function GlobalForm<
       }
     } catch (error) {
       console.error(error);
-      toast.error("Erro ao finalizar");
     } finally {
       setLoading(false);
     }

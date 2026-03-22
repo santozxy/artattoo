@@ -1,6 +1,6 @@
 "use server";
 
-import { StatusServer } from "@/api/types";
+import { ResponseServerAction, StatusServer } from "@/api/types";
 import { getUser } from "@/domains/user/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
@@ -8,11 +8,10 @@ import {
   FirebaseAuthError,
   handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
-import { auth } from "firebase-admin";
-import { Timestamp } from "firebase/firestore";
-import { deleteImage, uploadImage } from "../storage/actions";
-import { CreateUser, UpdateUser } from "./types";
 import { createSlug } from "@/utils/text";
+import { auth } from "firebase-admin";
+import { deleteImage, uploadImage } from "../storage/actions";
+import { CreateUser, UpdateCompanyData, UpdateProfile } from "./types";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -68,9 +67,16 @@ export async function createUser(data: CreateUser) {
   }
 }
 
-export async function updateUser(data: UpdateUser) {
+export async function updateUser(
+  data: UpdateProfile,
+): Promise<ResponseServerAction> {
   const user = await getUser();
-  if (!user) return;
+  if (!user) {
+    return {
+      status: StatusServer.error,
+      message: "Usuário não autenticado",
+    };
+  }
 
   try {
     const userId = user.id;
@@ -97,27 +103,75 @@ export async function updateUser(data: UpdateUser) {
         ? user.imageUrl
         : null;
 
-    await db
-      .collection(Collections.users)
-      .doc(userId)
-      .update({
-        name: data.name,
-        birthday: data.birthday,
-        phone: data.phone,
-        imageUrl: imageUrl,
-        updatedAt: Timestamp.now().toMillis(),
-        "company.name": data.company?.name,
-        "company.slug": createSlug(data.company?.name || ""),
-        "company.email": data.company?.email,
-        "company.phone": data.company?.phone,
-        "company.address": data.company?.address,
-        "company.cnpj": data.company?.cnpj,
-      });
+    const payload: Record<string, unknown> = {
+      name: data.name,
+      birthday: data.birthday,
+      phone: data.phone,
+      bio: data.bio,
+      services: data.services,
+      imageUrl: imageUrl,
+      updatedAt: firestore.Timestamp.now(),
+    };
 
-    return true;
+    await db.collection(Collections.users).doc(userId).update(payload);
+
+    return {
+      status: StatusServer.success,
+      message: "Perfil atualizado com sucesso!",
+    };
   } catch (error) {
     console.error("Erro ao salvar perfil:", error);
-    return false;
+    const err = error as Error;
+    return {
+      status: StatusServer.error,
+      message: err.message || "Erro ao atualizar perfil",
+    };
+  }
+}
+
+export async function updateCompany(
+  data: UpdateCompanyData,
+): Promise<ResponseServerAction> {
+  const user = await getUser();
+  if (!user) {
+    return {
+      status: StatusServer.error,
+      message: "Usuário não autenticado",
+    };
+  }
+
+  if (user.role !== "admin") {
+    return {
+      status: StatusServer.error,
+      message: "Apenas administradores podem atualizar dados da empresa",
+    };
+  }
+
+  try {
+    await db
+      .collection(Collections.users)
+      .doc(user.id)
+      .update({
+        "company.name": data.name,
+        "company.slug": createSlug(data.name || ""),
+        "company.email": data.email,
+        "company.phone": data.phone,
+        "company.address": data.address,
+        "company.cnpj": data.cnpj,
+        updatedAt: firestore.Timestamp.now(),
+      });
+
+    return {
+      status: StatusServer.success,
+      message: "Dados da empresa atualizados com sucesso!",
+    };
+  } catch (error) {
+    console.error("Erro ao atualizar dados da empresa:", error);
+    const err = error as Error;
+    return {
+      status: StatusServer.error,
+      message: err.message || "Erro ao atualizar dados da empresa",
+    };
   }
 }
 

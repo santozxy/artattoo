@@ -74,7 +74,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
             <div className="flex items-center justify-between">
               <Label htmlFor={name} className="block text-sm font-medium">
                 {label.replace("*", "")}
-                {label.includes("*") && (
+                {rules?.required && (
                   <span className="text-destructive ml-1">*</span>
                 )}
               </Label>

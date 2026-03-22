@@ -3,6 +3,9 @@
 import { useFormContext } from "react-hook-form";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { CreateUser } from "@/domains/user/types";
+import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
+import { ControlledCheckbox } from "@/components/form/controllers/controlled-checkbox";
+import { servicesTypes } from "@/utils/services";
 
 export function UserForm() {
   const { control } = useFormContext<CreateUser>();
@@ -49,9 +52,24 @@ export function UserForm() {
           label="Data de nascimento"
           maskType="date"
           placeholder="DD/MM/AAAA"
+          rules={{ required: "Data de nascimento é obrigatória" }}
         />
       </div>
-
+      <ControlledTextarea
+        control={control}
+        name="bio"
+        label="Fale sobre sua experiência e especialidades"
+        placeholder="Ex: 'Tatuador com 10 anos de experiência especializado em tatuagens realistas.'"
+        rules={{ required: "A bio é obrigatória" }}
+      />
+      <ControlledCheckbox
+        control={control}
+        name="services"
+        label="Serviços que deseja oferecer"
+        options={servicesTypes}
+        orientation="horizontal"
+        rules={{ required: "Selecione pelo menos um serviço" }}
+      />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ControlledInput
           control={control}

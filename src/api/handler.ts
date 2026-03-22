@@ -1,6 +1,5 @@
 import type { useRouter } from "next/navigation";
 
-import type { QueryKeys } from "@/lib/tanstack-query/keys";
 import { toast } from "@/lib/toast";
 import type { QueryClient } from "@tanstack/react-query";
 import { ResponseServerAction, StatusServer } from "./types";
@@ -8,7 +7,7 @@ import { ResponseServerAction, StatusServer } from "./types";
 export const handleServerActionResponse = async <T = undefined>(
   client: QueryClient,
   response: ResponseServerAction<T>,
-  queryKeys?: QueryKeys[],
+  queryKeys?: readonly string[],
   router?: ReturnType<typeof useRouter>,
   redirectUrl?: string,
 ) => {

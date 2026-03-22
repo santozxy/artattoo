@@ -19,18 +19,12 @@ const steps: Step[] = [
 
 export function RegisterForm() {
   const { mutateAsync } = useServerAction<CreateUser>({
-    mutationFn: async (data) => {
-      await createUser(data);
-      redirect("/login");
-    },
+    mutationFn: (data) => createUser(data),
+    onSuccess: async () => redirect("/login"),
   });
 
   return (
-    <GlobalForm
-      recaptcha
-      steps={steps}
-      onSubmit={mutateAsync}
-    >
+    <GlobalForm recaptcha reset steps={steps} onSubmit={mutateAsync}>
       <UserForm />
       <CompanyForm />
       <AddressForm />

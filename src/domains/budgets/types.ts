@@ -1,4 +1,4 @@
-import { Services } from "@/utils/services";
+import { ServiceType } from "@/utils/services";
 import { CreateClient } from "../clients/types";
 
 export type BudgetStatus = "pending" | "approved" | "rejected" | "canceled";
@@ -52,7 +52,7 @@ export type BodyPlacement =
 export interface Budget {
   id: string;
   status: BudgetStatus;
-  serviceType: Services;
+  serviceType: ServiceType;
   bodyPlacement: BodyPlacement;
   referenceImages?: string[];
   size: number | null; // tamanho da tatuagem em cm, se aplicável
@@ -74,7 +74,7 @@ export interface Budget {
 
 export interface CreateBudgetForm {
   status: BudgetStatus;
-  serviceType: Services;
+  serviceType: ServiceType;
   bodyPlacement: BodyPlacement;
   referenceImages: string[];
   size: number | null; // tamanho da tatuagem em cm, se aplicável

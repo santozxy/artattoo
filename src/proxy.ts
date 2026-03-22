@@ -8,32 +8,67 @@ import {
 type PublicRoute = {
   path: string;
   whenAuthed: "redirect" | "not-redirect";
-  matchSubPaths?: boolean;
 };
 
 const publicRoutes: PublicRoute[] = [
   { path: "/login", whenAuthed: "redirect" },
   { path: "/register", whenAuthed: "not-redirect" },
-  { path: "/", whenAuthed: "not-redirect", matchSubPaths: true },
+  { path: "/", whenAuthed: "not-redirect" },
   { path: "/policy-and-privacy", whenAuthed: "not-redirect" },
   { path: "/terms", whenAuthed: "not-redirect" },
-  { path: "", whenAuthed: "not-redirect", matchSubPaths: true },
 ] as const;
+
+const existingAppRoutes = new Set([
+  "/",
+  "/login",
+  "/register",
+  "/dashboard",
+  "/appointments",
+  "/budgets",
+  "/clients",
+  "/expenses",
+  "/reports",
+  "/profile",
+  "/upgrade",
+  "/cancel",
+  "/success",
+  "/unauthorized",
+  "/terms",
+  "/policy-and-privacy",
+]);
+
+const reservedSingleSegments = new Set([
+  "login",
+  "register",
+  "dashboard",
+  "appointments",
+  "budgets",
+  "clients",
+  "expenses",
+  "reports",
+  "upgrade",
+  "cancel",
+  "success",
+  "unauthorized",
+  "profile",
+  "terms",
+  "policy-and-privacy",
+]);
 
 const REDIRECT_WHEN_UNAUTHED = "/login";
 
 export default async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  const segments = path.split("/").filter(Boolean);
+  const isSingleSegment = segments.length === 1;
+  const firstSegment = segments[0]?.toLowerCase();
+  const isReservedSingleSegment =
+    isSingleSegment &&
+    !!firstSegment &&
+    reservedSingleSegments.has(firstSegment);
+  const isPublicSlugCandidate = isSingleSegment && !isReservedSingleSegment;
 
-  const publicRoute = publicRoutes.find((route) => {
-    if (route.matchSubPaths) {
-      return (
-        path.startsWith(route.path + "/") ||
-        (route.path === "" && path.split("/").length === 2)
-      );
-    }
-    return route.path === path;
-  });
+  const publicRoute = publicRoutes.find((route) => route.path === path);
 
   const token = await getToken({
     req: request,
@@ -42,7 +77,7 @@ export default async function proxy(request: NextRequest) {
 
   // Usuário não autenticado
   if (!token) {
-    if (publicRoute) {
+    if (publicRoute || isPublicSlugCandidate) {
       return NextResponse.next();
     } else {
       const redirectUrl = request.nextUrl.clone();
@@ -53,6 +88,13 @@ export default async function proxy(request: NextRequest) {
 
   // Usuário autenticado em rota pública que deve redirecionar
   if (publicRoute && publicRoute.whenAuthed === "redirect") {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = "/dashboard";
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  // Evita que rotas reservadas (ex.: /profile ainda não implementada) caiam no [slug].
+  if (isReservedSingleSegment && !existingAppRoutes.has(path)) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/dashboard";
     return NextResponse.redirect(redirectUrl);
