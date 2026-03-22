@@ -21,3 +21,25 @@ export async function getProfessionalById(userId: string) {
       : user.createdAt.toDate(),
   } as Professional;
 }
+
+export async function getActiveProfessionalsByCompanyId(companyId: string) {
+  const professionalsRef = db
+    .collection(Collections.users)
+    .doc(companyId)
+    .collection(Collections.professionals);
+
+  const querySnapshot = await professionalsRef.where("active", "==", true).get();
+
+  return querySnapshot.docs.map((doc) => {
+    const data = doc.data();
+
+    return {
+      id: doc.id,
+      name: data.name as string,
+      imageUrl: (data.imageUrl as string | null) || null,
+      bio: (data.bio as string | null) || null,
+      services: (data.services as string[]) || [],
+      workImages: (data.workImages as string[]) || [],
+    };
+  });
+}

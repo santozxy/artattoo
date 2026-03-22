@@ -17,4 +17,5 @@ export interface ProfessionalOption {
   imageUrl: string | null;
   bio: string | null;
   services: string[]; // Lista de serviços oferecidos pelo profissional
+  workImages: string[];
 }

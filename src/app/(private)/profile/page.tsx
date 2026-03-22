@@ -3,6 +3,7 @@ import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Account } from "./components/account";
+import { CatalogSettings } from "./components/catalog";
 import { Company } from "./components/company";
 import { Profile } from "./components/profile";
 import { SubscriptionManagement } from "./components/subscription";
@@ -27,6 +28,7 @@ export default async function ProfilePage() {
         <Tabs defaultValue="profile">
           <TabsList>
             <TabsTrigger value="profile">Perfil</TabsTrigger>
+            <TabsTrigger value="catalog">Catalogo</TabsTrigger>
             {user.role === "admin" && (
               <>
                 <TabsTrigger value="company">Empresa</TabsTrigger>
@@ -38,15 +40,22 @@ export default async function ProfilePage() {
           <TabsContent value="profile">
             <Profile user={user} />
           </TabsContent>
-          <TabsContent value="company">
-            <Company user={user} />
+          <TabsContent value="catalog">
+            <CatalogSettings user={user} />
           </TabsContent>
-          <TabsContent value="subscription">
-            <SubscriptionManagement user={user} />
-          </TabsContent>
-          <TabsContent value="account">
-            <Account user={user} />
-          </TabsContent>
+          {user.role === "admin" && (
+            <>
+              <TabsContent value="company">
+                <Company user={user} />
+              </TabsContent>
+              <TabsContent value="subscription">
+                <SubscriptionManagement user={user} />
+              </TabsContent>
+              <TabsContent value="account">
+                <Account user={user} />
+              </TabsContent>
+            </>
+          )}
         </Tabs>
       </div>
     </>

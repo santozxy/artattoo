@@ -1,6 +1,7 @@
 "use client";
 
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
+import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -26,6 +27,7 @@ export function Company({ user }: { user: User }) {
       email: user.company?.email || "",
       phone: user.company?.phone || "",
       cnpj: user.company?.cnpj || "",
+      about: user.company?.about || null,
       address: {
         ...user.company?.address,
       },
@@ -86,6 +88,14 @@ export function Company({ user }: { user: User }) {
                 placeholder="00.000.000/0000-00"
               />
             </div>
+
+            <ControlledTextarea
+              control={control}
+              name="about"
+              label="Sobre a empresa"
+              placeholder="Descreva a empresa, seus diferenciais e estilo de atendimento."
+              limit={400}
+            />
           </div>
 
           <div className="space-y-4 rounded-xl border border-border/70 p-4">

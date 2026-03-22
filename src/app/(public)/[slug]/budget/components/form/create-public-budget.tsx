@@ -29,6 +29,7 @@ export function CreatePublicBudget({ user }: CreatePublicBudgetProps) {
     imageUrl: user.imageUrl,
     bio: user.bio,
     services: user.services,
+    workImages: user.workImages || [],
   };
 
   const { data: professionals, isLoading } = useQuery({

@@ -15,8 +15,20 @@ export async function getUser() {
   if (!userDoc.exists) return null;
   const user = userDoc.data();
   if (!user) return null;
+  const companyWithLegacyCatalog = user.company as {
+    about?: string | null;
+    catalog?: { about?: string | null };
+  };
+
   return {
     ...user,
+    company: {
+      ...user.company,
+      about:
+        companyWithLegacyCatalog.about ??
+        companyWithLegacyCatalog.catalog?.about ??
+        null,
+    },
     subscription: {
       ...user.subscription,
       start: user.subscription?.start.toDate(),
@@ -35,8 +47,20 @@ export async function getUserById(userId: string) {
   if (!userDoc.exists) return null;
   const user = userDoc.data();
   if (!user) return null;
+  const companyWithLegacyCatalog = user.company as {
+    about?: string | null;
+    catalog?: { about?: string | null };
+  };
+
   return {
     ...user,
+    company: {
+      ...user.company,
+      about:
+        companyWithLegacyCatalog.about ??
+        companyWithLegacyCatalog.catalog?.about ??
+        null,
+    },
     subscription: {
       ...user.subscription,
       start: user.subscription?.start.toDate(),
@@ -61,6 +85,11 @@ export async function getUserBySlugCompany(slug: string) {
   const userDoc = querySnapshot.docs[0];
   const user = userDoc.data();
   if (!user) return null;
+  const companyWithLegacyCatalog = user.company as {
+    about?: string | null;
+    catalog?: { about?: string | null };
+  };
+
   return {
     id: userDoc.id,
     name: user.name,
@@ -68,7 +97,14 @@ export async function getUserBySlugCompany(slug: string) {
     phone: user.phone,
     imageUrl: user.imageUrl,
     bio: user.bio,
-    company: user.company,
+    workImages: user.workImages || [],
+    company: {
+      ...user.company,
+      about:
+        companyWithLegacyCatalog.about ??
+        companyWithLegacyCatalog.catalog?.about ??
+        null,
+    },
     services: user.services,
     subscription: {
       isSubscribed: user.subscription?.isSubscribed,

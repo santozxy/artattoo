@@ -12,6 +12,7 @@ export interface Company {
   instagram: string | null;
   facebook: string | null;
   address: Address;
+  about?: string | null;
 }
 
 export interface User {
@@ -34,6 +35,7 @@ export interface User {
   updatedAt: Date | null;
   active: boolean;
   services: Service[]; // Serviços oferecidos pela empresa
+  workImages?: string[];
 }
 
 export interface CreateUser extends Omit<User, "id" | "createdAt"> {
@@ -57,7 +59,12 @@ export interface UpdateCompanyData {
   email: string;
   phone: string;
   cnpj: string | null;
+  about: string | null;
   address: Address;
+}
+
+export interface UpdateCatalogSettingsData {
+  workImages: string[];
 }
 
 export interface ChangePassword {
@@ -96,6 +103,7 @@ export interface UserBySlugCompany {
   imageUrl: string | null;
   bio: string | null;
   services: Service[];
+  workImages?: string[];
   company: Company;
   subscription: {
     isSubscribed: boolean;

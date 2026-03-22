@@ -11,7 +11,29 @@ import {
 import { createSlug } from "@/utils/text";
 import { auth } from "firebase-admin";
 import { deleteImage, uploadImage } from "../storage/actions";
-import { CreateUser, UpdateCompanyData, UpdateProfile } from "./types";
+import {
+  CreateUser,
+  UpdateCatalogSettingsData,
+  UpdateCompanyData,
+  UpdateProfile,
+} from "./types";
+
+async function resolveCatalogImages(images: string[], folder: string) {
+  const uploaded = await Promise.all(
+    images.map(async (image) => {
+      if (!image.startsWith("https:")) {
+        const uploadedImage = await uploadImage({
+          base64: image,
+          folder,
+        });
+        return uploadedImage.url;
+      }
+      return image;
+    }),
+  );
+
+  return uploaded;
+}
 
 export async function createUser(data: CreateUser) {
   try {
@@ -156,6 +178,7 @@ export async function updateCompany(
         "company.slug": createSlug(data.name || ""),
         "company.email": data.email,
         "company.phone": data.phone,
+        "company.about": data.about,
         "company.address": data.address,
         "company.cnpj": data.cnpj,
         updatedAt: firestore.Timestamp.now(),
@@ -171,6 +194,138 @@ export async function updateCompany(
     return {
       status: StatusServer.error,
       message: err.message || "Erro ao atualizar dados da empresa",
+    };
+  }
+}
+
+export async function updateCatalog(
+  data: UpdateCatalogSettingsData,
+): Promise<ResponseServerAction<UpdateCatalogSettingsData>> {
+  const user = await getUser();
+
+  if (!user) {
+    return {
+      status: StatusServer.error,
+      message: "Usuário não autenticado",
+    };
+  }
+
+  try {
+    let previousWorkImages = user.workImages || [];
+
+    if (user.role !== "admin") {
+      const professionalDoc = await db
+        .collection(Collections.users)
+        .doc(user.company.id)
+        .collection(Collections.professionals)
+        .doc(user.id)
+        .get();
+
+      if (professionalDoc.exists) {
+        const professionalData = professionalDoc.data();
+        previousWorkImages = (professionalData?.workImages as string[]) || [];
+      }
+    }
+
+    const normalizedWorkImages = data.workImages;
+
+    const workImages = await resolveCatalogImages(
+      normalizedWorkImages,
+      `${user.company.id}/catalog/${user.id}`,
+    );
+
+    const nextImagesSet = new Set(workImages);
+    const imagesToDelete = previousWorkImages.filter(
+      (imageUrl) => imageUrl && !nextImagesSet.has(imageUrl),
+    );
+
+    if (imagesToDelete.length > 0) {
+      await Promise.all(
+        imagesToDelete.map((imageUrl) => deleteImage(imageUrl)),
+      );
+    }
+
+    if (user.role === "admin") {
+      await db.collection(Collections.users).doc(user.id).update({
+        workImages,
+        updatedAt: firestore.Timestamp.now(),
+      });
+    } else {
+      await db.collection(Collections.users).doc(user.id).set(
+        {
+          workImages,
+          updatedAt: firestore.Timestamp.now(),
+        },
+        { merge: true },
+      );
+
+      await db
+        .collection(Collections.users)
+        .doc(user.company.id)
+        .collection(Collections.professionals)
+        .doc(user.id)
+        .set(
+          {
+            workImages,
+            updatedAt: firestore.Timestamp.now(),
+          },
+          { merge: true },
+        );
+    }
+
+    return {
+      status: StatusServer.success,
+      message: "Configurações do catálogo atualizadas com sucesso!",
+      data: {
+        workImages,
+      },
+    };
+  } catch (error) {
+    console.error("Erro ao atualizar configurações do catálogo:", error);
+    const err = error as Error;
+    return {
+      status: StatusServer.error,
+      message: err.message || "Erro ao atualizar configurações do catálogo",
+    };
+  }
+}
+
+export async function uploadCatalogWorkImage(
+  base64: string,
+): Promise<ResponseServerAction<string>> {
+  const user = await getUser();
+
+  if (!user) {
+    return {
+      status: StatusServer.error,
+      message: "Usuário não autenticado",
+    };
+  }
+
+  if (!base64 || !base64.startsWith("data:")) {
+    return {
+      status: StatusServer.error,
+      message: "Imagem inválida para upload",
+    };
+  }
+
+  try {
+    const uploadedImage = await uploadImage({
+      base64,
+      folder: `${user.company.id}/catalog/${user.id}`,
+    });
+
+    return {
+      status: StatusServer.success,
+      message: "Imagem enviada com sucesso",
+      data: uploadedImage.url,
+    };
+  } catch (error) {
+    console.error("Erro ao enviar imagem do catálogo:", error);
+    const err = error as Error;
+    return {
+      status: StatusServer.error,
+      message: err.message || "Erro ao enviar imagem do catálogo",
     };
   }
 }

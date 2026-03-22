@@ -18,9 +18,6 @@ export default async function PrivateLayout({
   children: React.ReactNode;
 }) {
   const user = await getUser();
-
-  console.log("User in layout:", user);
-
   if (!user) {
     return (
       <div className="w-full h-screen flex flex-col items-center justify-center">

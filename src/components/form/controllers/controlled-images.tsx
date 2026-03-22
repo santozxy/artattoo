@@ -183,7 +183,7 @@ export function ControlledImages<FormType extends FieldValues>({
                   ref={fileInputRef}
                   id={name}
                   type="file"
-                  accept="image/*"
+                  accept="image/png, image/jpeg, image/jpg, image/webp"
                   multiple={multiple}
                   disabled={disabled || isLimitReached}
                   onChange={handleChange}
