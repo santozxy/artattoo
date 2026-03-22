@@ -55,17 +55,16 @@ export function BudgetStep({ professionals }: BudgetStepFormProps) {
         orientation="horizontal"
         single
       />
+      <ControlledCombobox
+        control={control}
+        name="bodyPlacement"
+        label="Qual local do corpo você deseja a tatuagem?"
+        placeholder="Selecione o local do corpo"
+        options={bodyPlacements[service as keyof typeof bodyPlacements] || []}
+        rules={{ required: "Local do corpo é obrigatório" }}
+      />
       {isTattoo && (
         <>
-          <ControlledCombobox
-            control={control}
-            name="bodyPlacement"
-            label="Qual local do corpo você deseja a tatuagem?"
-            placeholder="Selecione o local do corpo"
-            options={bodyPlacements[service]}
-            rules={{ required: "Local do corpo é obrigatório" }}
-          />
-
           <ControlledInput
             control={control}
             name="size"
