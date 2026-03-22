@@ -26,6 +26,8 @@ export function BudgetStep({ professionals }: BudgetStepFormProps) {
   const servicesOptions = services.filter((service) =>
     professional?.services.includes(service.id),
   );
+
+  const serviceSelected = services.find((s) => s.id === service);
   const isTattoo =
     service === "tattoo" ||
     service === "micropigmentation" ||
@@ -41,7 +43,6 @@ export function BudgetStep({ professionals }: BudgetStepFormProps) {
     if (!isTattoo) {
       setValue("bodyPlacement", null);
       setValue("size", null);
-      setValue("referenceImages", []);
     }
   }, [isTattoo, setValue]);
 
@@ -58,7 +59,7 @@ export function BudgetStep({ professionals }: BudgetStepFormProps) {
       <ControlledCombobox
         control={control}
         name="bodyPlacement"
-        label="Qual local do corpo você deseja a tatuagem?"
+        label={`Qual local do corpo você deseja a ${serviceSelected?.name.toLowerCase() || "serviço"}?`}
         placeholder="Selecione o local do corpo"
         options={bodyPlacements[service as keyof typeof bodyPlacements] || []}
         rules={{ required: "Local do corpo é obrigatório" }}
@@ -76,25 +77,17 @@ export function BudgetStep({ professionals }: BudgetStepFormProps) {
               min: { value: 1, message: "O tamanho deve ser no mínimo 1 cm" },
             }}
           />
-          <ControlledImages
-            control={control}
-            name="referenceImages"
-            label="Fotos da referência"
-            placeholder={`Envie até 2 fotos da tatuagem que deseja, as fotos ajudam o tatuador a entender melhor o que você quer!`}
-            multiple
-            limit={2}
-          />
         </>
       )}
 
-      {!isTattoo && (
-        <ControlledImages
-          control={control}
-          name="referenceImages"
-          label="Foto de referência"
-          placeholder={`Envie uma foto de referência do que deseja, isso ajuda o profissional a entender melhor o que você quer!`}
-        />
-      )}
+      <ControlledImages
+        control={control}
+        name="referenceImages"
+        label="Fotos da referência"
+        placeholder={`Envie até 2 fotos da tatuagem que deseja, as fotos ajudam o tatuador a entender melhor o que você quer!`}
+        multiple
+        limit={2}
+      />
 
       <ControlledTextarea
         control={control}
