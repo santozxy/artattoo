@@ -1,35 +1,21 @@
 "use client";
 
 import { CreateBudgetForm } from "@/domains/budgets/types";
-import { getProfessionalsForSelect } from "@/domains/professionals/client";
-import { User } from "@/domains/user/types";
-import { queryKeys } from "@/lib/tanstack-query/keys";
+import { ProfessionalOption } from "@/domains/professionals/types";
 import { getUserInitials } from "@/utils/text";
-import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 
 interface ProfessionalStepFormProps {
-  user: User;
+  professionals?: ProfessionalOption[];
+  isLoading: boolean;
 }
 
-export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
-  const owner = {
-    id: user.id,
-    name: user.name,
-    imageUrl: user.imageUrl,
-    bio: user.bio,
-  };
-
+export function ProfessionalStep({
+  professionals,
+  isLoading,
+}: ProfessionalStepFormProps) {
   const { setValue, watch } = useFormContext<CreateBudgetForm>();
-
-  const { data: professionals, isLoading } = useQuery({
-    queryKey: [queryKeys.professionals.list(), user.company.id],
-    queryFn: async () => getProfessionalsForSelect(user.company.id),
-    select: (data) => {
-      return [owner, ...data];
-    },
-  });
 
   const selectedProfessionalId = watch("professionalId");
 
@@ -69,7 +55,7 @@ export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
-          {professionals?.map((professional) => {
+          {professionals?.map((professional, index) => {
             const isSelected = selectedProfessionalId === professional.id;
 
             return (
@@ -101,7 +87,7 @@ export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
                     }
                   >
                     {!professional.imageUrl &&
-                      getUserInitials(professional.name)}
+                      getUserInitials(professional.name || "Profissional")}
                   </div>
 
                   <div className="min-w-0 flex-1">
@@ -109,7 +95,7 @@ export function ProfessionalStep({ user }: ProfessionalStepFormProps) {
                       <p className="truncate font-semibold text-foreground">
                         {professional.name}
                       </p>
-                      {professional.id === user.id && (
+                      {index === 0 && (
                         <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
                           Dono
                         </span>

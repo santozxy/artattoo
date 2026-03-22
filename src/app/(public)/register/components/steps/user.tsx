@@ -1,11 +1,11 @@
 "use client";
 
-import { useFormContext } from "react-hook-form";
-import { ControlledInput } from "@/components/form/controllers/controlled-input";
-import { CreateUser } from "@/domains/user/types";
-import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { ControlledCheckbox } from "@/components/form/controllers/controlled-checkbox";
-import { servicesTypes } from "@/utils/services";
+import { ControlledInput } from "@/components/form/controllers/controlled-input";
+import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
+import { CreateUser } from "@/domains/user/types";
+import { services } from "@/utils/services";
+import { useFormContext } from "react-hook-form";
 
 export function UserForm() {
   const { control } = useFormContext<CreateUser>();
@@ -66,7 +66,7 @@ export function UserForm() {
         control={control}
         name="services"
         label="Serviços que deseja oferecer"
-        options={servicesTypes}
+        options={services}
         orientation="horizontal"
         rules={{ required: "Selecione pelo menos um serviço" }}
       />

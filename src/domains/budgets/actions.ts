@@ -43,7 +43,7 @@ export async function createPublicBudget(
       price: budget.price || null,
       size: budget.size,
       status: "pending",
-      serviceType: budget.serviceType,
+      service: budget.service,
       referenceImages: imagesURL.map((img) => img.url) || [],
       responsible: {
         id: responsible?.id || "",

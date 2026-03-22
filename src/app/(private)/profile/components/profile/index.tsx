@@ -6,17 +6,17 @@ import { ControlledInput } from "@/components/form/controllers/controlled-input"
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
 import { updateProfileProfessional } from "@/domains/professionals/actions";
 import { updateUser } from "@/domains/user/actions";
 import { type UpdateProfile, type User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
-import { servicesTypes } from "@/utils/services";
+import { services } from "@/utils/services";
 import { useForm } from "react-hook-form";
 
 export function Profile({ user }: { user: User }) {
@@ -132,7 +132,7 @@ export function Profile({ user }: { user: User }) {
                   name="services"
                   label="Serviços que deseja oferecer"
                   description="Selecione ao menos um serviço para exibição pública."
-                  options={servicesTypes}
+                  options={services}
                   orientation="horizontal"
                   rules={{
                     validate: (value) =>

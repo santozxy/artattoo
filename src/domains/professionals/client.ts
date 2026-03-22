@@ -11,7 +11,7 @@ import {
   query,
   where,
 } from "firebase/firestore";
-import type { Professional } from "./types";
+import type { Professional, ProfessionalOption } from "./types";
 
 export async function getProfessionals(companyId: string) {
   const professionalRef = collection(
@@ -48,7 +48,8 @@ export async function getProfessionalsForSelect(companyId: string) {
       name: data.name as string,
       imageUrl: data.imageUrl || null,
       bio: data.bio || null,
-    };
+      services: data.services || [],
+    } as ProfessionalOption;
   });
 }
 

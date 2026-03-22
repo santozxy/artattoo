@@ -2,7 +2,7 @@ import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getUserSession } from "@/lib/next-auth/auth";
 import { redirect } from "next/navigation";
-import { User } from "./types";
+import { User, UserBySlugCompany } from "./types";
 
 export async function getUser() {
   const session = await getUserSession();
@@ -70,12 +70,8 @@ export async function getUserBySlugCompany(slug: string) {
     bio: user.bio,
     company: user.company,
     subscription: {
-      ...user.subscription,
-      start: user.subscription?.start.toDate(),
+      isSubscribed: user.subscription?.isSubscribed,
+      isTrial: user.subscription?.isTrial,
     },
-    createdAt: user.createdAt.toDate(),
-    updatedAt: user.updatedAt
-      ? user.updatedAt.toDate()
-      : user.createdAt.toDate(),
-  } as User;
+  } as UserBySlugCompany;
 }

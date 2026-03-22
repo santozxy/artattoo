@@ -1,4 +1,4 @@
-import { ServiceType } from "@/utils/services";
+import { Service } from "@/utils/services";
 
 export type Role = "admin" | "employee";
 
@@ -33,7 +33,7 @@ export interface User {
   createdAt: Date;
   updatedAt: Date | null;
   active: boolean;
-  services: ServiceType[]; // Serviços oferecidos pela empresa
+  services: Service[]; // Serviços oferecidos pela empresa
 }
 
 export interface CreateUser extends Omit<User, "id" | "createdAt"> {
@@ -49,7 +49,7 @@ export interface UpdateProfile {
   imageUrl: string | null;
   bio: string | null;
   birthday: string | null;
-  services: ServiceType[];
+  services: Service[];
 }
 
 export interface UpdateCompanyData {
@@ -86,4 +86,19 @@ export interface Subscription {
   price: number;
   cycle: string;
   plan: string;
+}
+
+export interface UserBySlugCompany {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  imageUrl: string | null;
+  bio: string | null;
+  services: Service[];
+  company: Company;
+  subscription: {
+    isSubscribed: boolean;
+    isTrial: boolean;
+  };
 }

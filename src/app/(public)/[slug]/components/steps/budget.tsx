@@ -8,12 +8,35 @@ import { ControlledTextarea } from "@/components/form/controllers/controlled-tex
 import { CreateBudgetForm } from "@/domains/budgets/types";
 import { useFormContext } from "react-hook-form";
 import { bodyPlacements } from "../helpers";
+import { ProfessionalOption } from "@/domains/professionals/types";
+import { services } from "@/utils/services";
 
-export function BudgetStep() {
-  const { control } = useFormContext<CreateBudgetForm>();
+interface BudgetStepFormProps {
+  professionals?: ProfessionalOption[];
+}
+
+export function BudgetStep({ professionals }: BudgetStepFormProps) {
+  const { control, watch } = useFormContext<CreateBudgetForm>();
+
+  const selectedProfessionalId = watch("professionalId");
+  const selectedProfessional = professionals?.find(
+    (prof) => prof.id === selectedProfessionalId,
+  );
+
+  // Mostra apenas os serviços que o profissional selecionado oferece.
+  const servicesOptions = services.filter((service) =>
+    selectedProfessional?.services.includes(service.id),
+  );
 
   return (
     <>
+      <ControlledCheckbox
+        control={control}
+        name="service"
+        label="Escolha o serviço que deseja"
+        options={servicesOptions}
+        orientation="horizontal"
+      />
       <ControlledCombobox
         control={control}
         name="bodyPlacement"

@@ -4,20 +4,39 @@ import { GlobalForm } from "@/components/form/containers/global-form";
 import { Step } from "@/components/form/containers/step-progress-bar";
 import { createPublicBudget } from "@/domains/budgets/actions";
 import { CreateBudgetForm } from "@/domains/budgets/types";
-import { User } from "@/domains/user/types";
+import { getProfessionalsForSelect } from "@/domains/professionals/client";
+import { UserBySlugCompany } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
+import { queryKeys } from "@/lib/tanstack-query/keys";
+import { useQuery } from "@tanstack/react-query";
 import { BudgetStep } from "../steps/budget";
 import { ClientsStep } from "../steps/client";
 import { ProfessionalStep } from "../steps/professional";
 
 interface CreatePublicBudgetProps {
-  user: User;
+  user: UserBySlugCompany;
 }
 
 export function CreatePublicBudget({ user }: CreatePublicBudgetProps) {
   const { mutateAsync } = useServerAction({
     mutationFn: async (data: CreateBudgetForm) =>
       createPublicBudget(user.company, data),
+  });
+
+  const owner = {
+    id: user.id,
+    name: user.name,
+    imageUrl: user.imageUrl,
+    bio: user.bio,
+    services: user.services,
+  };
+
+  const { data: professionals, isLoading } = useQuery({
+    queryKey: [queryKeys.professionals.list(), user.company.id],
+    queryFn: async () => getProfessionalsForSelect(user.company.id),
+    select: (data) => {
+      return [owner, ...data];
+    },
   });
 
   const steps: Step[] = [
@@ -37,8 +56,11 @@ export function CreatePublicBudget({ user }: CreatePublicBudgetProps) {
       recaptcha
       buttonTitle="Solicitar orçamento"
     >
-      <ProfessionalStep user={user} />
-      <BudgetStep />
+      <ProfessionalStep
+        professionals={professionals}
+        isLoading={isLoading}
+      />
+      <BudgetStep professionals={professionals} />
       <ClientsStep />
     </GlobalForm>
   );
