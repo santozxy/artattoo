@@ -5,7 +5,7 @@ import { ControlledInput } from "@/components/form/controllers/controlled-input"
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/domains/clients/actions";
 import type { CreateClient } from "@/domains/clients/types";
-import { useServerAction } from "@/lib/tanstack-query/hooks";
+import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { useForm } from "react-hook-form";
 

@@ -15,7 +15,7 @@ import {
 import { updateProfileProfessional } from "@/domains/professionals/actions";
 import { updateUser } from "@/domains/user/actions";
 import { type UpdateProfile, type User } from "@/domains/user/types";
-import { useServerAction } from "@/lib/tanstack-query/hooks";
+import { useServerAction } from "@/hooks/use-server-action";
 import { servicesTypes } from "@/utils/services";
 import { useForm } from "react-hook-form";
 

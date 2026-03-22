@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { updateCompany } from "@/domains/user/actions";
 import { type UpdateCompanyData, type User } from "@/domains/user/types";
-import { useServerAction } from "@/lib/tanstack-query/hooks";
+import { useServerAction } from "@/hooks/use-server-action";
 import { useForm } from "react-hook-form";
 
 export function Company({ user }: { user: User }) {
@@ -27,13 +27,7 @@ export function Company({ user }: { user: User }) {
       phone: user.company?.phone || "",
       cnpj: user.company?.cnpj || "",
       address: {
-        zipCode: user.company?.address?.zipCode || "",
-        street: user.company?.address?.street || "",
-        number: user.company?.address?.number || "",
-        neighborhood: user.company?.address?.neighborhood || "",
-        city: user.company?.address?.city || "",
-        state: user.company?.address?.state || "",
-        complement: user.company?.address?.complement || "",
+        ...user.company?.address,
       },
     },
   });
@@ -160,7 +154,9 @@ export function Company({ user }: { user: User }) {
                 type="submit"
                 disabled={isSubmitting || isPending}
               >
-                {isSubmitting || isPending ? "Salvando..." : "Salvar alterações"}
+                {isSubmitting || isPending
+                  ? "Salvando..."
+                  : "Salvar alterações"}
               </Button>
             </div>
           )}

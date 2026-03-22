@@ -5,7 +5,7 @@ import { Step } from "@/components/form/containers/step-progress-bar";
 import { createPublicBudget } from "@/domains/budgets/actions";
 import { CreateBudgetForm } from "@/domains/budgets/types";
 import { User } from "@/domains/user/types";
-import { useServerAction } from "@/lib/tanstack-query/hooks";
+import { useServerAction } from "@/hooks/use-server-action";
 import { BudgetStep } from "../steps/budget";
 import { ClientsStep } from "../steps/client";
 import { ProfessionalStep } from "../steps/professional";

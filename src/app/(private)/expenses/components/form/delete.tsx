@@ -12,8 +12,9 @@ import {
 } from "@/components/ui/dialog";
 import { deleteExpense } from "@/domains/expenses/actions";
 import type { Expense } from "@/domains/expenses/types";
-import { useServerAction } from "@/lib/tanstack-query/hooks";
+import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
+import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { Trash } from "lucide-react";
 import { useState } from "react";
 
@@ -30,7 +31,9 @@ export function DeleteExpense({
 }: DeleteExpenseProps) {
   const { mutateAsync, isPending } = useServerAction({
     mutationFn: async () => deleteExpense(companyId, expense.id),
-    queryKeys: [queryKeys.expenses.lists()],
+    onSuccess: async () => {
+      await refetchQuery([queryKeys.expenses.lists()]);
+    },
   });
   const [open, setOpen] = useState(false);
 

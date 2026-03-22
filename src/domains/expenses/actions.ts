@@ -45,9 +45,7 @@ export async function updateExpense(
       .doc(expenseId)
       .update({
         ...expense,
-        date: firestore.Timestamp.fromDate(
-          expense.date ?? new Date(),
-        ),
+        date: firestore.Timestamp.fromDate(expense.date ?? new Date()),
         updatedAt: firestore.Timestamp.now(),
       });
 

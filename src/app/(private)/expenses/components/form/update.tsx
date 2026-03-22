@@ -1,6 +1,5 @@
 "use client";
 
-import { StatusServer } from "@/api/types";
 import { ControlledDatePicker } from "@/components/form/controllers/controlled-date-picker";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
@@ -9,8 +8,9 @@ import { Button } from "@/components/ui/button";
 import { updateExpense } from "@/domains/expenses/actions";
 import type { Expense, UpdateExpense } from "@/domains/expenses/types";
 import { User } from "@/domains/user/types";
-import { useServerAction } from "@/lib/tanstack-query/hooks";
+import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
+import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { useForm, useWatch } from "react-hook-form";
 
 interface UpdateExpenseProps {
@@ -26,7 +26,11 @@ export function UpdateExpense({
 }: UpdateExpenseProps) {
   const { mutateAsync, isPending } = useServerAction<UpdateExpense>({
     mutationFn: (data) => updateExpense(user.company.id, expense.id, data),
-    queryKeys: [queryKeys.expenses.lists()],
+    onSuccess: async () => {
+      await refetchQuery([queryKeys.expenses.lists()]);
+      onSuccess();
+      reset();
+    },
   });
 
   const {
@@ -47,18 +51,7 @@ export function UpdateExpense({
   const type = useWatch({ control, name: "type" });
 
   const onSubmit = async (body: UpdateExpense) => {
-    try {
-      await mutateAsync(body, {
-        onSuccess: (data) => {
-          if (data.status === StatusServer.success) {
-            onSuccess();
-            reset();
-          }
-        },
-      });
-    } catch (error) {
-      console.error("Error creating expense:", error);
-    }
+    await mutateAsync(body);
   };
 
   return (

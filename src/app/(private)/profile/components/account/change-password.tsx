@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { changePassword } from "@/domains/user/actions";
 import type { ChangePassword, User } from "@/domains/user/types";
-import { useServerAction } from "@/lib/tanstack-query/hooks";
+import { useServerAction } from "@/hooks/use-server-action";
 import { toast } from "@/lib/toast";
 import { KeyIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
