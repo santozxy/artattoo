@@ -1,5 +1,6 @@
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
+import { Client } from "./types";
 
 export async function getTotalClients(userId: string) {
   try {
@@ -12,6 +13,35 @@ export async function getTotalClients(userId: string) {
 
     const total = clientsRef.data().count;
     return total;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getClientById(userId: string, clientId: string) {
+  try {
+    const clientDoc = await db
+      .collection(Collections.users)
+      .doc(userId)
+      .collection(Collections.clients)
+      .doc(clientId)
+      .get();
+
+    if (!clientDoc.exists) {
+      return null;
+    }
+    const client = clientDoc.data();
+
+    if (!client) {
+      return null;
+    }
+
+    return {
+      ...client,
+      id: clientDoc.id,
+      createdAt: client.createdAt.toDate(),
+      updatedAt: client.updatedAt ? client.updatedAt.toDate() : null,
+    } as Client;
   } catch (error) {
     throw error;
   }

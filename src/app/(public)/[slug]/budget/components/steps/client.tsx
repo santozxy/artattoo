@@ -6,10 +6,10 @@ import { useFormContext, useWatch } from "react-hook-form";
 export function ClientsStep() {
   const { control, setValue } = useFormContext();
 
-  const name = useWatch({ control, name: "name" });
-  const phone = useWatch({ control, name: "phone" });
-  const email = useWatch({ control, name: "email" });
-  const birthday = useWatch({ control, name: "birthday" });
+  const name = useWatch({ control, name: "client.name" });
+  const phone = useWatch({ control, name: "client.phone" });
+  const email = useWatch({ control, name: "client.email" });
+  const birthday = useWatch({ control, name: "client.birthday" });
   useEffect(() => {
     if (name || phone || email || birthday) {
       localStorage.setItem(
@@ -23,17 +23,17 @@ export function ClientsStep() {
     const saved = localStorage.getItem("client");
     if (saved) {
       const data = JSON.parse(saved);
-      if (data.name) setValue("name", data.name);
-      if (data.phone) setValue("phone", data.phone);
-      if (data.email) setValue("email", data.email);
-      if (data.birthday) setValue("birthday", data.birthday);
+      if (data.name) setValue("client.name", data.name);
+      if (data.phone) setValue("client.phone", data.phone);
+      if (data.email) setValue("client.email", data.email);
+      if (data.birthday) setValue("client.birthday", data.birthday);
     }
   }, [setValue]);
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <ControlledInput
         control={control}
-        name="name"
+        name="client.name"
         label="Nome"
         placeholder="Nome completo"
         rules={{ required: "Nome é obrigatório" }}
@@ -41,7 +41,7 @@ export function ClientsStep() {
 
       <ControlledInput
         control={control}
-        name="phone"
+        name="client.phone"
         label="Telefone (Whatsapp)"
         placeholder="(99) 99999-9999"
         maskType="phoneMobile"
@@ -50,14 +50,14 @@ export function ClientsStep() {
 
       <ControlledInput
         control={control}
-        name="email"
+        name="client.email"
         label="Email"
         placeholder="Digite seu email"
       />
 
       <ControlledInput
         control={control}
-        name="birthday"
+        name="client.birthday"
         maskType="date"
         label="Data de nascimento"
         placeholder="DD/MM/AAAA"

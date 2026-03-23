@@ -116,6 +116,7 @@ function DatePicker({
 
   useEffect(() => {
     if (value) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCurrentMonth(value);
       setSelectedValue(value);
     } else {

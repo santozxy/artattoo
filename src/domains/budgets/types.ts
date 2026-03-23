@@ -88,7 +88,7 @@ export interface Budget {
   status: BudgetStatus;
   service: Service;
   bodyPlacement: BodyPlacement;
-  referenceImages?: string[];
+  referenceImages: string[];
   size: number | null; // tamanho da tatuagem em cm, se aplicável
   description: string | null;
   preferredShifts: PreferredShift[];

@@ -13,7 +13,7 @@ import {
   CreateBudgetForm,
   UpdateBudget,
 } from "./types";
-import { getClientById } from "../clients/client";
+import { getClientById } from "../clients/server";
 
 export async function createPublicBudget(
   company: Company,
@@ -38,14 +38,16 @@ export async function createPublicBudget(
       };
     }
 
-    const imagesURL = await Promise.all(
-      budget.referenceImages.map((base64) =>
-        uploadImage({
-          base64,
-          folder: `${company.id}/budgets`,
-        }),
-      ),
-    );
+    const imagesURL = budget.referenceImages
+      ? await Promise.all(
+          budget.referenceImages.map((base64) =>
+            uploadImage({
+              base64,
+              folder: `${company.id}/budgets`,
+            }),
+          ),
+        )
+      : [];
 
     const body: CreateBudgetFirestore = {
       bodyPlacement: budget.bodyPlacement,
