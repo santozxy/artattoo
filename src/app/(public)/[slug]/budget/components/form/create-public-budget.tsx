@@ -5,6 +5,7 @@ import { Step } from "@/components/form/containers/step-progress-bar";
 import { createPublicBudget } from "@/domains/budgets/actions";
 import { CreateBudgetForm } from "@/domains/budgets/types";
 import { getProfessionalsForSelect } from "@/domains/professionals/client";
+import { uploadImage } from "@/domains/storage/actions";
 import { UserBySlugCompany } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
@@ -51,18 +52,26 @@ export function CreatePublicBudget({ user }: CreatePublicBudgetProps) {
     { id: 3, name: "Informações do Cliente" },
   ];
 
+  const onSubmit = async (data: CreateBudgetForm) => {
+    const referenceImages: string[] = [];
+    if (data.referenceImages) {
+      for (const image of data.referenceImages) {
+        const imageUrl = await uploadImage(image, `${user.company.id}/budgets`);
+        referenceImages.push(imageUrl);
+      }
+    }
+    return await mutateAsync({ ...data, referenceImages });
+  };
+
   return (
     <GlobalForm
       reset={false}
       steps={steps}
-      onSubmit={mutateAsync}
+      onSubmit={onSubmit}
       recaptcha
       buttonTitle="Solicitar orçamento"
     >
-      <ProfessionalStep
-        professionals={professionals}
-        isLoading={isLoading}
-      />
+      <ProfessionalStep professionals={professionals} isLoading={isLoading} />
       <BudgetStep professionals={professionals} />
       <ClientsStep />
     </GlobalForm>

@@ -2,16 +2,13 @@
 import { getStorage } from "firebase-admin/storage";
 import { randomUUID } from "crypto";
 import sharp from "sharp";
-import { UploadImageParams } from "./types";
 
 const storage = getStorage().bucket();
 
-export async function uploadImage({
-  base64,
-  folder,
-  width = 900,
-  quality = 60,
-}: UploadImageParams) {
+export async function uploadImage(base64: string, folder: string) {
+  const width = 900;
+  const quality = 60;
+
   const buffer = Buffer.from(
     base64.replace(/^data:image\/\w+;base64,/, ""),
     "base64",
@@ -36,19 +33,13 @@ export async function uploadImage({
     expires: "03-01-3000",
   });
 
-  return {
-    path,
-    url,
-  };
+  return url;
 }
 
 export async function uploadImages(images: string[], folder: string) {
   const urls: string[] = [];
   for (const image of images) {
-    const { url } = await uploadImage({
-      base64: image,
-      folder,
-    });
+    const url = await uploadImage(image, folder);
     urls.push(url);
   }
   return urls;

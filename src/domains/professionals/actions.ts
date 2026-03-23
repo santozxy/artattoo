@@ -21,17 +21,17 @@ export async function updateProfileProfessional(
   }
 
   try {
-    let newImage: { url: string } | null = null;
+    let newImage: string | null = null;
     const hasNewImage =
       data.imageUrl &&
       data.imageUrl !== professional.imageUrl &&
       data.imageUrl.startsWith("data:");
 
     if (hasNewImage) {
-      newImage = await uploadImage({
-        base64: data.imageUrl || "",
-        folder: `professionals/${professional.id}`,
-      });
+      newImage = await uploadImage(
+        data.imageUrl || "",
+        `professionals/${professional.id}`,
+      );
     }
 
     if (newImage && professional.imageUrl) {
@@ -39,7 +39,7 @@ export async function updateProfileProfessional(
     }
 
     const imageUrl = hasNewImage
-      ? newImage?.url
+      ? newImage
       : professional.imageUrl === data.imageUrl
         ? professional.imageUrl
         : null;

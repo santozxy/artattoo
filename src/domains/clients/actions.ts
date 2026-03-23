@@ -51,7 +51,6 @@ export async function createClientPublic(
   companyId: string,
   client: CreateClient,
 ): Promise<ResponseServerAction<{ id: string }>> {
-  console.log("Creating client with data:", client);
   try {
     const clientsRef = await db
       .collection(Collections.users)
@@ -61,20 +60,20 @@ export async function createClientPublic(
       .get();
 
     if (!clientsRef.empty) {
-      const client = clientsRef.docs.map((doc) => {
+      const clientDoc = clientsRef.docs.map((doc) => {
         return {
           id: doc.id,
           ...doc.data(),
+          ...client,
         };
       })[0];
-      console.log("Client already exists with ID:", client.id);
       await db
         .collection(Collections.users)
         .doc(companyId)
         .collection(Collections.clients)
         .doc(clientsRef.docs[0].id)
         .update({
-          ...client,
+          ...clientDoc,
         });
       return {
         status: StatusServer.empty,
@@ -94,8 +93,6 @@ export async function createClientPublic(
       .doc(companyId)
       .collection(Collections.clients)
       .add(body);
-    
-    console.log("Client created with ID:", docRef.id);
 
     return {
       status: StatusServer.empty,

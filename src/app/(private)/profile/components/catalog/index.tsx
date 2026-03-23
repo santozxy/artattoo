@@ -12,11 +12,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getProfessionalsForSelect } from "@/domains/professionals/client";
-import { updateCatalog, uploadCatalogWorkImage } from "@/domains/user/actions";
-import {
-  type UpdateCatalogSettingsData,
-  type User,
-} from "@/domains/user/types";
+import { uploadImage } from "@/domains/storage/actions";
+import { updateCatalog } from "@/domains/user/actions";
+import type { CatalogSettings, User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { getStyleForCatalogColor } from "@/utils/calalog";
@@ -27,31 +25,24 @@ import { useForm, useWatch } from "react-hook-form";
 
 export function CatalogSettings({ user }: { user: User }) {
   const { mutateAsync, isPending } = useServerAction<
-    UpdateCatalogSettingsData,
-    UpdateCatalogSettingsData
+    CatalogSettings,
+    CatalogSettings
   >({
     mutationFn: updateCatalog,
     onSuccess: (data) => {
       reset(data.data);
     },
   });
-  const { mutateAsync: uploadCatalogWorkImageAsync, isPending: isUploading } =
-    useServerAction({
-      mutationFn: uploadCatalogWorkImage,
-      disableSuccessToast: true,
-    });
+
 
   const {
     control,
     handleSubmit,
     reset,
     formState: { isDirty, isSubmitting },
-  } = useForm<UpdateCatalogSettingsData>({
+  } = useForm<CatalogSettings>({
     defaultValues: {
-      catalog: {
-        workImages: user.catalog?.workImages || [],
-        primaryColor: user.catalog?.primaryColor || "#B98A06",
-      },
+      ...user.catalog,
     },
   });
 
@@ -62,34 +53,35 @@ export function CatalogSettings({ user }: { user: User }) {
 
   const workImagesPreview = useWatch({
     control,
-    name: "catalog.workImages",
+    name: "workImages",
   });
   const primaryColorPreview = useWatch({
     control,
-    name: "catalog.primaryColor",
+    name: "primaryColor",
   });
-  
+
   const previewThemeStyle = getStyleForCatalogColor(primaryColorPreview);
 
-  const onSubmit = async (data: UpdateCatalogSettingsData) => {
-    const existingUrls = data.catalog.workImages.filter((image) =>
+  const onSubmit = async (data: CatalogSettings) => {
+    const existingUrls = data.workImages.filter((image) =>
       image.startsWith("https:"),
     );
-    const newBase64Images = data.catalog.workImages.filter((image) =>
+    const newBase64Images = data.workImages.filter((image) =>
       image.startsWith("data:"),
     );
     const uploadedUrls: string[] = [];
     for (const base64 of newBase64Images) {
-      const response = await uploadCatalogWorkImageAsync(base64);
-      if (response.data) {
-        uploadedUrls.push(response.data);
+      const uploadedUrl = await uploadImage(
+        base64,
+        `${user.company.id}/catalog/${user.id}`,
+      );
+      if (uploadedUrl) {
+        uploadedUrls.push(uploadedUrl);
       }
     }
     await mutateAsync({
-      catalog: {
-        workImages: [...existingUrls, ...uploadedUrls],
-        primaryColor: data.catalog.primaryColor,
-      },
+      workImages: [...existingUrls, ...uploadedUrls],
+      primaryColor: data.primaryColor,
     });
   };
 
@@ -135,7 +127,7 @@ export function CatalogSettings({ user }: { user: User }) {
 
               <ControlledImages
                 control={control}
-                name="catalog.workImages"
+                name="workImages"
                 label="Imagens do seu portfólio"
                 placeholder="Adicione imagens dos seus trabalhos para aparecer no catálogo"
                 multiple
@@ -146,7 +138,7 @@ export function CatalogSettings({ user }: { user: User }) {
                 <div className="grid gap-2 sm:max-w-xs">
                   <ControlledInput
                     control={control}
-                    name="catalog.primaryColor"
+                    name="primaryColor"
                     type="color"
                     label="Cor primária do catálogo"
                     placeholder="#B98A06"
@@ -175,11 +167,11 @@ export function CatalogSettings({ user }: { user: User }) {
                   Cancelar
                 </Button>
                 <Button
-                  loading={isSubmitting || isPending || isUploading}
+                  loading={isSubmitting || isPending}
                   type="submit"
-                  disabled={isSubmitting || isPending || isUploading}
+                  disabled={isSubmitting || isPending}
                 >
-                  {isSubmitting || isPending || isUploading
+                  {isSubmitting || isPending
                     ? "Salvando..."
                     : "Salvar configurações"}
                 </Button>

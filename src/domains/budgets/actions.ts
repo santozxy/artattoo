@@ -4,7 +4,6 @@ import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { createClientPublic } from "../clients/actions";
-import { uploadImage } from "../storage/actions";
 import { getUserById } from "../user/server";
 import { Company } from "../user/types";
 import {
@@ -38,27 +37,16 @@ export async function createPublicBudget(
       };
     }
 
-    const imagesURL = budget.referenceImages
-      ? await Promise.all(
-          budget.referenceImages.map((base64) =>
-            uploadImage({
-              base64,
-              folder: `${company.id}/budgets`,
-            }),
-          ),
-        )
-      : [];
-
     const body: CreateBudgetFirestore = {
       bodyPlacement: budget.bodyPlacement,
-      description: budget.description,
+      description: budget.description || null,
       preferredShifts: budget.preferredShifts,
-      preferredWeekDays: budget.preferredWeekDays,
+      preferredWeekDays: budget.preferredWeekDays || [],
       price: budget.price || null,
       size: budget.size,
       status: "pending",
       service: budget.service,
-      referenceImages: imagesURL.map((img) => img.url) || [],
+      referenceImages: budget.referenceImages || [],
       responsible: {
         id: responsible.id,
         name: responsible.name,

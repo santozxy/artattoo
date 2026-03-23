@@ -1,8 +1,60 @@
 import {
   BodyPlacementPiercing,
   BodyPlacementTattoo,
+  BudgetStatus,
+  PreferredShift,
+  WeekDay,
 } from "@/domains/budgets/types";
 import { Service } from "@/utils/services";
+
+export const budgetStatusLabel: Record<BudgetStatus, string> = {
+  pending: "Pendente",
+  approved: "Aprovado",
+  rejected: "Rejeitado",
+  canceled: "Cancelado",
+};
+
+
+
+export const budgetStatusVariant: Record<
+  BudgetStatus,
+  "warning" | "success" | "destructive" | "secondary"
+> = {
+  pending: "warning",
+  approved: "success",
+  rejected: "destructive",
+  canceled: "secondary",
+};
+
+export const weekDayLabel: Record<WeekDay, string> = {
+  monday: "Segunda",
+  tuesday: "Terça",
+  wednesday: "Quarta",
+  thursday: "Quinta",
+  friday: "Sexta",
+  saturday: "Sábado",
+  sunday: "Domingo",
+};
+
+export const preferredShiftLabel: Record<PreferredShift, string> = {
+  morning: "Manhã",
+  afternoon: "Tarde",
+  evening: "Noite",
+  night: "Madrugada",
+  flexible: "Flexível",
+};
+
+export function formatPreferredWeekDays(days?: WeekDay[] | null) {
+  if (!days?.length) return "Flexível";
+
+  return days.map((day) => weekDayLabel[day] || day).join(", ");
+}
+
+export function formatPreferredShifts(shifts?: PreferredShift[] | null) {
+  if (!shifts?.length) return "Flexível";
+
+  return shifts.map((shift) => preferredShiftLabel[shift] || shift).join(", ");
+}
 
 export const tattooPlacements: {
   id: BodyPlacementTattoo;

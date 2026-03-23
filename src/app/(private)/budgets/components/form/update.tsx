@@ -1,6 +1,6 @@
 "use client";
 
-import { ControlledInputCurrency } from "@/components/form/controllers/controlled-input-currency";
+import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
 import { Button } from "@/components/ui/button";
 import { updateBudget } from "@/domains/budgets/actions";
@@ -67,7 +67,7 @@ export function BudgetUpdate({ companyId, user, budget, onSuccess }: BudgetUpdat
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <ControlledInputCurrency
+      <ControlledInput
         control={control}
         name="price"
         label="Preço*"

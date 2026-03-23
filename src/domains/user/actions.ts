@@ -8,19 +8,19 @@ import {
   FirebaseAuthError,
   handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
-import { createSlug } from "@/utils/text";
-import { auth } from "firebase-admin";
-import { deleteImage, uploadImage } from "../storage/actions";
-import {
-  CreateUser,
-  UpdateCatalogSettingsData,
-  UpdateCompanyData,
-  UpdateProfile,
-} from "./types";
 import {
   DEFAULT_CATALOG_PRIMARY_COLOR,
   normalizeHexColor,
 } from "@/utils/calalog";
+import { createSlug } from "@/utils/text";
+import { auth } from "firebase-admin";
+import { deleteImage, uploadImage } from "../storage/actions";
+import {
+  CatalogSettings,
+  CreateUser,
+  UpdateCompanyData,
+  UpdateProfile,
+} from "./types";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -100,17 +100,14 @@ export async function updateUser(
 
   try {
     const userId = user.id;
-    let newImage: { url: string } | null = null;
+    let newImage: string | null = null;
     const hasNewImage =
       data.imageUrl &&
       data.imageUrl !== user.imageUrl &&
       data.imageUrl.startsWith("data:");
 
     if (hasNewImage) {
-      newImage = await uploadImage({
-        base64: data.imageUrl || "",
-        folder: `${userId}/profile`,
-      });
+      newImage = await uploadImage(data.imageUrl || "", `${userId}/profile`);
     }
 
     if (newImage && user.imageUrl) {
@@ -118,7 +115,7 @@ export async function updateUser(
     }
 
     const imageUrl = hasNewImage
-      ? newImage?.url
+      ? newImage
       : user.imageUrl === data.imageUrl
         ? user.imageUrl
         : null;
@@ -197,8 +194,8 @@ export async function updateCompany(
 }
 
 export async function updateCatalog(
-  data: UpdateCatalogSettingsData,
-): Promise<ResponseServerAction<UpdateCatalogSettingsData>> {
+  data: CatalogSettings,
+): Promise<ResponseServerAction<CatalogSettings>> {
   const user = await getUser();
 
   if (!user) {
@@ -221,14 +218,11 @@ export async function updateCatalog(
 
       if (professionalDoc.exists) {
         const professionalData = professionalDoc.data();
-        previousWorkImages =
-          (professionalData?.catalog?.workImages as string[]) ||
-          (professionalData?.workImages as string[]) ||
-          [];
+        previousWorkImages = professionalData?.catalog.workImages || [];
       }
     }
 
-    const hasBase64Image = data.catalog.workImages.some((image) =>
+    const hasBase64Image = data.workImages.some((image) =>
       image.startsWith("data:"),
     );
 
@@ -240,12 +234,12 @@ export async function updateCatalog(
       };
     }
 
-    const workImages = data.catalog.workImages.filter((image) =>
+    const workImages = data.workImages.filter((image) =>
       image.startsWith("https:"),
     );
     const currentPrimaryColor =
       user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR;
-    const requestedPrimaryColor = normalizeHexColor(data.catalog.primaryColor);
+    const requestedPrimaryColor = normalizeHexColor(data.primaryColor);
     const nextPrimaryColor =
       user.role === "admin"
         ? requestedPrimaryColor || currentPrimaryColor
@@ -299,10 +293,8 @@ export async function updateCatalog(
       status: StatusServer.success,
       message: "Configurações do catálogo atualizadas com sucesso!",
       data: {
-        catalog: {
-          workImages,
-          primaryColor: nextPrimaryColor,
-        },
+        workImages,
+        primaryColor: nextPrimaryColor,
       },
     };
   } catch (error) {
@@ -335,15 +327,15 @@ export async function uploadCatalogWorkImage(
   }
 
   try {
-    const uploadedImage = await uploadImage({
+    const uploadedImageUrl = await uploadImage(
       base64,
-      folder: `${user.company.id}/catalog/${user.id}`,
-    });
+      `${user.company.id}/catalog/${user.id}`,
+    );
 
     return {
       status: StatusServer.success,
       message: "Imagem enviada com sucesso",
-      data: uploadedImage.url,
+      data: uploadedImageUrl,
     };
   } catch (error) {
     console.error("Erro ao enviar imagem do catálogo:", error);

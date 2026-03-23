@@ -1,6 +1,6 @@
 import { Service } from "@/utils/services";
 
-export type Role = "admin" | "employee";
+export type Role = "admin" | "professional" | "client";
 
 export interface Company {
   id: string; // ID da empresa, igual ao ID do usuário
@@ -40,7 +40,7 @@ export interface User {
   updatedAt: Date | null;
   active: boolean;
   services: Service[]; // Serviços oferecidos pela empresa
-  catalog?: CatalogSettings;
+  catalog: CatalogSettings;
 }
 
 export interface CreateUser extends Omit<User, "id" | "createdAt"> {
@@ -71,7 +71,7 @@ export interface UpdateCompanyData {
 export interface UpdateCatalogSettingsData {
   catalog: {
     workImages: string[];
-    primaryColor?: string | null;
+    primaryColor: string | null;
   };
 }
 

@@ -1,26 +1,13 @@
 import { Badge } from "@/components/ui/badge";
 import { ColumnDef } from "@/components/ui/data-table";
 import { Budget, BudgetStatus } from "@/domains/budgets/types";
-import { getBodyPlacementLabel } from "@/utils/budget";
+import {
+  budgetStatusLabel,
+  budgetStatusVariant,
+  getBodyPlacementLabel,
+} from "@/utils/budget";
 import { serviceLabel } from "@/utils/services";
 import { formatCurrency } from "@/utils/text";
-
-const statusLabel: Record<BudgetStatus, string> = {
-  pending: "Pendente",
-  approved: "Aprovado",
-  rejected: "Rejeitado",
-  canceled: "Cancelado",
-};
-
-const statusVariant: Record<
-  BudgetStatus,
-  "warning" | "success" | "destructive" | "secondary"
-> = {
-  pending: "warning",
-  approved: "success",
-  rejected: "destructive",
-  canceled: "secondary",
-};
 
 export const columns: ColumnDef<Budget>[] = [
   {
@@ -62,7 +49,11 @@ export const columns: ColumnDef<Budget>[] = [
     render: (value) => {
       const status = value as BudgetStatus;
 
-      return <Badge variant={statusVariant[status]}>{statusLabel[status]}</Badge>;
+      return (
+        <Badge variant={budgetStatusVariant[status]}>
+          {budgetStatusLabel[status]}
+        </Badge>
+      );
     },
   },
 ];

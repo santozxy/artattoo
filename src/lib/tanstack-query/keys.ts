@@ -39,6 +39,8 @@ const professionalsKeys = {
   lists: () => [...professionalsKeys.all, "list"] as const,
   list: (params?: Record<string, unknown>) =>
     [...professionalsKeys.lists(), params ?? {}] as const,
+  select: (companyId: string) =>
+    [...professionalsKeys.all, "select", { companyId }] as const,
   details: () => [...professionalsKeys.all, "detail"] as const,
   detail: (id: string) => [...professionalsKeys.details(), id] as const,
 };

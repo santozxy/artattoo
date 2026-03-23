@@ -1,12 +1,11 @@
 "use client";
 
-import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
@@ -21,8 +20,7 @@ import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { DeleteBudget } from "../form/delete";
 import { BudgetWhatsappButton } from "../form/send";
-import { BudgetUpdate } from "../form/update";
-import { BudgetViewDialog } from "../form/view";
+import { BudgetViewDialog } from "../view";
 import { columns } from "./helpers";
 
 interface BudgetListProps {
@@ -36,7 +34,6 @@ export function BudgetList({ user }: BudgetListProps) {
     queryKey: [queryKeys.budgets.list({ companyId: user.company.id })],
     queryFn: () => getBudgets(user.company.id),
   });
-    
 
   const filteredBudgets = useMemo(() => {
     const budgetsData = budgets || [];
@@ -89,24 +86,8 @@ export function BudgetList({ user }: BudgetListProps) {
             emptyMessage="Nenhum orçamento encontrado."
             actions={(budget) => (
               <>
-                <BudgetViewDialog
-                  budget={budget}
-                  user={user}
-                />
-                <SheetForm
-                  title="Editar orçamento"
-                  description="Atualize o preço e o responsável pelo orçamento."
-                  formComponent={BudgetUpdate}
-                  formProps={{
-                    companyId: user.company.id,
-                    user,
-                    budget,
-                  }}
-                  isEdit
-                />
-                <BudgetWhatsappButton
-                  budget={budget}
-                />
+                <BudgetViewDialog budget={budget} user={user} />
+                <BudgetWhatsappButton budget={budget} />
                 <DeleteBudget budget={budget} companyId={user.company.id} />
               </>
             )}

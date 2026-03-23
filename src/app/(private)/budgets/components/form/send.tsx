@@ -1,8 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Budget, BudgetStatus } from "@/domains/budgets/types";
-import { getBodyPlacementLabel } from "@/utils/budget";
+import { Budget } from "@/domains/budgets/types";
+import { budgetStatusLabel, getBodyPlacementLabel } from "@/utils/budget";
 import { serviceLabel } from "@/utils/services";
 import { cleanPhoneNumber, formatCurrency } from "@/utils/text";
 import { MessageCircle } from "lucide-react";
@@ -11,13 +11,6 @@ import { useMemo } from "react";
 interface BudgetWhatsappButtonProps {
   budget: Budget;
 }
-
-const statusLabel: Record<BudgetStatus, string> = {
-  pending: "Pendente",
-  approved: "Aprovado",
-  rejected: "Rejeitado",
-  canceled: "Cancelado",
-};
 
 function buildBudgetWhatsappMessage(budget: Budget) {
   const service = serviceLabel[budget.service] || "Serviço";
@@ -32,7 +25,7 @@ function buildBudgetWhatsappMessage(budget: Budget) {
     `Local do corpo: ${bodyPlacement}`,
     `Valor: ${price}`,
     `Responsável: ${budget.responsible.name}`,
-    `Status: ${statusLabel[budget.status]}`,
+    `Status: ${budgetStatusLabel[budget.status]}`,
     "",
     "Se quiser, podemos continuar por aqui.",
   ].join("\n");
