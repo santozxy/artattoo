@@ -33,13 +33,25 @@ export async function uploadImage({
 
   const [url] = await file.getSignedUrl({
     action: "read",
-    expires: "03-01-2500",
+    expires: "03-01-3000",
   });
 
   return {
     path,
     url,
   };
+}
+
+export async function uploadImages(images: string[], folder: string) {
+  const urls: string[] = [];
+  for (const image of images) {
+    const { url } = await uploadImage({
+      base64: image,
+      folder,
+    });
+    urls.push(url);
+  }
+  return urls;
 }
 
 export async function deleteImage(url: string) {
@@ -56,5 +68,11 @@ export async function deleteImage(url: string) {
     await storage.file(path).delete();
   } catch (error) {
     console.error("Erro ao deletar imagem:", error);
+  }
+}
+
+export async function deleteImages(urls: string[]) {
+  for (const url of urls) {
+    await deleteImage(url);
   }
 }
