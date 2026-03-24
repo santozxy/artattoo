@@ -1,4 +1,4 @@
-export interface BudgetUpdateForm {
+export interface UpdateForm {
   price: number | null;
   professionalId: string;
 }

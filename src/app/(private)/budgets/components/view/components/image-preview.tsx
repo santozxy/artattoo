@@ -8,15 +8,15 @@ import {
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 
-interface BudgetImagePreviewDialogProps {
+interface ImagePreviewDialogProps {
   previewImage: string | null;
   onOpenChange: () => void;
 }
 
-export function BudgetImagePreviewDialog({
+export function ImagePreviewDialog({
   previewImage,
   onOpenChange,
-}: BudgetImagePreviewDialogProps) {
+}: ImagePreviewDialogProps) {
   return (
     <Dialog open={!!previewImage} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl overflow-hidden border-border/50 p-0">
@@ -31,7 +31,7 @@ export function BudgetImagePreviewDialog({
               alt="Referência ampliada"
               fill
               sizes="100vw"
-              quality={0.6}
+              quality={60}
               loading="lazy"
               className="object-contain"
             />

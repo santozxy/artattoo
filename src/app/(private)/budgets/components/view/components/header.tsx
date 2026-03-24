@@ -8,12 +8,12 @@ import { Budget } from "@/domains/budgets/types";
 import { budgetStatusLabel, budgetStatusVariant } from "@/utils/budget";
 import { Sparkles } from "lucide-react";
 
-interface BudgetViewHeaderProps {
+interface HeaderProps {
   budget: Budget;
   service: string;
 }
 
-export function BudgetViewHeader({ budget, service }: BudgetViewHeaderProps) {
+export function Header({ budget, service }: HeaderProps) {
   return (
     <DialogHeader className="shrink-0 border-b border-border/50 bg-linear-to-r from-primary/5 via-transparent to-transparent px-6 py-5 text-left">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">

@@ -12,7 +12,7 @@ import {
 import Image from "next/image";
 import { InfoCard } from "./info-card";
 
-interface BudgetDetailsSectionProps {
+interface DetailsSectionProps {
   budget: Budget;
   bodyPlacement: string;
   price: string;
@@ -21,14 +21,14 @@ interface BudgetDetailsSectionProps {
   onPreviewImage: (imageUrl: string) => void;
 }
 
-export function BudgetDetailsSection({
+export function DetailsSection({
   budget,
   bodyPlacement,
   price,
   weekDays,
   shifts,
   onPreviewImage,
-}: BudgetDetailsSectionProps) {
+}: DetailsSectionProps) {
   return (
     <div className="flex-1 p-6">
       <div className="mb-6 rounded-xl border border-primary/20 bg-linear-to-br from-primary/10 via-primary/5 to-transparent p-5">
@@ -58,7 +58,11 @@ export function BudgetDetailsSection({
           label="Tamanho"
           value={budget.size ? `${budget.size} cm` : "A definir"}
         />
-        <InfoCard icon={CalendarDays} label="Dias preferidos" value={weekDays} />
+        <InfoCard
+          icon={CalendarDays}
+          label="Dias preferidos"
+          value={weekDays}
+        />
         <InfoCard icon={Clock} label="Turnos preferidos" value={shifts} />
       </div>
 

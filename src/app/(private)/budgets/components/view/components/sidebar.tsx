@@ -6,23 +6,23 @@ import { Budget } from "@/domains/budgets/types";
 import { getFirstAndLastName } from "@/utils/text";
 import { Check, Pencil, User as UserIcon, X } from "lucide-react";
 import { Control } from "react-hook-form";
-import { BudgetUpdateForm, ResponsibleOption } from "./types";
+import { UpdateForm, ResponsibleOption } from "../types";
 
-interface BudgetEditSidebarProps {
+interface EditSidebarProps {
   budget: Budget;
   price: string;
   isEditing: boolean;
   isPending: boolean;
   isDirty: boolean;
   isLoading: boolean;
-  control: Control<BudgetUpdateForm>;
+  control: Control<UpdateForm>;
   responsibleOptions?: ResponsibleOption[];
   onStartEdit: () => void;
   onCancelEdit: () => void;
   onSubmit: React.FormEventHandler<HTMLFormElement>;
 }
 
-export function BudgetEditSidebar({
+export function EditSidebar({
   budget,
   price,
   isEditing,
@@ -34,22 +34,12 @@ export function BudgetEditSidebar({
   onStartEdit,
   onCancelEdit,
   onSubmit,
-}: BudgetEditSidebarProps) {
+}: EditSidebarProps) {
   return (
-    <div className="w-full shrink-0 border-t border-border/50 bg-muted/20 p-6 lg:w-80 lg:border-t-0 lg:border-l">
+    <div className="w-full shrink-0 border-t border-border/50 bg-muted/20 p-6 lg:w-80 lg:border-t-0 lg:border-l sm:m-6 sm:rounded-xl">
       <div className="mb-5 flex items-center justify-between">
         <h3 className="text-sm font-semibold">Gerenciar orçamento</h3>
-        {isEditing && (
-          <button
-            type="button"
-            onClick={onCancelEdit}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Cancelar
-          </button>
-        )}
       </div>
-
       {!isEditing ? (
         <div className="space-y-4">
           <div className="rounded-lg border border-border/50 bg-background p-4">
@@ -105,6 +95,7 @@ export function BudgetEditSidebar({
             name="professionalId"
             label="Responsável*"
             placeholder="Selecione"
+            className="w-full"
             loading={isLoading}
             disabled={isLoading}
             options={responsibleOptions?.map((professional) => ({
@@ -117,7 +108,7 @@ export function BudgetEditSidebar({
           <div className="flex gap-2 pt-2">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               className="flex-1"
               onClick={onCancelEdit}
             >

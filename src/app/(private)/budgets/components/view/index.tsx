@@ -1,10 +1,5 @@
 "use client";
 
-import { BudgetDetailsSection } from "./budget-details-section";
-import { BudgetEditSidebar } from "./budget-edit-sidebar";
-import { BudgetImagePreviewDialog } from "./budget-image-preview-dialog";
-import { BudgetViewHeader } from "./budget-view-header";
-import { BudgetUpdateForm, ResponsibleOption } from "./types";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { updateBudget } from "@/domains/budgets/actions";
@@ -25,6 +20,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Eye } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { Header } from "./components/header";
+import { ImagePreviewDialog } from "./components/image-preview";
+import { DetailsSection } from "./components/section";
+import { EditSidebar } from "./components/sidebar";
+import { UpdateForm } from "./types";
 
 interface BudgetViewDialogProps {
   budget: Budget;
@@ -46,14 +46,14 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
     handleSubmit,
     reset,
     formState: { isDirty },
-  } = useForm<BudgetUpdateForm>({
+  } = useForm<UpdateForm>({
     defaultValues: {
       price: budget.price,
       professionalId: budget.responsible.id,
     },
   });
 
-  const { mutateAsync, isPending } = useServerAction<BudgetUpdateForm>({
+  const { mutateAsync, isPending } = useServerAction<UpdateForm>({
     mutationFn: (data) => updateBudget(user.company.id, budget.id, data),
     onSuccess: async () => {
       await refetchQuery([queryKeys.budgets.lists()]);
@@ -65,18 +65,8 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
     queryKey: queryKeys.professionals.select(user.company.id),
     queryFn: async () => getProfessionalsForSelect(user.company.id),
     enabled: open,
-    select: (data): ResponsibleOption[] => {
-      const options = [
-        { id: user.id, name: user.name },
-        ...data.map((professional) => ({
-          id: professional.id,
-          name: professional.name,
-        })),
-      ];
-
-      return Array.from(
-        new Map(options.map((option) => [option.id, option])).values(),
-      );
+    select: (data) => {
+      return [{ id: user.id, name: user.name }, ...data];
     },
   });
 
@@ -101,13 +91,11 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
           <Eye className="h-4 w-4 text-primary" />
         </Button>
       </DialogTrigger>
-
       <DialogContent className="flex max-h-[92vh] w-full flex-col gap-0 overflow-hidden border-border/50 bg-background p-0 sm:max-w-none sm:w-[95vw] 2xl:w-350">
-        <BudgetViewHeader budget={budget} service={service} />
-
+        <Header budget={budget} service={service} />
         <div className="flex-1 overflow-y-auto">
           <div className="flex flex-col lg:flex-row">
-            <BudgetDetailsSection
+            <DetailsSection
               budget={budget}
               bodyPlacement={bodyPlacement}
               price={price}
@@ -116,7 +104,7 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
               onPreviewImage={setPreviewImage}
             />
 
-            <BudgetEditSidebar
+            <EditSidebar
               budget={budget}
               price={price}
               isEditing={isEditing}
@@ -131,8 +119,7 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
             />
           </div>
         </div>
-
-        <BudgetImagePreviewDialog
+        <ImagePreviewDialog
           previewImage={previewImage}
           onOpenChange={() => setPreviewImage(null)}
         />
