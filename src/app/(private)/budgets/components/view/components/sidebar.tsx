@@ -36,7 +36,7 @@ export function EditSidebar({
   onSubmit,
 }: EditSidebarProps) {
   return (
-    <div className="w-full shrink-0 border-t border-border/50 bg-muted/20 p-6 lg:w-80 lg:border-t-0 lg:border-l sm:m-6 sm:rounded-xl">
+    <div className="w-full shrink-0 sm:border border-t bg-muted/20 p-6 lg:w-80 sm:m-6 sm:rounded-xl">
       <div className="mb-5 flex items-center justify-between">
         <h3 className="text-sm font-semibold">Gerenciar orçamento</h3>
       </div>

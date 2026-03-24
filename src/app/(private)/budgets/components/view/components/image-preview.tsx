@@ -19,7 +19,7 @@ export function ImagePreviewDialog({
 }: ImagePreviewDialogProps) {
   return (
     <Dialog open={!!previewImage} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl overflow-hidden border-border/50 p-0">
+      <DialogContent className="max-w-4xl overflow-hidden border p-0">
         <DialogHeader className="border-b border-border/50 p-4">
           <DialogTitle>Imagem de referência</DialogTitle>
           <DialogDescription>Referência enviada pelo cliente</DialogDescription>

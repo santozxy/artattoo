@@ -3,7 +3,7 @@ import { db } from "@/lib/firebase/firebase";
 import { doc, getDoc } from "firebase/firestore";
 import { User } from "next-auth";
 
-export async function getUser(companyId: string) {
+export async function getUserById(companyId: string) {
   const userRef = doc(db, Collections.users, companyId);
   const userDoc = await getDoc(userRef);
 

@@ -8,7 +8,7 @@ export function InfoCard({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-muted/20 p-3 transition-colors hover:bg-muted/30">
+    <div className="flex items-start gap-3 rounded-lg border bg-muted/20 p-3 transition-colors hover:bg-muted/40">
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
         <Icon className="h-4 w-4 text-primary" />
       </div>

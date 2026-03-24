@@ -15,7 +15,7 @@ interface HeaderProps {
 
 export function Header({ budget, service }: HeaderProps) {
   return (
-    <DialogHeader className="shrink-0 border-b border-border/50 bg-linear-to-r from-primary/5 via-transparent to-transparent px-6 py-5 text-left">
+    <DialogHeader className="shrink-0 border-b bg-linear-to-r from-primary/5 via-transparent to-transparent px-6 py-5 text-left">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">
           <div className="flex items-start gap-3">
