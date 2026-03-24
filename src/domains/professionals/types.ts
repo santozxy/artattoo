@@ -1,5 +1,6 @@
 import { Service } from "@/utils/services";
 import { User } from "next-auth";
+import type { ProfessionalCatalog } from "../catalog/types";
 
 export type Professional = User;
 
@@ -14,10 +15,6 @@ export interface CreateProfessional extends Omit<
 export type UpdateProfessional = Partial<CreateProfessional> & {
   id: string;
 };
-
-export interface ProfessionalCatalog {
-  workImages: string[];
-}
 
 export interface ProfessionalOption {
   id: string;

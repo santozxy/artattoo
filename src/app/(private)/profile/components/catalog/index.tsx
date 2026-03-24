@@ -11,13 +11,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { updateCatalog } from "@/domains/catalog/actions";
+import { type CatalogSettings } from "@/domains/catalog/types";
+import { getStyleForCatalogColor } from "@/domains/catalog/utils";
 import { getProfessionalsForSelect } from "@/domains/professionals/client";
 import { uploadImage } from "@/domains/storage/actions";
-import { updateCatalog } from "@/domains/user/actions";
-import type { CatalogSettings, User } from "@/domains/user/types";
+import type { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
-import { getStyleForCatalogColor } from "@/utils/calalog";
 import { formatAddress } from "@/utils/location";
 import { useQuery } from "@tanstack/react-query";
 import { UsersIcon } from "lucide-react";
@@ -33,7 +34,6 @@ export function CatalogSettings({ user }: { user: User }) {
       reset(data.data);
     },
   });
-
 
   const {
     control,
@@ -69,16 +69,17 @@ export function CatalogSettings({ user }: { user: User }) {
     const newBase64Images = data.workImages.filter((image) =>
       image.startsWith("data:"),
     );
+
     const uploadedUrls: string[] = [];
+
     for (const base64 of newBase64Images) {
-      const uploadedUrl = await uploadImage(
+      const imageUrl = await uploadImage(
         base64,
         `${user.company.id}/catalog/${user.id}`,
       );
-      if (uploadedUrl) {
-        uploadedUrls.push(uploadedUrl);
-      }
+      uploadedUrls.push(imageUrl);
     }
+
     await mutateAsync({
       workImages: [...existingUrls, ...uploadedUrls],
       primaryColor: data.primaryColor,

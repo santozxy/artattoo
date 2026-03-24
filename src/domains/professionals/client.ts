@@ -12,7 +12,6 @@ import {
   where,
 } from "firebase/firestore";
 import type { Professional, ProfessionalOption } from "./types";
-import { getUserById } from "../user/client";
 
 export async function getProfessionals(companyId: string) {
   const professionalRef = collection(
@@ -34,8 +33,6 @@ export async function getProfessionals(companyId: string) {
 }
 
 export async function getProfessionalsForSelect(companyId: string) {
-  const owner = await getUserById(companyId);
-
   const professionalRef = collection(
     db,
     Collections.users,

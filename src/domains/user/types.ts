@@ -1,4 +1,7 @@
 import { Service } from "@/utils/services";
+import type { CatalogSettings } from "../catalog/types";
+
+export type { CatalogSettings } from "../catalog/types";
 
 export type Role = "admin" | "professional" | "client";
 
@@ -13,11 +16,6 @@ export interface Company {
   facebook: string | null;
   address: Address;
   about?: string | null;
-}
-
-export interface CatalogSettings {
-  workImages: string[];
-  primaryColor: string | null;
 }
 
 export interface User {
@@ -66,13 +64,6 @@ export interface UpdateCompanyData {
   cnpj: string | null;
   about: string | null;
   address: Address;
-}
-
-export interface UpdateCatalogSettingsData {
-  catalog: {
-    workImages: string[];
-    primaryColor: string | null;
-  };
 }
 
 export interface ChangePassword {

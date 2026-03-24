@@ -1,9 +1,9 @@
 import { CatalogPreview } from "@/components/catalog/preview";
+import { getStyleForCatalogColor } from "@/domains/catalog/utils";
 import { getActiveProfessionalsByCompanyId } from "@/domains/professionals/server";
 import { getUserBySlugCompany } from "@/domains/user/server";
 import { formatAddress } from "@/utils/location";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
 
 export default async function Catalog({
   params,
@@ -20,15 +20,7 @@ export default async function Catalog({
   const professionals = await getActiveProfessionalsByCompanyId(
     owner.company.id,
   );
-  const colorFromCatalog = owner.catalog?.primaryColor;
-  const primaryColor =
-    colorFromCatalog && /^#[0-9A-Fa-f]{6}$/.test(colorFromCatalog)
-      ? colorFromCatalog
-      : "#B98A06";
-  const catalogThemeStyle = {
-    "--primary": primaryColor,
-    "--ring": primaryColor,
-  } as CSSProperties;
+  const catalogThemeStyle = getStyleForCatalogColor(owner.catalog?.primaryColor);
 
   const catalogProfessionals = [
     {

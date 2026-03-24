@@ -1,3 +1,4 @@
+import { DEFAULT_CATALOG_PRIMARY_COLOR } from "@/domains/catalog/utils";
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getUserSession } from "@/lib/next-auth/auth";
@@ -18,7 +19,8 @@ export async function getUser() {
   const catalog = {
     workImages: (user.catalog?.workImages as string[] | undefined) || [],
     primaryColor:
-      (user.catalog?.primaryColor as string | null | undefined) || "#B98A06",
+      (user.catalog?.primaryColor as string | null | undefined) ||
+      DEFAULT_CATALOG_PRIMARY_COLOR,
   };
 
   return {

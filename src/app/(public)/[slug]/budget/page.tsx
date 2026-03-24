@@ -1,9 +1,9 @@
 import { Header } from "@/components/catalog/header";
 import { Logo } from "@/components/logo";
+import { getStyleForCatalogColor } from "@/domains/catalog/utils";
 import { getUserBySlugCompany } from "@/domains/user/server";
 import { formatAddress } from "@/utils/location";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
 import { CreatePublicBudget } from "./components/form/create-public-budget";
 
 export default async function PublicBudget({
@@ -14,15 +14,7 @@ export default async function PublicBudget({
   const { slug } = await params;
   const user = await getUserBySlugCompany(slug);
   const address = formatAddress(user?.company.address);
-  const colorFromCatalog = user?.catalog?.primaryColor;
-  const primaryColor =
-    colorFromCatalog && /^#[0-9A-Fa-f]{6}$/.test(colorFromCatalog)
-      ? colorFromCatalog
-      : "#B98A06";
-  const budgetThemeStyle = {
-    "--primary": primaryColor,
-    "--ring": primaryColor,
-  } as CSSProperties;
+  const budgetThemeStyle = getStyleForCatalogColor(user?.catalog?.primaryColor);
 
   if (!user) {
     return notFound();
