@@ -80,6 +80,7 @@ export async function updateBudget(
   try {
     const body = {
       ...budget,
+      status: budget.price ? "approved" : budget.status || "pending",
       updatedAt: firestore.Timestamp.now(),
     } as Record<string, unknown>;
 
