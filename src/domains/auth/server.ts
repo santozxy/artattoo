@@ -1,7 +1,7 @@
 "use server";
 import { auth } from "@/lib/firebase/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { verifyExistUser } from "@/lib/firebase/requests";
+import { getUserById } from "../user/server";
 import { Credentials } from "./types";
 
 export async function login(credentials: Credentials) {
@@ -11,8 +11,8 @@ export async function login(credentials: Credentials) {
       credentials.email,
       credentials.password,
     );
-    const client = await verifyExistUser(user.uid);
-    return client;
+    const response = await getUserById(user.uid);
+    return response;
   } catch (error) {
     console.error("Login error:", error);
     throw error;

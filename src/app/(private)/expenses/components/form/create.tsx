@@ -20,7 +20,7 @@ interface CreateExpenseProps {
 
 export function CreateExpense({ user, onSuccess }: CreateExpenseProps) {
   const { mutateAsync, isPending } = useServerAction<CreateExpense>({
-    mutationFn: (data) => createExpense(user.company.id, data),
+    mutationFn: (data) => createExpense(user.studio.id, data),
     mutationKey: [queryKeys.expenses.lists()],
     onSuccess: async () => {
       await refetchQuery([queryKeys.expenses.lists()]);

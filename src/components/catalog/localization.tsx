@@ -4,15 +4,15 @@ import { ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
 
 interface LocalizationSectionProps {
-  companyName: string;
+  studioName: string;
   address: string;
 }
 
 export function LocalizationSection({
-  companyName,
+  studioName,
   address,
 }: LocalizationSectionProps) {
-  const mapsQuery = encodeURIComponent(address || companyName);
+  const mapsQuery = encodeURIComponent(address || studioName);
   const mapsEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
 
   return (
@@ -25,7 +25,7 @@ export function LocalizationSection({
       <CardContent className="space-y-3">
         <div className="overflow-hidden rounded-xl border border-border/60">
           <iframe
-            title={`Mapa de localização de ${companyName}`}
+            title={`Mapa de localização de ${studioName}`}
             src={mapsEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

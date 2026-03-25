@@ -21,16 +21,16 @@ import { useState } from "react";
 interface DeleteExpenseProps {
   expense: Expense;
   buttonText?: string;
-  companyId: string;
+  studioId: string;
 }
 
 export function DeleteExpense({
   expense,
-  companyId,
+  studioId,
   buttonText,
 }: DeleteExpenseProps) {
   const { mutateAsync, isPending } = useServerAction({
-    mutationFn: async () => deleteExpense(companyId, expense.id),
+    mutationFn: async () => deleteExpense(studioId, expense.id),
     onSuccess: async () => {
       await refetchQuery([queryKeys.expenses.lists()]);
     },

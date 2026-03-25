@@ -1,7 +1,6 @@
 import { CatalogPreview } from "@/components/catalog/preview";
 import { getStyleForCatalogColor } from "@/domains/catalog/utils";
-import { getActiveProfessionalsByCompanyId } from "@/domains/professionals/server";
-import { getUserBySlugCompany } from "@/domains/user/server";
+import { getUserBySlugStudio } from "@/domains/user/server";
 import { formatAddress } from "@/utils/location";
 import { notFound } from "next/navigation";
 
@@ -11,30 +10,13 @@ export default async function Catalog({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const owner = await getUserBySlugCompany(slug);
+  const owner = await getUserBySlugStudio(slug);
 
   if (!owner) {
     return notFound();
   }
 
-  const professionals = await getActiveProfessionalsByCompanyId(
-    owner.company.id,
-  );
   const catalogThemeStyle = getStyleForCatalogColor(owner.catalog?.primaryColor);
-
-  const catalogProfessionals = [
-    {
-      id: owner.id,
-      name: owner.name,
-      imageUrl: owner.imageUrl,
-      bio: owner.bio,
-      services: owner.services || [],
-      catalog: {
-        workImages: owner.catalog?.workImages || [],
-      },
-    },
-    ...professionals.filter((professional) => professional.id !== owner.id),
-  ];
 
   return (
     <main
@@ -43,15 +25,15 @@ export default async function Catalog({
     >
       <div className="mx-auto w-full max-w-6xl">
         <CatalogPreview
-          slug={owner.company.slug}
-          companyName={owner.company.name}
-          companyPhone={owner.company.phone || owner.phone}
-          address={formatAddress(owner.company.address)}
+          slug={owner.studio.slug}
+          studioName={owner.studio.name}
+          studioPhone={owner.studio.phone || owner.phone}
+          address={formatAddress(owner.studio.address)}
           ownerName={owner.name}
           ownerImageUrl={owner.imageUrl}
-          about={owner.company.about || owner.bio}
+          about={owner.studio.about || owner.bio}
           services={owner.services || []}
-          professionals={catalogProfessionals}
+          workImages={owner.catalog?.workImages || []}
         />
       </div>
     </main>

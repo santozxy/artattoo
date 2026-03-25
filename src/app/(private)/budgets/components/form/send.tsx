@@ -24,7 +24,6 @@ function buildBudgetWhatsappMessage(budget: Budget) {
     `Serviço: ${service}`,
     `Local do corpo: ${bodyPlacement}`,
     `Valor: ${price}`,
-    `Responsável: ${budget.responsible.name}`,
     `Status: ${budgetStatusLabel[budget.status]}`,
     "",
     "Se quiser, podemos continuar por aqui.",

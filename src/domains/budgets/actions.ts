@@ -4,36 +4,27 @@ import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { createClientPublic } from "../clients/actions";
-import { getUserById } from "../user/server";
-import { Company } from "../user/types";
+import { getClientById } from "../clients/server";
+import { Studio } from "../user/types";
 import {
   BudgetStatus,
   CreateBudgetFirestore,
   CreateBudgetForm,
   UpdateBudget,
 } from "./types";
-import { getClientById } from "../clients/server";
 
 export async function createPublicBudget(
-  company: Company,
+  studio: Studio,
   budget: CreateBudgetForm,
 ) {
   try {
-    const createClient = await createClientPublic(company.id, budget.client);
+    const createClient = await createClientPublic(studio.id, budget.client);
     const clientId = createClient.data?.id || "";
-    const client = await getClientById(company.id, clientId);
+    const client = await getClientById(studio.id, clientId);
     if (!client) {
       return {
         status: StatusServer.error,
         message: "Cliente não foi encontrado",
-      };
-    }
-
-    const responsible = await getUserById(company.id);
-    if (!responsible) {
-      return {
-        status: StatusServer.error,
-        message: "Responsável não encontrado",
       };
     }
 
@@ -47,10 +38,6 @@ export async function createPublicBudget(
       status: "pending",
       service: budget.service,
       referenceImages: budget.referenceImages || [],
-      responsible: {
-        id: responsible.id,
-        name: responsible.name,
-      },
       client: {
         id: client.id,
         name: client.name,
@@ -63,7 +50,7 @@ export async function createPublicBudget(
 
     await db
       .collection(Collections.users)
-      .doc(company.id)
+      .doc(studio.id)
       .collection(Collections.budgets)
       .add(body);
 
@@ -87,24 +74,11 @@ export async function updateBudget(
   budget: UpdateBudget,
 ): Promise<ResponseServerAction> {
   try {
-    const { professionalId, ...budgetData } = budget;
-
     const body = {
-      ...budgetData,
+      ...budget,
+      responsible: firestore.FieldValue.delete(),
       updatedAt: firestore.Timestamp.now(),
     } as Record<string, unknown>;
-
-    if (professionalId) {
-      const responsible = await getUserById(professionalId);
-      if (!responsible) {
-        return {
-          status: StatusServer.error,
-          message: "Profissional responsável não encontrado",
-        };
-      }
-
-      body.responsible = responsible;
-    }
 
     await db
       .collection(Collections.users)

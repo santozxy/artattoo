@@ -5,22 +5,19 @@ import { ControlledImages } from "@/components/form/controllers/controlled-image
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
 import { type CatalogSettings } from "@/domains/catalog/types";
 import { getStyleForCatalogColor } from "@/domains/catalog/utils";
-import { getProfessionalsForSelect } from "@/domains/professionals/client";
 import { uploadImage } from "@/domains/storage/actions";
 import type { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
-import { queryKeys } from "@/lib/tanstack-query/keys";
 import { formatAddress } from "@/utils/location";
-import { useQuery } from "@tanstack/react-query";
 import { UsersIcon } from "lucide-react";
 import { useForm, useWatch } from "react-hook-form";
 
@@ -44,11 +41,6 @@ export function CatalogSettings({ user }: { user: User }) {
     defaultValues: {
       ...user.catalog,
     },
-  });
-
-  const { data: professionals = [] } = useQuery({
-    queryKey: [queryKeys.professionals.list(), user.company.id],
-    queryFn: async () => getProfessionalsForSelect(user.company.id),
   });
 
   const workImagesPreview = useWatch({
@@ -75,7 +67,7 @@ export function CatalogSettings({ user }: { user: User }) {
     for (const base64 of newBase64Images) {
       const imageUrl = await uploadImage(
         base64,
-        `${user.company.id}/catalog/${user.id}`,
+        `${user.studio.id}/catalog/${user.id}`,
       );
       uploadedUrls.push(imageUrl);
     }
@@ -85,31 +77,6 @@ export function CatalogSettings({ user }: { user: User }) {
       primaryColor: data.primaryColor,
     });
   };
-
-  const previewProfessionals = [
-    {
-      id: user.id,
-      name: user.name,
-      bio: user.bio,
-      imageUrl: user.imageUrl,
-      services: user.services || [],
-      catalog: {
-        workImages: workImagesPreview || [],
-      },
-    },
-    ...professionals
-      .filter((professional) => professional.id !== user.id)
-      .map((professional) => ({
-        id: professional.id,
-        name: professional.name,
-        bio: professional.bio,
-        imageUrl: professional.imageUrl,
-        services: professional.services || [],
-        catalog: {
-          workImages: professional.catalog?.workImages || [],
-        },
-      })),
-  ];
 
   return (
     <div className="space-y-6">
@@ -135,31 +102,29 @@ export function CatalogSettings({ user }: { user: User }) {
                 limit={12}
               />
 
-              {user.role === "admin" && (
-                <div className="grid gap-2 sm:max-w-xs">
-                  <ControlledInput
-                    control={control}
-                    name="primaryColor"
-                    type="color"
-                    label="Cor primária do catálogo"
-                    placeholder="#B98A06"
-                    rules={{
-                      validate: (value) => {
-                        if (!value || typeof value !== "string") return true;
-                        return (
-                          /^#[0-9A-Fa-f]{6}$/.test(value) ||
-                          "Selecione uma cor hexadecimal válida"
-                        );
-                      },
-                    }}
-                    className="h-11 w-full cursor-pointer p-1"
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    Esta cor será usada no destaque principal da página do seu
-                    catálogo público.
-                  </p>
-                </div>
-              )}
+              <div className="grid gap-2 sm:max-w-xs">
+                <ControlledInput
+                  control={control}
+                  name="primaryColor"
+                  type="color"
+                  label="Cor primária do catálogo"
+                  placeholder="#B98A06"
+                  rules={{
+                    validate: (value) => {
+                      if (!value || typeof value !== "string") return true;
+                      return (
+                        /^#[0-9A-Fa-f]{6}$/.test(value) ||
+                        "Selecione uma cor hexadecimal válida"
+                      );
+                    },
+                  }}
+                  className="h-11 w-full cursor-pointer p-1"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Esta cor será usada no destaque principal da página do seu
+                  catálogo público.
+                </p>
+              </div>
             </div>
 
             {isDirty && (
@@ -190,22 +155,22 @@ export function CatalogSettings({ user }: { user: User }) {
           </div>
           <CardDescription>
             Visualização da página pública {`/`}
-            {user.company.slug}. As alterações do formulário refletem aqui antes
+            {user.studio.slug}. As alterações do formulário refletem aqui antes
             de salvar.
           </CardDescription>
         </CardHeader>
         <CardContent style={previewThemeStyle}>
           <CatalogPreview
             previewMode
-            slug={user.company.slug}
-            companyName={user.company.name}
-            companyPhone={user.company.phone || user.phone}
-            address={formatAddress(user.company.address)}
+            slug={user.studio.slug}
+            studioName={user.studio.name}
+            studioPhone={user.studio.phone || user.phone}
+            address={formatAddress(user.studio.address)}
             ownerName={user.name}
             ownerImageUrl={user.imageUrl}
-            about={user.company.about || user.bio}
+            about={user.studio.about || user.bio}
             services={user.services || []}
-            professionals={previewProfessionals}
+            workImages={workImagesPreview || []}
           />
         </CardContent>
       </Card>

@@ -55,7 +55,7 @@ export function HowItWorks() {
           </h2>
           <p className="mt-4 text-pretty text-lg text-muted-foreground">
             Não precisa ser complicado. Configure seu estúdio e comece a
-            atender profissionalmente.
+            atender com mais qualidade.
           </p>
         </div>
 

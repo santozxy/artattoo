@@ -1,15 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-interface CompanySectionProps {
+interface StudioSectionProps {
   about: string | null;
 }
 
-export function CompanySection({ about }: CompanySectionProps) {
+export function StudioSection({ about }: StudioSectionProps) {
   return (
     <Card className="border-border/70 shadow-sm">
       <CardHeader>
         <CardTitle className="font-(family-name:--font-unbounded) text-lg text-primary">
-          Sobre a empresa
+          Sobre o estúdio
         </CardTitle>
       </CardHeader>
       <CardContent>

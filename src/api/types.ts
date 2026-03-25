@@ -13,7 +13,7 @@ export enum StatusServer {
 }
 
 export interface PaginatedParams {
-  companyId: string;
+  studioId: string;
   limitPerPage: number;
   lastDoc?: DocumentSnapshot | null;
 }

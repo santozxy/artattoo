@@ -1,17 +1,16 @@
 import { Service } from "@/utils/services";
 import type { CatalogSettings } from "../catalog/types";
+import { Role } from "./enums";
 
 export type { CatalogSettings } from "../catalog/types";
 
-export type Role = "admin" | "professional" | "client";
-
-export interface Company {
-  id: string; // ID da empresa, igual ao ID do usuário
+export interface Studio {
+  id: string; // ID do estúdio, igual ao ID do usuário
   name: string;
   email: string;
   phone: string;
   cnpj: string | null;
-  slug: string; // URL personalizada para a empresa
+  slug: string; // URL personalizada para o estúdio
   instagram: string | null;
   facebook: string | null;
   address: Address;
@@ -30,14 +29,14 @@ export interface User {
   birthday: string | null;
   imageUrl: string | null;
   role: Role;
-  company: Company;
+  studio: Studio;
   subscription: Subscription;
   link: string; // Link público para orçamentos
   instance?: string;
   createdAt: Date;
   updatedAt: Date | null;
   active: boolean;
-  services: Service[]; // Serviços oferecidos pela empresa
+  services: Service[]; // Serviços oferecidos pelo estúdio
   catalog: CatalogSettings;
 }
 
@@ -57,7 +56,7 @@ export interface UpdateProfile {
   services: Service[];
 }
 
-export interface UpdateCompanyData {
+export interface UpdateStudioData {
   name: string;
   email: string;
   phone: string;
@@ -95,13 +94,23 @@ export interface Subscription {
   limits: {
     appointments: number;
     budgets: number;
-    professionals: number;
     clients: number;
     catalogs: boolean;
   };
 }
 
-export interface UserBySlugCompany {
+export interface CatalogUserOption {
+  id: string;
+  name: string;
+  imageUrl: string | null;
+  bio: string | null;
+  services: Service[];
+  catalog: {
+    workImages: string[];
+  };
+}
+
+export interface UserBySlugStudio {
   id: string;
   name: string;
   email: string;
@@ -110,7 +119,7 @@ export interface UserBySlugCompany {
   bio: string | null;
   services: Service[];
   catalog?: CatalogSettings;
-  company: Company;
+  studio: Studio;
   subscription: {
     isSubscribed: boolean;
     isTrial: boolean;

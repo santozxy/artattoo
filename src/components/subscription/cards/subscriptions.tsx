@@ -80,6 +80,11 @@ export async function CardsSubscriptions() {
                 <span className="font-serif text-4xl font-bold text-foreground">
                   {plan.price}
                 </span>
+                {plan.originalPrice && (
+                  <span className="text-sm text-muted-foreground line-through">
+                    {plan.originalPrice}
+                  </span>
+                )}
                 <span className="text-sm text-muted-foreground">
                   {plan.period}
                 </span>
@@ -93,7 +98,7 @@ export async function CardsSubscriptions() {
 
             <div className="flex-1 space-y-3">
               <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                O que esta incluso
+                O que está incluso
               </p>
               {plan.features.map((feature) => (
                 <div key={feature.text} className="flex items-start gap-3">

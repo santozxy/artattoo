@@ -11,13 +11,12 @@ import { Appointment, UpdateAppointment } from "@/domains/appointments/types";
 import { getBudgets } from "@/domains/budgets/client";
 import { BodyPlacement } from "@/domains/budgets/types";
 import { getClients } from "@/domains/clients/client";
-import { getProfessionalsForSelect } from "@/domains/professionals/client";
 import { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { bodyPlacements } from "@/utils/budget";
-import { Service, services, serviceLabel } from "@/utils/services";
+import { Service, serviceLabel, services } from "@/utils/services";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -31,7 +30,6 @@ interface UpdateAppointmentProps {
 interface AppointmentUpdateFormData {
   budgetId: string;
   clientId: string;
-  professionalId: string;
   service: Service | "";
   bodyPlacement: BodyPlacement | "";
   scheduledDate: Date;
@@ -55,32 +53,13 @@ export function AppointmentUpdate({
   onSuccess,
 }: UpdateAppointmentProps) {
   const { data: budgets = [] } = useQuery({
-    queryKey: [queryKeys.budgets.list({ companyId: user.company.id })],
-    queryFn: () => getBudgets(user.company.id),
+    queryKey: [queryKeys.budgets.list({ studioId: user.studio.id })],
+    queryFn: () => getBudgets(user.studio.id),
   });
 
   const { data: clients = [] } = useQuery({
-    queryKey: [queryKeys.clients.list({ companyId: user.company.id })],
-    queryFn: () => getClients(user.company.id),
-  });
-
-  const { data: responsibleOptions = [] } = useQuery({
-    queryKey: queryKeys.professionals.select(user.company.id),
-    queryFn: async () => getProfessionalsForSelect(user.company.id),
-    select: (data) => {
-      const merged = [
-        { id: user.id, name: user.name },
-        ...data.map((professional) => ({
-          id: professional.id,
-          name: professional.name,
-        })),
-      ];
-
-      const unique = new Map<string, { id: string; name: string }>();
-      merged.forEach((item) => unique.set(item.id, item));
-
-      return Array.from(unique.values());
-    },
+    queryKey: [queryKeys.clients.list({ studioId: user.studio.id })],
+    queryFn: () => getClients(user.studio.id),
   });
 
   const { control, handleSubmit, setValue, reset, formState: { isDirty } } =
@@ -88,7 +67,6 @@ export function AppointmentUpdate({
       defaultValues: {
         budgetId: appointment.budgetId || "",
         clientId: appointment.client.id,
-        professionalId: appointment.responsible.id,
         service: appointment.service || "",
         bodyPlacement: appointment.bodyPlacement || "",
         scheduledDate: appointment.scheduledAt,
@@ -113,9 +91,6 @@ export function AppointmentUpdate({
     if (!selectedBudget) return;
 
     setValue("clientId", selectedBudget.client.id, { shouldDirty: true });
-    setValue("professionalId", selectedBudget.responsible.id, {
-      shouldDirty: true,
-    });
     setValue("service", selectedBudget.service || "", { shouldDirty: true });
     setValue("bodyPlacement", selectedBudget.bodyPlacement || "", {
       shouldDirty: true,
@@ -159,7 +134,7 @@ export function AppointmentUpdate({
   );
 
   const { mutateAsync, isPending } = useServerAction<UpdateAppointment>({
-    mutationFn: (data) => updateAppointment(user.company.id, appointment.id, data),
+    mutationFn: (data) => updateAppointment(user.studio.id, appointment.id, data),
     onSuccess: async () => {
       await Promise.all([
         refetchQuery([queryKeys.appointments.lists()]),
@@ -178,7 +153,6 @@ export function AppointmentUpdate({
     await mutateAsync({
       budgetId: data.budgetId || null,
       clientId: data.clientId,
-      professionalId: data.professionalId,
       service: data.service ? (data.service as Service) : null,
       bodyPlacement: data.bodyPlacement ? (data.bodyPlacement as BodyPlacement) : null,
       scheduledAt,
@@ -208,28 +182,16 @@ export function AppointmentUpdate({
         options={budgetOptions}
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ControlledSelect
-          control={control}
-          name="clientId"
-          label="Cliente*"
-          placeholder="Selecione o cliente"
-          rules={{
-            required: "O cliente é obrigatório",
-          }}
-          options={clientOptions}
-        />
-        <ControlledSelect
-          control={control}
-          name="professionalId"
-          label="Responsável*"
-          placeholder="Selecione o responsável"
-          rules={{
-            required: "O responsável é obrigatório",
-          }}
-          options={responsibleOptions}
-        />
-      </div>
+      <ControlledSelect
+        control={control}
+        name="clientId"
+        label="Cliente*"
+        placeholder="Selecione o cliente"
+        rules={{
+          required: "O cliente é obrigatório",
+        }}
+        options={clientOptions}
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ControlledSelect

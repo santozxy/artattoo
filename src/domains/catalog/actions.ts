@@ -21,21 +21,7 @@ export async function updateCatalog(
   }
 
   try {
-    let previousWorkImages = user.catalog?.workImages || [];
-
-    if (user.role !== "admin") {
-      const professionalDoc = await db
-        .collection(Collections.users)
-        .doc(user.company.id)
-        .collection(Collections.professionals)
-        .doc(user.id)
-        .get();
-
-      if (professionalDoc.exists) {
-        const professionalData = professionalDoc.data();
-        previousWorkImages = professionalData?.catalog.workImages || [];
-      }
-    }
+    const previousWorkImages = user.catalog?.workImages || [];
 
     const hasBase64Image = data.workImages.some((image) =>
       image.startsWith("data:"),
@@ -55,10 +41,7 @@ export async function updateCatalog(
     const currentPrimaryColor =
       user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR;
     const requestedPrimaryColor = normalizeHexColor(data.primaryColor);
-    const nextPrimaryColor =
-      user.role === "admin"
-        ? requestedPrimaryColor || currentPrimaryColor
-        : currentPrimaryColor;
+    const nextPrimaryColor = requestedPrimaryColor || currentPrimaryColor;
 
     const nextImagesSet = new Set(workImages);
     const imagesToDelete = previousWorkImages.filter(
@@ -71,38 +54,11 @@ export async function updateCatalog(
       );
     }
 
-    if (user.role === "admin") {
-      await db.collection(Collections.users).doc(user.id).update({
-        "catalog.workImages": workImages,
-        "catalog.primaryColor": nextPrimaryColor,
-        updatedAt: firestore.Timestamp.now(),
-      });
-    } else {
-      await db.collection(Collections.users).doc(user.id).set(
-        {
-          catalog: {
-            workImages,
-          },
-          updatedAt: firestore.Timestamp.now(),
-        },
-        { merge: true },
-      );
-
-      await db
-        .collection(Collections.users)
-        .doc(user.company.id)
-        .collection(Collections.professionals)
-        .doc(user.id)
-        .set(
-          {
-            catalog: {
-              workImages,
-            },
-            updatedAt: firestore.Timestamp.now(),
-          },
-          { merge: true },
-        );
-    }
+    await db.collection(Collections.users).doc(user.id).update({
+      "catalog.workImages": workImages,
+      "catalog.primaryColor": nextPrimaryColor,
+      updatedAt: firestore.Timestamp.now(),
+    });
 
     return {
       status: StatusServer.success,

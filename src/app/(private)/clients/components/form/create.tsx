@@ -10,15 +10,15 @@ import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { useForm } from "react-hook-form";
 
 interface CreateClientProps {
-  companyId: string;
+  studioId: string;
   onSuccess: () => void;
 }
 
-export function CreateClient({ companyId, onSuccess }: CreateClientProps) {
+export function CreateClient({ studioId, onSuccess }: CreateClientProps) {
   const { control, handleSubmit, reset } = useForm<CreateClient>();
 
   const { mutateAsync, isPending } = useServerAction<CreateClient>({
-    mutationFn: (data) => createClient(companyId, data),
+    mutationFn: (data) => createClient(studioId, data),
     onSuccess: async () => {
       await refetchQuery([queryKeys.clients.lists()]);
       onSuccess();

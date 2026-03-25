@@ -25,7 +25,7 @@ export function UpdateExpense({
   onSuccess,
 }: UpdateExpenseProps) {
   const { mutateAsync, isPending } = useServerAction<UpdateExpense>({
-    mutationFn: (data) => updateExpense(user.company.id, expense.id, data),
+    mutationFn: (data) => updateExpense(user.studio.id, expense.id, data),
     onSuccess: async () => {
       await refetchQuery([queryKeys.expenses.lists()]);
       onSuccess();

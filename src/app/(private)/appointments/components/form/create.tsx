@@ -11,7 +11,6 @@ import { CreateAppointment } from "@/domains/appointments/types";
 import { getBudgets } from "@/domains/budgets/client";
 import { BodyPlacement } from "@/domains/budgets/types";
 import { getClients } from "@/domains/clients/client";
-import { getProfessionalsForSelect } from "@/domains/professionals/client";
 import { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
@@ -30,7 +29,6 @@ interface CreateAppointmentProps {
 interface AppointmentCreateFormData {
   budgetId: string;
   clientId: string;
-  professionalId: string;
   service: Service | "";
   bodyPlacement: BodyPlacement | "";
   scheduledDate: Date;
@@ -44,50 +42,31 @@ interface AppointmentCreateFormData {
 
 export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   const { data: budgets = [] } = useQuery({
-    queryKey: [queryKeys.budgets.list({ companyId: user.company.id })],
-    queryFn: () => getBudgets(user.company.id),
+    queryKey: [queryKeys.budgets.list({ studioId: user.studio.id })],
+    queryFn: () => getBudgets(user.studio.id),
   });
 
   const { data: clients = [] } = useQuery({
-    queryKey: [queryKeys.clients.list({ companyId: user.company.id })],
-    queryFn: () => getClients(user.company.id),
+    queryKey: [queryKeys.clients.list({ studioId: user.studio.id })],
+    queryFn: () => getClients(user.studio.id),
   });
 
-  const { data: responsibleOptions = [] } = useQuery({
-    queryKey: queryKeys.professionals.select(user.company.id),
-    queryFn: async () => getProfessionalsForSelect(user.company.id),
-    select: (data) => {
-      const merged = [
-        { id: user.id, name: user.name },
-        ...data.map((professional) => ({
-          id: professional.id,
-          name: professional.name,
-        })),
-      ];
-
-      const unique = new Map<string, { id: string; name: string }>();
-      merged.forEach((item) => unique.set(item.id, item));
-
-      return Array.from(unique.values());
-    },
-  });
-
-  const { control, handleSubmit, reset, setValue } = useForm<AppointmentCreateFormData>({
-    defaultValues: {
-      budgetId: "",
-      clientId: "",
-      professionalId: user.id,
-      service: "",
-      bodyPlacement: "",
-      scheduledDate: new Date(),
-      scheduledTime: "",
-      durationMinutes: 120,
-      price: null,
-      size: null,
-      description: "",
-      notes: "",
-    },
-  });
+  const { control, handleSubmit, reset, setValue } =
+    useForm<AppointmentCreateFormData>({
+      defaultValues: {
+        budgetId: "",
+        clientId: "",
+        service: "",
+        bodyPlacement: "",
+        scheduledDate: new Date(),
+        scheduledTime: "",
+        durationMinutes: 120,
+        price: null,
+        size: null,
+        description: "",
+        notes: "",
+      },
+    });
 
   const budgetId = useWatch({ control, name: "budgetId" });
   const selectedService = useWatch({ control, name: "service" });
@@ -101,9 +80,6 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
     if (!selectedBudget) return;
 
     setValue("clientId", selectedBudget.client.id, { shouldDirty: true });
-    setValue("professionalId", selectedBudget.responsible.id, {
-      shouldDirty: true,
-    });
     setValue("service", selectedBudget.service || "", { shouldDirty: true });
     setValue("bodyPlacement", selectedBudget.bodyPlacement || "", {
       shouldDirty: true,
@@ -147,7 +123,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   );
 
   const { mutateAsync, isPending } = useServerAction<CreateAppointment>({
-    mutationFn: (data) => createAppointment(user.company.id, data),
+    mutationFn: (data) => createAppointment(user.studio.id, data),
     onSuccess: async () => {
       await Promise.all([
         refetchQuery([queryKeys.appointments.lists()]),
@@ -157,7 +133,6 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
       reset({
         budgetId: "",
         clientId: "",
-        professionalId: user.id,
         service: "",
         bodyPlacement: "",
         scheduledDate: new Date(),
@@ -180,9 +155,10 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
     await mutateAsync({
       budgetId: data.budgetId || null,
       clientId: data.clientId,
-      professionalId: data.professionalId,
       service: data.service ? (data.service as Service) : null,
-      bodyPlacement: data.bodyPlacement ? (data.bodyPlacement as BodyPlacement) : null,
+      bodyPlacement: data.bodyPlacement
+        ? (data.bodyPlacement as BodyPlacement)
+        : null,
       scheduledAt,
       durationMinutes:
         data.durationMinutes && data.durationMinutes > 0
@@ -208,28 +184,16 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         options={budgetOptions}
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ControlledSelect
-          control={control}
-          name="clientId"
-          label="Cliente*"
-          placeholder="Selecione o cliente"
-          rules={{
-            required: "O cliente é obrigatório",
-          }}
-          options={clientOptions}
-        />
-        <ControlledSelect
-          control={control}
-          name="professionalId"
-          label="Responsável*"
-          placeholder="Selecione o responsável"
-          rules={{
-            required: "O responsável é obrigatório",
-          }}
-          options={responsibleOptions}
-        />
-      </div>
+      <ControlledSelect
+        control={control}
+        name="clientId"
+        label="Cliente*"
+        placeholder="Selecione o cliente"
+        rules={{
+          required: "O cliente é obrigatório",
+        }}
+        options={clientOptions}
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ControlledSelect
@@ -337,7 +301,12 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         limit={200}
       />
 
-      <Button type="submit" className="w-full" disabled={isPending} loading={isPending}>
+      <Button
+        type="submit"
+        className="w-full"
+        disabled={isPending}
+        loading={isPending}
+      >
         {isPending ? "Criando..." : "Criar agendamento"}
       </Button>
     </form>

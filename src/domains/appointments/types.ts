@@ -3,11 +3,6 @@ import { BodyPlacement, BudgetClient } from "../budgets/types";
 
 export type AppointmentStatus = "scheduled" | "completed" | "canceled";
 
-export interface AppointmentResponsible {
-	id: string;
-	name: string;
-}
-
 export interface Appointment {
 	id: string;
 	status: AppointmentStatus;
@@ -20,7 +15,6 @@ export interface Appointment {
 	notes: string | null;
 	durationMinutes: number | null;
 	price: number | null;
-	responsible: AppointmentResponsible;
 	client: BudgetClient;
 	scheduledAt: Date;
 	completedAt: Date | null;
@@ -39,7 +33,6 @@ export interface CreateAppointment {
 	durationMinutes: number | null;
 	price: number | null;
 	clientId: string;
-	professionalId: string;
 	scheduledAt: Date;
 }
 

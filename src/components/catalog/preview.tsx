@@ -1,39 +1,38 @@
-import { ProfessionalOption } from "@/domains/professionals/types";
 import { Service } from "@/utils/services";
 import { MessageCircleIcon } from "lucide-react";
 import Link from "next/link";
-import { CompanySection } from "./company";
+import { StudioSection } from "./studio";
+import { WorkImagesGrid } from "./grid-images";
 import { Header } from "./header";
 import { LocalizationSection } from "./localization";
-import { ProfessionalsSection } from "./professionals";
 import { ServicesSection } from "./services";
 
 export interface CatalogPagePreviewData {
   slug: string;
-  companyName: string;
-  companyPhone: string;
+  studioName: string;
+  studioPhone: string;
   address: string;
   ownerName: string;
   ownerImageUrl: string | null;
   about: string | null;
   services: Service[];
-  professionals: ProfessionalOption[];
+  workImages: string[];
   previewMode?: boolean;
 }
 
 export function CatalogPreview({
   slug,
-  companyName,
-  companyPhone,
+  studioName,
+  studioPhone,
   address,
   ownerName,
   ownerImageUrl,
   about,
   services,
-  professionals,
+  workImages,
   previewMode = false,
 }: CatalogPagePreviewData) {
-  const whatsappPhone = companyPhone?.replace(/\D/g, "") || "";
+  const whatsappPhone = studioPhone?.replace(/\D/g, "") || "";
   const hasWhatsapp = whatsappPhone.length > 0;
 
   return (
@@ -48,12 +47,12 @@ export function CatalogPreview({
       <Header
         ownerName={ownerName}
         ownerImageUrl={ownerImageUrl}
-        companyName={companyName}
+        studioName={studioName}
         address={address}
         services={services}
       />
 
-      <CompanySection about={about} />
+      <StudioSection about={about} />
 
       <ServicesSection
         services={services}
@@ -61,7 +60,15 @@ export function CatalogPreview({
         previewMode={previewMode}
       />
 
-      <ProfessionalsSection professionals={professionals} />
+      <section className="space-y-3 rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
+        <h2 className="font-(family-name:--font-unbounded) text-lg text-primary">
+          Portfólio
+        </h2>
+        <WorkImagesGrid
+          images={workImages}
+          emptyMessage="Nenhum trabalho foi adicionado ainda."
+        />
+      </section>
 
       {hasWhatsapp && (
         <Link
@@ -79,7 +86,7 @@ export function CatalogPreview({
           </div>
         </Link>
       )}
-      <LocalizationSection companyName={companyName} address={address} />
+      <LocalizationSection studioName={studioName} address={address} />
     </div>
   );
 }

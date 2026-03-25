@@ -31,8 +31,8 @@ export function BudgetList({ user }: BudgetListProps) {
   const [search, setSearch] = useState("");
 
   const { data: budgets, isLoading } = useQuery({
-    queryKey: [queryKeys.budgets.list({ companyId: user.company.id })],
-    queryFn: () => getBudgets(user.company.id),
+    queryKey: [queryKeys.budgets.list({ studioId: user.studio.id })],
+    queryFn: () => getBudgets(user.studio.id),
   });
 
   const filteredBudgets = useMemo(() => {
@@ -48,7 +48,6 @@ export function BudgetList({ user }: BudgetListProps) {
 
       return (
         budget.client.name.toLowerCase().includes(searchLower) ||
-        budget.responsible.name.toLowerCase().includes(searchLower) ||
         service.includes(searchLower)
       );
     });
@@ -61,7 +60,7 @@ export function BudgetList({ user }: BudgetListProps) {
           <div className="flex flex-col gap-1">
             <CardTitle>Orçamentos</CardTitle>
             <CardDescription>
-              Gerencie os orçamentos recebidos e seus responsáveis
+              Gerencie os orçamentos recebidos e seus detalhes
             </CardDescription>
           </div>
 
@@ -88,7 +87,7 @@ export function BudgetList({ user }: BudgetListProps) {
               <>
                 <BudgetViewDialog budget={budget} user={user} />
                 <BudgetWhatsappButton budget={budget} />
-                <DeleteBudget budget={budget} companyId={user.company.id} />
+                <DeleteBudget budget={budget} studioId={user.studio.id} />
               </>
             )}
           />

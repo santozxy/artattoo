@@ -9,13 +9,13 @@ import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { useForm } from "react-hook-form";
 
 interface ClientUpdateProps {
-  companyId: string;
+  studioId: string;
   onSuccess: () => void;
   client: Client;
 }
 
 export function ClientUpdate({
-  companyId,
+  studioId,
   onSuccess,
   client,
 }: ClientUpdateProps) {
@@ -27,7 +27,7 @@ export function ClientUpdate({
   };
 
   const { mutateAsync, isPending } = useServerAction<UpdateClient>({
-    mutationFn: (data) => updateClient(companyId, client.id, data),
+    mutationFn: (data) => updateClient(studioId, client.id, data),
     onSuccess: async () => {
       await refetchQuery([queryKeys.clients.lists()]);
       onSuccess();

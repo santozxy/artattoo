@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { updateBudget } from "@/domains/budgets/actions";
 import { Budget } from "@/domains/budgets/types";
-import { getProfessionalsForSelect } from "@/domains/professionals/client";
 import { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
@@ -16,7 +15,6 @@ import {
 } from "@/utils/budget";
 import { serviceLabel } from "@/utils/services";
 import { formatCurrency } from "@/utils/text";
-import { useQuery } from "@tanstack/react-query";
 import { Eye } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -49,24 +47,14 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
   } = useForm<UpdateForm>({
     defaultValues: {
       price: budget.price,
-      professionalId: budget.responsible.id,
     },
   });
 
   const { mutateAsync, isPending } = useServerAction<UpdateForm>({
-    mutationFn: (data) => updateBudget(user.company.id, budget.id, data),
+    mutationFn: (data) => updateBudget(user.studio.id, budget.id, data),
     onSuccess: async () => {
       await refetchQuery([queryKeys.budgets.lists()]);
       setIsEditing(false);
-    },
-  });
-
-  const { data: responsibleOptions, isLoading: isLoading } = useQuery({
-    queryKey: queryKeys.professionals.select(user.company.id),
-    queryFn: async () => getProfessionalsForSelect(user.company.id),
-    enabled: open,
-    select: (data) => {
-      return [{ id: user.id, name: user.name }, ...data];
     },
   });
 
@@ -110,9 +98,7 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
               isEditing={isEditing}
               isDirty={isDirty}
               isPending={isPending}
-              isLoading={isLoading}
               control={control}
-              responsibleOptions={responsibleOptions}
               onStartEdit={() => setIsEditing(true)}
               onCancelEdit={handleCancelEdit}
               onSubmit={handleEditSubmit}

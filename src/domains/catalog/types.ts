@@ -1,7 +1,7 @@
-export interface ProfessionalCatalog {
+export interface UserCatalog {
   workImages: string[];
 }
 
-export interface CatalogSettings extends ProfessionalCatalog {
+export interface CatalogSettings extends UserCatalog {
   primaryColor: string | null;
 }

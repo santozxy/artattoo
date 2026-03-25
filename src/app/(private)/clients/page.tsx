@@ -33,7 +33,7 @@ export default async function Clients() {
               title="Adicionar cliente"
               description="Adicione um novo cliente ao seu sistema."
               formComponent={CreateClient}
-              formProps={{ companyId: user.company.id }}
+              formProps={{ studioId: user.studio.id }}
               customButton={
                 <Plus
                   size={20}
@@ -47,11 +47,11 @@ export default async function Clients() {
               title="Adicionar cliente"
               description="Adicione um novo cliente ao seu sistema."
               formComponent={CreateClient}
-              formProps={{ companyId: user.company.id }}
+              formProps={{ studioId: user.studio.id }}
             />
           </div>
         </div>
-        <ClientList companyId={user.company.id} />
+        <ClientList studioId={user.studio.id} />
       </div>
     </>
   );

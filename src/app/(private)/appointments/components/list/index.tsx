@@ -21,7 +21,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ConcludeAppointment } from "../form/conclude";
-import { AppointmentUpdate } from "../form/update-form";
+import { AppointmentUpdate } from "../form/update";
 import { AppointmentViewDialog } from "../view";
 import { columns } from "./helpers";
 
@@ -33,8 +33,8 @@ export function AppointmentsList({ user }: AppointmentsListProps) {
   const [search, setSearch] = useState("");
 
   const { data: appointments, isLoading } = useQuery({
-    queryKey: [queryKeys.appointments.list({ companyId: user.company.id })],
-    queryFn: () => getAppointments(user.company.id),
+    queryKey: [queryKeys.appointments.list({ studioId: user.studio.id })],
+    queryFn: () => getAppointments(user.studio.id),
   });
 
   const filteredAppointments = useMemo(() => {
@@ -54,7 +54,6 @@ export function AppointmentsList({ user }: AppointmentsListProps) {
 
       return (
         appointment.client.name.toLowerCase().includes(searchLower) ||
-        appointment.responsible.name.toLowerCase().includes(searchLower) ||
         service.includes(searchLower) ||
         status.includes(searchLower)
       );
@@ -68,7 +67,7 @@ export function AppointmentsList({ user }: AppointmentsListProps) {
           <div className="flex flex-col gap-1">
             <CardTitle>Agendamentos</CardTitle>
             <CardDescription>
-              Gerencie seus horários, responsáveis e andamento das sessões
+              Gerencie seus horários e andamento das sessões
             </CardDescription>
           </div>
 
@@ -103,7 +102,7 @@ export function AppointmentsList({ user }: AppointmentsListProps) {
                 />
                 <ConcludeAppointment
                   appointment={appointment}
-                  companyId={user.company.id}
+                  studioId={user.studio.id}
                 />
               </>
             )}

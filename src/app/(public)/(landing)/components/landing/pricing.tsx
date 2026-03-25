@@ -1,10 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  CheckSquareIcon,
-  Sparkles,
-  X
-} from "lucide-react";
+import { CheckSquareIcon, Sparkles, X } from "lucide-react";
 
 interface PlanFeature {
   text: string;
@@ -49,8 +45,7 @@ const plans: Plan[] = [
     name: "Basic",
     price: "R$ 49,90",
     period: "/mês",
-    description:
-      "Para tatuadores que querem profissionalizar a gestão do dia a dia.",
+    description: "Para tatuadores que querem organizar a gestão do dia a dia.",
     badge: "Popular",
 
     cta: "Assinar Basic",
@@ -59,13 +54,12 @@ const plans: Plan[] = [
       { text: "Até 60 orçamentos", included: true, limit: "60/mês" },
       { text: "Até 60 agendamentos", included: true, limit: "60/mês" },
       { text: "Até 200 clientes", included: true, limit: "200" },
-      { text: "Até 1 funcionário", included: true },
       { text: "Link público de orçamento", included: true },
       { text: "Controle de despesas", included: true },
       { text: "Relatórios básicos", included: true },
+      { text: "Suporte prioritário", included: true },
       { text: "Análise de preço com IA", included: false },
       { text: "Integração WhatsApp", included: false },
-      { text: "Suporte prioritário", included: false },
     ],
   },
   {
@@ -83,7 +77,6 @@ const plans: Plan[] = [
       { text: "Orçamentos ilimitados", included: true },
       { text: "Agendamentos ilimitados", included: true },
       { text: "Clientes ilimitados", included: true },
-      { text: "Até 10 funcionários", included: true },
       { text: "Link público de orçamento", included: true },
       { text: "Análise de preço com IA ilimitada", included: true },
       { text: "Controle de despesas completo", included: true },
@@ -206,9 +199,7 @@ export function Pricing() {
                         {feature.text}
                       </span>
                       {feature.limit && feature.included && (
-                        <Badge variant={"secondary"}>
-                          {feature.limit}
-                        </Badge>
+                        <Badge variant={"secondary"}>{feature.limit}</Badge>
                       )}
                     </div>
                   </div>

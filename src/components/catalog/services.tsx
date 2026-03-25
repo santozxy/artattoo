@@ -16,7 +16,7 @@ interface ServicesSectionProps {
 
 const serviceDescriptions: Record<Service, string> = {
   [Service.tattoo]:
-    "Projetos autorais e personalizados, com foco em estilo, traço e acabamento profissional.",
+    "Projetos autorais e personalizados, com foco em estilo, traço e acabamento impecável.",
   [Service.piercing]:
     "Aplicação com técnica segura, orientação de cuidados e acompanhamento pós-procedimento.",
   [Service.micropigmentation]:

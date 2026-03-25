@@ -1,10 +1,11 @@
 import { Collections } from "@/lib/firebase/collections";
 import { db } from "@/lib/firebase/firebase";
+import { timestampToDate } from "@/utils/firebase";
 import { doc, getDoc } from "firebase/firestore";
 import { User } from "next-auth";
 
-export async function getUserById(companyId: string) {
-  const userRef = doc(db, Collections.users, companyId);
+export async function getUserById(studioId: string) {
+  const userRef = doc(db, Collections.users, studioId);
   const userDoc = await getDoc(userRef);
 
   if (!userDoc.exists) return null;
@@ -14,11 +15,11 @@ export async function getUserById(companyId: string) {
   if (!user) return null;
   return {
     ...user,
-    createdAt: user.createdAt.toDate(),
+    createdAt: timestampToDate(user.createdAt),
     subscription: {
       ...user.subscription,
-      start: user.subscription.start.toDate(),
-      nextCharge: user.subscription.nextCharge.toDate(),
+      start: timestampToDate(user.subscription.start),
+      nextCharge: timestampToDate(user.subscription.nextCharge),
     },
   } as User;
 }

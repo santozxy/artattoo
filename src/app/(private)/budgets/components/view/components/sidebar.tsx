@@ -1,12 +1,10 @@
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
-import { ControlledSelect } from "@/components/form/controllers/controlled-select";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { Budget } from "@/domains/budgets/types";
-import { getFirstAndLastName } from "@/utils/text";
-import { Check, Pencil, User as UserIcon, X } from "lucide-react";
+import { Check, Pencil, X } from "lucide-react";
 import { Control } from "react-hook-form";
-import { UpdateForm, ResponsibleOption } from "../types";
+import { UpdateForm } from "../types";
 
 interface EditSidebarProps {
   budget: Budget;
@@ -14,9 +12,7 @@ interface EditSidebarProps {
   isEditing: boolean;
   isPending: boolean;
   isDirty: boolean;
-  isLoading: boolean;
   control: Control<UpdateForm>;
-  responsibleOptions?: ResponsibleOption[];
   onStartEdit: () => void;
   onCancelEdit: () => void;
   onSubmit: React.FormEventHandler<HTMLFormElement>;
@@ -28,9 +24,7 @@ export function EditSidebar({
   isEditing,
   isPending,
   isDirty,
-  isLoading,
   control,
-  responsibleOptions,
   onStartEdit,
   onCancelEdit,
   onSubmit,
@@ -42,20 +36,6 @@ export function EditSidebar({
       </div>
       {!isEditing ? (
         <div className="space-y-4">
-          <div className="rounded-lg border border-border/50 bg-background p-4">
-            <p className="text-xs font-medium text-muted-foreground">
-              Responsável atual
-            </p>
-            <div className="mt-2 flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-                <UserIcon className="h-4 w-4 text-primary" />
-              </div>
-              <span className="text-sm font-medium">
-                {budget.responsible.name}
-              </span>
-            </div>
-          </div>
-
           <div className="rounded-lg border border-border/50 bg-background p-4">
             <p className="text-xs font-medium text-muted-foreground">
               Valor atual
@@ -88,21 +68,6 @@ export function EditSidebar({
                 return true;
               },
             }}
-          />
-
-          <ControlledSelect
-            control={control}
-            name="professionalId"
-            label="Responsável*"
-            placeholder="Selecione"
-            className="w-full"
-            loading={isLoading}
-            disabled={isLoading}
-            options={responsibleOptions?.map((professional) => ({
-              id: professional.id,
-              name: getFirstAndLastName(professional.name),
-            }))}
-            rules={{ required: "Selecione o responsável" }}
           />
 
           <div className="flex gap-2 pt-2">

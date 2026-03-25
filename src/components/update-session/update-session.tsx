@@ -16,8 +16,8 @@ export function UpdateSession({ data }: { data: User }) {
 
     try {
       console.log("Atualizando sessão...");
-      const companyRef = doc(db, Collections.users, data.id);
-      const userDoc = await getDoc(companyRef);
+      const studioRef = doc(db, Collections.users, data.id);
+      const userDoc = await getDoc(studioRef);
 
       if (!userDoc.exists()) {
         console.error("Usuário não encontrado");

@@ -29,12 +29,6 @@ export const columns: ColumnDef<Budget>[] = [
     render: (value) => getBodyPlacementLabel(value as string) || "-",
   },
   {
-    key: "responsible",
-    header: "Responsável",
-    className: "max-w-44 truncate",
-    render: (value) => (value as Budget["responsible"])?.name || "-",
-  },
-  {
     key: "price",
     header: "Preço",
     render: (value) => {

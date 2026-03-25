@@ -8,12 +8,12 @@ import { useServerAction } from "@/hooks/use-server-action";
 import { Building, MapPinHouseIcon, User } from "lucide-react";
 import { redirect } from "next/navigation";
 import { AddressForm } from "./steps/address";
-import { CompanyForm } from "./steps/company";
+import { StudioForm } from "./steps/studio";
 import { UserForm } from "./steps/user";
 
 const steps: Step[] = [
   { id: 1, name: "Dados pessoais", icon: User },
-  { id: 2, name: "Dados empresariais", icon: Building },
+  { id: 2, name: "Dados do estúdio", icon: Building },
   { id: 3, name: "Endereço", icon: MapPinHouseIcon },
 ];
 
@@ -26,7 +26,7 @@ export function RegisterForm() {
   return (
     <GlobalForm recaptcha reset steps={steps} onSubmit={mutateAsync}>
       <UserForm />
-      <CompanyForm />
+      <StudioForm />
       <AddressForm />
     </GlobalForm>
   );

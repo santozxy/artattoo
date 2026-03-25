@@ -33,12 +33,6 @@ export const columns: ColumnDef<Appointment>[] = [
     render: (value) => formatDate(value as Date, "dd/MM/yyyy HH:mm"),
   },
   {
-    key: "responsible",
-    header: "Responsável",
-    className: "max-w-44 truncate",
-    render: (value) => (value as Appointment["responsible"])?.name || "-",
-  },
-  {
     key: "price",
     header: "Valor",
     render: (value) => {

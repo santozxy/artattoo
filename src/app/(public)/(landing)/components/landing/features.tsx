@@ -1,14 +1,14 @@
 "use client";
 
 import {
-  BarChart3,
-  CalendarCheck,
-  FileText,
-  LayoutDashboard,
-  MessageSquare,
-  Receipt,
-  Sparkles,
-  Users,
+    BarChart3,
+    CalendarCheck,
+    FileText,
+    LayoutDashboard,
+    MessageSquare,
+    Receipt,
+    Sparkles,
+    Users,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -23,7 +23,7 @@ const features = [
     icon: FileText,
     title: "Orçamentos com IA",
     description:
-      "Crie orçamentos profissionais com link público. A IA analisa o projeto e sugere o preço ideal baseado no mercado.",
+      "Crie orçamentos completos com link público. A IA analisa o projeto e sugere o preço ideal baseado no mercado.",
     highlight: true,
   },
   {

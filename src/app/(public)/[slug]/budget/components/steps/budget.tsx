@@ -6,25 +6,22 @@ import { ControlledInput } from "@/components/form/controllers/controlled-input"
 import { ControlledMultiSelect } from "@/components/form/controllers/controlled-multi-select";
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { CreateBudgetForm } from "@/domains/budgets/types";
-import { useFormContext } from "react-hook-form";
 import { bodyPlacements } from "@/utils/budget";
-import { ProfessionalOption } from "@/domains/professionals/types";
-import { services } from "@/utils/services";
+import { Service, services } from "@/utils/services";
 import { useEffect } from "react";
+import { useFormContext } from "react-hook-form";
 
 interface BudgetStepFormProps {
-  professionals?: ProfessionalOption[];
+  availableServices?: Service[];
 }
 
-export function BudgetStep({ professionals }: BudgetStepFormProps) {
+export function BudgetStep({ availableServices }: BudgetStepFormProps) {
   const { control, watch, setValue } = useFormContext<CreateBudgetForm>();
-  const professionalId = watch("professionalId");
-  const professional = professionals?.find(
-    (prof) => prof.id === professionalId,
-  );
   const service = watch("service");
-  const servicesOptions = services.filter((service) =>
-    professional?.services.includes(service.id),
+  const servicesOptions = services.filter(
+    (item) =>
+      !availableServices?.length ||
+      availableServices.includes(item.id as Service),
   );
 
   const serviceSelected = services.find((s) => s.id === service);
@@ -34,10 +31,10 @@ export function BudgetStep({ professionals }: BudgetStepFormProps) {
     service === "removal";
 
   useEffect(() => {
-    if (professional && service && !professional.services.includes(service)) {
+    if (service && !servicesOptions.some((option) => option.id === service)) {
       setValue("service", null);
     }
-  }, [service, professional, setValue]);
+  }, [service, servicesOptions, setValue]);
 
   useEffect(() => {
     if (!isTattoo) {

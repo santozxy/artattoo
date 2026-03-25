@@ -12,7 +12,6 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card";
-import { updateProfileProfessional } from "@/domains/professionals/actions";
 import { updateUser } from "@/domains/user/actions";
 import { type UpdateProfile, type User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
@@ -20,8 +19,6 @@ import { services } from "@/utils/services";
 import { useForm } from "react-hook-form";
 
 export function Profile({ user }: { user: User }) {
-  const isAdmin = user.role === "admin";
-
   const {
     control,
     handleSubmit,
@@ -40,8 +37,7 @@ export function Profile({ user }: { user: User }) {
   });
 
   const { mutateAsync, isPending } = useServerAction<UpdateProfile>({
-    mutationFn: (data) =>
-      isAdmin ? updateUser(data) : updateProfileProfessional(data),
+    mutationFn: (data) => updateUser(data),
   });
 
   const onSubmit = async (data: UpdateProfile) => {

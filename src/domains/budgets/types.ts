@@ -93,11 +93,7 @@ export interface Budget {
   description: string | null;
   preferredShifts: PreferredShift[];
   preferredWeekDays?: WeekDay[];
-  price: number | null; // Preço colocado depois pelo profissional, se orçamento aprovado
-  responsible: {
-    id: string;
-    name: string;
-  };
+  price: number | null; // Preço definido na aprovação do orçamento
   client: BudgetClient;
   createdAt: Date;
   updatedAt: Date | null;
@@ -113,7 +109,6 @@ export interface CreateBudgetForm {
   preferredShifts: PreferredShift[];
   preferredWeekDays: WeekDay[];
   price: number | null;
-  professionalId: string;
   client: CreateClient;
   createdAt: Date;
   updatedAt: Date | null;

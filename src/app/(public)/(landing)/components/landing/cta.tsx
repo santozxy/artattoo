@@ -29,7 +29,7 @@ export function CTA() {
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
           Junte-se a mais de 2.500 tatuadores que já usam o Artattoo para
-          profissionalizar e escalar seus negócios. Comece grátis hoje.
+          organizar e escalar seus negócios. Comece grátis hoje.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

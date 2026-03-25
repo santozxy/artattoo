@@ -20,14 +20,14 @@ import { useState } from "react";
 
 interface DeleteBudgetProps {
   budget: Budget;
-  companyId: string;
+  studioId: string;
 }
 
-export function DeleteBudget({ budget, companyId }: DeleteBudgetProps) {
+export function DeleteBudget({ budget, studioId }: DeleteBudgetProps) {
   const [open, setOpen] = useState(false);
 
   const { mutateAsync, isPending } = useServerAction({
-    mutationFn: async () => deleteBudget(companyId, budget.id),
+    mutationFn: async () => deleteBudget(studioId, budget.id),
     onSuccess: async () => {
       await refetchQuery([queryKeys.budgets.lists()]);
       setOpen(false);

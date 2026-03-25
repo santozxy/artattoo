@@ -20,12 +20,12 @@ import { useState } from "react";
 
 interface ConcludeAppointmentProps {
   appointment: Appointment;
-  companyId: string;
+  studioId: string;
 }
 
 export function ConcludeAppointment({
   appointment,
-  companyId,
+  studioId,
 }: ConcludeAppointmentProps) {
   const [open, setOpen] = useState(false);
 
@@ -33,7 +33,7 @@ export function ConcludeAppointment({
 
   const { mutateAsync, isPending } = useServerAction({
     mutationFn: async () =>
-      updateAppointmentStatus(companyId, appointment.id, "completed"),
+      updateAppointmentStatus(studioId, appointment.id, "completed"),
     onSuccess: async () => {
       await refetchQuery([queryKeys.appointments.lists()]);
       setOpen(false);

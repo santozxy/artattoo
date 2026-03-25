@@ -1,11 +1,11 @@
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 
-export async function getTotalAppointments(companyId: string) {
+export async function getTotalAppointments(studioId: string) {
 	try {
 		const appointmentsRef = await db
 			.collection(Collections.users)
-			.doc(companyId)
+			.doc(studioId)
 			.collection(Collections.appointments)
 			.count()
 			.get();

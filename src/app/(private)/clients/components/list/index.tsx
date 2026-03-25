@@ -19,11 +19,11 @@ import { useState } from "react";
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import { ClientUpdate } from "../form/update";
 
-export function ClientList({ companyId }: { companyId: string }) {
+export function ClientList({ studioId }: { studioId: string }) {
   const [search, setSearch] = useState("");
   const { data: clients, isLoading } = useQuery({
-    queryKey: [queryKeys.clients.list({ companyId })],
-    queryFn: () => getClients(companyId),
+    queryKey: [queryKeys.clients.list({ studioId })],
+    queryFn: () => getClients(studioId),
   });
 
   const filteredClients =
@@ -73,7 +73,7 @@ export function ClientList({ companyId }: { companyId: string }) {
                   title="Editar cliente"
                   description="Atualize as informações do cliente."
                   formComponent={ClientUpdate}
-                  formProps={{ companyId, onSuccess: () => {}, client }}
+                  formProps={{ studioId, onSuccess: () => {}, client }}
                   isEdit
                 />
               </>

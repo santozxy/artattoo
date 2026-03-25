@@ -1,6 +1,7 @@
-import { updateSubscription } from "@/domains/subscription/requests";
-import { db } from "@/lib/firebase/admin";
-import { Collections } from "@/lib/firebase/collections";
+import {
+    updateSubscription,
+    updateSubscriptionForStudioUsers,
+} from "@/domains/subscription/requests";
 import { stripe } from "@/lib/stripe/stripe";
 
 import { NextResponse } from "next/server";
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
           console.log("ENTROU", customer.metadata.userId);
 
           const userId = customer.metadata.userId;
-          await db.collection(Collections.users).doc(userId).update({
+          await updateSubscriptionForStudioUsers(userId, {
             "subscription.isTrial": false,
             "subscription.isSubscribed": false,
             "subscription.status": "canceled",
@@ -49,7 +50,7 @@ export async function POST(request: Request) {
           )) as Stripe.Customer;
           if (customer && customer.metadata.userId) {
             const userId = customer.metadata.userId;
-            await db.collection(Collections.users).doc(userId).update({
+            await updateSubscriptionForStudioUsers(userId, {
               "subscription.isTrial": false,
               "subscription.isSubscribed": true,
               "subscription.status": "active",
@@ -67,7 +68,7 @@ export async function POST(request: Request) {
           )) as Stripe.Customer;
           if (customer && customer.metadata.userId) {
             const userId = customer.metadata.userId;
-            await db.collection(Collections.users).doc(userId).update({
+            await updateSubscriptionForStudioUsers(userId, {
               "subscription.isSubscribed": false,
               "subscription.status": "canceled",
             });

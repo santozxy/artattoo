@@ -5,7 +5,6 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { Service, serviceLabel } from "@/utils/services";
 import { getClientById } from "../clients/server";
-import { getUserById } from "../user/server";
 import {
     AppointmentStatus,
     CreateAppointment,
@@ -27,13 +26,13 @@ function getAppointmentSummaryName(service: Service | null) {
 }
 
 async function upsertClientAppointmentSummary(
-	companyId: string,
+	studioId: string,
 	clientId: string,
 	summary: ClientAppointmentSummary,
 ) {
 	const clientRef = db
 		.collection(Collections.users)
-		.doc(companyId)
+		.doc(studioId)
 		.collection(Collections.clients)
 		.doc(clientId);
 
@@ -62,13 +61,13 @@ async function upsertClientAppointmentSummary(
 }
 
 async function removeClientAppointmentSummary(
-	companyId: string,
+	studioId: string,
 	clientId: string,
 	appointmentId: string,
 ) {
 	const clientRef = db
 		.collection(Collections.users)
-		.doc(companyId)
+		.doc(studioId)
 		.collection(Collections.clients)
 		.doc(clientId);
 
@@ -91,23 +90,15 @@ async function removeClientAppointmentSummary(
 }
 
 export async function createAppointment(
-	companyId: string,
+	studioId: string,
 	appointment: CreateAppointment,
 ): Promise<ResponseServerAction<{ id: string }>> {
 	try {
-		const client = await getClientById(companyId, appointment.clientId);
+		const client = await getClientById(studioId, appointment.clientId);
 		if (!client) {
 			return {
 				status: StatusServer.error,
 				message: "Cliente não encontrado",
-			};
-		}
-
-		const responsible = await getUserById(appointment.professionalId);
-		if (!responsible) {
-			return {
-				status: StatusServer.error,
-				message: "Profissional responsável não encontrado",
 			};
 		}
 
@@ -122,10 +113,6 @@ export async function createAppointment(
 			notes: appointment.notes || null,
 			durationMinutes: appointment.durationMinutes || null,
 			price: appointment.price || null,
-			responsible: {
-				id: responsible.id,
-				name: responsible.name,
-			},
 			client: {
 				id: client.id,
 				name: client.name,
@@ -140,11 +127,11 @@ export async function createAppointment(
 
 		const appointmentRef = await db
 			.collection(Collections.users)
-			.doc(companyId)
+			.doc(studioId)
 			.collection(Collections.appointments)
 			.add(body);
 
-		await upsertClientAppointmentSummary(companyId, client.id, {
+		await upsertClientAppointmentSummary(studioId, client.id, {
 			id: appointmentRef.id,
 			name: getAppointmentSummaryName(appointment.service),
 			date: appointment.scheduledAt,
@@ -170,14 +157,14 @@ export async function createAppointment(
 }
 
 export async function updateAppointment(
-	companyId: string,
+	studioId: string,
 	appointmentId: string,
 	appointment: UpdateAppointment,
 ): Promise<ResponseServerAction> {
 	try {
 		const appointmentRef = db
 			.collection(Collections.users)
-			.doc(companyId)
+			.doc(studioId)
 			.collection(Collections.appointments)
 			.doc(appointmentId);
 
@@ -209,26 +196,12 @@ export async function updateAppointment(
 				: new Date();
 
 		const body: Record<string, unknown> = {
+			responsible: firestore.FieldValue.delete(),
 			updatedAt: firestore.Timestamp.now(),
 		};
 
-		if (appointment.professionalId) {
-			const responsible = await getUserById(appointment.professionalId);
-			if (!responsible) {
-				return {
-					status: StatusServer.error,
-					message: "Profissional responsável não encontrado",
-				};
-			}
-
-			body.responsible = {
-				id: responsible.id,
-				name: responsible.name,
-			};
-		}
-
 		if (appointment.clientId) {
-			const client = await getClientById(companyId, appointment.clientId);
+			const client = await getClientById(studioId, appointment.clientId);
 			if (!client) {
 				return {
 					status: StatusServer.error,
@@ -293,15 +266,15 @@ export async function updateAppointment(
 			appointment.price !== undefined ? (appointment.price || 0) : currentPrice;
 
 		if (currentClientId && nextClientId && currentClientId !== nextClientId) {
-			await removeClientAppointmentSummary(companyId, currentClientId, appointmentId);
-			await upsertClientAppointmentSummary(companyId, nextClientId, {
+			await removeClientAppointmentSummary(studioId, currentClientId, appointmentId);
+			await upsertClientAppointmentSummary(studioId, nextClientId, {
 				id: appointmentId,
 				name: getAppointmentSummaryName(nextService),
 				date: nextScheduledAt,
 				price: nextPrice,
 			});
 		} else if (nextClientId) {
-			await upsertClientAppointmentSummary(companyId, nextClientId, {
+			await upsertClientAppointmentSummary(studioId, nextClientId, {
 				id: appointmentId,
 				name: getAppointmentSummaryName(nextService),
 				date: nextScheduledAt,
@@ -325,13 +298,13 @@ export async function updateAppointment(
 }
 
 export async function deleteAppointment(
-	companyId: string,
+	studioId: string,
 	appointmentId: string,
 ): Promise<ResponseServerAction> {
 	try {
 		const appointmentRef = db
 			.collection(Collections.users)
-			.doc(companyId)
+			.doc(studioId)
 			.collection(Collections.appointments)
 			.doc(appointmentId);
 
@@ -349,7 +322,7 @@ export async function deleteAppointment(
 		await appointmentRef.delete();
 
 		if (clientId) {
-			await removeClientAppointmentSummary(companyId, clientId, appointmentId);
+			await removeClientAppointmentSummary(studioId, clientId, appointmentId);
 		}
 
 		return {
@@ -368,7 +341,7 @@ export async function deleteAppointment(
 }
 
 export async function updateAppointmentStatus(
-	companyId: string,
+	studioId: string,
 	appointmentId: string,
 	status: AppointmentStatus,
 ): Promise<ResponseServerAction> {
@@ -388,7 +361,7 @@ export async function updateAppointmentStatus(
 
 		await db
 			.collection(Collections.users)
-			.doc(companyId)
+			.doc(studioId)
 			.collection(Collections.appointments)
 			.doc(appointmentId)
 			.update(body);

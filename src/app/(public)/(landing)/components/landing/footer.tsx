@@ -7,7 +7,7 @@ const footerLinks = {
     { label: "Integração WhatsApp", href: "#funcionalidades" },
     { label: "IA e Relatórios", href: "#funcionalidades" },
   ],
-  Empresa: [
+  Estúdio: [
     { label: "Sobre Nós", href: "#" },
     { label: "Blog", href: "#" },
     { label: "Carreiras", href: "#" },
@@ -46,7 +46,7 @@ export function Footer() {
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               O sistema completo de agendamento e gestão para tatuadores e
-              estúdios. Profissionalize seu negócio com inteligência
+              estúdios. Organize e escale seu negócio com inteligência
               artificial.
             </p>
             {/* Social */}

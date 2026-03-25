@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Account } from "./components/account";
 import { CatalogSettings } from "./components/catalog";
-import { Company } from "./components/company";
+import { Studio } from "./components/studio";
 import { Profile } from "./components/profile";
 import { SubscriptionManagement } from "./components/subscription";
 
@@ -29,13 +29,9 @@ export default async function ProfilePage() {
           <TabsList>
             <TabsTrigger value="profile">Perfil</TabsTrigger>
             <TabsTrigger value="catalog">Catálogo</TabsTrigger>
-            {user.role === "admin" && (
-              <>
-                <TabsTrigger value="company">Empresa</TabsTrigger>
-                <TabsTrigger value="subscription">Assinatura</TabsTrigger>
-                <TabsTrigger value="account">Conta</TabsTrigger>
-              </>
-            )}
+            <TabsTrigger value="studio">Estúdio</TabsTrigger>
+            <TabsTrigger value="subscription">Assinatura</TabsTrigger>
+            <TabsTrigger value="account">Conta</TabsTrigger>
           </TabsList>
           <TabsContent value="profile">
             <Profile user={user} />
@@ -43,19 +39,15 @@ export default async function ProfilePage() {
           <TabsContent value="catalog">
             <CatalogSettings user={user} />
           </TabsContent>
-          {user.role === "admin" && (
-            <>
-              <TabsContent value="company">
-                <Company user={user} />
-              </TabsContent>
-              <TabsContent value="subscription">
-                <SubscriptionManagement user={user} />
-              </TabsContent>
-              <TabsContent value="account">
-                <Account user={user} />
-              </TabsContent>
-            </>
-          )}
+          <TabsContent value="studio">
+            <Studio user={user} />
+          </TabsContent>
+          <TabsContent value="subscription">
+            <SubscriptionManagement user={user} />
+          </TabsContent>
+          <TabsContent value="account">
+            <Account user={user} />
+          </TabsContent>
         </Tabs>
       </div>
     </>

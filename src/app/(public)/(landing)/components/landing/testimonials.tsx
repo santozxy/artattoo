@@ -8,7 +8,7 @@ const testimonials = [
     name: "Lucas Mendes",
     role: "Tatuador, 8 anos de experiência",
     location: "São Paulo, SP",
-    text: "O Artattoo mudou completamente a forma como gerencio meu estúdio. Antes eu perdia horas organizando agenda no papel. Agora tudo é automático e profissional.",
+    text: "O Artattoo mudou completamente a forma como gerencio meu estúdio. Antes eu perdia horas organizando agenda no papel. Agora tudo é automático e organizado.",
     stars: 5,
   },
   {

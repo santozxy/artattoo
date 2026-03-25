@@ -7,7 +7,7 @@ import { MapPinIcon } from "lucide-react";
 interface HeaderProps {
   ownerName: string;
   ownerImageUrl: string | null;
-  companyName: string;
+  studioName: string;
   address: string;
   services: Service[];
 }
@@ -15,7 +15,7 @@ interface HeaderProps {
 export function Header({
   ownerName,
   ownerImageUrl,
-  companyName,
+  studioName,
   address,
   services,
 }: HeaderProps) {
@@ -35,16 +35,16 @@ export function Header({
           <div className="flex items-center gap-4">
             <Avatar className="h-20 w-20 border-2 border-white/20">
               {ownerImageUrl ? (
-                <AvatarImage src={ownerImageUrl} alt={companyName} />
+                <AvatarImage src={ownerImageUrl} alt={studioName} />
               ) : null}
               <AvatarFallback className="bg-white/20 text-primary-foreground">
-                {getUserInitials(ownerName || companyName)}
+                {getUserInitials(ownerName || studioName)}
               </AvatarFallback>
             </Avatar>
 
             <div>
               <h1 className="text-2xl font-bold capitalize sm:text-3xl font-(family-name:--font-unbounded)">
-                {companyName}
+                {studioName}
               </h1>
               <p className="mt-1 flex items-start gap-1.5 text-sm text-primary-foreground/90">
                 <MapPinIcon className="mt-0.5 size-4 shrink-0" />

@@ -1,5 +1,4 @@
 "use client";
-import { cancelSubscription } from "@/domains/stripe/actions";
 import { SecurityDialog } from "@/components/security-dialog/security-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { cancelSubscription } from "@/domains/stripe/actions";
 import { User } from "@/domains/user/types";
 import { formatCurrency } from "@/utils/text";
 import { format, fromUnixTime } from "date-fns";
@@ -199,7 +199,7 @@ Se quiser continuar aproveitando os benefícios, pode manter sua assinatura ativ
               <AlertCircle className="h-4 w-4" />
               <AlertTitle>Experimente grátis</AlertTitle>
               <AlertDescription>
-                Experimente nosso plano premium gratuitamente por 10 dias.
+                Experimente nosso plano premium gratuitamente por 15 dias.
               </AlertDescription>
             </Alert>
           </CardContent>

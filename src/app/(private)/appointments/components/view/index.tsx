@@ -3,19 +3,19 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { Appointment } from "@/domains/appointments/types";
 import {
-  appointmentStatusLabel,
-  appointmentStatusVariant,
-  formatDuration,
+    appointmentStatusLabel,
+    appointmentStatusVariant,
+    formatDuration,
 } from "@/utils/appointment";
 import { getBodyPlacementLabel } from "@/utils/budget";
 import { formatDate } from "@/utils/date";
@@ -53,15 +53,9 @@ export function AppointmentViewDialog({ appointment }: AppointmentViewDialogProp
         </DialogHeader>
 
         <div className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-1">
-              <p className="text-xs text-muted-foreground">Cliente</p>
-              <p className="font-medium">{appointment.client.name}</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-xs text-muted-foreground">Responsável</p>
-              <p className="font-medium">{appointment.responsible.name}</p>
-            </div>
+          <div className="space-y-1">
+            <p className="text-xs text-muted-foreground">Cliente</p>
+            <p className="font-medium">{appointment.client.name}</p>
           </div>
 
           <Separator />

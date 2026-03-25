@@ -12,11 +12,8 @@ import {
 import { createSlug } from "@/utils/text";
 import { auth } from "firebase-admin";
 import { deleteImage, uploadImage } from "../storage/actions";
-import {
-  CreateUser,
-  UpdateCompanyData,
-  UpdateProfile,
-} from "./types";
+import { Role } from "./enums";
+import { CreateUser, UpdateStudioData, UpdateProfile } from "./types";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -26,15 +23,15 @@ export async function createUser(data: CreateUser) {
     });
     const body: CreateUser = {
       ...data,
-      role: "admin",
+      role: Role.Admin,
       active: true,
       catalog: {
         workImages: [],
         primaryColor: DEFAULT_CATALOG_PRIMARY_COLOR,
       },
-      company: {
-        ...data.company,
-        slug: createSlug(data.company.name),
+      studio: {
+        ...data.studio,
+        slug: createSlug(data.studio.name),
       },
       subscription: {
         isTrial: true,
@@ -48,7 +45,6 @@ export async function createUser(data: CreateUser) {
         limits: {
           appointments: 60,
           budgets: 60,
-          professionals: 0,
           clients: 60,
           catalogs: false,
         },
@@ -63,8 +59,8 @@ export async function createUser(data: CreateUser) {
       .doc(create.uid)
       .set({
         ...body,
-        company: {
-          ...body.company,
+        studio: {
+          ...body.studio,
           id: create.uid,
         },
         id: create.uid,
@@ -142,8 +138,8 @@ export async function updateUser(
   }
 }
 
-export async function updateCompany(
-  data: UpdateCompanyData,
+export async function updateStudio(
+  data: UpdateStudioData,
 ): Promise<ResponseServerAction> {
   const user = await getUser();
   if (!user) {
@@ -153,38 +149,49 @@ export async function updateCompany(
     };
   }
 
-  if (user.role !== "admin") {
+  if (user.role !== Role.Admin) {
     return {
       status: StatusServer.error,
-      message: "Apenas administradores podem atualizar dados da empresa",
+      message: "Apenas administradores podem atualizar dados do estúdio",
     };
   }
 
   try {
-    await db
+    const studioSlug = createSlug(data.name || "");
+    const updatedAt = firestore.Timestamp.now();
+    const studioUsers = await db
       .collection(Collections.users)
-      .doc(user.id)
-      .update({
-        "company.name": data.name,
-        "company.slug": createSlug(data.name || ""),
-        "company.email": data.email,
-        "company.phone": data.phone,
-        "company.about": data.about,
-        "company.address": data.address,
-        "company.cnpj": data.cnpj,
-        updatedAt: firestore.Timestamp.now(),
+      .where("studio.id", "==", user.studio.id)
+      .get();
+
+    const batch = db.batch();
+    studioUsers.docs.forEach((docItem) => {
+      batch.update(docItem.ref, {
+        "studio.name": data.name,
+        "studio.slug": studioSlug,
+        "studio.email": data.email,
+        "studio.phone": data.phone,
+        "studio.about": data.about,
+        "studio.address": data.address,
+        "studio.cnpj": data.cnpj,
+        updatedAt,
       });
+    });
+
+    if (!studioUsers.empty) {
+      await batch.commit();
+    }
 
     return {
       status: StatusServer.success,
-      message: "Dados da empresa atualizados com sucesso!",
+      message: "Dados do estúdio atualizados com sucesso!",
     };
   } catch (error) {
-    console.error("Erro ao atualizar dados da empresa:", error);
+    console.error("Erro ao atualizar dados do estúdio:", error);
     const err = error as Error;
     return {
       status: StatusServer.error,
-      message: err.message || "Erro ao atualizar dados da empresa",
+      message: err.message || "Erro ao atualizar dados do estúdio",
     };
   }
 }

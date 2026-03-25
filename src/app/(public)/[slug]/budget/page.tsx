@@ -1,7 +1,7 @@
 import { Header } from "@/components/catalog/header";
 import { Logo } from "@/components/logo";
 import { getStyleForCatalogColor } from "@/domains/catalog/utils";
-import { getUserBySlugCompany } from "@/domains/user/server";
+import { getUserBySlugStudio } from "@/domains/user/server";
 import { formatAddress } from "@/utils/location";
 import { notFound } from "next/navigation";
 import { CreatePublicBudget } from "./components/form/create-public-budget";
@@ -12,8 +12,8 @@ export default async function PublicBudget({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const user = await getUserBySlugCompany(slug);
-  const address = formatAddress(user?.company.address);
+  const user = await getUserBySlugStudio(slug);
+  const address = formatAddress(user?.studio.address);
   const budgetThemeStyle = getStyleForCatalogColor(user?.catalog?.primaryColor);
 
   if (!user) {
@@ -31,7 +31,7 @@ export default async function PublicBudget({
             Serviço indisponível
           </h1>
           <p className="text-muted-foreground">
-            Esta empresa não possui uma assinatura ativa no momento. A
+            Este estúdio não possui uma assinatura ativa no momento. A
             agendamento está temporariamente indisponível.
           </p>
         </div>
@@ -52,7 +52,7 @@ export default async function PublicBudget({
       >
         <Header
           address={address}
-          companyName={user.company.name}
+          studioName={user.studio.name}
           ownerImageUrl={user.imageUrl}
           ownerName={user.name}
           services={user.services || []}

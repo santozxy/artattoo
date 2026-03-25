@@ -37,7 +37,7 @@ export function ExpensesList({ user }: ExpensesListProps) {
   const { items, isLoading } = useList({
     queryKey: [
       queryKeys.expenses.list({
-        companyId: user.company.id,
+        studioId: user.studio.id,
         month: selectedMonth,
         year: selectedYear,
       }),
@@ -116,7 +116,7 @@ export function ExpensesList({ user }: ExpensesListProps) {
                   />
                   <DeleteExpense
                     expense={expense}
-                    companyId={user.company.id}
+                    studioId={user.studio.id}
                   />
                 </>
               )}

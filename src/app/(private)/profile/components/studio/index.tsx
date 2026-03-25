@@ -4,41 +4,41 @@ import { ControlledInput } from "@/components/form/controllers/controlled-input"
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
-import { updateCompany } from "@/domains/user/actions";
-import { type UpdateCompanyData, type User } from "@/domains/user/types";
+import { updateStudio } from "@/domains/user/actions";
+import { type UpdateStudioData, type User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { useForm } from "react-hook-form";
 
-export function Company({ user }: { user: User }) {
+export function Studio({ user }: { user: User }) {
   const {
     control,
     handleSubmit,
     reset,
     formState: { isDirty, isSubmitting },
-  } = useForm<UpdateCompanyData>({
+  } = useForm<UpdateStudioData>({
     defaultValues: {
-      name: user.company?.name || "",
-      email: user.company?.email || "",
-      phone: user.company?.phone || "",
-      cnpj: user.company?.cnpj || "",
-      about: user.company?.about || null,
+      name: user.studio?.name || "",
+      email: user.studio?.email || "",
+      phone: user.studio?.phone || "",
+      cnpj: user.studio?.cnpj || "",
+      about: user.studio?.about || null,
       address: {
-        ...user.company?.address,
+        ...user.studio?.address,
       },
     },
   });
 
-  const { mutateAsync, isPending } = useServerAction<UpdateCompanyData>({
-    mutationFn: updateCompany,
+  const { mutateAsync, isPending } = useServerAction<UpdateStudioData>({
+    mutationFn: updateStudio,
   });
 
-  const onSubmit = async (data: UpdateCompanyData) => {
+  const onSubmit = async (data: UpdateStudioData) => {
     await mutateAsync(data);
     reset(data);
   };
@@ -46,10 +46,10 @@ export function Company({ user }: { user: User }) {
   return (
     <Card className="w-full border-border/70 shadow-sm">
       <CardHeader className="space-y-1">
-        <CardTitle>Dados da empresa</CardTitle>
+        <CardTitle>Dados do estúdio</CardTitle>
         <CardDescription>
           Atualize as informações comerciais e de endereço exibidas no seu
-          negócio.
+          estúdio.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -61,15 +61,15 @@ export function Company({ user }: { user: User }) {
               <ControlledInput
                 control={control}
                 name="name"
-                label="Nome da empresa"
-                placeholder="Nome da empresa"
-                rules={{ required: "Nome da empresa é obrigatório" }}
+                label="Nome do estúdio"
+                placeholder="Nome do estúdio"
+                rules={{ required: "Nome do estúdio é obrigatório" }}
               />
               <ControlledInput
                 control={control}
                 name="email"
                 label="Email corporativo"
-                placeholder="email@empresa.com"
+                placeholder="email@estúdio.com"
                 rules={{ required: "Email corporativo é obrigatório" }}
               />
               <ControlledInput
@@ -92,14 +92,14 @@ export function Company({ user }: { user: User }) {
             <ControlledTextarea
               control={control}
               name="about"
-              label="Sobre a empresa"
-              placeholder="Descreva a empresa, seus diferenciais e estilo de atendimento."
+              label="Sobre o estúdio"
+              placeholder="Descreva o estúdio, seus diferenciais e estilo de atendimento."
               limit={400}
             />
           </div>
 
           <div className="space-y-4 rounded-xl border border-border/70 p-4">
-            <h3 className="text-base font-semibold">Endereço da empresa</h3>
+            <h3 className="text-base font-semibold">Endereço do estúdio</h3>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <ControlledInput
