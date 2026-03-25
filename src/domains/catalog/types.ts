@@ -1,7 +1,10 @@
-export interface UserCatalog {
+
+export interface CatalogSettings {
+  primaryColor: string | null;
   workImages: string[];
 }
 
-export interface CatalogSettings extends UserCatalog {
+export interface CatalogSettingsForm { 
   primaryColor: string | null;
+  workImages: Array<string | File>;
 }

@@ -11,7 +11,7 @@ function isFirestoreDate(value: unknown): value is FirestoreDate {
   );
 }
 
-export function timestampToDate(value: unknown, fallback = new Date()) {
+export function timestampToDate(value: unknown, fallback: Date | null = null) {
   if (isFirestoreDate(value)) {
     return value.toDate();
   }

@@ -5,25 +5,28 @@ import { ControlledImages } from "@/components/form/controllers/controlled-image
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { Button } from "@/components/ui/button";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
-import { type CatalogSettings } from "@/domains/catalog/types";
-import { getStyleForCatalogColor } from "@/domains/catalog/utils";
-import { uploadImage } from "@/domains/storage/actions";
+import {
+  CatalogSettingsForm,
+  type CatalogSettings,
+} from "@/domains/catalog/types";
 import type { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
+import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import { UsersIcon } from "lucide-react";
+import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 export function CatalogSettings({ user }: { user: User }) {
   const { mutateAsync, isPending } = useServerAction<
-    CatalogSettings,
+    CatalogSettingsForm,
     CatalogSettings
   >({
     mutationFn: updateCatalog,
@@ -37,7 +40,7 @@ export function CatalogSettings({ user }: { user: User }) {
     handleSubmit,
     reset,
     formState: { isDirty, isSubmitting },
-  } = useForm<CatalogSettings>({
+  } = useForm<CatalogSettingsForm>({
     defaultValues: {
       ...user.catalog,
     },
@@ -52,30 +55,31 @@ export function CatalogSettings({ user }: { user: User }) {
     name: "primaryColor",
   });
 
+  const previewWorkImages = useMemo(
+    () =>
+      (workImagesPreview || []).map((image) =>
+        typeof image === "string" ? image : URL.createObjectURL(image),
+      ),
+    [workImagesPreview],
+  );
+
+  useEffect(() => {
+    return () => {
+      (workImagesPreview || []).forEach((image, index) => {
+        if (image instanceof File) {
+          const previewUrl = previewWorkImages[index];
+          if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+          }
+        }
+      });
+    };
+  }, [previewWorkImages, workImagesPreview]);
+
   const previewThemeStyle = getStyleForCatalogColor(primaryColorPreview);
 
-  const onSubmit = async (data: CatalogSettings) => {
-    const existingUrls = data.workImages.filter((image) =>
-      image.startsWith("https:"),
-    );
-    const newBase64Images = data.workImages.filter((image) =>
-      image.startsWith("data:"),
-    );
-
-    const uploadedUrls: string[] = [];
-
-    for (const base64 of newBase64Images) {
-      const imageUrl = await uploadImage(
-        base64,
-        `${user.studio.id}/catalog/${user.id}`,
-      );
-      uploadedUrls.push(imageUrl);
-    }
-
-    await mutateAsync({
-      workImages: [...existingUrls, ...uploadedUrls],
-      primaryColor: data.primaryColor,
-    });
+  const onSubmit = async (data: CatalogSettingsForm) => {
+    await mutateAsync(data);
   };
 
   return (
@@ -170,7 +174,7 @@ export function CatalogSettings({ user }: { user: User }) {
             ownerImageUrl={user.imageUrl}
             about={user.studio.about || user.bio}
             services={user.services || []}
-            workImages={workImagesPreview || []}
+            workImages={previewWorkImages}
           />
         </CardContent>
       </Card>

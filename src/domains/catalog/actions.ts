@@ -4,12 +4,15 @@ import { ResponseServerAction, StatusServer } from "@/api/types";
 import { getUser } from "@/domains/user/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
-import { deleteImage } from "../storage/actions";
-import { CatalogSettings } from "./types";
-import { DEFAULT_CATALOG_PRIMARY_COLOR, normalizeHexColor } from "./utils";
+import {
+  DEFAULT_CATALOG_PRIMARY_COLOR,
+  normalizeHexColor,
+} from "../../utils/catalog";
+import { deleteImage, uploadImages } from "../storage/actions";
+import { CatalogSettings, CatalogSettingsForm } from "./types";
 
 export async function updateCatalog(
-  data: CatalogSettings,
+  data: CatalogSettingsForm,
 ): Promise<ResponseServerAction<CatalogSettings>> {
   const user = await getUser();
 
@@ -22,22 +25,15 @@ export async function updateCatalog(
 
   try {
     const previousWorkImages = user.catalog?.workImages || [];
-
-    const hasBase64Image = data.workImages.some((image) =>
-      image.startsWith("data:"),
+    const existingUrls = data.workImages.filter(
+      (image): image is string => typeof image === "string",
     );
-
-    if (hasBase64Image) {
-      return {
-        status: StatusServer.error,
-        message:
-          "Foram encontradas imagens não enviadas. Faça o upload antes de salvar o catálogo.",
-      };
-    }
-
-    const workImages = data.workImages.filter((image) =>
-      image.startsWith("https:"),
+    const newFiles = data.workImages.filter(
+      (image): image is File => image instanceof File,
     );
+    const uploadedUrls = await uploadImages(newFiles, `${user.id}/catalog`);
+    const workImages = [...existingUrls, ...uploadedUrls];
+
     const currentPrimaryColor =
       user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR;
     const requestedPrimaryColor = normalizeHexColor(data.primaryColor);

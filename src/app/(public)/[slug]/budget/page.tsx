@@ -1,7 +1,7 @@
 import { Header } from "@/components/catalog/header";
 import { Logo } from "@/components/logo";
-import { getStyleForCatalogColor } from "@/domains/catalog/utils";
 import { getUserBySlugStudio } from "@/domains/user/server";
+import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import { notFound } from "next/navigation";
 import { CreatePublicBudget } from "./components/form/create-public-budget";

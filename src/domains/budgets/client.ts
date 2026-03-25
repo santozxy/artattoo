@@ -13,6 +13,7 @@ import {
   where,
 } from "firebase/firestore";
 import { Budget, BudgetStatus } from "./types";
+import { timestampToDate } from "@/utils/firebase";
 
 export async function getBudgets(userId: string, status?: BudgetStatus) {
   try {
@@ -39,10 +40,8 @@ export async function getBudgets(userId: string, status?: BudgetStatus) {
       return {
         ...data,
         id: doc.id,
-        createdAt: data.createdAt.toDate(),
-        updatedAt: data.updatedAt
-          ? data.updatedAt.toDate()
-          : data.createdAt.toDate(),
+        createdAt: timestampToDate(data.createdAt),
+        updatedAt: timestampToDate(data.updatedAt),
       };
     });
     return budgets as Budget[];

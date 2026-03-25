@@ -1,7 +1,6 @@
 "use server";
 
 import { ResponseServerAction, StatusServer } from "@/api/types";
-import { DEFAULT_CATALOG_PRIMARY_COLOR } from "@/domains/catalog/utils";
 import { getUser } from "@/domains/user/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
@@ -9,11 +8,12 @@ import {
   FirebaseAuthError,
   handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
+import { DEFAULT_CATALOG_PRIMARY_COLOR } from "@/utils/catalog";
 import { createSlug } from "@/utils/text";
 import { auth } from "firebase-admin";
 import { deleteImage, uploadImage } from "../storage/actions";
 import { Role } from "./enums";
-import { CreateUser, UpdateStudioData, UpdateProfile } from "./types";
+import { CreateUser, UpdateProfile, UpdateStudioData } from "./types";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -91,15 +91,12 @@ export async function updateUser(
   }
 
   try {
-    const userId = user.id;
     let newImage: string | null = null;
-    const hasNewImage =
-      data.imageUrl &&
-      data.imageUrl !== user.imageUrl &&
-      data.imageUrl.startsWith("data:");
+    const incomingImage = data.imageUrl;
+    const hasNewImage = incomingImage instanceof File;
 
     if (hasNewImage) {
-      newImage = await uploadImage(data.imageUrl || "", `${userId}/profile`);
+      newImage = await uploadImage(incomingImage, `${user.id}/profile`);
     }
 
     if (newImage && user.imageUrl) {
@@ -108,9 +105,11 @@ export async function updateUser(
 
     const imageUrl = hasNewImage
       ? newImage
-      : user.imageUrl === data.imageUrl
-        ? user.imageUrl
-        : null;
+      : typeof incomingImage === "string"
+        ? incomingImage || null
+        : incomingImage === null
+          ? null
+          : user.imageUrl;
 
     const body = {
       name: data.name,
@@ -122,7 +121,7 @@ export async function updateUser(
       updatedAt: firestore.Timestamp.now(),
     };
 
-    await db.collection(Collections.users).doc(userId).update(body);
+    await db.collection(Collections.users).doc(user.id).update(body);
 
     return {
       status: StatusServer.success,

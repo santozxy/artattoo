@@ -5,9 +5,31 @@ import sharp from "sharp";
 
 const storage = getStorage().bucket();
 
-export async function uploadImage(base64: string, folder: string) {
+export async function uploadImage(base64: string | File, folder: string) {
   const width = 900;
   const quality = 60;
+
+  if (base64 instanceof File) {
+    const buffer = await base64.arrayBuffer();
+    const compressedBuffer = await sharp(Buffer.from(buffer))
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality })
+      .toBuffer();
+
+    const path = `artattoo/${folder}/${randomUUID()}.webp`;
+
+    const file = storage.file(path);
+    await file.save(compressedBuffer, {
+      contentType: "image/webp",
+      resumable: true,
+    });
+
+    const [url] = await file.getSignedUrl({
+      action: "read",
+      expires: "03-01-3000",
+    });
+    return url;
+  }
 
   const buffer = Buffer.from(
     base64.replace(/^data:image\/\w+;base64,/, ""),
@@ -36,7 +58,7 @@ export async function uploadImage(base64: string, folder: string) {
   return url;
 }
 
-export async function uploadImages(images: string[], folder: string) {
+export async function uploadImages(images: (string | File)[], folder: string) {
   const urls: string[] = [];
   for (const image of images) {
     const url = await uploadImage(image, folder);

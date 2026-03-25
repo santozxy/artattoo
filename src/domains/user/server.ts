@@ -1,7 +1,7 @@
-import { DEFAULT_CATALOG_PRIMARY_COLOR } from "@/domains/catalog/utils";
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getUserSession } from "@/lib/next-auth/auth";
+import { DEFAULT_CATALOG_PRIMARY_COLOR } from "@/utils/catalog";
 import { timestampToDate } from "@/utils/firebase";
 import { redirect } from "next/navigation";
 import { Role } from "./enums";
@@ -37,10 +37,7 @@ export async function getUser() {
       start: timestampToDate(user.subscription?.start),
     },
     createdAt: timestampToDate(user.createdAt),
-    updatedAt: timestampToDate(
-      user.updatedAt,
-      timestampToDate(user.createdAt),
-    ),
+    updatedAt: timestampToDate(user.updatedAt),
   } as User;
 }
 
@@ -60,10 +57,7 @@ export async function getUserById(userId: string) {
       start: timestampToDate(user.subscription?.start),
     },
     createdAt: timestampToDate(user.createdAt),
-    updatedAt: timestampToDate(
-      user.updatedAt,
-      timestampToDate(user.createdAt),
-    ),
+    updatedAt: timestampToDate(user.updatedAt, timestampToDate(user.createdAt)),
   } as User;
 }
 
@@ -79,7 +73,8 @@ export async function getUserBySlugStudio(slug: string) {
   }
 
   const ownerDoc = querySnapshot.docs.find(
-    (docItem) => (docItem.data().studio as { id?: string } | undefined)?.id === docItem.id,
+    (docItem) =>
+      (docItem.data().studio as { id?: string } | undefined)?.id === docItem.id,
   );
   const userDoc = ownerDoc || querySnapshot.docs[0];
   const user = userDoc.data();

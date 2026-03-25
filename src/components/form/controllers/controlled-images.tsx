@@ -16,8 +16,9 @@ import {
   type UseControllerProps,
 } from "react-hook-form";
 
-interface ControlledImagesProps<FormType extends FieldValues>
-  extends UseControllerProps<FormType> {
+interface ControlledImagesProps<
+  FormType extends FieldValues,
+> extends UseControllerProps<FormType> {
   label: string;
   placeholder?: string;
   disabled?: boolean;
@@ -41,6 +42,7 @@ export function ControlledImages<FormType extends FieldValues>({
 }: ControlledImagesProps<FormType>) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [filePreviews, setFilePreviews] = useState<Record<string, string>>({});
 
   const handleSelectFile = useCallback(() => {
     if (!disabled) fileInputRef.current?.click();
@@ -54,13 +56,24 @@ export function ControlledImages<FormType extends FieldValues>({
       reader.readAsDataURL(file);
     });
 
+  const getFileKey = (file: File) =>
+    `${file.name}-${file.size}-${file.lastModified}`;
+
+  const getImageSource = (image: string | File) => {
+    if (typeof image === "string") {
+      return image;
+    }
+
+    return filePreviews[getFileKey(image)] || "";
+  };
+
   return (
     <Controller
       control={control}
       name={name}
       rules={rules}
       render={({ field: { onChange, value }, fieldState: { error } }) => {
-        const images: string[] = Array.isArray(value)
+        const images: Array<string | File> = Array.isArray(value)
           ? value
           : value
             ? [value]
@@ -70,6 +83,17 @@ export function ControlledImages<FormType extends FieldValues>({
         const isLimitReached = hasLimit && images.length >= (limit ?? 0);
 
         const handleRemove = (index: number) => {
+          const imageToRemove = images[index];
+
+          if (imageToRemove instanceof File) {
+            const fileKey = getFileKey(imageToRemove);
+            setFilePreviews((current) => {
+              const next = { ...current };
+              delete next[fileKey];
+              return next;
+            });
+          }
+
           if (multiple) {
             const newImages = images.filter((_, i) => i !== index);
             onChange(newImages);
@@ -83,18 +107,31 @@ export function ControlledImages<FormType extends FieldValues>({
             ? Array.from(e.target.files)
             : [];
 
-          const base64Files = await Promise.all(
-            selectedFiles.map((file) => fileToBase64(file))
+          const selectedFilePreviews = await Promise.all(
+            selectedFiles.map(async (file) => ({
+              key: getFileKey(file),
+              preview: await fileToBase64(file),
+            })),
           );
 
+          if (selectedFilePreviews.length > 0) {
+            setFilePreviews((current) => {
+              const next = multiple ? { ...current } : {};
+              selectedFilePreviews.forEach(({ key, preview }) => {
+                next[key] = preview;
+              });
+              return next;
+            });
+          }
+
           if (multiple) {
-            const updated = [...images, ...base64Files].slice(
+            const updated = [...images, ...selectedFiles].slice(
               0,
-              limit ?? Infinity
+              limit ?? Infinity,
             );
             onChange(updated);
           } else {
-            onChange(base64Files[0] || null);
+            onChange(selectedFiles[0] || null);
           }
 
           e.target.value = "";
@@ -142,36 +179,48 @@ export function ControlledImages<FormType extends FieldValues>({
               >
                 {images && images.length > 0 ? (
                   <div className="flex flex-wrap justify-center gap-4">
-                    {images.map((base64, index) => (
-                      <div key={index} className="group relative h-24 w-24">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setPreviewImage(base64);
-                          }}
-                          className="h-full w-full"
-                        >
-                          <Image
-                            src={base64}
-                            alt={`Imagem ${index + 1}`}
-                            fill
-                            className="cursor-pointer rounded-lg border object-cover"
-                          />
-                        </button>
+                    {images.map((image, index) => {
+                      const imageSource = getImageSource(image);
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleRemove(index);
-                          }}
-                          className="hover:bg-destructive absolute top-1 right-1 cursor-pointer rounded-full bg-black/60 p-1 opacity-0 transition group-hover:opacity-100"
-                        >
-                          <X className="h-4 w-4 text-white" />
-                        </button>
-                      </div>
-                    ))}
+                      return (
+                        <div key={index} className="group relative h-24 w-24">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (imageSource) {
+                                setPreviewImage(imageSource);
+                              }
+                            }}
+                            className="h-full w-full"
+                          >
+                            {imageSource ? (
+                              <Image
+                                src={imageSource}
+                                alt={`Imagem ${index + 1}`}
+                                fill
+                                className="cursor-pointer rounded-lg border object-cover"
+                              />
+                            ) : (
+                              <div className="bg-muted text-muted-foreground flex h-full w-full items-center justify-center rounded-lg border text-xs">
+                                Prévia
+                              </div>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleRemove(index);
+                            }}
+                            className="hover:bg-destructive absolute top-1 right-1 cursor-pointer rounded-full bg-black/60 p-1 opacity-0 transition group-hover:opacity-100"
+                          >
+                            <X className="h-4 w-4 text-white" />
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 ) : (
                   <div className="text-muted-foreground text-center text-sm">

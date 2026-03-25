@@ -16,6 +16,7 @@ export async function getUserById(studioId: string) {
   return {
     ...user,
     createdAt: timestampToDate(user.createdAt),
+    updatedAt: timestampToDate(user.updatedAt),
     subscription: {
       ...user.subscription,
       start: timestampToDate(user.subscription.start),

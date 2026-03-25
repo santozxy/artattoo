@@ -1,6 +1,6 @@
 import { CatalogPreview } from "@/components/catalog/preview";
-import { getStyleForCatalogColor } from "@/domains/catalog/utils";
 import { getUserBySlugStudio } from "@/domains/user/server";
+import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import { notFound } from "next/navigation";
 

@@ -50,7 +50,7 @@ export interface UpdateProfile {
   name: string;
   email: string;
   phone: string;
-  imageUrl: string | null;
+  imageUrl: string | File | null;
   bio: string | null;
   birthday: string | null;
   services: Service[];
