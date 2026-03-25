@@ -24,15 +24,11 @@ export function CreatePublicBudget({ user }: CreatePublicBudgetProps) {
     { id: 2, name: "Informações do Cliente" },
   ];
 
-  const onSubmit = async (data: CreateBudgetForm) => {
-    return await mutateAsync(data);
-  };
-
   return (
     <GlobalForm
-      reset={false}
+      reset={true}
       steps={steps}
-      onSubmit={onSubmit}
+      onSubmit={mutateAsync}
       recaptcha
       buttonTitle="Solicitar orçamento"
     >

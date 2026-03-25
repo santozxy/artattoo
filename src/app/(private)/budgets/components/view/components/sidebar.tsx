@@ -1,34 +1,63 @@
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { Budget } from "@/domains/budgets/types";
+import { updateBudget } from "@/domains/budgets/actions";
+import { useServerAction } from "@/hooks/use-server-action";
+import { queryKeys } from "@/lib/tanstack-query/keys";
+import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { Check, Pencil, X } from "lucide-react";
-import { Control } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { UpdateForm } from "../types";
 
 interface EditSidebarProps {
-  budget: Budget;
   price: string;
-  isEditing: boolean;
-  isPending: boolean;
-  isDirty: boolean;
-  control: Control<UpdateForm>;
-  onStartEdit: () => void;
-  onCancelEdit: () => void;
-  onSubmit: React.FormEventHandler<HTMLFormElement>;
+  initialPrice: number | null;
+  studioId: string;
+  budgetId: string;
 }
 
 export function EditSidebar({
-  budget,
   price,
-  isEditing,
-  isPending,
-  isDirty,
-  control,
-  onStartEdit,
-  onCancelEdit,
-  onSubmit,
+  initialPrice,
+  studioId,
+  budgetId,
 }: EditSidebarProps) {
+  const [isEditing, setIsEditing] = useState(false);
+
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty },
+  } = useForm<UpdateForm>({
+    defaultValues: {
+      price: initialPrice,
+    },
+  });
+
+  useEffect(() => {
+    reset({ price: initialPrice });
+  }, [initialPrice, reset]);
+
+  const { mutateAsync, isPending } = useServerAction<UpdateForm>({
+    mutationFn: (data) => updateBudget(studioId, budgetId, data),
+    onSuccess: async (_, variables) => {
+      await refetchQuery([queryKeys.budgets.lists()]);
+      setIsEditing(false);
+      reset(variables);
+    },
+  });
+
+  const handleCancelEdit = () => {
+    reset({ price: initialPrice });
+    setIsEditing(false);
+  };
+
+  const handleEditSubmit = handleSubmit(async (data) => {
+    await mutateAsync(data);
+  });
+
   return (
     <div className="w-full shrink-0 sm:border border-t bg-muted/20 p-6 lg:w-80 sm:m-6 sm:rounded-xl">
       <div className="mb-5 flex items-center justify-between">
@@ -43,13 +72,17 @@ export function EditSidebar({
             <p className="mt-1 text-lg font-semibold text-primary">{price}</p>
           </div>
 
-          <Button onClick={onStartEdit} className="w-full" variant="outline">
+          <Button
+            onClick={() => setIsEditing(true)}
+            className="w-full"
+            variant="outline"
+          >
             <Pencil className="mr-2 h-4 w-4" />
             Editar
           </Button>
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="space-y-4">
+        <form onSubmit={handleEditSubmit} className="space-y-4">
           <ControlledInput
             control={control}
             name="price"
@@ -75,7 +108,7 @@ export function EditSidebar({
               type="button"
               variant="outline"
               className="flex-1"
-              onClick={onCancelEdit}
+              onClick={handleCancelEdit}
             >
               <X className="mr-1.5 h-4 w-4" />
               Cancelar

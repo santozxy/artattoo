@@ -2,12 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { updateBudget } from "@/domains/budgets/actions";
 import { Budget } from "@/domains/budgets/types";
 import { User } from "@/domains/user/types";
-import { useServerAction } from "@/hooks/use-server-action";
-import { queryKeys } from "@/lib/tanstack-query/keys";
-import { refetchQuery } from "@/lib/tanstack-query/methods";
 import {
   formatPreferredShifts,
   formatPreferredWeekDays,
@@ -17,12 +13,10 @@ import { serviceLabel } from "@/utils/services";
 import { formatCurrency } from "@/utils/text";
 import { Eye } from "lucide-react";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
 import { Header } from "./components/header";
 import { ImagePreviewDialog } from "./components/image-preview";
 import { DetailsSection } from "./components/section";
 import { EditSidebar } from "./components/sidebar";
-import { UpdateForm } from "./types";
 
 interface BudgetViewDialogProps {
   budget: Budget;
@@ -32,40 +26,11 @@ interface BudgetViewDialogProps {
 export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
   const [open, setOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
-  const [isEditing, setIsEditing] = useState(false);
   const service = serviceLabel[budget.service] || "-";
   const bodyPlacement = getBodyPlacementLabel(budget.bodyPlacement) || "-";
   const price = budget.price ? formatCurrency(budget.price) : "A combinar";
   const weekDays = formatPreferredWeekDays(budget.preferredWeekDays);
   const shifts = formatPreferredShifts(budget.preferredShifts);
-
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { isDirty },
-  } = useForm<UpdateForm>({
-    defaultValues: {
-      price: budget.price,
-    },
-  });
-
-  const { mutateAsync, isPending } = useServerAction<UpdateForm>({
-    mutationFn: (data) => updateBudget(user.studio.id, budget.id, data),
-    onSuccess: async () => {
-      await refetchQuery([queryKeys.budgets.lists()]);
-      setIsEditing(false);
-    },
-  });
-
-  const handleCancelEdit = () => {
-    reset();
-    setIsEditing(false);
-  };
-
-  const handleEditSubmit = handleSubmit(async (data) => {
-    await mutateAsync(data);
-  });
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -93,15 +58,10 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
             />
 
             <EditSidebar
-              budget={budget}
               price={price}
-              isEditing={isEditing}
-              isDirty={isDirty}
-              isPending={isPending}
-              control={control}
-              onStartEdit={() => setIsEditing(true)}
-              onCancelEdit={handleCancelEdit}
-              onSubmit={handleEditSubmit}
+              initialPrice={budget.price}
+              studioId={user.studio.id}
+              budgetId={budget.id}
             />
           </div>
         </div>
