@@ -14,7 +14,7 @@ import { UserForm } from "./steps/user";
 const steps: Step[] = [
   { id: 1, name: "Dados pessoais", icon: User },
   { id: 2, name: "Dados do estúdio", icon: Building },
-  { id: 3, name: "Endereço", icon: MapPinHouseIcon },
+  { id: 3, name: "Endereço do estúdio", icon: MapPinHouseIcon },
 ];
 
 export function RegisterForm() {

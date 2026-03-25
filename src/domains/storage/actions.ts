@@ -25,7 +25,7 @@ export async function uploadImage(base64: string, folder: string) {
 
   await file.save(compressedBuffer, {
     contentType: "image/webp",
-    resumable: false,
+    resumable: true,
   });
 
   const [url] = await file.getSignedUrl({
