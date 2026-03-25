@@ -5,6 +5,7 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { createClientPublic } from "../clients/actions";
 import { getClientById } from "../clients/server";
+import { uploadImages } from "../storage/actions";
 import { Studio } from "../user/types";
 import {
   BudgetStatus,
@@ -27,7 +28,10 @@ export async function createPublicBudget(
         message: "Cliente não foi encontrado",
       };
     }
-
+    const uploadedUrls = await uploadImages(
+      budget.referenceImages,
+      `${studio.id}/budgets`,
+    );
     const body: CreateBudgetFirestore = {
       bodyPlacement: budget.bodyPlacement,
       description: budget.description || null,
@@ -37,7 +41,7 @@ export async function createPublicBudget(
       size: budget.size,
       status: "pending",
       service: budget.service,
-      referenceImages: budget.referenceImages || [],
+      referenceImages: uploadedUrls,
       client: {
         id: client.id,
         name: client.name,
@@ -76,7 +80,6 @@ export async function updateBudget(
   try {
     const body = {
       ...budget,
-      responsible: firestore.FieldValue.delete(),
       updatedAt: firestore.Timestamp.now(),
     } as Record<string, unknown>;
 

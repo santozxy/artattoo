@@ -4,7 +4,6 @@ import { GlobalForm } from "@/components/form/containers/global-form";
 import { Step } from "@/components/form/containers/step-progress-bar";
 import { createPublicBudget } from "@/domains/budgets/actions";
 import { CreateBudgetForm } from "@/domains/budgets/types";
-import { uploadImage } from "@/domains/storage/actions";
 import { UserBySlugStudio } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { BudgetStep } from "../steps/budget";
@@ -26,14 +25,7 @@ export function CreatePublicBudget({ user }: CreatePublicBudgetProps) {
   ];
 
   const onSubmit = async (data: CreateBudgetForm) => {
-    const referenceImages: string[] = [];
-    if (data.referenceImages) {
-      for (const image of data.referenceImages) {
-        const imageUrl = await uploadImage(image, `${user.studio.id}/budgets`);
-        referenceImages.push(imageUrl);
-      }
-    }
-    return await mutateAsync({ ...data, referenceImages });
+    return await mutateAsync(data);
   };
 
   return (

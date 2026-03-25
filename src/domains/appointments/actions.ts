@@ -6,377 +6,388 @@ import { Collections } from "@/lib/firebase/collections";
 import { Service, serviceLabel } from "@/utils/services";
 import { getClientById } from "../clients/server";
 import {
-    AppointmentStatus,
-    CreateAppointment,
-    CreateAppointmentFirestore,
-    UpdateAppointment,
+  AppointmentStatus,
+  CreateAppointment,
+  CreateAppointmentFirestore,
+  UpdateAppointment,
 } from "./types";
 
 interface ClientAppointmentSummary {
-	id: string;
-	name: string;
-	date: Date;
-	price: number;
+  id: string;
+  name: string;
+  date: Date;
+  price: number;
 }
 
 function getAppointmentSummaryName(service: Service | null) {
-	if (!service) return "Agendamento";
+  if (!service) return "Agendamento";
 
-	return serviceLabel[service] || "Agendamento";
+  return serviceLabel[service] || "Agendamento";
 }
 
 async function upsertClientAppointmentSummary(
-	studioId: string,
-	clientId: string,
-	summary: ClientAppointmentSummary,
+  studioId: string,
+  clientId: string,
+  summary: ClientAppointmentSummary,
 ) {
-	const clientRef = db
-		.collection(Collections.users)
-		.doc(studioId)
-		.collection(Collections.clients)
-		.doc(clientId);
+  const clientRef = db
+    .collection(Collections.users)
+    .doc(studioId)
+    .collection(Collections.clients)
+    .doc(clientId);
 
-	const clientDoc = await clientRef.get();
-	if (!clientDoc.exists) return;
+  const clientDoc = await clientRef.get();
+  if (!clientDoc.exists) return;
 
-	const clientData = clientDoc.data();
-	const currentAppointments = Array.isArray(clientData?.appointments)
-		? (clientData.appointments as Array<Record<string, unknown>>)
-		: [];
+  const clientData = clientDoc.data();
+  const currentAppointments = Array.isArray(clientData?.appointments)
+    ? (clientData.appointments as Array<Record<string, unknown>>)
+    : [];
 
-	const nextAppointments = [
-		...currentAppointments.filter((item) => item.id !== summary.id),
-		{
-			id: summary.id,
-			name: summary.name,
-			date: firestore.Timestamp.fromDate(summary.date),
-			price: summary.price,
-		},
-	];
+  const nextAppointments = [
+    ...currentAppointments.filter((item) => item.id !== summary.id),
+    {
+      id: summary.id,
+      name: summary.name,
+      date: firestore.Timestamp.fromDate(summary.date),
+      price: summary.price,
+    },
+  ];
 
-	await clientRef.update({
-		appointments: nextAppointments,
-		updatedAt: firestore.Timestamp.now(),
-	});
+  await clientRef.update({
+    appointments: nextAppointments,
+    updatedAt: firestore.Timestamp.now(),
+  });
 }
 
 async function removeClientAppointmentSummary(
-	studioId: string,
-	clientId: string,
-	appointmentId: string,
+  studioId: string,
+  clientId: string,
+  appointmentId: string,
 ) {
-	const clientRef = db
-		.collection(Collections.users)
-		.doc(studioId)
-		.collection(Collections.clients)
-		.doc(clientId);
+  const clientRef = db
+    .collection(Collections.users)
+    .doc(studioId)
+    .collection(Collections.clients)
+    .doc(clientId);
 
-	const clientDoc = await clientRef.get();
-	if (!clientDoc.exists) return;
+  const clientDoc = await clientRef.get();
+  if (!clientDoc.exists) return;
 
-	const clientData = clientDoc.data();
-	const currentAppointments = Array.isArray(clientData?.appointments)
-		? (clientData.appointments as Array<Record<string, unknown>>)
-		: [];
+  const clientData = clientDoc.data();
+  const currentAppointments = Array.isArray(clientData?.appointments)
+    ? (clientData.appointments as Array<Record<string, unknown>>)
+    : [];
 
-	const nextAppointments = currentAppointments.filter(
-		(item) => item.id !== appointmentId,
-	);
+  const nextAppointments = currentAppointments.filter(
+    (item) => item.id !== appointmentId,
+  );
 
-	await clientRef.update({
-		appointments: nextAppointments,
-		updatedAt: firestore.Timestamp.now(),
-	});
+  await clientRef.update({
+    appointments: nextAppointments,
+    updatedAt: firestore.Timestamp.now(),
+  });
 }
 
 export async function createAppointment(
-	studioId: string,
-	appointment: CreateAppointment,
+  studioId: string,
+  appointment: CreateAppointment,
 ): Promise<ResponseServerAction<{ id: string }>> {
-	try {
-		const client = await getClientById(studioId, appointment.clientId);
-		if (!client) {
-			return {
-				status: StatusServer.error,
-				message: "Cliente não encontrado",
-			};
-		}
+  try {
+    const client = await getClientById(studioId, appointment.clientId);
+    if (!client) {
+      return {
+        status: StatusServer.error,
+        message: "Cliente não encontrado",
+      };
+    }
 
-		const body: CreateAppointmentFirestore = {
-			status: "scheduled",
-			budgetId: appointment.budgetId,
-			service: appointment.service,
-			bodyPlacement: appointment.bodyPlacement,
-			referenceImages: appointment.referenceImages || [],
-			size: appointment.size,
-			description: appointment.description || null,
-			notes: appointment.notes || null,
-			durationMinutes: appointment.durationMinutes || null,
-			price: appointment.price || null,
-			client: {
-				id: client.id,
-				name: client.name,
-				email: client.email,
-				phone: client.phone,
-			},
-			scheduledAt: firestore.Timestamp.fromDate(appointment.scheduledAt),
-			completedAt: null,
-			createdAt: firestore.Timestamp.now(),
-			updatedAt: firestore.Timestamp.now(),
-		};
+    const body: CreateAppointmentFirestore = {
+      status: "scheduled",
+      budgetId: appointment.budgetId,
+      service: appointment.service,
+      bodyPlacement: appointment.bodyPlacement,
+      referenceImages: appointment.referenceImages || [],
+      size: appointment.size,
+      description: appointment.description || null,
+      notes: appointment.notes || null,
+      durationMinutes: appointment.durationMinutes || null,
+      price: appointment.price || null,
+      client: {
+        id: client.id,
+        name: client.name,
+        email: client.email,
+        phone: client.phone,
+      },
+      scheduledAt: firestore.Timestamp.fromDate(appointment.scheduledAt),
+      completedAt: null,
+      createdAt: firestore.Timestamp.now(),
+      updatedAt: firestore.Timestamp.now(),
+    };
 
-		const appointmentRef = await db
-			.collection(Collections.users)
-			.doc(studioId)
-			.collection(Collections.appointments)
-			.add(body);
+    const appointmentRef = await db
+      .collection(Collections.users)
+      .doc(studioId)
+      .collection(Collections.appointments)
+      .add(body);
 
-		await upsertClientAppointmentSummary(studioId, client.id, {
-			id: appointmentRef.id,
-			name: getAppointmentSummaryName(appointment.service),
-			date: appointment.scheduledAt,
-			price: appointment.price || 0,
-		});
+    await upsertClientAppointmentSummary(studioId, client.id, {
+      id: appointmentRef.id,
+      name: getAppointmentSummaryName(appointment.service),
+      date: appointment.scheduledAt,
+      price: appointment.price || 0,
+    });
 
-		return {
-			status: StatusServer.success,
-			message: "Agendamento criado com sucesso",
-			data: {
-				id: appointmentRef.id,
-			},
-		};
-	} catch (error) {
-		console.error("Error creating appointment", error);
-		const err = error as Error;
+    return {
+      status: StatusServer.success,
+      message: "Agendamento criado com sucesso",
+      data: {
+        id: appointmentRef.id,
+      },
+    };
+  } catch (error) {
+    console.error("Error creating appointment", error);
+    const err = error as Error;
 
-		return {
-			status: StatusServer.error,
-			message: err.message,
-		};
-	}
+    return {
+      status: StatusServer.error,
+      message: err.message,
+    };
+  }
 }
 
 export async function updateAppointment(
-	studioId: string,
-	appointmentId: string,
-	appointment: UpdateAppointment,
+  studioId: string,
+  appointmentId: string,
+  appointment: UpdateAppointment,
 ): Promise<ResponseServerAction> {
-	try {
-		const appointmentRef = db
-			.collection(Collections.users)
-			.doc(studioId)
-			.collection(Collections.appointments)
-			.doc(appointmentId);
+  try {
+    const appointmentRef = db
+      .collection(Collections.users)
+      .doc(studioId)
+      .collection(Collections.appointments)
+      .doc(appointmentId);
 
-		const appointmentDoc = await appointmentRef.get();
-		if (!appointmentDoc.exists) {
-			return {
-				status: StatusServer.error,
-				message: "Agendamento não encontrado",
-			};
-		}
+    const appointmentDoc = await appointmentRef.get();
+    if (!appointmentDoc.exists) {
+      return {
+        status: StatusServer.error,
+        message: "Agendamento não encontrado",
+      };
+    }
 
-		const currentData = appointmentDoc.data();
-		if (!currentData) {
-			return {
-				status: StatusServer.error,
-				message: "Dados do agendamento inválidos",
-			};
-		}
+    const currentData = appointmentDoc.data();
+    if (!currentData) {
+      return {
+        status: StatusServer.error,
+        message: "Dados do agendamento inválidos",
+      };
+    }
 
-		const currentClientId =
-			(currentData.client as { id?: string } | undefined)?.id || null;
-		const currentService =
-			(currentData.service as Service | null | undefined) || null;
-		const currentPrice =
-			typeof currentData.price === "number" ? currentData.price : 0;
-		const currentScheduledAt =
-			currentData.scheduledAt instanceof firestore.Timestamp
-				? currentData.scheduledAt.toDate()
-				: new Date();
+    const currentClientId =
+      (currentData.client as { id?: string } | undefined)?.id || null;
+    const currentService =
+      (currentData.service as Service | null | undefined) || null;
+    const currentPrice =
+      typeof currentData.price === "number" ? currentData.price : 0;
+    const currentScheduledAt =
+      currentData.scheduledAt instanceof firestore.Timestamp
+        ? currentData.scheduledAt.toDate()
+        : new Date();
 
-		const body: Record<string, unknown> = {
-			responsible: firestore.FieldValue.delete(),
-			updatedAt: firestore.Timestamp.now(),
-		};
+    const body: Record<string, unknown> = {
+      updatedAt: firestore.Timestamp.now(),
+    };
 
-		if (appointment.clientId) {
-			const client = await getClientById(studioId, appointment.clientId);
-			if (!client) {
-				return {
-					status: StatusServer.error,
-					message: "Cliente não encontrado",
-				};
-			}
+    if (appointment.clientId) {
+      const client = await getClientById(studioId, appointment.clientId);
+      if (!client) {
+        return {
+          status: StatusServer.error,
+          message: "Cliente não encontrado",
+        };
+      }
 
-			body.client = {
-				id: client.id,
-				name: client.name,
-				email: client.email,
-				phone: client.phone,
-			};
-		}
+      body.client = {
+        id: client.id,
+        name: client.name,
+        email: client.email,
+        phone: client.phone,
+      };
+    }
 
-		if (appointment.scheduledAt) {
-			body.scheduledAt = firestore.Timestamp.fromDate(appointment.scheduledAt);
-		}
+    if (appointment.scheduledAt) {
+      body.scheduledAt = firestore.Timestamp.fromDate(appointment.scheduledAt);
+    }
 
-		if (appointment.completedAt !== undefined) {
-			body.completedAt = appointment.completedAt
-				? firestore.Timestamp.fromDate(appointment.completedAt)
-				: null;
-		}
+    if (appointment.completedAt !== undefined) {
+      body.completedAt = appointment.completedAt
+        ? firestore.Timestamp.fromDate(appointment.completedAt)
+        : null;
+    }
 
-		if (appointment.status) {
-			body.status = appointment.status;
-			if (appointment.status === "completed" && appointment.completedAt === undefined) {
-				body.completedAt = firestore.Timestamp.now();
-			}
+    if (appointment.status) {
+      body.status = appointment.status;
+      if (
+        appointment.status === "completed" &&
+        appointment.completedAt === undefined
+      ) {
+        body.completedAt = firestore.Timestamp.now();
+      }
 
-			if (appointment.status !== "completed" && appointment.completedAt === undefined) {
-				body.completedAt = null;
-			}
-		}
+      if (
+        appointment.status !== "completed" &&
+        appointment.completedAt === undefined
+      ) {
+        body.completedAt = null;
+      }
+    }
 
-		if (appointment.budgetId !== undefined) body.budgetId = appointment.budgetId;
-		if (appointment.service !== undefined) body.service = appointment.service;
-		if (appointment.bodyPlacement !== undefined) {
-			body.bodyPlacement = appointment.bodyPlacement;
-		}
-		if (appointment.referenceImages !== undefined) {
-			body.referenceImages = appointment.referenceImages;
-		}
-		if (appointment.size !== undefined) body.size = appointment.size;
-		if (appointment.description !== undefined) {
-			body.description = appointment.description;
-		}
-		if (appointment.notes !== undefined) body.notes = appointment.notes;
-		if (appointment.durationMinutes !== undefined) {
-			body.durationMinutes = appointment.durationMinutes;
-		}
-		if (appointment.price !== undefined) body.price = appointment.price;
+    if (appointment.budgetId !== undefined)
+      body.budgetId = appointment.budgetId;
+    if (appointment.service !== undefined) body.service = appointment.service;
+    if (appointment.bodyPlacement !== undefined) {
+      body.bodyPlacement = appointment.bodyPlacement;
+    }
+    if (appointment.referenceImages !== undefined) {
+      body.referenceImages = appointment.referenceImages;
+    }
+    if (appointment.size !== undefined) body.size = appointment.size;
+    if (appointment.description !== undefined) {
+      body.description = appointment.description;
+    }
+    if (appointment.notes !== undefined) body.notes = appointment.notes;
+    if (appointment.durationMinutes !== undefined) {
+      body.durationMinutes = appointment.durationMinutes;
+    }
+    if (appointment.price !== undefined) body.price = appointment.price;
 
-		await appointmentRef.update(body);
+    await appointmentRef.update(body);
 
-		const nextClientId = appointment.clientId || currentClientId;
-		const nextService =
-			appointment.service !== undefined ? appointment.service : currentService;
-		const nextScheduledAt = appointment.scheduledAt || currentScheduledAt;
-		const nextPrice =
-			appointment.price !== undefined ? (appointment.price || 0) : currentPrice;
+    const nextClientId = appointment.clientId || currentClientId;
+    const nextService =
+      appointment.service !== undefined ? appointment.service : currentService;
+    const nextScheduledAt = appointment.scheduledAt || currentScheduledAt;
+    const nextPrice =
+      appointment.price !== undefined ? appointment.price || 0 : currentPrice;
 
-		if (currentClientId && nextClientId && currentClientId !== nextClientId) {
-			await removeClientAppointmentSummary(studioId, currentClientId, appointmentId);
-			await upsertClientAppointmentSummary(studioId, nextClientId, {
-				id: appointmentId,
-				name: getAppointmentSummaryName(nextService),
-				date: nextScheduledAt,
-				price: nextPrice,
-			});
-		} else if (nextClientId) {
-			await upsertClientAppointmentSummary(studioId, nextClientId, {
-				id: appointmentId,
-				name: getAppointmentSummaryName(nextService),
-				date: nextScheduledAt,
-				price: nextPrice,
-			});
-		}
+    if (currentClientId && nextClientId && currentClientId !== nextClientId) {
+      await removeClientAppointmentSummary(
+        studioId,
+        currentClientId,
+        appointmentId,
+      );
+      await upsertClientAppointmentSummary(studioId, nextClientId, {
+        id: appointmentId,
+        name: getAppointmentSummaryName(nextService),
+        date: nextScheduledAt,
+        price: nextPrice,
+      });
+    } else if (nextClientId) {
+      await upsertClientAppointmentSummary(studioId, nextClientId, {
+        id: appointmentId,
+        name: getAppointmentSummaryName(nextService),
+        date: nextScheduledAt,
+        price: nextPrice,
+      });
+    }
 
-		return {
-			status: StatusServer.success,
-			message: "Agendamento atualizado com sucesso",
-		};
-	} catch (error) {
-		console.error("Error updating appointment", error);
-		const err = error as Error;
+    return {
+      status: StatusServer.success,
+      message: "Agendamento atualizado com sucesso",
+    };
+  } catch (error) {
+    console.error("Error updating appointment", error);
+    const err = error as Error;
 
-		return {
-			status: StatusServer.error,
-			message: err.message,
-		};
-	}
+    return {
+      status: StatusServer.error,
+      message: err.message,
+    };
+  }
 }
 
 export async function deleteAppointment(
-	studioId: string,
-	appointmentId: string,
+  studioId: string,
+  appointmentId: string,
 ): Promise<ResponseServerAction> {
-	try {
-		const appointmentRef = db
-			.collection(Collections.users)
-			.doc(studioId)
-			.collection(Collections.appointments)
-			.doc(appointmentId);
+  try {
+    const appointmentRef = db
+      .collection(Collections.users)
+      .doc(studioId)
+      .collection(Collections.appointments)
+      .doc(appointmentId);
 
-		const appointmentDoc = await appointmentRef.get();
-		if (!appointmentDoc.exists) {
-			return {
-				status: StatusServer.error,
-				message: "Agendamento não encontrado",
-			};
-		}
+    const appointmentDoc = await appointmentRef.get();
+    if (!appointmentDoc.exists) {
+      return {
+        status: StatusServer.error,
+        message: "Agendamento não encontrado",
+      };
+    }
 
-		const appointmentData = appointmentDoc.data();
-		const clientId = (appointmentData?.client as { id?: string } | undefined)?.id;
+    const appointmentData = appointmentDoc.data();
+    const clientId = (appointmentData?.client as { id?: string } | undefined)
+      ?.id;
 
-		await appointmentRef.delete();
+    await appointmentRef.delete();
 
-		if (clientId) {
-			await removeClientAppointmentSummary(studioId, clientId, appointmentId);
-		}
+    if (clientId) {
+      await removeClientAppointmentSummary(studioId, clientId, appointmentId);
+    }
 
-		return {
-			status: StatusServer.success,
-			message: "Agendamento removido com sucesso",
-		};
-	} catch (error) {
-		console.error("Error deleting appointment", error);
-		const err = error as Error;
+    return {
+      status: StatusServer.success,
+      message: "Agendamento removido com sucesso",
+    };
+  } catch (error) {
+    console.error("Error deleting appointment", error);
+    const err = error as Error;
 
-		return {
-			status: StatusServer.error,
-			message: err.message,
-		};
-	}
+    return {
+      status: StatusServer.error,
+      message: err.message,
+    };
+  }
 }
 
 export async function updateAppointmentStatus(
-	studioId: string,
-	appointmentId: string,
-	status: AppointmentStatus,
+  studioId: string,
+  appointmentId: string,
+  status: AppointmentStatus,
 ): Promise<ResponseServerAction> {
-	try {
-		const body: Record<string, unknown> = {
-			status,
-			updatedAt: firestore.Timestamp.now(),
-		};
+  try {
+    const body: Record<string, unknown> = {
+      status,
+      updatedAt: firestore.Timestamp.now(),
+    };
 
-		if (status === "completed") {
-			body.completedAt = firestore.Timestamp.now();
-		}
+    if (status === "completed") {
+      body.completedAt = firestore.Timestamp.now();
+    }
 
-		if (status !== "completed") {
-			body.completedAt = null;
-		}
+    if (status !== "completed") {
+      body.completedAt = null;
+    }
 
-		await db
-			.collection(Collections.users)
-			.doc(studioId)
-			.collection(Collections.appointments)
-			.doc(appointmentId)
-			.update(body);
+    await db
+      .collection(Collections.users)
+      .doc(studioId)
+      .collection(Collections.appointments)
+      .doc(appointmentId)
+      .update(body);
 
-		return {
-			status: StatusServer.success,
-			message: "Status do agendamento atualizado com sucesso",
-		};
-	} catch (error) {
-		console.error("Error updating appointment status", error);
-		const err = error as Error;
+    return {
+      status: StatusServer.success,
+      message: "Status do agendamento atualizado com sucesso",
+    };
+  } catch (error) {
+    console.error("Error updating appointment status", error);
+    const err = error as Error;
 
-		return {
-			status: StatusServer.error,
-			message: err.message,
-		};
-	}
+    return {
+      status: StatusServer.error,
+      message: err.message,
+    };
+  }
 }
