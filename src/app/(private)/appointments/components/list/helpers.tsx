@@ -27,7 +27,7 @@ export const columns: ColumnDef<Appointment>[] = [
     },
   },
   {
-    key: "scheduledAt",
+    key: "date",
     header: "Data e hora",
     className: "max-w-44 truncate",
     render: (value) => formatDate(value as Date, "dd/MM/yyyy HH:mm"),

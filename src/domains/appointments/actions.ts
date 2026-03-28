@@ -5,6 +5,7 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { Service, serviceLabel } from "@/utils/services";
 import { getClientById } from "../clients/server";
+import { Client } from "../clients/types";
 import {
   AppointmentStatus,
   CreateAppointment,
@@ -74,10 +75,8 @@ async function removeClientAppointmentSummary(
   const clientDoc = await clientRef.get();
   if (!clientDoc.exists) return;
 
-  const clientData = clientDoc.data();
-  const currentAppointments = Array.isArray(clientData?.appointments)
-    ? (clientData.appointments as Array<Record<string, unknown>>)
-    : [];
+  const clientData = clientDoc.data() as Client;
+  const currentAppointments = clientData.appointments || [];
 
   const nextAppointments = currentAppointments.filter(
     (item) => item.id !== appointmentId,
@@ -119,7 +118,7 @@ export async function createAppointment(
         email: client.email,
         phone: client.phone,
       },
-      scheduledAt: firestore.Timestamp.fromDate(appointment.scheduledAt),
+      date: firestore.Timestamp.fromDate(appointment.date),
       completedAt: null,
       createdAt: firestore.Timestamp.now(),
       updatedAt: firestore.Timestamp.now(),
@@ -152,7 +151,7 @@ export async function createAppointment(
     await upsertClientAppointmentSummary(studioId, client.id, {
       id: appointmentRef.id,
       name: getAppointmentSummaryName(appointment.service),
-      date: appointment.scheduledAt,
+      date: appointment.date,
       price: appointment.price || 0,
     });
 
@@ -208,9 +207,9 @@ export async function updateAppointment(
       (currentData.service as Service | null | undefined) || null;
     const currentPrice =
       typeof currentData.price === "number" ? currentData.price : 0;
-    const currentScheduledAt =
-      currentData.scheduledAt instanceof firestore.Timestamp
-        ? currentData.scheduledAt.toDate()
+    const currentDate =
+      currentData.date instanceof firestore.Timestamp
+        ? currentData.date.toDate()
         : new Date();
 
     const body: Record<string, unknown> = {
@@ -234,8 +233,8 @@ export async function updateAppointment(
       };
     }
 
-    if (appointment.scheduledAt) {
-      body.scheduledAt = firestore.Timestamp.fromDate(appointment.scheduledAt);
+    if (appointment.date) {
+      body.date = firestore.Timestamp.fromDate(appointment.date);
     }
 
     if (appointment.completedAt !== undefined) {
@@ -285,7 +284,7 @@ export async function updateAppointment(
     const nextClientId = appointment.clientId || currentClientId;
     const nextService =
       appointment.service !== undefined ? appointment.service : currentService;
-    const nextScheduledAt = appointment.scheduledAt || currentScheduledAt;
+    const nextDate = appointment.date || currentDate;
     const nextPrice =
       appointment.price !== undefined ? appointment.price || 0 : currentPrice;
 
@@ -298,14 +297,14 @@ export async function updateAppointment(
       await upsertClientAppointmentSummary(studioId, nextClientId, {
         id: appointmentId,
         name: getAppointmentSummaryName(nextService),
-        date: nextScheduledAt,
+        date: nextDate,
         price: nextPrice,
       });
     } else if (nextClientId) {
       await upsertClientAppointmentSummary(studioId, nextClientId, {
         id: appointmentId,
         name: getAppointmentSummaryName(nextService),
-        date: nextScheduledAt,
+        date: nextDate,
         price: nextPrice,
       });
     }
@@ -375,6 +374,23 @@ export async function updateAppointmentStatus(
   status: AppointmentStatus,
 ): Promise<ResponseServerAction> {
   try {
+    const appointmentRef = db
+      .collection(Collections.users)
+      .doc(studioId)
+      .collection(Collections.appointments)
+      .doc(appointmentId);
+
+    const appointmentDoc = await appointmentRef.get();
+    if (!appointmentDoc.exists) {
+      return {
+        status: StatusServer.error,
+        message: "Agendamento não encontrado",
+      };
+    }
+
+    const appointmentData = appointmentDoc.data();
+    const budgetId = appointmentData?.budgetId || null;
+
     const body: Record<string, unknown> = {
       status,
       updatedAt: firestore.Timestamp.now(),
@@ -388,12 +404,23 @@ export async function updateAppointmentStatus(
       body.completedAt = null;
     }
 
-    await db
-      .collection(Collections.users)
-      .doc(studioId)
-      .collection(Collections.appointments)
-      .doc(appointmentId)
-      .update(body);
+    const batch = db.batch();
+    batch.update(appointmentRef, body);
+
+    if (status === "canceled" && budgetId) {
+      const budgetRef = db
+        .collection(Collections.users)
+        .doc(studioId)
+        .collection(Collections.budgets)
+        .doc(budgetId);
+
+      batch.update(budgetRef, {
+        status: "approved",
+        updatedAt: firestore.Timestamp.now(),
+      });
+    }
+
+    await batch.commit();
 
     return {
       status: StatusServer.success,

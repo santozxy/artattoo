@@ -20,6 +20,7 @@ import { serviceLabel } from "@/utils/services";
 import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
+import { CancelAppointment } from "../form/cancel";
 import { ConcludeAppointment } from "../form/conclude";
 import { AppointmentUpdate } from "../form/update";
 import { AppointmentViewDialog } from "../view";
@@ -101,6 +102,10 @@ export function AppointmentsList({ user }: AppointmentsListProps) {
                   isEdit
                 />
                 <ConcludeAppointment
+                  appointment={appointment}
+                  studioId={user.studio.id}
+                />
+                <CancelAppointment
                   appointment={appointment}
                   studioId={user.studio.id}
                 />

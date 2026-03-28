@@ -46,7 +46,9 @@ export async function createUser(data: CreateUser) {
           appointments: 60,
           budgets: 60,
           clients: 60,
-          catalogs: false,
+          expenses: false,
+          ai: false,
+          whatsapp: false,
         },
       },
     };

@@ -16,7 +16,7 @@ export interface Appointment {
 	durationMinutes: number | null;
 	price: number | null;
 	client: BudgetClient;
-	scheduledAt: Date;
+	date: Date;
 	completedAt: Date | null;
 	createdAt: Date;
 	updatedAt: Date | null;
@@ -33,7 +33,7 @@ export interface CreateAppointment {
 	durationMinutes: number | null;
 	price: number | null;
 	clientId: string;
-	scheduledAt: Date;
+	date: Date;
 }
 
 export type UpdateAppointment = Partial<CreateAppointment> & {
@@ -44,11 +44,11 @@ export type UpdateAppointment = Partial<CreateAppointment> & {
 export interface CreateAppointmentFirestore
 	extends Omit<
 		Appointment,
-		"id" | "createdAt" | "updatedAt" | "scheduledAt" | "completedAt" | "bodyPlacement"
+		"id" | "createdAt" | "updatedAt" | "date" | "completedAt" | "bodyPlacement"
 	> {
 	bodyPlacement: string | null;
 	createdAt: FirebaseFirestore.Timestamp;
 	updatedAt: FirebaseFirestore.Timestamp;
-	scheduledAt: FirebaseFirestore.Timestamp;
+	date: FirebaseFirestore.Timestamp;
 	completedAt: FirebaseFirestore.Timestamp | null;
 }

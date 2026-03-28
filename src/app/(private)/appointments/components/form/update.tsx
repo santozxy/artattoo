@@ -1,7 +1,7 @@
 "use client";
 
 import { ControlledCombobox } from "@/components/form/controllers/controlled-combobox";
-import { ControlledDatePicker } from "@/components/form/controllers/controlled-date-picker";
+import { ControlledDateTimePicker } from "@/components/form/controllers/controlled-date-time-picker";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
@@ -32,19 +32,12 @@ interface AppointmentUpdateFormData {
   clientId: string;
   service: Service | "";
   bodyPlacement: BodyPlacement | "";
-  scheduledDate: Date;
-  scheduledTime: string;
+  date: Date;
   durationMinutes: number;
   price: number | null;
   size: number | null;
   description: string;
   notes: string;
-}
-
-function parseTime(date: Date) {
-  const hours = `${date.getHours()}`.padStart(2, "0");
-  const minutes = `${date.getMinutes()}`.padStart(2, "0");
-  return `${hours}:${minutes}`;
 }
 
 export function AppointmentUpdate({
@@ -69,8 +62,7 @@ export function AppointmentUpdate({
         clientId: appointment.client.id,
         service: appointment.service || "",
         bodyPlacement: appointment.bodyPlacement || "",
-        scheduledDate: appointment.scheduledAt,
-        scheduledTime: parseTime(appointment.scheduledAt),
+        date: appointment.date,
         durationMinutes: appointment.durationMinutes || 120,
         price: appointment.price || null,
         size: appointment.size || null,
@@ -145,17 +137,12 @@ export function AppointmentUpdate({
   });
 
   const onSubmit = async (data: AppointmentUpdateFormData) => {
-    const [hours, minutes] = data.scheduledTime.split(":").map(Number);
-
-    const scheduledAt = new Date(data.scheduledDate);
-    scheduledAt.setHours(hours || 0, minutes || 0, 0, 0);
-
     await mutateAsync({
       budgetId: data.budgetId || null,
       clientId: data.clientId,
       service: data.service ? (data.service as Service) : null,
       bodyPlacement: data.bodyPlacement ? (data.bodyPlacement as BodyPlacement) : null,
-      scheduledAt,
+      date: data.date,
       durationMinutes:
         data.durationMinutes && data.durationMinutes > 0
           ? Number(data.durationMinutes)
@@ -218,29 +205,14 @@ export function AppointmentUpdate({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <ControlledDatePicker
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ControlledDateTimePicker
           control={control}
-          name="scheduledDate"
-          label="Data*"
-          placeholder="Selecione a data"
+          name="date"
+          label="Data e horário"
+          placeholder="Selecione a data e horário"
           rules={{
             required: "A data é obrigatória",
-          }}
-        />
-
-        <ControlledInput
-          control={control}
-          name="scheduledTime"
-          label="Horário*"
-          placeholder="Ex: 14:30"
-          maskType="time"
-          rules={{
-            required: "O horário é obrigatório",
-            pattern: {
-              value: /^([01]\d|2[0-3]):([0-5]\d)$/,
-              message: "Informe um horário válido",
-            },
           }}
         />
 

@@ -1,11 +1,4 @@
 "use client";
-import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
-import {
-  Controller,
-  type FieldValues,
-  type UseControllerProps,
-} from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Label } from "@/components/ui/label";
@@ -16,7 +9,14 @@ import {
 } from "@/components/ui/popover";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/shadcn/utils";
+import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { CalendarIcon } from "lucide-react";
+import {
+  Controller,
+  type FieldValues,
+  type UseControllerProps,
+} from "react-hook-form";
 
 interface ControlledDateTimePickerProps<
   FormType extends FieldValues,
@@ -48,14 +48,12 @@ export function ControlledDateTimePicker<FormType extends FieldValues>({
       name={name}
       rules={rules}
       render={({ field: { onChange, value, ref }, fieldState: { error } }) => {
-        function parseISOToLocalDate(isoString: string): Date {
-          const date = new Date(isoString);
-          // Ajusta para o timezone local removendo o offset
-          const offset = date.getTimezoneOffset() * 60000;
-          return new Date(date.getTime() + offset);
-        }
-
-        const displayDate = value ? parseISOToLocalDate(value) : undefined;
+        const rawValue = value as unknown;
+        const displayDate = rawValue
+          ? rawValue instanceof Date
+            ? rawValue
+            : new Date(rawValue as string | number)
+          : undefined;
 
         function handleDateSelect(date: Date | undefined) {
           if (date) {
@@ -65,26 +63,20 @@ export function ControlledDateTimePicker<FormType extends FieldValues>({
 
             if (value && showTime) {
               const current = displayDate!;
-              const newDate = new Date(
-                year,
-                month,
-                day,
-                current.getHours(),
-                current.getMinutes(),
+              onChange(
+                new Date(
+                  year,
+                  month,
+                  day,
+                  current.getHours(),
+                  current.getMinutes(),
+                  current.getSeconds(),
+                ),
               );
-              const offset = newDate.getTimezoneOffset() * 60000;
-              const isoDate = new Date(newDate.getTime() - offset);
-              onChange(isoDate.toISOString());
             } else if (!showTime) {
-              const newDate = new Date(year, month, day, 0, 0, 0, 0);
-              const offset = newDate.getTimezoneOffset() * 60000;
-              const isoDate = new Date(newDate.getTime() - offset);
-              onChange(isoDate.toISOString());
+              onChange(new Date(year, month, day, 0, 0, 0, 0));
             } else {
-              const newDate = new Date(year, month, day);
-              const offset = newDate.getTimezoneOffset() * 60000;
-              const isoDate = new Date(newDate.getTime() - offset);
-              onChange(isoDate.toISOString());
+              onChange(new Date(year, month, day));
             }
           }
         }
@@ -101,10 +93,7 @@ export function ControlledDateTimePicker<FormType extends FieldValues>({
           const minutes = type === "minute" ? val : currentDate.getMinutes();
           const seconds = type === "second" ? val : currentDate.getSeconds();
 
-          const newDate = new Date(year, month, day, hours, minutes, seconds);
-          const offset = newDate.getTimezoneOffset() * 60000;
-          const isoDate = new Date(newDate.getTime() - offset);
-          onChange(isoDate.toISOString());
+          onChange(new Date(year, month, day, hours, minutes, seconds));
         }
 
         const dateFormat = showTime ? "dd/MM/yyyy HH:mm" : formatDate;

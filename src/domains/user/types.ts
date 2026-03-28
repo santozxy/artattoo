@@ -95,7 +95,9 @@ export interface Subscription {
     appointments: number;
     budgets: number;
     clients: number;
-    catalogs: boolean;
+    expenses: boolean;
+    ai: boolean;
+    whatsapp: boolean;
   };
 }
 

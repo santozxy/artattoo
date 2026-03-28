@@ -31,8 +31,7 @@ interface AppointmentCreateFormData {
   clientId: string;
   service: Service | "";
   bodyPlacement: BodyPlacement | "";
-  scheduledDate: Date;
-  scheduledTime: string;
+  date: Date;
   durationMinutes: number;
   price: number | null;
   size: number | null;
@@ -58,8 +57,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         clientId: "",
         service: "",
         bodyPlacement: "",
-        scheduledDate: new Date(),
-        scheduledTime: "",
+        date: new Date(),
         durationMinutes: 120,
         price: null,
         size: null,
@@ -115,8 +113,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         clientId: "",
         service: "",
         bodyPlacement: "",
-        scheduledDate: new Date(),
-        scheduledTime: "",
+        date: new Date(),
         durationMinutes: 120,
         price: null,
         size: null,
@@ -127,11 +124,6 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   });
 
   const onSubmit = async (data: AppointmentCreateFormData) => {
-    const [hours, minutes] = data.scheduledTime.split(":").map(Number);
-
-    const scheduledAt = new Date(data.scheduledDate);
-    scheduledAt.setHours(hours || 0, minutes || 0, 0, 0);
-
     await mutateAsync({
       budgetId: data.budgetId || null,
       clientId: data.clientId,
@@ -139,7 +131,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
       bodyPlacement: data.bodyPlacement
         ? (data.bodyPlacement as BodyPlacement)
         : null,
-      scheduledAt,
+      date: data.date,
       durationMinutes:
         data.durationMinutes && data.durationMinutes > 0
           ? Number(data.durationMinutes)
@@ -206,9 +198,9 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ControlledDateTimePicker
           control={control}
-          name="scheduledDate"
-          label="Data"
-          placeholder="Selecione a data"
+          name="date"
+          label="Data e horário"
+          placeholder="Selecione a data e horário"
           rules={{
             required: "A data é obrigatória",
           }}

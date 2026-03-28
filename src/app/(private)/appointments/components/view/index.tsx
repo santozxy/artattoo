@@ -71,7 +71,7 @@ export function AppointmentViewDialog({ appointment }: AppointmentViewDialogProp
             </div>
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground">Data e hora</p>
-              <p>{formatDate(appointment.scheduledAt, "dd/MM/yyyy HH:mm")}</p>
+              <p>{formatDate(appointment.date, "dd/MM/yyyy HH:mm")}</p>
             </div>
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground">Duração</p>

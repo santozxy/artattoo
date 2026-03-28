@@ -15,7 +15,7 @@ import { Appointment } from "@/domains/appointments/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { refetchQuery } from "@/lib/tanstack-query/methods";
-import { CheckCheck } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { useState } from "react";
 
 interface ConcludeAppointmentProps {
@@ -54,7 +54,7 @@ export function ConcludeAppointment({
           title={isCompleted ? "Agendamento já concluído" : "Concluir agendamento"}
           disabled={isCompleted}
         >
-          <CheckCheck className="h-4 w-4 text-success" />
+          <CheckCircle className="h-4 w-4 text-success" />
         </Button>
       </DialogTrigger>
       <DialogContent>
