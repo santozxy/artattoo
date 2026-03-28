@@ -22,7 +22,7 @@ import { ClientUpdate } from "../form/update";
 export function ClientList({ studioId }: { studioId: string }) {
   const [search, setSearch] = useState("");
   const { data: clients, isLoading } = useQuery({
-    queryKey: [queryKeys.clients.list({ studioId })],
+    queryKey: queryKeys.clients.list({ studioId }),
     queryFn: () => getClients(studioId),
   });
 

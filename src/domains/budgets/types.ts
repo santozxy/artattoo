@@ -1,7 +1,12 @@
 import { Service } from "@/utils/services";
 import { CreateClient } from "../clients/types";
 
-export type BudgetStatus = "pending" | "approved" | "rejected" | "canceled";
+export type BudgetStatus =
+  | "pending"
+  | "approved"
+  | "canceled"
+  | "scheduled"
+  | "finalized";
 
 export type PreferredShift =
   | "morning"

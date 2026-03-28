@@ -106,7 +106,7 @@ export async function updateBudget(
   }
 }
 
-export async function deleteBudget(
+export async function cancelBudget(
   userId: string,
   budgetId: string,
 ): Promise<ResponseServerAction> {
@@ -116,14 +116,17 @@ export async function deleteBudget(
       .doc(userId)
       .collection(Collections.budgets)
       .doc(budgetId)
-      .delete();
+      .update({
+        status: "canceled",
+        updatedAt: firestore.Timestamp.now(),
+      });
 
     return {
       status: StatusServer.success,
-      message: "Orçamento deletado com sucesso",
+      message: "Orçamento cancelado com sucesso",
     };
   } catch (error) {
-    console.error("Error deleting budget", error);
+    console.error("Error canceling budget", error);
     const err = error as Error;
 
     return {

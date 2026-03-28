@@ -22,7 +22,7 @@ interface HeaderProps {
   user: User;
 }
 
-export async function Header({ children, user }: HeaderProps) {
+export function Header({ children, user }: HeaderProps) {
   return (
     <header className="flex pt-3 pb-3 justify-between items-center px-6 print:hidden z-10 sticky top-0 w-full shadow-sm backdrop-blur-xl">
       <div className="flex flex-row items-center gap-6 ">
@@ -34,7 +34,7 @@ export async function Header({ children, user }: HeaderProps) {
         {user.subscription.isTrial && (
           <Link href={"/upgrade"}>
             <Button variant="outline" size="sm" className="w-full">
-              Faça upgrade agora!
+              Faça upgrade!
             </Button>
           </Link>
         )}

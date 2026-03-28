@@ -18,7 +18,7 @@ import { serviceLabel } from "@/utils/services";
 import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { DeleteBudget } from "../form/delete";
+import { CancelBudget } from "../form/cancel";
 import { BudgetWhatsappButton } from "../form/send";
 import { BudgetViewDialog } from "../view";
 import { columns } from "./helpers";
@@ -87,7 +87,7 @@ export function BudgetList({ user }: BudgetListProps) {
               <>
                 <BudgetViewDialog budget={budget} user={user} />
                 <BudgetWhatsappButton budget={budget} />
-                <DeleteBudget budget={budget} studioId={user.studio.id} />
+                <CancelBudget budget={budget} studioId={user.studio.id} />
               </>
             )}
           />

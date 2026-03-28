@@ -56,7 +56,7 @@ function SheetContent({
 }) {
   return (
     <SheetPortal>
-      <SheetOverlay />
+      {/* <SheetOverlay /> */}
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(

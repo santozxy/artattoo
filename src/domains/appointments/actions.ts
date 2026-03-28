@@ -125,11 +125,29 @@ export async function createAppointment(
       updatedAt: firestore.Timestamp.now(),
     };
 
-    const appointmentRef = await db
+    const appointmentRef = db
       .collection(Collections.users)
       .doc(studioId)
       .collection(Collections.appointments)
-      .add(body);
+      .doc();
+
+    const batch = db.batch();
+    batch.set(appointmentRef, body);
+
+    if (appointment.budgetId) {
+      const budgetRef = db
+        .collection(Collections.users)
+        .doc(studioId)
+        .collection(Collections.budgets)
+        .doc(appointment.budgetId);
+
+      batch.update(budgetRef, {
+        status: "scheduled",
+        updatedAt: firestore.Timestamp.now(),
+      });
+    }
+
+    await batch.commit();
 
     await upsertClientAppointmentSummary(studioId, client.id, {
       id: appointmentRef.id,

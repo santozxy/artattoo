@@ -104,7 +104,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
               <PopoverContent className="p-0" style={{ width: width }}>
                 <Command className="w-(--radix-popover-trigger-width)">
                   <CommandInput placeholder={searchPlaceholder} />
-                  <CommandList className="max-h-60 overflow-y-auto">
+                  <CommandList>
                     <CommandEmpty>{noOptionsMessage}</CommandEmpty>
                     <CommandGroup className="">
                       {options.map((option) => (

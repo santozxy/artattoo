@@ -1,7 +1,7 @@
 "use client";
 
 import { ControlledCombobox } from "@/components/form/controllers/controlled-combobox";
-import { ControlledDatePicker } from "@/components/form/controllers/controlled-date-picker";
+import { ControlledDateTimePicker } from "@/components/form/controllers/controlled-date-time-picker";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
@@ -42,12 +42,12 @@ interface AppointmentCreateFormData {
 
 export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   const { data: budgets = [] } = useQuery({
-    queryKey: [queryKeys.budgets.list({ studioId: user.studio.id })],
-    queryFn: () => getBudgets(user.studio.id),
+    queryKey: queryKeys.budgets.list({ studioId: user.studio.id, status: "approved" }),
+    queryFn: () => getBudgets(user.studio.id, "approved"),
   });
 
   const { data: clients = [] } = useQuery({
-    queryKey: [queryKeys.clients.list({ studioId: user.studio.id })],
+    queryKey: queryKeys.clients.list({ studioId: user.studio.id }),
     queryFn: () => getClients(user.studio.id),
   });
 
@@ -91,17 +91,6 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
     setValue("price", selectedBudget.price || null, { shouldDirty: true });
   }, [selectedBudget, setValue]);
 
-  const bodyPlacementOptions = useMemo(() => {
-    if (!selectedService) return [];
-
-    const options = bodyPlacements[selectedService as Service] || [];
-
-    return options.map((option) => ({
-      id: option.id,
-      name: option.name,
-    }));
-  }, [selectedService]);
-
   const budgetOptions = useMemo(
     () =>
       budgets.map((budget) => ({
@@ -111,15 +100,6 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         }`,
       })),
     [budgets],
-  );
-
-  const clientOptions = useMemo(
-    () =>
-      clients.map((client) => ({
-        id: client.id,
-        name: client.name,
-      })),
-    [clients],
   );
 
   const { mutateAsync, isPending } = useServerAction<CreateAppointment>({
@@ -184,7 +164,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         options={budgetOptions}
       />
 
-      <ControlledSelect
+      <ControlledCombobox
         control={control}
         name="clientId"
         label="Cliente*"
@@ -192,7 +172,8 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         rules={{
           required: "O cliente é obrigatório",
         }}
-        options={clientOptions}
+        className="w-full"
+        options={clients}
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -204,46 +185,32 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
           rules={{
             required: "O serviço é obrigatório",
           }}
+          className="w-full"
           options={services}
         />
 
-        <ControlledSelect
+        <ControlledCombobox
           control={control}
           name="bodyPlacement"
-          label="Local do corpo*"
+          label="Local do corpo"
           placeholder="Selecione o local"
           rules={{
             required: "O local é obrigatório",
           }}
-          options={bodyPlacementOptions}
+          className="w-full"
+          options={bodyPlacements[selectedService as Service]}
           disabled={!selectedService}
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <ControlledDatePicker
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ControlledDateTimePicker
           control={control}
           name="scheduledDate"
-          label="Data*"
+          label="Data"
           placeholder="Selecione a data"
           rules={{
             required: "A data é obrigatória",
-          }}
-          disabledDate={{ before: new Date() }}
-        />
-
-        <ControlledInput
-          control={control}
-          name="scheduledTime"
-          label="Horário*"
-          placeholder="Ex: 14:30"
-          maskType="time"
-          rules={{
-            required: "O horário é obrigatório",
-            pattern: {
-              value: /^([01]\d|2[0-3]):([0-5]\d)$/,
-              message: "Informe um horário válido",
-            },
           }}
         />
 
@@ -253,7 +220,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
           type="number"
           min={30}
           max={600}
-          label="Duração (min)*"
+          label="Duração (min)"
           placeholder="Ex: 120"
           rules={{
             required: "A duração é obrigatória",
@@ -273,6 +240,9 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
           min={0}
           label="Valor"
           placeholder="Ex: 350"
+          rules={{
+            required: "É necessário um preço para o agendamento",
+          }}
         />
 
         <ControlledInput
@@ -288,8 +258,8 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
       <ControlledTextarea
         control={control}
         name="description"
-        label="Descrição"
-        placeholder="Descreva os detalhes do agendamento"
+        label="Descrição do cliente"
+        placeholder="Descreva os detalhes do que o cliente deseja (opcional)"
         limit={240}
       />
 

@@ -2,39 +2,39 @@
 
 import { Button } from "@/components/ui/button";
 import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
-import { deleteBudget } from "@/domains/budgets/actions";
+import { cancelBudget } from "@/domains/budgets/actions";
 import type { Budget } from "@/domains/budgets/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { refetchQuery } from "@/lib/tanstack-query/methods";
-import { Trash } from "lucide-react";
+import { Ban } from "lucide-react";
 import { useState } from "react";
 
-interface DeleteBudgetProps {
+interface CancelBudgetProps {
   budget: Budget;
   studioId: string;
 }
 
-export function DeleteBudget({ budget, studioId }: DeleteBudgetProps) {
+export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
   const [open, setOpen] = useState(false);
 
   const { mutateAsync, isPending } = useServerAction({
-    mutationFn: async () => deleteBudget(studioId, budget.id),
+    mutationFn: async () => cancelBudget(studioId, budget.id),
     onSuccess: async () => {
       await refetchQuery([queryKeys.budgets.lists()]);
       setOpen(false);
     },
   });
 
-  const handleDelete = async () => {
+  const handleCancel = async () => {
     await mutateAsync(undefined);
   };
 
@@ -45,16 +45,16 @@ export function DeleteBudget({ budget, studioId }: DeleteBudgetProps) {
           size="icon"
           variant="outline"
           className="h-8 w-8 sm:hover:bg-transparent"
-          title="Excluir orçamento"
+          title="Cancelar orçamento"
         >
-          <Trash className="h-4 w-4 text-destructive" />
+          <Ban className="h-4 w-4 text-destructive" />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Excluir orçamento</DialogTitle>
+          <DialogTitle>Cancelar orçamento</DialogTitle>
           <DialogDescription>
-            Tem certeza que deseja excluir o orçamento de {budget.client.name}? Esta ação não pode ser desfeita.
+            Tem certeza que deseja cancelar o orçamento de {budget.client.name}? O orçamento será mantido no histórico com status cancelado.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="flex flex-col gap-2">
@@ -69,12 +69,12 @@ export function DeleteBudget({ budget, studioId }: DeleteBudgetProps) {
           <Button
             type="button"
             variant="destructive"
-            onClick={handleDelete}
+            onClick={handleCancel}
             disabled={isPending}
             loading={isPending}
-            loadingTitle="Excluindo..."
+            loadingTitle="Cancelando..."
           >
-            Confirmar exclusão
+            Confirmar cancelamento
           </Button>
         </DialogFooter>
       </DialogContent>
