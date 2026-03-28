@@ -24,7 +24,7 @@ interface HeaderProps {
 
 export function Header({ children, user }: HeaderProps) {
   return (
-    <header className="flex pt-3 pb-3 justify-between items-center px-6 print:hidden z-10 sticky top-0 w-full shadow-sm backdrop-blur-xl">
+    <header className="flex h-16 justify-between items-center px-6 print:hidden z-10 sticky top-0 w-full backdrop-blur-xl">
       <div className="flex flex-row items-center gap-6 ">
         <SidebarTrigger className="h-7 w-7 text-primary" />
         <h1 className="text-xl font-semibold">{<Pathname />}</h1>

@@ -82,7 +82,7 @@ export async function updateBudget(
       ...budget,
       status: budget.price ? "approved" : budget.status || "pending",
       updatedAt: firestore.Timestamp.now(),
-    } as Record<string, unknown>;
+    }
 
     await db
       .collection(Collections.users)
@@ -98,7 +98,6 @@ export async function updateBudget(
   } catch (error) {
     console.error("Error updating budget", error);
     const err = error as Error;
-
     return {
       status: StatusServer.error,
       message: err.message,

@@ -151,7 +151,7 @@ export const MultiSelect = React.forwardRef<
             {...props}
             onClick={handleTogglePopover}
             className={cn(
-              "border-border bg-secondary hover:bg-secondary/80 flex h-auto min-h-10 w-full items-center justify-between rounded-md border p-1",
+              "border-border bg-card dark:bg-secondary  hover:bg-card/80 flex h-auto min-h-10 w-full items-center justify-between rounded-md border p-1",
               className,
             )}
           >

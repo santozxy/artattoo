@@ -108,7 +108,7 @@ export interface CreateBudgetForm {
   status: BudgetStatus;
   service: Service | null;
   bodyPlacement: BodyPlacement | null;
-  referenceImages: Array<string | File>;
+  referenceImages: File[];
   size: number | null; // tamanho da tatuagem em cm, se aplicável
   description: string | null;
   preferredShifts: PreferredShift[];

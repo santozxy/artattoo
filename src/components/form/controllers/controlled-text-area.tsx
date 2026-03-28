@@ -56,6 +56,7 @@ export function ControlledTextarea<FormType extends FieldValues>({
               {rightComponent && rightComponent}
             </div>
             <div className="flex w-full flex-col">
+              
               <Textarea
                 {...textareaProps}
                 id={name}
@@ -65,7 +66,7 @@ export function ControlledTextarea<FormType extends FieldValues>({
                 value={value || ""}
                 ref={ref}
                 maxLength={limit}
-                className={`max-h-60 ${error ? "border-destructive" : ""} ${
+                className={`max-h-60 bg-card ${error ? "border-destructive" : ""} ${
                   textareaProps.className || ""
                 }`}
               />

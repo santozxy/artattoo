@@ -89,7 +89,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
                   disabled={disabled}
                   onClick={() => setOpen(!open)}
                   className={cn(
-                    "text-muted-foreground justify-between",
+                    "bg-card text-muted-foreground justify-between",
                     error ? "border-destructive" : "",
                     className,
                   )}
@@ -119,7 +119,9 @@ export function ControlledCombobox<FormType extends FieldValues>({
                           <Check
                             className={cn(
                               "mr-2 h-4 w-4",
-                              value === option.id ? "opacity-100 text-primary" : "opacity-0",
+                              value === option.id
+                                ? "opacity-100 text-primary"
+                                : "opacity-0",
                             )}
                           />
                           {option.name}
