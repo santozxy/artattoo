@@ -339,9 +339,8 @@ export async function deleteAppointment(
       };
     }
 
-    const appointmentData = appointmentDoc.data();
-    const clientId = (appointmentData?.client as { id?: string } | undefined)
-      ?.id;
+    const appointment = appointmentDoc.data() as Appointment;
+    const clientId = appointment.client.id || null;
 
     await appointmentRef.delete();
 
