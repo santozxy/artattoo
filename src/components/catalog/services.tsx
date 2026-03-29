@@ -58,7 +58,7 @@ export function ServicesSection({
             Nenhum serviço informado no momento.
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             {services.map((service) => {
               const imageUrl = serviceImages[service];
 

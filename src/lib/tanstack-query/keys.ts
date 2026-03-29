@@ -34,9 +34,19 @@ const expensesKeys = {
   detail: (id: string) => [...expensesKeys.details(), id] as const,
 };
 
+const promotionsKeys = {
+  all: ["promotions"] as const,
+  lists: () => [...promotionsKeys.all, "list"] as const,
+  list: (params?: Record<string, unknown>) =>
+    [...promotionsKeys.lists(), params ?? {}] as const,
+  details: () => [...promotionsKeys.all, "detail"] as const,
+  detail: (id: string) => [...promotionsKeys.details(), id] as const,
+};
+
 export const queryKeys = {
   appointments: appointmentsKeys,
   budgets: budgetsKeys,
   clients: clientsKeys,
   expenses: expensesKeys,
+  promotions: promotionsKeys,
 };

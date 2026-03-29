@@ -1,11 +1,12 @@
 import { Service } from "@/utils/services";
 import { MessageCircleIcon } from "lucide-react";
 import Link from "next/link";
-import { StudioSection } from "./studio";
 import { WorkImagesGrid } from "./grid-images";
 import { Header } from "./header";
 import { LocalizationSection } from "./localization";
+import { CatalogPromotionPreview, PromotionsSection } from "./promotions";
 import { ServicesSection } from "./services";
+import { StudioSection } from "./studio";
 
 export interface CatalogPagePreviewData {
   slug: string;
@@ -17,6 +18,7 @@ export interface CatalogPagePreviewData {
   about: string | null;
   services: Service[];
   workImages: string[];
+  promotions?: CatalogPromotionPreview[];
   previewMode?: boolean;
 }
 
@@ -30,6 +32,7 @@ export function CatalogPreview({
   about,
   services,
   workImages,
+  promotions = [],
   previewMode = false,
 }: CatalogPagePreviewData) {
   const whatsappPhone = studioPhone?.replace(/\D/g, "") || "";
@@ -59,6 +62,8 @@ export function CatalogPreview({
         slug={slug}
         previewMode={previewMode}
       />
+
+      <PromotionsSection promotions={promotions} />
 
       <section className="space-y-3 rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
         <h2 className="font-(family-name:--font-unbounded) text-lg text-primary">

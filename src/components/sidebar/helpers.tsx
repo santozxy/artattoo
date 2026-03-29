@@ -1,10 +1,11 @@
 import {
-  ArrowDownWideNarrow,
-  BadgeDollarSign,
-  BarChart,
-  BarChart3,
-  CalendarCheck,
-  Users,
+    ArrowDownWideNarrow,
+    BadgeDollarSign,
+    BarChart,
+    BarChart3,
+    CalendarCheck,
+    Tags,
+    Users,
 } from "lucide-react";
 
 const year = new Date().getFullYear();
@@ -37,6 +38,11 @@ export const navItems = [
     href: "/expenses",
   },
   {
+    title: "Promoções",
+    icon: <Tags />,
+    href: "/promotions",
+  },
+  {
     title: "Relatórios",
     icon: <BarChart3 />,
     href: `/reports?year=${year}&month=${month}`,
@@ -49,5 +55,6 @@ export const identifierLinks: { [key: string]: string } = {
   "/budgets": "Orçamentos",
   "/clients": "Clientes",
   "/expenses": "Despesas",
+  "/promotions": "Promoções",
   "/reports": "Relatórios",
 };

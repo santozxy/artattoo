@@ -1,4 +1,5 @@
 import { CatalogPreview } from "@/components/catalog/preview";
+import { getActivePromotionsByStudioId } from "@/domains/promotions/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
@@ -15,6 +16,8 @@ export default async function Catalog({
   if (!owner) {
     return notFound();
   }
+
+  const promotions = await getActivePromotionsByStudioId(owner.id);
 
   const catalogThemeStyle = getStyleForCatalogColor(owner.catalog?.primaryColor);
 
@@ -34,6 +37,7 @@ export default async function Catalog({
           about={owner.studio.about || owner.bio}
           services={owner.services || []}
           workImages={owner.catalog?.workImages || []}
+          promotions={promotions}
         />
       </div>
     </main>

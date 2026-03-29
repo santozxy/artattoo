@@ -16,8 +16,11 @@ import {
   CatalogSettingsForm,
   type CatalogSettings,
 } from "@/domains/catalog/types";
+import { getPromotions } from "@/domains/promotions/client";
 import type { User } from "@/domains/user/types";
+import { useList } from "@/hooks/use-list";
 import { useServerAction } from "@/hooks/use-server-action";
+import { queryKeys } from "@/lib/tanstack-query/keys";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import { UsersIcon } from "lucide-react";
@@ -77,6 +80,21 @@ export function CatalogSettings({ user }: { user: User }) {
   }, [previewWorkImages, workImagesPreview]);
 
   const previewThemeStyle = getStyleForCatalogColor(primaryColorPreview);
+
+  const { items: promotions } = useList({
+    queryKey: [queryKeys.promotions.list({ studioId: user.studio.id })],
+    queryFn: () => getPromotions(user.studio.id),
+  });
+
+  const previewPromotions = useMemo(() => {
+    const now = new Date();
+    return (promotions || []).filter(
+      (promotion) =>
+        promotion.active &&
+        promotion.startsAt <= now &&
+        promotion.endsAt >= now,
+    );
+  }, [promotions]);
 
   const onSubmit = async (data: CatalogSettingsForm) => {
     await mutateAsync(data);
@@ -175,6 +193,7 @@ export function CatalogSettings({ user }: { user: User }) {
             about={user.studio.about || user.bio}
             services={user.services || []}
             workImages={previewWorkImages}
+            promotions={previewPromotions}
           />
         </CardContent>
       </Card>
