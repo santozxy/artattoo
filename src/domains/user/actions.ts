@@ -35,6 +35,7 @@ export async function createUser(data: CreateUser) {
       },
       subscription: {
         isTrial: true,
+        isPro: false,
         isSubscribed: false,
         status: "active",
         nextCharge: 0,

@@ -1,0 +1,40 @@
+import { Badge } from "@/components/ui/badge";
+import { ColumnDef } from "@/components/ui/data-table";
+import { Appointment } from "@/domains/appointments/types";
+import {
+    appointmentStatusLabel,
+    appointmentStatusVariant,
+} from "@/utils/appointment";
+import { formatDate } from "@/utils/date";
+import { getFirstAndLastName } from "@/utils/text";
+
+export const columns: ColumnDef<Appointment>[] = [
+  {
+    key: "client",
+    header: "Cliente",
+    className: "truncate font-medium",
+    render: (value) => {
+      const client = value as Appointment["client"];
+      return getFirstAndLastName(client?.name);
+    },
+  },
+  {
+    key: "date",
+    header: "Data",
+    render: (value) => formatDate(value as Date, "dd/MM/yyyy HH:mm"),
+  },
+  {
+    key: "status",
+    header: "Status",
+    className: "text-right",
+    render: (value) => {
+      const status = value as Appointment["status"];
+
+      return (
+        <Badge variant={appointmentStatusVariant[status]}>
+          {appointmentStatusLabel[status]}
+        </Badge>
+      );
+    },
+  },
+];

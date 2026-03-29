@@ -11,10 +11,10 @@ import { PeriodType } from "./metrics/helpers";
 
 interface OverviewProps {
   userId: string;
-  pro: boolean;
+  isPro: boolean;
 }
 
-export function Overview({ userId, pro }: OverviewProps) {
+export function Overview({ userId, isPro }: OverviewProps) {
   const [type, setType] = useState<PeriodType>("month");
   const { data, isLoading, isError } = useQuery({
     queryKey: ["dashboard-overview", userId, type],
@@ -26,7 +26,7 @@ export function Overview({ userId, pro }: OverviewProps) {
   }
 
   if (isError || !data) {
-    return <ErrorOverview period={type} pro={pro} onPeriodChange={setType} />;
+    return <ErrorOverview period={type} isPro={isPro} onPeriodChange={setType} />;
   }
 
   return (
@@ -37,8 +37,8 @@ export function Overview({ userId, pro }: OverviewProps) {
     >
       <TabsList>
         <TabsTrigger value="month">Mês</TabsTrigger>
-        {pro && <TabsTrigger value="year">Ano</TabsTrigger>}
-        {!pro && (
+        {isPro && <TabsTrigger value="year">Ano</TabsTrigger>}
+        {!isPro && (
           <TabsTrigger value="year" disabled>
             Ano (Pro)
           </TabsTrigger>

@@ -84,6 +84,7 @@ export interface Address {
 export interface Subscription {
   id?: string;
   isTrial: boolean;
+  isPro: boolean;
   isSubscribed: boolean;
   status: "active" | "canceled" | "unpaid";
   nextCharge: number;

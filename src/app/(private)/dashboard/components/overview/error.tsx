@@ -5,13 +5,13 @@ import { PeriodType, periodDescriptions } from "./metrics/helpers";
 
 interface ErrorOverviewProps {
   period: PeriodType;
-  pro: boolean;
+  isPro: boolean;
   onPeriodChange: (period: PeriodType) => void;
 }
 
 export function ErrorOverview({
   period,
-  pro,
+  isPro,
   onPeriodChange,
 }: ErrorOverviewProps) {
   return (
@@ -22,8 +22,8 @@ export function ErrorOverview({
     >
       <TabsList>
         <TabsTrigger value="month">Mês</TabsTrigger>
-        {pro && <TabsTrigger value="year">Ano</TabsTrigger>}
-        {!pro && (
+        {isPro && <TabsTrigger value="year">Ano</TabsTrigger>}
+        {!isPro && (
           <TabsTrigger value="year" disabled>
             Ano (Pro)
           </TabsTrigger>

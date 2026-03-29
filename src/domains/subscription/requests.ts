@@ -45,6 +45,7 @@ export async function updateSubscription({
     const item = subscription.items.data[0] as CustomSubscriptionItem;
     await updateSubscriptionForStudioUsers(userId, {
       "subscription.isTrial": false,
+      "subscription.isPro": product.name.includes("Pro"),
       "subscription.isSubscribed": subscription.status === "active",
       "subscription.status": subscription.status,
       "subscription.plan": product.name,
@@ -53,6 +54,7 @@ export async function updateSubscription({
       "subscription.start": item.current_period_start ?? null,
       "subscription.id": subscription.id,
       "subscription.cycle": "Mensal",
+      "subscription.updatedAt": new Date(),
     });
   } catch (error) {
     console.error("Erro ao atualizar assinatura:", error);
