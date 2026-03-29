@@ -2,6 +2,7 @@ import { Appointment } from "@/domains/appointments/types";
 import { Expense } from "@/domains/expenses/types";
 import {
     ReportFilters,
+    ReportKpis,
     ReportMonthlyPoint,
     ReportMovement,
 } from "@/domains/reports/types";
@@ -143,4 +144,59 @@ export function getMovementStatusLabel(status: string) {
   };
 
   return dictionary[status] ?? status;
+}
+
+export function hasSufficientReportData(report: {
+  movements?: unknown[];
+  monthly?: Array<{
+    revenue?: number;
+    expenses?: number;
+    profit?: number;
+  }>;
+  kpis?: Partial<ReportKpis>;
+}) {
+  const movementsLength = Array.isArray(report.movements)
+    ? report.movements.length
+    : 0;
+
+  const monthlyHasActivity = Array.isArray(report.monthly)
+    ? report.monthly.some((point) => {
+        const revenue = point.revenue ?? 0;
+        const expenses = point.expenses ?? 0;
+        const profit = point.profit ?? 0;
+        return revenue !== 0 || expenses !== 0 || profit !== 0;
+      })
+    : false;
+
+  const revenue = report.kpis?.revenue ?? 0;
+  const expenses = report.kpis?.expenses ?? 0;
+  const profit = report.kpis?.profit ?? 0;
+  const averageTicket = report.kpis?.averageTicket ?? 0;
+  const appointmentsTotal = report.kpis?.appointmentsTotal ?? 0;
+  const appointmentsCompleted = report.kpis?.appointmentsCompleted ?? 0;
+  const appointmentsScheduled = report.kpis?.appointmentsScheduled ?? 0;
+  const appointmentsCanceled = report.kpis?.appointmentsCanceled ?? 0;
+  const budgetsTotal = report.kpis?.budgetsTotal ?? 0;
+  const clientsTotal = report.kpis?.clientsTotal ?? 0;
+
+  const financialHasActivity =
+    Math.abs(revenue) > 0 ||
+    Math.abs(expenses) > 0 ||
+    Math.abs(profit) > 0 ||
+    Math.abs(averageTicket) > 0;
+
+  const operationalHasActivity =
+    appointmentsTotal > 0 ||
+    appointmentsCompleted > 0 ||
+    appointmentsScheduled > 0 ||
+    appointmentsCanceled > 0 ||
+    budgetsTotal > 0 ||
+    clientsTotal > 0;
+
+  return (
+    movementsLength > 0 ||
+    monthlyHasActivity ||
+    financialHasActivity ||
+    operationalHasActivity
+  );
 }

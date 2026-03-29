@@ -1,5 +1,6 @@
 "use client";
 
+import { AIBadge } from "@/components/ui/ai-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -16,16 +17,17 @@ import {
 } from "@/domains/reports/client";
 import { ReportFilters, ReportIdentity } from "@/domains/reports/types";
 import { useQuery } from "@tanstack/react-query";
-import { Bot, Download, FileSpreadsheet } from "lucide-react";
+import { Download, FileSpreadsheet } from "lucide-react";
 import { useMemo, useState } from "react";
-import { ErrorReportsModule } from "./error";
-import { LoadingReportsModule } from "./loading";
 import { MonthlyEvolution } from "../monthly-evolution";
+import { UnlockProMonthlyEvolution } from "../monthly-evolution/unlock-pro";
 import { OverviewReports } from "../overview";
 import { RecentMovements } from "../recent-movements";
 import { Resume } from "../resume";
 import { UnlockProResume } from "../resume/unlock-pro";
+import { ErrorReportsModule } from "./error";
 import { buildYearOptions, monthOptions } from "./helpers";
+import { LoadingReportsModule } from "./loading";
 
 interface ReportsModuleProps {
   userId: string;
@@ -57,7 +59,6 @@ export function ReportsModule({
   } = useQuery({
     queryKey: ["reports", userId, filters.year, filters.month],
     queryFn: () => getReportData(userId, filters),
-    staleTime: 60_000,
   });
 
   const identity: ReportIdentity = {
@@ -84,7 +85,7 @@ export function ReportsModule({
         </CardHeader>
 
         <CardContent className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex gap-3 sm:flex-row">
             <Select
               value={String(filters.year)}
               onValueChange={(value) =>
@@ -152,20 +153,25 @@ export function ReportsModule({
 
       <OverviewReports report={report} />
 
-      <MonthlyEvolution report={report} />
-
-      <RecentMovements report={report} />
+      {isPro ? (
+        <>
+          <MonthlyEvolution report={report} />
+          <RecentMovements report={report} />
+        </>
+      ) : (
+        <>
+          <RecentMovements report={report} />
+          <UnlockProMonthlyEvolution />
+        </> 
+      )}
 
       <div className="space-y-2">
         <div className="flex items-center gap-2">
           <h2 className="text-lg font-semibold">Resumo Inteligente</h2>
-          <div className="border rounded-full text-sm flex items-center gap-2 font-bold text-primary animate-pulse p-2">
-            <Bot />
-            IA
-          </div>
+          <AIBadge label="Artattoo IA" />
         </div>
 
-        {isPro ? (
+        {!isPro ? (
           <Resume report={report} identity={identity} />
         ) : (
           <UnlockProResume />

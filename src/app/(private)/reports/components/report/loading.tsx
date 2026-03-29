@@ -17,8 +17,8 @@ export function LoadingReportsModule() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-        {Array.from({ length: 5 }).map((_, index) => (
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+        {Array.from({ length: 6 }).map((_, index) => (
           <Card key={index}>
             <CardHeader>
               <Skeleton className="h-4 w-24" />

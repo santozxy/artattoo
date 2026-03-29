@@ -1,30 +1,9 @@
+import { hasSufficientReportData } from "@/utils/reports";
 import { GoogleGenAI } from "@google/genai";
 
 const genAI = new GoogleGenAI({
   apiKey: process.env.GOOGLE_GEMINI_API!,
 });
-
-function hasSufficientData(report: {
-  movements?: unknown[];
-  kpis?: {
-    revenue?: number;
-    expenses?: number;
-    appointmentsTotal?: number;
-  };
-}) {
-  const movementsLength = Array.isArray(report.movements)
-    ? report.movements.length
-    : 0;
-
-  const revenue = report.kpis?.revenue ?? 0;
-  const expenses = report.kpis?.expenses ?? 0;
-  const appointmentsTotal = report.kpis?.appointmentsTotal ?? 0;
-
-  return (
-    movementsLength >= 5 &&
-    (revenue > 0 || expenses > 0 || appointmentsTotal >= 3)
-  );
-}
 
 export async function POST(req: Request): Promise<Response> {
   try {
@@ -42,7 +21,7 @@ export async function POST(req: Request): Promise<Response> {
       );
     }
 
-    if (!hasSufficientData(data.report)) {
+    if (!hasSufficientReportData(data.report)) {
       return new Response(
         JSON.stringify({
           summary:
@@ -53,51 +32,82 @@ export async function POST(req: Request): Promise<Response> {
     }
 
     const prompt = `
-Você é um analista sênior de negócios especializado em estúdios de tatuagem e piercing, escrevendo para o sistema Artattoo.
+  Você é a Artattoo IA, analista sênior de negócios especializada em estúdios de tatuagem e piercing.
 
-Objetivo:
-Gerar um relatório executivo extremamente claro, prático e orientado a decisão para um público não técnico.
+  Objetivo:
+  Gerar um relatório executivo bonito para apresentação, altamente legível e orientado a decisão para público não técnico.
 
-Regras obrigatórias de saída:
-- Responda SOMENTE em Markdown.
-- NÃO use HTML.
-- Escreva em português brasileiro.
-- NÃO invente dados, números, tendências ou causas sem base no payload.
-- Se faltar dado relevante, declare explicitamente em "Dados insuficientes".
-- NÃO exponha IDs técnicos.
-- Seja específico, objetivo e acionável.
+  Regras obrigatórias de saída:
+  - Responda SOMENTE em Markdown (sem HTML).
+  - Escreva em português brasileiro.
+  - NÃO invente dados, tendências, causas ou percentuais sem base no payload.
+  - NÃO exponha IDs técnicos.
+  - Use linguagem clara, profissional e objetiva.
+  - Use tabelas Markdown bem formatadas sempre que solicitado.
+  - Quando faltar dado, preencha com "Sem dados no período" ou "Não informado".
+  - Sempre deixe explícito que o relatório foi gerado pela Artattoo IA.
 
-Estrutura obrigatória do conteúdo (nesta ordem):
+  Diretrizes de apresentação:
+  - Use títulos e subtítulos limpos.
+  - Use separadores (---) entre blocos principais.
+  - Use no máximo 1 emoji por título de seção.
+  - Priorize leitura escaneável: bullets curtos e tabelas compactas.
+  - Formate valores monetários em R$ e números com padrão pt-BR.
 
-# Relatório Inteligente de Desempenho
+  Estrutura obrigatória (nesta ordem):
 
-## 1. Resumo Executivo
-- 3 a 5 bullets com os principais fatos do período.
+  # Relatório Inteligente de Desempenho
+  > Gerado por **Artattoo IA**
 
-## 2. Leitura dos Indicadores
-- Explique faturamento, despesas, lucro, ticket médio, agendamentos, orçamentos e clientes.
-- Inclua uma mini tabela em Markdown com: Indicador | Valor | Interpretação.
+  ## 1. Resumo Executivo
+  - Traga 3 a 5 bullets com os principais destaques do período.
 
-## 3. Tendências e Padrões
-- Analise o comportamento mensal (picos, quedas e estabilidade).
-- Se o período for mensal, compare com o contexto anual quando possível sem inventar.
+  ---
 
-## 4. Riscos e Oportunidades
-- Liste no mínimo 2 riscos e 2 oportunidades concretas.
+  ## 2. Painel de Indicadores
+  Crie uma tabela Markdown com exatamente estas colunas:
+  | Indicador | Valor | Leitura de negócio |
 
-## 5. Plano de Ação Recomendado (30 dias)
-- Forneça de 4 a 6 ações priorizadas.
-- Formato: Ação | Impacto esperado | Esforço (baixo/médio/alto).
+  Inclua no mínimo: faturamento, despesas, lucro, ticket médio, agendamentos totais, orçamentos e clientes novos.
 
-## 6. Dados Insuficientes (se houver)
-- Liste brevemente o que faltou para uma análise mais precisa.
+  ---
 
-## 7. Conclusão
-- Fechamento motivador, objetivo e profissional.
+  ## 3. Tendências do Período
+  - Explique evolução mensal (picos, quedas e estabilidade).
+  - Se o período selecionado for um mês, contextualize de forma breve com o restante do ano (sem inventar dados).
 
-Dados de entrada para análise (JSON):
-${JSON.stringify(data)}
-`;
+  ---
+
+  ## 4. Movimentações e Status
+  Crie uma tabela Markdown com exatamente estas colunas:
+  | Tipo | Quantidade | Impacto financeiro | Observação |
+
+  ---
+
+  ## 5. Plano de Ação (próximos 30 dias)
+  Crie uma tabela Markdown com exatamente estas colunas:
+  | Prioridade | Ação recomendada | Impacto esperado | Esforço |
+
+  Inclua de 4 a 6 ações, com prioridade Alta/Média/Baixa e esforço Baixo/Médio/Alto.
+
+  ---
+
+  ## 6. Riscos e Oportunidades
+  ### Oportunidades
+  - Liste pelo menos 2.
+
+  ### Riscos
+  - Liste pelo menos 2.
+
+  ---
+
+  ## 7. Conclusão
+  - Encerramento objetivo com tom consultivo.
+  - Última linha obrigatória: "**Análise elaborada por Artattoo IA.**"
+
+  Dados de entrada para análise (JSON):
+  ${JSON.stringify(data)}
+  `;
 
     const result = await genAI.models.generateContent({
       model: "gemini-2.5-flash",
