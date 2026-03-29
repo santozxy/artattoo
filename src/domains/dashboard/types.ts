@@ -4,6 +4,8 @@ export interface OverviewMetric {
 	change: number;
 }
 
+export type OverviewPeriod = "month" | "year";
+
 export interface OverviewSection {
 	clients: OverviewMetric;
 	budgets: OverviewMetric;

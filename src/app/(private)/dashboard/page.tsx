@@ -2,8 +2,9 @@ import { CardsSubscriptions } from "@/components/subscription/cards/subscription
 import { validateIsTrial } from "@/domains/subscription/requests";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
-import { AnnualComparative } from "./components/graphics/annual-comparative/annual-comparative";
-import { Overview } from "./components/overview/overview";
+import { AnnualComparative } from "./components/graphics/annual-comparative";
+import { Overview } from "./components/overview";
+import { isPro } from "@/utils/subscription";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -25,7 +26,7 @@ export default async function Dashboard() {
         Visualize, analise e compare os principais indicadores do seu estúdio
         para tomar as melhores decisões.
       </p>
-      <Overview userId={user.id} />
+      <Overview userId={user.id} pro={isPro(user.subscription.plan)} />
       <AnnualComparative
         userId={user.id}
         createdAt={new Date(user.createdAt as unknown as Date)}

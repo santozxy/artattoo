@@ -7,7 +7,7 @@ import { getClients } from "../clients/client";
 import { Client } from "../clients/types";
 import { getExpenses } from "../expenses/client";
 import { Expense } from "../expenses/types";
-import { DashboardOverview, OverviewMetric } from "./types";
+import { OverviewMetric, OverviewPeriod, OverviewSection } from "./types";
 
 export async function getAnnualGains(userId: string, year: number) {
   try {
@@ -128,7 +128,8 @@ function filterAppointmentsByMonth(
 
 export async function getDashboardOverview(
   userId: string,
-): Promise<DashboardOverview> {
+  period: OverviewPeriod,
+): Promise<OverviewSection> {
   try {
     const now = new Date();
     const currentYear = now.getFullYear();
@@ -138,13 +139,84 @@ export async function getDashboardOverview(
     const previousMonth = previousMonthDate.getMonth();
     const previousMonthYear = previousMonthDate.getFullYear();
 
+    if (period === "month") {
+      const [
+        currentYearAppointments,
+        previousYearAppointments,
+        clients,
+        budgets,
+        currentMonthExpenses,
+        previousMonthExpenses,
+      ] = await Promise.all([
+        getAppointments(userId, "completed", currentYear),
+        previousMonthYear === currentYear
+          ? Promise.resolve<Appointment[]>([])
+          : getAppointments(userId, "completed", previousYear),
+        getClients(userId),
+        getBudgets(userId),
+        getExpenses(userId, currentMonth, currentYear),
+        getExpenses(userId, previousMonth, previousMonthYear),
+      ]);
+
+      const currentMonthAppointments = filterAppointmentsByMonth(
+        currentYearAppointments,
+        currentMonth,
+        currentYear,
+      );
+
+      const previousMonthAppointmentsSource =
+        previousMonthYear === currentYear
+          ? currentYearAppointments
+          : previousYearAppointments;
+
+      const previousMonthAppointments = filterAppointmentsByMonth(
+        previousMonthAppointmentsSource,
+        previousMonth,
+        previousMonthYear,
+      );
+
+      const monthRevenueCurrent = sumRevenue(currentMonthAppointments);
+      const monthRevenuePrevious = sumRevenue(previousMonthAppointments);
+      const monthClientsCurrent = countByMonth(
+        clients,
+        (client: Client) => client.createdAt,
+        currentMonth,
+        currentYear,
+      );
+      const monthClientsPrevious = countByMonth(
+        clients,
+        (client: Client) => client.createdAt,
+        previousMonth,
+        previousMonthYear,
+      );
+      const monthBudgetsCurrent = countByMonth(
+        budgets,
+        (budget: Budget) => budget.createdAt,
+        currentMonth,
+        currentYear,
+      );
+      const monthBudgetsPrevious = countByMonth(
+        budgets,
+        (budget: Budget) => budget.createdAt,
+        previousMonth,
+        previousMonthYear,
+      );
+      const monthExpensesCurrent = sumExpenses(currentMonthExpenses);
+      const monthExpensesPrevious = sumExpenses(previousMonthExpenses);
+
+      return {
+        clients: createMetric(monthClientsCurrent, monthClientsPrevious),
+        budgets: createMetric(monthBudgetsCurrent, monthBudgetsPrevious),
+        gains: createMetric(monthRevenueCurrent, monthRevenuePrevious),
+        expenses: createMetric(monthExpensesCurrent, monthExpensesPrevious),
+      };
+    }
+
     const [
       currentYearAppointments,
       previousYearAppointments,
       clients,
       budgets,
-      currentMonthExpenses,
-      previousMonthExpenses,
       currentYearExpenses,
       previousYearExpenses,
     ] = await Promise.all([
@@ -152,57 +224,9 @@ export async function getDashboardOverview(
       getAppointments(userId, "completed", previousYear),
       getClients(userId),
       getBudgets(userId),
-      getExpenses(userId, currentMonth, currentYear),
-      getExpenses(userId, previousMonth, previousMonthYear),
       getExpenses(userId, undefined, currentYear),
       getExpenses(userId, undefined, previousYear),
     ]);
-
-    const currentMonthAppointments = filterAppointmentsByMonth(
-      currentYearAppointments,
-      currentMonth,
-      currentYear,
-    );
-
-    const previousMonthAppointmentsSource =
-      previousMonthYear === currentYear
-        ? currentYearAppointments
-        : previousYearAppointments;
-
-    const previousMonthAppointments = filterAppointmentsByMonth(
-      previousMonthAppointmentsSource,
-      previousMonth,
-      previousMonthYear,
-    );
-
-    const monthRevenueCurrent = sumRevenue(currentMonthAppointments);
-    const monthRevenuePrevious = sumRevenue(previousMonthAppointments);
-    const monthClientsCurrent = countByMonth(
-      clients,
-      (client: Client) => client.createdAt,
-      currentMonth,
-      currentYear,
-    );
-    const monthClientsPrevious = countByMonth(
-      clients,
-      (client: Client) => client.createdAt,
-      previousMonth,
-      previousMonthYear,
-    );
-    const monthBudgetsCurrent = countByMonth(
-      budgets,
-      (budget: Budget) => budget.createdAt,
-      currentMonth,
-      currentYear,
-    );
-    const monthBudgetsPrevious = countByMonth(
-      budgets,
-      (budget: Budget) => budget.createdAt,
-      previousMonth,
-      previousMonthYear,
-    );
-    const monthExpensesCurrent = sumExpenses(currentMonthExpenses);
-    const monthExpensesPrevious = sumExpenses(previousMonthExpenses);
 
     const yearRevenueCurrent = sumRevenue(currentYearAppointments);
     const yearRevenuePrevious = sumRevenue(previousYearAppointments);
@@ -230,18 +254,10 @@ export async function getDashboardOverview(
     const yearExpensesPrevious = sumExpenses(previousYearExpenses);
 
     return {
-      month: {
-        clients: createMetric(monthClientsCurrent, monthClientsPrevious),
-        budgets: createMetric(monthBudgetsCurrent, monthBudgetsPrevious),
-        gains: createMetric(monthRevenueCurrent, monthRevenuePrevious),
-        expenses: createMetric(monthExpensesCurrent, monthExpensesPrevious),
-      },
-      year: {
-        clients: createMetric(yearClientsCurrent, yearClientsPrevious),
-        budgets: createMetric(yearBudgetsCurrent, yearBudgetsPrevious),
-        gains: createMetric(yearRevenueCurrent, yearRevenuePrevious),
-        expenses: createMetric(yearExpensesCurrent, yearExpensesPrevious),
-      },
+      clients: createMetric(yearClientsCurrent, yearClientsPrevious),
+      budgets: createMetric(yearBudgetsCurrent, yearBudgetsPrevious),
+      gains: createMetric(yearRevenueCurrent, yearRevenuePrevious),
+      expenses: createMetric(yearExpensesCurrent, yearExpensesPrevious),
     };
   } catch (error) {
     console.error(error);

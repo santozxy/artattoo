@@ -3,18 +3,22 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getDashboardOverview } from "@/domains/dashboard/client";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { ErrorOverview } from "./error";
 import { LoadingOverview } from "./loading";
-import { Metrics } from "./metrics/metrics";
+import { Metrics } from "./metrics";
+import { PeriodType } from "./metrics/helpers";
 
 interface OverviewProps {
   userId: string;
+  pro: boolean;
 }
 
-export function Overview({ userId }: OverviewProps) {
+export function Overview({ userId, pro }: OverviewProps) {
+  const [type, setType] = useState<PeriodType>("month");
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["dashboard-overview", userId],
-    queryFn: () => getDashboardOverview(userId),
+    queryKey: ["dashboard-overview", userId, type],
+    queryFn: () => getDashboardOverview(userId, type),
   });
 
   if (isLoading) {
@@ -22,27 +26,36 @@ export function Overview({ userId }: OverviewProps) {
   }
 
   if (isError || !data) {
-    return <ErrorOverview />;
+    return <ErrorOverview period={type} pro={pro} onPeriodChange={setType} />;
   }
 
   return (
-    <Tabs defaultValue="month" className="gap-4">
+    <Tabs
+      value={type}
+      className="gap-4"
+      onValueChange={(value) => setType(value as PeriodType)}
+    >
       <TabsList>
         <TabsTrigger value="month">Mês</TabsTrigger>
-        <TabsTrigger value="year">Ano</TabsTrigger>
+        {pro && <TabsTrigger value="year">Ano</TabsTrigger>}
+        {!pro && (
+          <TabsTrigger value="year" disabled>
+            Ano (Pro)
+          </TabsTrigger>
+        )}
       </TabsList>
       <TabsContent value="month" className="space-y-4">
         <p className="text-sm text-muted-foreground">
           Comparativo do mês atual com o mês anterior.
         </p>
-        <Metrics section={data.month} period="month" />
+        <Metrics section={data} period="month" />
       </TabsContent>
 
       <TabsContent value="year" className="space-y-4">
         <p className="text-sm text-muted-foreground">
           Comparativo do ano atual com o ano anterior.
         </p>
-        <Metrics section={data.year} period="year" />
+        <Metrics section={data} period="year" />
       </TabsContent>
     </Tabs>
   );

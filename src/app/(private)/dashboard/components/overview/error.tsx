@@ -1,14 +1,33 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle } from "lucide-react";
-import { periodDescriptions } from "./metrics/helpers";
+import { PeriodType, periodDescriptions } from "./metrics/helpers";
 
-export function ErrorOverview() {
+interface ErrorOverviewProps {
+  period: PeriodType;
+  pro: boolean;
+  onPeriodChange: (period: PeriodType) => void;
+}
+
+export function ErrorOverview({
+  period,
+  pro,
+  onPeriodChange,
+}: ErrorOverviewProps) {
   return (
-    <Tabs defaultValue="month" className="gap-4">
+    <Tabs
+      value={period}
+      className="gap-4"
+      onValueChange={(value) => onPeriodChange(value as PeriodType)}
+    >
       <TabsList>
         <TabsTrigger value="month">Mês</TabsTrigger>
-        <TabsTrigger value="year">Ano</TabsTrigger>
+        {pro && <TabsTrigger value="year">Ano</TabsTrigger>}
+        {!pro && (
+          <TabsTrigger value="year" disabled>
+            Ano (Pro)
+          </TabsTrigger>
+        )}
       </TabsList>
 
       <TabsContent value="month" className="space-y-4">
