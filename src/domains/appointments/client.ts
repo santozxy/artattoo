@@ -20,6 +20,7 @@ export async function getAppointments(
   userId: string,
   status?: AppointmentStatus,
   year?: number,
+  month?: number,
 ) {
   try {
     const appointmentsRef = collection(
@@ -35,7 +36,14 @@ export async function getAppointments(
       constraints.push(where("status", "==", status));
     }
 
-    if (year) {
+    if (year && month) {
+      const normalizedMonth = Math.min(12, Math.max(1, month));
+      const startOfMonth = new Date(year, normalizedMonth - 1, 1);
+      const endOfMonth = new Date(year, normalizedMonth, 1);
+
+      constraints.push(where("date", ">=", startOfMonth));
+      constraints.push(where("date", "<", endOfMonth));
+    } else if (year) {
       const startOfYear = new Date(year, 0, 1);
       const endOfYear = new Date(year + 1, 0, 1);
       constraints.push(where("date", ">=", startOfYear));

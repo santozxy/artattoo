@@ -13,6 +13,7 @@ import {
     endOfMonth,
     endOfWeek,
     format,
+    getMonth,
     getYear,
     isSameDay,
     isSameMonth,
@@ -41,10 +42,11 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
   const [search, setSearch] = useState("");
 
   const year = getYear(currentMonth);
+  const month = getMonth(currentMonth) + 1;
 
   const { data: appointments = [], isLoading } = useQuery({
-    queryKey: [queryKeys.appointments.list({ studioId: user.studio.id, year })],
-    queryFn: () => getAppointments(user.studio.id, undefined, year),
+    queryKey: [queryKeys.appointments.list({ studioId: user.studio.id, year, month })],
+    queryFn: () => getAppointments(user.studio.id, undefined, year, month),
   });
 
   const appointmentsInMonth = useMemo(
