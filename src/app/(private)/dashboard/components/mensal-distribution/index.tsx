@@ -10,6 +10,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { getAppointments } from "@/domains/appointments/client";
+import { monthShortNames } from "@/utils/date";
 import { useQuery } from "@tanstack/react-query";
 import { ChartColumnIncreasing } from "lucide-react";
 import { useMemo } from "react";
@@ -20,21 +21,6 @@ import { LoadingMensalDistribution } from "./loading";
 interface MensalDistributionProps {
   userId: string;
 }
-
-const monthLabels = [
-  "Jan",
-  "Fev",
-  "Mar",
-  "Abr",
-  "Mai",
-  "Jun",
-  "Jul",
-  "Ago",
-  "Set",
-  "Out",
-  "Nov",
-  "Dez",
-];
 
 export function MensalDistribution({ userId }: MensalDistributionProps) {
   const currentYear = new Date().getFullYear();
@@ -47,7 +33,7 @@ export function MensalDistribution({ userId }: MensalDistributionProps) {
   const appointments = useMemo(() => data ?? [], [data]);
 
   const appointmentsByMonth = useMemo(() => {
-    const base = monthLabels.map((month) => ({
+    const base = monthShortNames.map((month) => ({
       month,
       scheduled: 0,
       completed: 0,

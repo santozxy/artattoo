@@ -1,4 +1,5 @@
 "use client";
+import { monthShortNames } from "@/utils/date";
 import { getAppointments } from "../appointments/client";
 import { Appointment } from "../appointments/types";
 import { getBudgets } from "../budgets/client";
@@ -14,22 +15,7 @@ export async function getAnnualGains(userId: string, year: number) {
     const appointments = await getAppointments(userId, "completed", year);
     const expenses = await getExpenses(userId, undefined, year);
 
-    const monthNames = [
-      "Jan",
-      "Fev",
-      "Mar",
-      "Abr",
-      "Mai",
-      "Jun",
-      "Jul",
-      "Ago",
-      "Set",
-      "Out",
-      "Nov",
-      "Dez",
-    ];
-
-    const data = monthNames.map((month, index) => {
+    const data = monthShortNames.map((month, index) => {
       const monthNumber = index + 1;
 
       // ✅ Faturamento

@@ -7,6 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { monthFullNames } from "@/utils/date";
 import { useMemo } from "react";
 
 interface SelectMonthProps {
@@ -50,21 +51,6 @@ export function SelectMonth({
     return months;
   }, [selectedYear, startYear, startMonth, currentYear, currentMonth]);
 
-  const monthLabels = [
-    "Janeiro",
-    "Fevereiro",
-    "Março",
-    "Abril",
-    "Maio",
-    "Junho",
-    "Julho",
-    "Agosto",
-    "Setembro",
-    "Outubro",
-    "Novembro",
-    "Dezembro",
-  ];
-
   return (
     <Select value={String(value)} onValueChange={(v) => onChange(Number(v))}>
       <SelectTrigger className="w-36 h-10">
@@ -73,7 +59,7 @@ export function SelectMonth({
       <SelectContent>
         {availableMonths.map((month) => (
           <SelectItem key={month} value={String(month)}>
-            {monthLabels[month]}
+            {monthFullNames[month]}
           </SelectItem>
         ))}
       </SelectContent>

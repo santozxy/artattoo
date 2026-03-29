@@ -1,8 +1,38 @@
-import { differenceInHours, differenceInDays } from "date-fns";
+import { differenceInDays, differenceInHours } from "date-fns";
 import { format, formatInTimeZone } from "date-fns-tz";
 import { ptBR } from "date-fns/locale";
 
 const TIMEZONE = "America/Sao_Paulo";
+
+export const monthShortNames = [
+  "Jan",
+  "Fev",
+  "Mar",
+  "Abr",
+  "Mai",
+  "Jun",
+  "Jul",
+  "Ago",
+  "Set",
+  "Out",
+  "Nov",
+  "Dez",
+] as const;
+
+export const monthFullNames = [
+  "Janeiro",
+  "Fevereiro",
+  "Março",
+  "Abril",
+  "Maio",
+  "Junho",
+  "Julho",
+  "Agosto",
+  "Setembro",
+  "Outubro",
+  "Novembro",
+  "Dezembro",
+] as const;
 
 export function formatDate(dateStr?: string | Date, format = "dd/MM/yyyy") {
   if (!dateStr) return "N/A";

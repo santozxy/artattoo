@@ -1,26 +1,12 @@
 import { Appointment } from "@/domains/appointments/types";
 import { Expense } from "@/domains/expenses/types";
 import {
-    ReportFilters,
-    ReportKpis,
-    ReportMonthlyPoint,
-    ReportMovement,
+  ReportFilters,
+  ReportKpis,
+  ReportMonthlyPoint,
+  ReportMovement,
 } from "@/domains/reports/types";
-
-const monthLabels = [
-  "Jan",
-  "Fev",
-  "Mar",
-  "Abr",
-  "Mai",
-  "Jun",
-  "Jul",
-  "Ago",
-  "Set",
-  "Out",
-  "Nov",
-  "Dez",
-];
+import { monthShortNames } from "@/utils/date";
 
 export function normalizeFilters(filters: ReportFilters): ReportFilters {
   const normalizedYear = Number.isFinite(filters.year)
@@ -59,7 +45,7 @@ export function getPeriodLabel(filters: ReportFilters) {
     return `Ano de ${filters.year}`;
   }
 
-  return `${monthLabels[filters.month - 1]} de ${filters.year}`;
+  return `${monthShortNames[filters.month - 1]} de ${filters.year}`;
 }
 
 export function buildMonthly(
@@ -87,7 +73,7 @@ export function buildMonthly(
 
     return {
       monthIndex,
-      monthLabel: monthLabels[monthIndex],
+      monthLabel: monthShortNames[monthIndex],
       revenue,
       expenses: expensesTotal,
       profit: revenue - expensesTotal,

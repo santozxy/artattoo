@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { ColumnDef } from "@/components/ui/data-table";
 import { ReportMovement } from "@/domains/reports/types";
+import { monthFullNames } from "@/utils/date";
 import { formatCurrency } from "@/utils/text";
 
 const movementTypeLabel = {
@@ -94,16 +95,8 @@ export function buildYearOptions(initialYear: number) {
 
 export const monthOptions = [
   { value: "all", label: "Ano inteiro" },
-  { value: "1", label: "Janeiro" },
-  { value: "2", label: "Fevereiro" },
-  { value: "3", label: "Março" },
-  { value: "4", label: "Abril" },
-  { value: "5", label: "Maio" },
-  { value: "6", label: "Junho" },
-  { value: "7", label: "Julho" },
-  { value: "8", label: "Agosto" },
-  { value: "9", label: "Setembro" },
-  { value: "10", label: "Outubro" },
-  { value: "11", label: "Novembro" },
-  { value: "12", label: "Dezembro" },
+  ...monthFullNames.map((label, index) => ({
+    value: String(index + 1),
+    label,
+  })),
 ];
