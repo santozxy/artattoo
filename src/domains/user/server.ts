@@ -1,7 +1,11 @@
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getUserSession } from "@/lib/next-auth/auth";
-import { DEFAULT_CATALOG_PRIMARY_COLOR } from "@/utils/catalog";
+import {
+  DEFAULT_CATALOG_PRIMARY_COLOR,
+  DEFAULT_CATALOG_THEME_MODE,
+  resolveCatalogThemeMode,
+} from "@/utils/catalog";
 import { timestampToDate } from "@/utils/firebase";
 import { redirect } from "next/navigation";
 import { Role } from "./enums";
@@ -18,11 +22,15 @@ export async function getUser() {
   if (!userDoc.exists) return null;
   const user = userDoc.data();
   if (!user) return null;
+
+  const catalogTheme = resolveCatalogThemeMode(
+    user.catalog?.theme as string | undefined,
+  );
+
   const catalog = {
-    workImages: (user.catalog?.workImages as string[] | undefined) || [],
-    primaryColor:
-      (user.catalog?.primaryColor as string | null | undefined) ||
-      DEFAULT_CATALOG_PRIMARY_COLOR,
+    theme: catalogTheme,
+    workImages: user.catalog?.workImages || [],
+    primaryColor: user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR,
   };
 
   return {
@@ -30,7 +38,7 @@ export async function getUser() {
     catalog,
     studio: {
       ...user.studio,
-      about: (user.studio?.about as string | null | undefined) ?? null,
+      about: user.studio?.about || null,
     },
     subscription: {
       ...user.subscription,
@@ -80,6 +88,10 @@ export async function getUserBySlugStudio(slug: string) {
   const user = userDoc.data();
   if (!user) return null;
 
+  const catalogTheme = resolveCatalogThemeMode(
+    user.catalog?.theme as string | undefined,
+  );
+
   return {
     id: userDoc.id,
     name: user.name,
@@ -87,10 +99,14 @@ export async function getUserBySlugStudio(slug: string) {
     phone: user.phone,
     imageUrl: user.imageUrl,
     bio: user.bio,
-    catalog: user.catalog,
+    catalog: {
+      theme: catalogTheme || DEFAULT_CATALOG_THEME_MODE,
+      workImages: user.catalog?.workImages || [],
+      primaryColor: user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR,
+    },
     studio: {
       ...user.studio,
-      about: (user.studio?.about as string | null | undefined) ?? null,
+      about: user.studio?.about || null,
     },
     services: user.services,
     subscription: {

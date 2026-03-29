@@ -6,7 +6,9 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import {
   DEFAULT_CATALOG_PRIMARY_COLOR,
+  DEFAULT_CATALOG_THEME_MODE,
   normalizeHexColor,
+  resolveCatalogThemeMode,
 } from "../../utils/catalog";
 import { deleteImage, uploadImages } from "../storage/actions";
 import { CatalogSettings, CatalogSettingsForm } from "./types";
@@ -34,6 +36,10 @@ export async function updateCatalog(
     const uploadedUrls = await uploadImages(newFiles, `${user.id}/catalog`);
     const workImages = [...existingUrls, ...uploadedUrls];
 
+    const nextTheme = resolveCatalogThemeMode(
+      data.theme || user.catalog?.theme || DEFAULT_CATALOG_THEME_MODE,
+    );
+
     const currentPrimaryColor =
       user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR;
     const requestedPrimaryColor = normalizeHexColor(data.primaryColor);
@@ -52,6 +58,7 @@ export async function updateCatalog(
 
     await db.collection(Collections.users).doc(user.id).update({
       "catalog.workImages": workImages,
+      "catalog.theme": nextTheme,
       "catalog.primaryColor": nextPrimaryColor,
       updatedAt: firestore.Timestamp.now(),
     });
@@ -60,6 +67,7 @@ export async function updateCatalog(
       status: StatusServer.success,
       message: "Configurações do catálogo atualizadas com sucesso!",
       data: {
+        theme: nextTheme,
         workImages,
         primaryColor: nextPrimaryColor,
       },

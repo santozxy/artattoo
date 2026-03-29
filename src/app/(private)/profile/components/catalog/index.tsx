@@ -3,6 +3,7 @@
 import { CatalogPreview } from "@/components/catalog/preview";
 import { ControlledImages } from "@/components/form/controllers/controlled-images";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
+import { ControlledSelect } from "@/components/form/controllers/controlled-select";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -21,7 +22,10 @@ import type { User } from "@/domains/user/types";
 import { useList } from "@/hooks/use-list";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
-import { getStyleForCatalogColor } from "@/utils/catalog";
+import {
+  DEFAULT_CATALOG_THEME_MODE,
+  getStyleForCatalogColor,
+} from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import { UsersIcon } from "lucide-react";
 import { useEffect, useMemo } from "react";
@@ -46,6 +50,7 @@ export function CatalogSettings({ user }: { user: User }) {
   } = useForm<CatalogSettingsForm>({
     defaultValues: {
       ...user.catalog,
+      theme: user.catalog?.theme || DEFAULT_CATALOG_THEME_MODE,
     },
   });
 
@@ -56,6 +61,11 @@ export function CatalogSettings({ user }: { user: User }) {
   const primaryColorPreview = useWatch({
     control,
     name: "primaryColor",
+  });
+
+  const catalogThemePreview = useWatch({
+    control,
+    name: "theme",
   });
 
   const previewWorkImages = useMemo(
@@ -79,7 +89,18 @@ export function CatalogSettings({ user }: { user: User }) {
     };
   }, [previewWorkImages, workImagesPreview]);
 
-  const previewThemeStyle = getStyleForCatalogColor(primaryColorPreview);
+  const previewThemeStyle = getStyleForCatalogColor(
+    primaryColorPreview,
+    catalogThemePreview,
+  );
+
+  const catalogThemeOptions = useMemo(
+    () => [
+      { id: "light", name: "Claro" },
+      { id: "dark", name: "Escuro" },
+    ],
+    [],
+  );
 
   const { items: promotions } = useList({
     queryKey: [queryKeys.promotions.list({ studioId: user.studio.id })],
@@ -123,6 +144,23 @@ export function CatalogSettings({ user }: { user: User }) {
                 multiple
                 limit={12}
               />
+
+              <div className="grid gap-2 sm:max-w-xs">
+                <ControlledSelect
+                  control={control}
+                  name="theme"
+                  label="Tema de exibição"
+                  placeholder="Selecione o tema"
+                  options={catalogThemeOptions}
+                  rules={{
+                    required: "Selecione um tema",
+                  }}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Defina se o catálogo público deve ser exibido em tema claro ou
+                  escuro.
+                </p>
+              </div>
 
               <div className="grid gap-2 sm:max-w-xs">
                 <ControlledInput
@@ -169,7 +207,10 @@ export function CatalogSettings({ user }: { user: User }) {
         </CardContent>
       </Card>
 
-      <Card className="w-full border-border/70 shadow-sm">
+      <Card
+        className="w-full border-border/70 shadow-sm"
+        style={previewThemeStyle}
+      >
         <CardHeader className="space-y-1">
           <div className="flex items-center gap-2">
             <UsersIcon className="size-4 text-primary" />
@@ -181,7 +222,7 @@ export function CatalogSettings({ user }: { user: User }) {
             de salvar.
           </CardDescription>
         </CardHeader>
-        <CardContent style={previewThemeStyle}>
+        <CardContent>
           <CatalogPreview
             previewMode
             slug={user.studio.slug}

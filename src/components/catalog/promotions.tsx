@@ -51,7 +51,7 @@ export function PromotionsSection({ promotions }: PromotionsSectionProps) {
           return (
             <article
               key={promotion.id}
-              className="space-y-3 rounded-xl border border-border/70 bg-card p-4"
+                  className="space-y-3 rounded-xl border border-border/70 bg-primary/5 p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <h3 className="line-clamp-2 font-semibold text-foreground">

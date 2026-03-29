@@ -8,7 +8,7 @@ import {
   FirebaseAuthError,
   handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
-import { DEFAULT_CATALOG_PRIMARY_COLOR } from "@/utils/catalog";
+import { DEFAULT_CATALOG_PRIMARY_COLOR, DEFAULT_CATALOG_THEME_MODE } from "@/utils/catalog";
 import { createSlug } from "@/utils/text";
 import { auth } from "firebase-admin";
 import { deleteImage, uploadImage } from "../storage/actions";
@@ -26,6 +26,7 @@ export async function createUser(data: CreateUser) {
       role: Role.Admin,
       active: true,
       catalog: {
+        theme: DEFAULT_CATALOG_THEME_MODE,
         workImages: [],
         primaryColor: DEFAULT_CATALOG_PRIMARY_COLOR,
       },

@@ -14,7 +14,10 @@ export default async function PublicBudget({
   const { slug } = await params;
   const user = await getUserBySlugStudio(slug);
   const address = formatAddress(user?.studio.address);
-  const budgetThemeStyle = getStyleForCatalogColor(user?.catalog?.primaryColor);
+  const budgetThemeStyle = getStyleForCatalogColor(
+    user?.catalog?.primaryColor,
+    user?.catalog?.theme,
+  );
 
   if (!user) {
     return notFound();

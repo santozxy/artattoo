@@ -1,6 +1,4 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Service, serviceLabel } from "@/utils/services";
 import { getUserInitials } from "@/utils/text";
 import { MapPinIcon } from "lucide-react";
 
@@ -9,7 +7,6 @@ interface HeaderProps {
   ownerImageUrl: string | null;
   studioName: string;
   address: string;
-  services: Service[];
 }
 
 export function Header({
@@ -17,7 +14,6 @@ export function Header({
   ownerImageUrl,
   studioName,
   address,
-  services,
 }: HeaderProps) {
   return (
     <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-br from-primary/95 via-primary to-primary/80 p-6 text-primary-foreground shadow-xl sm:p-8">
@@ -51,20 +47,6 @@ export function Header({
                 {address}
               </p>
             </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {services.length > 0 ? (
-              services.map((service) => (
-                <Badge key={service} variant="secondary">
-                  {serviceLabel[service] || service}
-                </Badge>
-              ))
-            ) : (
-              <Badge className="border-white/35 bg-white/15 text-primary-foreground">
-                Sem serviços cadastrados
-              </Badge>
-            )}
           </div>
         </div>
       </div>

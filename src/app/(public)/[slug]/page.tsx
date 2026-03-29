@@ -19,7 +19,10 @@ export default async function Catalog({
 
   const promotions = await getActivePromotionsByStudioId(owner.id);
 
-  const catalogThemeStyle = getStyleForCatalogColor(owner.catalog?.primaryColor);
+  const catalogThemeStyle = getStyleForCatalogColor(
+    owner.catalog?.primaryColor,
+    owner.catalog?.theme,
+  );
 
   return (
     <main

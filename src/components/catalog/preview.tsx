@@ -52,7 +52,6 @@ export function CatalogPreview({
         ownerImageUrl={ownerImageUrl}
         studioName={studioName}
         address={address}
-        services={services}
       />
 
       <StudioSection about={about} />
