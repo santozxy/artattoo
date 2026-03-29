@@ -3,10 +3,12 @@
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
+import { timestampToDate } from "@/utils/firebase";
 import { Service, serviceLabel } from "@/utils/services";
 import { getClientById } from "../clients/server";
 import { Client } from "../clients/types";
 import {
+  Appointment,
   AppointmentStatus,
   CreateAppointment,
   CreateAppointmentFirestore,
@@ -193,7 +195,7 @@ export async function updateAppointment(
       };
     }
 
-    const currentData = appointmentDoc.data();
+    const currentData = appointmentDoc.data() as Appointment;
     if (!currentData) {
       return {
         status: StatusServer.error,
@@ -201,16 +203,10 @@ export async function updateAppointment(
       };
     }
 
-    const currentClientId =
-      (currentData.client as { id?: string } | undefined)?.id || null;
-    const currentService =
-      (currentData.service as Service | null | undefined) || null;
-    const currentPrice =
-      typeof currentData.price === "number" ? currentData.price : 0;
-    const currentDate =
-      currentData.date instanceof firestore.Timestamp
-        ? currentData.date.toDate()
-        : new Date();
+    const currentClientId = currentData.client.id || null;
+    const currentService = currentData.service;
+    const currentPrice = currentData.price || 0;
+    const currentDate = timestampToDate(currentData.date) ?? new Date();
 
     const body: Record<string, unknown> = {
       updatedAt: firestore.Timestamp.now(),

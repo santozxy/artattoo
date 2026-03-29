@@ -2,18 +2,18 @@
 
 import { Collections } from "@/lib/firebase/collections";
 import { db } from "@/lib/firebase/firebase";
+import { timestampToDate } from "@/utils/firebase";
 import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  orderBy,
-  query,
-  QueryConstraint,
-  where,
+    collection,
+    doc,
+    getDoc,
+    getDocs,
+    orderBy,
+    query,
+    QueryConstraint,
+    where,
 } from "firebase/firestore";
 import { Budget, BudgetStatus } from "./types";
-import { timestampToDate } from "@/utils/firebase";
 
 export async function getBudgets(userId: string, status?: BudgetStatus) {
   try {
@@ -37,10 +37,12 @@ export async function getBudgets(userId: string, status?: BudgetStatus) {
 
     const budgets = querySnapshot.docs.map((doc) => {
       const data = doc.data();
+      const createdAt = timestampToDate(data.createdAt) ?? new Date();
+
       return {
         ...data,
         id: doc.id,
-        createdAt: timestampToDate(data.createdAt),
+        createdAt,
         updatedAt: timestampToDate(data.updatedAt),
       };
     });
@@ -66,13 +68,14 @@ export async function getBudgetById(userId: string, budgetId: string) {
       return null;
     }
 
+    const data = budgetDoc.data();
+    const createdAt = timestampToDate(data.createdAt) ?? new Date();
+
     return {
-      ...budgetDoc.data(),
+      ...data,
       id: budgetDoc.id,
-      createdAt: budgetDoc.data().createdAt.toDate(),
-      updatedAt: budgetDoc.data().updatedAt
-        ? budgetDoc.data().updatedAt.toDate()
-        : budgetDoc.data().createdAt.toDate(),
+      createdAt,
+      updatedAt: timestampToDate(data.updatedAt) ?? createdAt,
     } as Budget;
   } catch (error) {
     console.error("Error getting budget by id", error);

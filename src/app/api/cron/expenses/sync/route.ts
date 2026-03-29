@@ -1,5 +1,6 @@
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
+import { timestampToDate } from "@/utils/firebase";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -45,7 +46,8 @@ export async function GET(request: Request) {
 
       q.docs.forEach((doc) => {
         const data = doc.data();
-        const oldDate = data.date.toDate();
+        const oldDate = timestampToDate(data.date);
+        if (!oldDate) return;
 
         const newDate = new Date(
           now.getFullYear(),

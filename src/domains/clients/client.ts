@@ -1,6 +1,7 @@
 "use client";
 import { Collections } from "@/lib/firebase/collections";
 import { db } from "@/lib/firebase/firebase";
+import { timestampToDate } from "@/utils/firebase";
 import {
   collection,
   doc,
@@ -24,7 +25,8 @@ export async function getClients(userId: string) {
     const data = doc.data();
     return {
       ...data,
-      createdAt: data.createdAt.toDate(),
+      createdAt: timestampToDate(data.createdAt) ?? new Date(),
+      updatedAt: timestampToDate(data.updatedAt),
       id: doc.id,
     } as Client;
   });
@@ -45,6 +47,7 @@ export async function getClientById(userId: string, clientId: string) {
   return {
     ...clientDoc.data(),
     id: clientDoc.id,
-    createdAt: clientDoc.data().createdAt.toDate(),
+    createdAt: timestampToDate(clientDoc.data().createdAt) ?? new Date(),
+    updatedAt: timestampToDate(clientDoc.data().updatedAt),
   } as Client;
 }

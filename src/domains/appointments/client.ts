@@ -57,12 +57,15 @@ export async function getAppointments(
 
     return querySnapshot.docs.map((appointmentDoc) => {
       const data = appointmentDoc.data();
+      const date = timestampToDate(data.date) ?? new Date();
+      const createdAt = timestampToDate(data.createdAt) ?? date;
+
       return {
         ...data,
         id: appointmentDoc.id,
-        date: data.date.toDate(),
+        date,
         completedAt: timestampToDate(data.completedAt),
-        createdAt: data.createdAt.toDate(),
+        createdAt,
         updatedAt: timestampToDate(data.updatedAt),
       } as Appointment;
     });
@@ -91,12 +94,15 @@ export async function getAppointmentById(
     }
 
     const data = appointmentDoc.data();
+    const date = timestampToDate(data.date) ?? new Date();
+    const createdAt = timestampToDate(data.createdAt) ?? date;
+
     return {
       ...data,
       id: appointmentDoc.id,
-      date: data.date.toDate(),
+      date,
       completedAt: timestampToDate(data.completedAt),
-      createdAt: data.createdAt.toDate(),
+      createdAt,
       updatedAt: timestampToDate(data.updatedAt),
     } as Appointment;
   } catch (error) {
@@ -124,13 +130,15 @@ export async function getRecentAppointments(userId: string, maxItems = 20) {
 
     return querySnapshot.docs.map((appointmentDoc) => {
       const data = appointmentDoc.data();
+      const date = timestampToDate(data.date) ?? new Date();
+      const createdAt = timestampToDate(data.createdAt) ?? date;
 
       return {
         ...data,
         id: appointmentDoc.id,
-        date: data.date.toDate(),
+        date,
         completedAt: timestampToDate(data.completedAt),
-        createdAt: data.createdAt.toDate(),
+        createdAt,
         updatedAt: timestampToDate(data.updatedAt),
       } as Appointment;
     });

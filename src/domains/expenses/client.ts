@@ -1,6 +1,7 @@
 "use client";
 import { Collections } from "@/lib/firebase/collections";
 import { db } from "@/lib/firebase/firebase";
+import { timestampToDate } from "@/utils/firebase";
 import { collection, getDocs, orderBy, query, where } from "firebase/firestore";
 import { Expense } from "./types";
 
@@ -49,14 +50,14 @@ export async function getExpenses(
     const querySnapshot = await getDocs(q);
     return querySnapshot.docs.map((doc) => {
       const data = doc.data();
+      const date = timestampToDate(data.date) ?? new Date();
+      const createdAt = timestampToDate(data.createdAt) ?? date;
       return {
         ...data,
         id: doc.id,
-        date: data.date.toDate(),
-        createdAt: data.createdAt.toDate(),
-        updatedAt: data.updatedAt
-          ? data.updatedAt.toDate()
-          : data.createdAt.toDate(),
+        date,
+        createdAt,
+        updatedAt: timestampToDate(data.updatedAt) ?? createdAt,
       } as Expense;
     });
   } catch (error) {

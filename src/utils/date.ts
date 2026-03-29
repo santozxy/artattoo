@@ -41,9 +41,7 @@ export function formatDate(dateStr?: string | Date, format = "dd/MM/yyyy") {
   });
 }
 
-export function validateDate(
-  value?: string,
-): string | boolean {
+export function validateDate(value?: string): string | boolean {
   if (!value) return true; // campo opcional
 
   const regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
@@ -106,7 +104,6 @@ export function formatDifferenceDate(date: Date | null) {
 
   return format(date, "dd 'de' MMM 'de' yyyy", { locale: ptBR });
 }
-
 
 export function generateYears(reference: number, difference: number) {
   const years = [];
