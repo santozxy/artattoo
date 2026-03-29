@@ -1,4 +1,5 @@
 import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
+import { UnlockProDashboard } from "@/components/unlock-pro/dashboard";
 import { validateIsTrial } from "@/domains/subscription/requests";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
@@ -6,7 +7,7 @@ import { AnnualComparative } from "./components/annual-comparative";
 import { MensalDistribution } from "./components/mensal-distribution";
 import { Overview } from "./components/overview";
 import { RecentAppointments } from "./components/recent-appointments";
-import { UnlockPro } from "./components/unlock-pro";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -19,7 +20,7 @@ export default async function Dashboard() {
   await validateIsTrial(user);
 
   if (!user) {
-    return null;
+    redirect("/unauthorized");
   }
 
   const isPro = user.subscription.isPro;
@@ -49,7 +50,7 @@ export default async function Dashboard() {
         <>
           <Overview userId={userId} isPro={false} />
           <RecentAppointments userId={userId} />
-          <UnlockPro />
+          <UnlockProDashboard />
         </>
       )}
     </>

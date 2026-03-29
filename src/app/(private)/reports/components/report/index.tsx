@@ -10,6 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { UnlockProMonthlyEvolution } from "@/components/unlock-pro/monthly-evolution";
+import { UnlockProResume } from "@/components/unlock-pro/resume";
 import {
   exportReportToExcel,
   exportReportToPdf,
@@ -20,11 +22,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Download, FileSpreadsheet } from "lucide-react";
 import { useMemo, useState } from "react";
 import { MonthlyEvolution } from "../monthly-evolution";
-import { UnlockProMonthlyEvolution } from "../monthly-evolution/unlock-pro";
 import { OverviewReports } from "../overview";
 import { RecentMovements } from "../recent-movements";
 import { Resume } from "../resume";
-import { UnlockProResume } from "../resume/unlock-pro";
 import { ErrorReportsModule } from "./error";
 import { buildYearOptions, monthOptions } from "./helpers";
 import { LoadingReportsModule } from "./loading";
@@ -162,7 +162,7 @@ export function ReportsModule({
         <>
           <RecentMovements report={report} />
           <UnlockProMonthlyEvolution />
-        </> 
+        </>
       )}
 
       <div className="space-y-2">
@@ -171,7 +171,7 @@ export function ReportsModule({
           <AIBadge label="Artattoo IA" />
         </div>
 
-        {!isPro ? (
+        {isPro ? (
           <Resume report={report} identity={identity} />
         ) : (
           <UnlockProResume />

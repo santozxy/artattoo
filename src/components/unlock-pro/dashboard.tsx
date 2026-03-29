@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Lock } from "lucide-react";
 import Link from "next/link";
 
-export function UnlockPro() {
+export function UnlockProDashboard() {
   return (
     <div className="relative mt-4 overflow-hidden rounded-xl border bg-card p-4">
       <div className="pointer-events-none select-none space-y-4 blur-[3px] opacity-80">
