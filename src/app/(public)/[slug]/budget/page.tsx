@@ -58,7 +58,6 @@ export default async function PublicBudget({
           studioName={user.studio.name}
           ownerImageUrl={user.imageUrl}
           ownerName={user.name}
-          services={user.services || []}
         />
         <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden">
           <CreatePublicBudget user={user} />
