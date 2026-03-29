@@ -76,3 +76,12 @@ export function formatDifferenceDate(date: Date | null) {
 
   return format(date, "dd 'de' MMM 'de' yyyy", { locale: ptBR });
 }
+
+
+export function generateYears(reference: number, difference: number) {
+  const years = [];
+  for (let i = 0; i <= difference; i++) {
+    years.push((reference + i).toString());
+  }
+  return years;
+}

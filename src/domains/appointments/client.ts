@@ -18,6 +18,7 @@ import { timestampToDate } from "@/utils/firebase";
 export async function getAppointments(
   userId: string,
   status?: AppointmentStatus,
+  year?: number,
 ) {
   try {
     const appointmentsRef = collection(
@@ -31,6 +32,13 @@ export async function getAppointments(
 
     if (status) {
       constraints.push(where("status", "==", status));
+    }
+
+    if (year) {
+      const startOfYear = new Date(year, 0, 1);
+      const endOfYear = new Date(year + 1, 0, 1);
+      constraints.push(where("date", ">=", startOfYear));
+      constraints.push(where("date", "<", endOfYear));
     }
 
     constraints.push(orderBy("date", "asc"));

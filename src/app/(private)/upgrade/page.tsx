@@ -12,11 +12,5 @@ export default async function Update() {
   if (!user) {
     return null;
   }
-  return (
-    <>
-      <div className="flex flex-col gap-6 p-6">
-        <CardsSubscriptions />
-      </div>
-    </>
-  );
+  return <CardsSubscriptions />;
 }

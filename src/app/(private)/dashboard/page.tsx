@@ -2,6 +2,8 @@ import { CardsSubscriptions } from "@/components/subscription/cards/subscription
 import { validateIsTrial } from "@/domains/subscription/requests";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
+import { AnnualComparative } from "./components/graphics/annual-comparative/annual-comparative";
+import { Overview } from "./components/overview/overview";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -19,10 +21,15 @@ export default async function Dashboard() {
 
   return (
     <>
-      <div className="flex flex-col gap-6 p-6">
-        <h1 className="text-2xl font-bold">Bem-vindo ao Painel de Controle</h1>
-        <p>Aqui você pode gerenciar seus clientes, contratos e muito mais.</p>
-      </div>
+      <p className="max-sm:hidden text-muted-foreground max-sm:text-center">
+        Visualize, analise e compare os principais indicadores do seu estúdio
+        para tomar as melhores decisões.
+      </p>
+      <Overview userId={user.id} />
+      <AnnualComparative
+        userId={user.id}
+        createdAt={new Date(user.createdAt as unknown as Date)}
+      />
     </>
   );
 }

@@ -25,20 +25,18 @@ export default async function Expenses() {
 
   return (
     <>
-      <div className="p-6 flex flex-col gap-6">
-        <div className="flex justify-between items-center max-sm:gap-6">
-          <p className="text-muted-foreground max-sm:text-center">
-            Gerencie e visualize suas despesas cadastradas.
-          </p>
-          <SheetForm
-            title="Adicionar despesa"
-            description="Adicione uma nova despesa ao seu sistema."
-            formComponent={CreateExpense}
-            formProps={{ user: user }}
-          />
-        </div>
-        <ExpensesList user={user} />
+      <div className="flex justify-between items-center max-sm:gap-6">
+        <p className="text-muted-foreground max-sm:text-center">
+          Gerencie e visualize suas despesas cadastradas.
+        </p>
+        <SheetForm
+          title="Adicionar despesa"
+          description="Adicione uma nova despesa ao seu sistema."
+          formComponent={CreateExpense}
+          formProps={{ user: user }}
+        />
       </div>
+      <ExpensesList user={user} />
     </>
   );
 }

@@ -16,10 +16,8 @@ export default async function Reports() {
 
   return (
     <>
-      <div className="flex flex-col gap-6 p-6">
-        <h1 className="text-2xl font-bold">Meus Relatórios</h1>
-        <p>Aqui você pode gerenciar seus relatórios cadastrados.</p>
-      </div>
+      <h1 className="text-2xl font-bold">Meus Relatórios</h1>
+      <p>Aqui você pode gerenciar seus relatórios cadastrados.</p>
     </>
   );
 }

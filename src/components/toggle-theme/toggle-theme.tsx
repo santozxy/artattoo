@@ -11,7 +11,7 @@ export function ToggleTheme() {
   const activeSystem = theme === "system" ? "bg-muted/50" : "bg-transparent";
 
   return (
-    <div className="flex items-center justify-between gap-2">
+    <div className="flex items-center justify-between gap-2 w-full">
       <Button
         variant="ghost"
         className={`${activeDark} flex-1`}

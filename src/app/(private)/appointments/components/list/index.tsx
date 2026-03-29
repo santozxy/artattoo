@@ -64,7 +64,7 @@ export function AppointmentsList({ user }: AppointmentsListProps) {
   return (
     <Card>
       <CardHeader className="flex flex-col gap-3 pb-4">
-        <div className="flex flex-row justify-between items-center w-full">
+        <div className="flex flex-row flex-wrap gap-4 justify-between items-center w-full">
           <div className="flex flex-col gap-1">
             <CardTitle>Agendamentos</CardTitle>
             <CardDescription>

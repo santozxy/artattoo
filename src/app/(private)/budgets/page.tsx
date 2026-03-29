@@ -17,14 +17,10 @@ export default async function Budgets() {
 
   return (
     <>
-      <div className="p-6 flex flex-col gap-6">
-        <div className="flex justify-between items-center max-sm:gap-6">
-          <p className="text-muted-foreground max-sm:text-center">
-            Gerencie, edite e envie orçamentos para seus clientes.
-          </p>
-        </div>
-        <BudgetList user={user} />
-      </div>
+      <p className="text-muted-foreground max-sm:text-center">
+        Gerencie, edite e envie orçamentos para seus clientes.
+      </p>
+      <BudgetList user={user} />
     </>
   );
 }

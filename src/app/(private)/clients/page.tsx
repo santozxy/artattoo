@@ -20,39 +20,34 @@ export default async function Clients() {
 
   return (
     <>
-      <div className="p-6 flex flex-col gap-6">
-        <div className="flex justify-between items-center max-sm:gap-6">
-          <p className="max-sm:hidden text-muted-foreground max-sm:text-center">
-            Gerencie e visualize seus clientes cadastrados.
-          </p>
-          <p className="sm:hidden text-muted-foreground max-sm:text-center">
-            Clientes Cadastrados
-          </p>
-          <div className="block sm:hidden">
-            <SheetForm
-              title="Adicionar cliente"
-              description="Adicione um novo cliente ao seu sistema."
-              formComponent={CreateClient}
-              formProps={{ studioId: user.studio.id }}
-              customButton={
-                <Plus
-                  size={20}
-                  className="z-50 fixed bottom-10 right-10 bg-primary rounded-full text-white  w-14 h-14 p-3 "
-                />
-              }
-            />
-          </div>
-          <div className="hidden sm:block">
-            <SheetForm
-              title="Adicionar cliente"
-              description="Adicione um novo cliente ao seu sistema."
-              formComponent={CreateClient}
-              formProps={{ studioId: user.studio.id }}
-            />
-          </div>
+      <div className="flex justify-between items-center max-sm:gap-6">
+        <p className=" text-muted-foreground max-sm:text-center">
+          Gerencie e visualize seus clientes cadastrados.
+        </p>
+        <div className="block sm:hidden">
+          <SheetForm
+            title="Adicionar cliente"
+            description="Adicione um novo cliente ao seu sistema."
+            formComponent={CreateClient}
+            formProps={{ studioId: user.studio.id }}
+            customButton={
+              <Plus
+                size={20}
+                className="z-50 fixed bottom-10 right-10 bg-primary rounded-full text-white  w-14 h-14 p-3 "
+              />
+            }
+          />
         </div>
-        <ClientList studioId={user.studio.id} />
+        <div className="hidden sm:block">
+          <SheetForm
+            title="Adicionar cliente"
+            description="Adicione um novo cliente ao seu sistema."
+            formComponent={CreateClient}
+            formProps={{ studioId: user.studio.id }}
+          />
+        </div>
       </div>
+      <ClientList studioId={user.studio.id} />
     </>
   );
 }

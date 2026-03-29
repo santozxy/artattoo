@@ -20,43 +20,39 @@ export default async function Appointments() {
 
   return (
     <>
-      <div className="p-6 flex flex-col gap-6">
-        <div className="flex justify-between items-center max-sm:gap-6">
-          <p className="max-sm:hidden text-muted-foreground max-sm:text-center">
-            Organize, edite e conclua os agendamentos do estúdio.
-          </p>
-          <p className="sm:hidden text-muted-foreground max-sm:text-center">
-            Agenda do estúdio
-          </p>
+      <div className="flex justify-between items-center max-sm:gap-6">
+        <p className="max-sm:hidden text-muted-foreground max-sm:text-center">
+          Organize, edite e conclua os agendamentos do estúdio.
+        </p>
+        <p className="sm:hidden text-muted-foreground max-sm:text-center">
+          Agenda do estúdio
+        </p>
 
-          <div className="block sm:hidden">
-            <SheetForm
-              title="Adicionar agendamento"
-              description="Cadastre um novo agendamento para o cliente."
-              formComponent={AppointmentCreate}
-              formProps={{ user }}
-              customButton={
-                <Plus
-                  size={20}
-                  className="z-50 fixed bottom-10 right-10 bg-primary rounded-full text-white w-14 h-14 p-3"
-                />
-              }
-            />
-          </div>
-
-          <div className="hidden sm:block">
-            <SheetForm
-              title="Adicionar agendamento"
-              description="Cadastre um novo agendamento para o cliente."
-              formComponent={AppointmentCreate}
-              formProps={{ user }}
-              buttonText="Novo agendamento"
-            />
-          </div>
+        <div className="block sm:hidden">
+          <SheetForm
+            title="Adicionar agendamento"
+            description="Cadastre um novo agendamento para o cliente."
+            formComponent={AppointmentCreate}
+            formProps={{ user }}
+            customButton={
+              <Plus
+                size={20}
+                className="z-50 fixed bottom-10 right-10 bg-primary rounded-full text-white w-14 h-14 p-3"
+              />
+            }
+          />
         </div>
-
-        <AppointmentsList user={user} />
+        <div className="hidden sm:block">
+          <SheetForm
+            title="Adicionar agendamento"
+            description="Cadastre um novo agendamento para o cliente."
+            formComponent={AppointmentCreate}
+            formProps={{ user }}
+            buttonText="Novo agendamento"
+          />
+        </div>
       </div>
+      <AppointmentsList user={user} />
     </>
   );
 }

@@ -73,7 +73,7 @@ export default async function PrivateLayout({
       <Toaster />
       <SidebarInset>
         <Header user={user} />
-        {children}
+        <div className="px-6 pb-6 flex flex-col gap-6">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );
