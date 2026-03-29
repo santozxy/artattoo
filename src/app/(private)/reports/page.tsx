@@ -1,6 +1,7 @@
 import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
+import { ReportsModule } from "./components/report";
 
 export const metadata: Metadata = {
   title: "Relatórios",
@@ -10,14 +11,21 @@ export const metadata: Metadata = {
 export default async function Reports() {
   const user = await getUser();
 
+  if (!user) {
+    return null;
+  }
+
   if (!user?.subscription.isTrial && !user?.subscription.isSubscribed) {
     return <CardsSubscriptions />;
   }
 
   return (
-    <>
-      <h1 className="text-2xl font-bold">Meus Relatórios</h1>
-      <p>Aqui você pode gerenciar seus relatórios cadastrados.</p>
-    </>
+    <ReportsModule
+      userId={user.id}
+      ownerName={user.name}
+      studioName={user.studio.name}
+      createdAt={user.createdAt}
+      isPro={user.subscription.isPro}
+    />
   );
 }
