@@ -1,35 +1,36 @@
+interface Params {
+  [key: string]: unknown;
+}
+
 const appointmentsKeys = {
   all: ["appointments"] as const, // Chave principal para tudo relacionado a appointments
   lists: () => [...appointmentsKeys.all, "list"] as const, // Todas as listas de appointments (com ou sem filtros)
-  list: (params?: Record<string, unknown>) =>
+  list: (params?: Params) =>
     [...appointmentsKeys.lists(), params ?? {}] as const, // Lista de appointments com filtros específicos (ex: search, date)
   details: () => [...appointmentsKeys.all, "detail"] as const, // Todas as details de appointments
-  detail: (id: string) => [...appointmentsKeys.details(), id] as const, // Detail de um appointment específico
+  detail: (id: string) => [...appointmentsKeys.details(), id] as const,
 };
 
 const budgetsKeys = {
-  all: ["budgets"] as const, // Chave principal para tudo relacionado a budgets
-  lists: () => [...budgetsKeys.all, "list"] as const, // Todas as listas de budgets (com ou sem filtros)
-  list: (params?: Record<string, unknown>) =>
-    [...budgetsKeys.lists(), params ?? {}] as const, // Lista de budgets com filtros específicos (ex: search, date)
-  details: () => [...budgetsKeys.all, "detail"] as const, // Todas as details de budgets
-  detail: (id: string) => [...budgetsKeys.details(), id] as const, // Detail de um budget específico
+  all: ["budgets"] as const,
+  lists: () => [...budgetsKeys.all, "list"] as const,
+  list: (params?: Params) => [...budgetsKeys.lists(), params ?? {}] as const,
+  details: () => [...budgetsKeys.all, "detail"] as const,
+  detail: (id: string) => [...budgetsKeys.details(), id] as const,
 };
 
 const clientsKeys = {
-  all: ["clients"] as const, // Chave principal para tudo relacionado a clientes
-  lists: () => [...clientsKeys.all, "list"] as const, // Todas as listas de clientes (com ou sem filtros)
-  list: (params?: Record<string, unknown>) =>
-    [...clientsKeys.lists(), params ?? {}] as const, // Lista de clientes com filtros específicos (ex: search, municipalityId)
-  details: () => [...clientsKeys.all, "detail"] as const, // Todas as details de clientes
-  detail: (id: string) => [...clientsKeys.details(), id] as const, // Detail de um cliente específico
+  all: ["clients"] as const,
+  lists: () => [...clientsKeys.all, "list"] as const,
+  list: (params?: Params) => [...clientsKeys.lists(), params ?? {}] as const,
+  details: () => [...clientsKeys.all, "detail"] as const,
+  detail: (id: string) => [...clientsKeys.details(), id] as const,
 };
 
 const expensesKeys = {
   all: ["expenses"] as const,
   lists: () => [...expensesKeys.all, "list"] as const,
-  list: (params?: Record<string, unknown>) =>
-    [...expensesKeys.lists(), params ?? {}] as const,
+  list: (params?: Params) => [...expensesKeys.lists(), params ?? {}] as const,
   details: () => [...expensesKeys.all, "detail"] as const,
   detail: (id: string) => [...expensesKeys.details(), id] as const,
 };
@@ -37,10 +38,21 @@ const expensesKeys = {
 const promotionsKeys = {
   all: ["promotions"] as const,
   lists: () => [...promotionsKeys.all, "list"] as const,
-  list: (params?: Record<string, unknown>) =>
-    [...promotionsKeys.lists(), params ?? {}] as const,
+  list: (params?: Params) => [...promotionsKeys.lists(), params ?? {}] as const,
   details: () => [...promotionsKeys.all, "detail"] as const,
   detail: (id: string) => [...promotionsKeys.details(), id] as const,
+};
+
+const dashboardKeys = {
+  all: ["dashboard"] as const,
+  overview: (params?: Params) =>
+    [...dashboardKeys.all, "overview", params ?? {}] as const,
+  recentAppointments: (params?: Params) =>
+    [...dashboardKeys.all, "recent-appointments", params ?? {}] as const,
+  mensalDistribution: (params?: Params) =>
+    [...dashboardKeys.all, "mensal-distribution", params ?? {}] as const,
+  annualGains: (params?: Params) =>
+    [...dashboardKeys.all, "annual-gains", params ?? {}] as const,
 };
 
 export const queryKeys = {
@@ -49,4 +61,5 @@ export const queryKeys = {
   clients: clientsKeys,
   expenses: expensesKeys,
   promotions: promotionsKeys,
+  dashboard: dashboardKeys,
 };

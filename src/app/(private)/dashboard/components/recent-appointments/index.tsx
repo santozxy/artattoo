@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { getRecentAppointments } from "@/domains/appointments/client";
+import { queryKeys } from "@/lib/tanstack-query/keys";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarClock } from "lucide-react";
 import { ErrorRecentAppointments } from "./error";
@@ -15,7 +16,7 @@ interface RecentAppointmentsProps {
 
 export function RecentAppointments({ userId }: RecentAppointmentsProps) {
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["recent-appointments", userId],
+    queryKey: queryKeys.dashboard.recentAppointments({ userId }),
     queryFn: () => getRecentAppointments(userId, 20),
   });
 

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getAnnualGains } from "@/domains/dashboard/client";
+import { queryKeys } from "@/lib/tanstack-query/keys";
 import { generateYears } from "@/utils/date";
 import { formatCurrency } from "@/utils/text";
 import { useQuery } from "@tanstack/react-query";
@@ -50,7 +51,7 @@ export function AnnualComparative({
   const [chartType, setChartType] = useState("area");
 
   const { data, isLoading } = useQuery({
-    queryKey: ["annualGains", userId, selectedYear],
+    queryKey: queryKeys.dashboard.annualGains({ userId, selectedYear }),
     queryFn: () => getAnnualGains(userId, parseInt(selectedYear)),
   });
 

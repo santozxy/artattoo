@@ -2,6 +2,7 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getDashboardOverview } from "@/domains/dashboard/client";
+import { queryKeys } from "@/lib/tanstack-query/keys";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ErrorOverview } from "./error";
@@ -17,7 +18,7 @@ interface OverviewProps {
 export function Overview({ userId, isPro }: OverviewProps) {
   const [type, setType] = useState<PeriodType>("month");
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["dashboard-overview", userId, type],
+    queryKey: queryKeys.dashboard.overview({ userId, type }),
     queryFn: () => getDashboardOverview(userId, type),
   });
 

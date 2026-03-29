@@ -10,6 +10,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { getAppointments } from "@/domains/appointments/client";
+import { queryKeys } from "@/lib/tanstack-query/keys";
 import { monthShortNames } from "@/utils/date";
 import { useQuery } from "@tanstack/react-query";
 import { ChartColumnIncreasing } from "lucide-react";
@@ -26,7 +27,7 @@ export function MensalDistribution({ userId }: MensalDistributionProps) {
   const currentYear = new Date().getFullYear();
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["dashboard-mensal-distribution", userId, currentYear],
+    queryKey: queryKeys.dashboard.mensalDistribution({ userId, currentYear }),
     queryFn: () => getAppointments(userId, undefined, currentYear),
   });
 
