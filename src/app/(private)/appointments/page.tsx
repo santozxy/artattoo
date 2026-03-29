@@ -3,8 +3,8 @@ import { CardsSubscriptions } from "@/components/subscription/cards/subscription
 import { getUser } from "@/domains/user/server";
 import { Plus } from "lucide-react";
 import { Metadata } from "next";
+import { AppointmentCalendar } from "./components/calendar";
 import { AppointmentCreate } from "./components/form/create";
-import { AppointmentsList } from "./components/list";
 
 export const metadata: Metadata = {
   title: "Agendamentos",
@@ -52,7 +52,7 @@ export default async function Appointments() {
           />
         </div>
       </div>
-      <AppointmentsList user={user} />
+      <AppointmentCalendar user={user} />
     </>
   );
 }

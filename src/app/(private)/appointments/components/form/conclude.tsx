@@ -41,7 +41,7 @@ export function ConcludeAppointment({
   });
 
   const handleConclude = async () => {
-    await mutateAsync(undefined);
+    await mutateAsync();
   };
 
   return (
@@ -51,7 +51,9 @@ export function ConcludeAppointment({
           size="icon"
           variant="outline"
           className="h-8 w-8 sm:hover:bg-transparent"
-          title={isCompleted ? "Agendamento já concluído" : "Concluir agendamento"}
+          title={
+            isCompleted ? "Agendamento já concluído" : "Concluir agendamento"
+          }
           disabled={isCompleted}
         >
           <CheckCircle className="h-4 w-4 text-success" />
@@ -61,7 +63,8 @@ export function ConcludeAppointment({
         <DialogHeader>
           <DialogTitle>Concluir agendamento</DialogTitle>
           <DialogDescription>
-            Deseja marcar o agendamento de {appointment.client.name} como concluído?
+            Deseja marcar o agendamento de {appointment.client.name} como
+            concluído?
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="flex flex-col gap-2">

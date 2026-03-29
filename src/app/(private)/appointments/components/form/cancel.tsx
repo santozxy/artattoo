@@ -29,7 +29,8 @@ export function CancelAppointment({
 }: CancelAppointmentProps) {
   const [open, setOpen] = useState(false);
 
-  const isCanceled = appointment.status === "canceled";
+  const isCanceled =
+    appointment.status === "canceled" || appointment.status === "completed";
 
   const { mutateAsync, isPending } = useServerAction({
     mutationFn: async () =>
@@ -44,7 +45,7 @@ export function CancelAppointment({
   });
 
   const handleCancel = async () => {
-    await mutateAsync(undefined);
+    await mutateAsync();
   };
 
   return (
