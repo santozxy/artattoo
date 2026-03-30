@@ -130,3 +130,11 @@ export interface CreateBudgetFirestore extends Omit<
 }
 
 export type UpdateBudget = Partial<CreateBudgetForm>;
+
+export interface PublicBudgetReceipt {
+  budgetId: string;
+  createdAt: string;
+  studioName: string;
+  clientName: string;
+  service: Service | null;
+}

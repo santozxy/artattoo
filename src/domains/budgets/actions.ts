@@ -11,7 +11,7 @@ import {
   BudgetStatus,
   CreateBudgetFirestore,
   CreateBudgetForm,
-  UpdateBudget,
+  UpdateBudget
 } from "./types";
 
 export async function createPublicBudget(
@@ -52,7 +52,7 @@ export async function createPublicBudget(
       updatedAt: firestore.Timestamp.now(),
     };
 
-    await db
+    const budgetRef = await db
       .collection(Collections.users)
       .doc(studio.id)
       .collection(Collections.budgets)
@@ -61,6 +61,13 @@ export async function createPublicBudget(
     return {
       status: StatusServer.success,
       message: "Orçamento criado com sucesso",
+      data: {
+        budgetId: budgetRef.id,
+        createdAt: new Date().toISOString(),
+        studioName: studio.name,
+        clientName: client.name,
+        service: budget.service,
+      },
     };
   } catch (error) {
     console.error("Error creating budget", error);

@@ -2,7 +2,7 @@ import { Header } from "@/components/catalog/header";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { notFound } from "next/navigation";
-import { CreatePublicBudget } from "./components/form/create-public-budget";
+import { CreatePublicBudget } from "./components/form/create";
 
 export default async function PublicBudget({
   params,
@@ -31,8 +31,7 @@ export default async function PublicBudget({
             Serviço indisponível
           </h1>
           <p className="text-muted-foreground">
-            Este estúdio não possui uma assinatura ativa no momento. A
-            agendamento está temporariamente indisponível.
+            Este estúdio está temporariamente indisponível.
           </p>
         </div>
       </div>
@@ -40,17 +39,18 @@ export default async function PublicBudget({
   }
 
   return (
-    <main className="min-h-screen bg-linear-to-b from-muted/40 via-background to-background">
-      <div
-        className="container max-w-6xl mx-auto py-6 space-y-6"
-        style={budgetThemeStyle}
-      >
+    <main
+      className="min-h-screen bg-linear-to-b from-muted/40 via-background to-background max-sm:px-4"
+      style={budgetThemeStyle}
+    >
+      <div className="max-w-6xl mx-auto py-6 space-y-6">
         <Header
           studioName={user.studio.name}
           ownerImageUrl={user.imageUrl}
           ownerName={user.name}
           slogan={null}
           styles={user.studio.styles || []}
+          show={["styles"]}
         />
         <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden">
           <CreatePublicBudget user={user} />

@@ -194,7 +194,7 @@ export function GlobalForm<
         {steps.length > 0 && (
           <StepProgressBar currentStep={currentStep + 1} steps={steps} />
         )}
-        <Card>
+        <Card className="rounded-2xl">
           <CardContent>
             <FormProvider {...methods}>
               <div className="flex flex-col gap-6">
