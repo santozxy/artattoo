@@ -2,11 +2,11 @@ import { Badge } from "@/components/ui/badge";
 import { ColumnDef } from "@/components/ui/data-table";
 import { Appointment } from "@/domains/appointments/types";
 import {
-    appointmentStatusLabel,
-    appointmentStatusVariant,
+  appointmentStatusLabel,
+  appointmentStatusVariant,
 } from "@/utils/appointment";
 import { formatDate } from "@/utils/date";
-import { getFirstAndLastName } from "@/utils/text";
+import { formatCurrency, getFirstAndLastName } from "@/utils/text";
 
 export const columns: ColumnDef<Appointment>[] = [
   {
@@ -22,6 +22,11 @@ export const columns: ColumnDef<Appointment>[] = [
     key: "date",
     header: "Data",
     render: (value) => formatDate(value as Date, "dd/MM/yyyy HH:mm"),
+  },
+  {
+    key: "price",
+    header: "Valor",
+    render: (value) => formatCurrency(value as number),
   },
   {
     key: "status",
