@@ -18,16 +18,16 @@ export function LocalizationSection({
   const mapsEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
 
   return (
-    <Card className="border-border/70 shadow-sm">
+    <Card className="border-border/70 bg-card/90 text-foreground shadow-sm backdrop-blur-sm">
       <CardHeader>
-        <CardTitle className="font-(family-name:--font-unbounded) text-primary text-lg">
-          Localização
+        <CardTitle className="font-(family-name:--font-unbounded) text-primary text-lg uppercase tracking-[0.12em] sm:text-xl">
+          LOCALIZAÇÃO
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        <div className="overflow-hidden rounded-xl border border-border/60">
+        <div className="overflow-hidden rounded-2xl border border-border/70">
           {previewMode ? (
-            <div className="bg-muted/30 flex h-64 w-full items-center justify-center px-4 text-center text-sm text-muted-foreground sm:h-72">
+            <div className="flex h-64 w-full items-center justify-center bg-muted/40 px-4 text-center text-sm text-muted-foreground sm:h-72">
               Mapa desativado no preview para melhorar a performance.
             </div>
           ) : (
@@ -47,9 +47,7 @@ export function LocalizationSection({
           rel="noreferrer"
           className="inline-flex"
         >
-          <Button
-            variant="outline"
-          >
+          <Button variant="outline" className="border-border bg-background/60 text-foreground hover:bg-background">
             Abrir no Google Maps
             <ExternalLinkIcon className="size-4" />
           </Button>

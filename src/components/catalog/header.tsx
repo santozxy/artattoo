@@ -1,51 +1,79 @@
+import { Logo } from "@/components/logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getUserInitials } from "@/utils/text";
-import { MapPinIcon } from "lucide-react";
+import { FlameIcon } from "lucide-react";
 
 interface HeaderProps {
   ownerName: string;
   ownerImageUrl: string | null;
   studioName: string;
-  address: string;
 }
 
-export function Header({
-  ownerName,
-  ownerImageUrl,
-  studioName,
-  address,
-}: HeaderProps) {
+export function Header({ ownerName, ownerImageUrl, studioName }: HeaderProps) {
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-br from-primary/95 via-primary to-primary/80 p-6 text-primary-foreground shadow-xl sm:p-8">
-      <div className="absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/15" />
-      <div className="absolute -bottom-14 -left-10 h-36 w-36 rounded-full bg-white/10" />
-      <div className="absolute inset-y-0 right-0 w-1/2 bg-linear-to-l from-white/10 to-transparent" />
+    <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-linear-to-br from-card via-card to-card/80 p-6 text-foreground shadow-xl backdrop-blur-sm sm:p-8">
+      <div className="absolute -left-20 top-20 h-52 w-52 rounded-full bg-primary/30 blur-3xl" />
+      <div className="absolute -right-24 -top-20 h-60 w-60 rounded-full bg-primary/20 blur-3xl" />
+      <div className="absolute inset-0 bg-[radial-gradient(#00000012_1px,transparent_1px)] bg-size-[14px_14px] opacity-40" />
+      <div className="absolute inset-0 bg-linear-to-br from-transparent via-transparent to-foreground/10" />
 
-      <div className="relative grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-        <div className="space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-primary-foreground/95">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+      <div className="relative space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/65 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-foreground/90">
+            <FlameIcon className="size-3.5 text-primary" />
             Catálogo ativo
           </div>
 
-          <div className="flex items-center gap-4">
-            <Avatar className="h-20 w-20 border-2 border-white/20">
-              {ownerImageUrl ? (
-                <AvatarImage src={ownerImageUrl} alt={studioName} />
-              ) : null}
-              <AvatarFallback className="bg-white/20 text-primary-foreground">
-                {getUserInitials(ownerName || studioName)}
-              </AvatarFallback>
-            </Avatar>
+          <div className="flex items-center rounded-full border border-border/70 bg-background/65 px-4 py-2 gap-2">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Powered by
+            </p>
+            <Logo />
+          </div>
+        </div>
 
-            <div>
-              <h1 className="text-2xl font-bold capitalize sm:text-3xl font-(family-name:--font-unbounded)">
-                {studioName}
-              </h1>
-              <p className="mt-1 flex items-start gap-1.5 text-sm text-primary-foreground/90">
-                <MapPinIcon className="mt-0.5 size-4 shrink-0" />
-                {address}
-              </p>
+        <div className="grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:items-end">
+          <div className="space-y-4">
+            <h1 className="font-(family-name:--font-unbounded) text-3xl font-black uppercase leading-tight sm:text-5xl">
+              {studioName}
+            </h1>
+            <p className="max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+              Tinta, identidade e atitude. Um espaço para projetos autorais com
+              influência street, old school e cultura urbana.
+            </p>
+
+            <div className="flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground">
+              <span className="rounded-full border border-border/70 bg-background/65 px-3 py-1">
+                Street
+              </span>
+              <span className="rounded-full border border-border/70 bg-background/65 px-3 py-1">
+                Graffiti
+              </span>
+              <span className="rounded-full border border-border/70 bg-background/65 px-3 py-1">
+                Old School
+              </span>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-border/70 bg-background/60 p-4">
+            <div className="flex items-center gap-4">
+              <Avatar className="h-20 w-20 border-2 border-border">
+                {ownerImageUrl ? (
+                  <AvatarImage src={ownerImageUrl} alt={studioName} />
+                ) : null}
+                <AvatarFallback className="bg-primary/20 text-primary">
+                  {getUserInitials(ownerName || studioName)}
+                </AvatarFallback>
+              </Avatar>
+
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                  Artista responsável
+                </p>
+                <p className="font-(family-name:--font-unbounded) text-lg font-semibold uppercase text-foreground">
+                  {ownerName || studioName}
+                </p>
+              </div>
             </div>
           </div>
         </div>

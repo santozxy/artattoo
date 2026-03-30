@@ -39,35 +39,52 @@ export function CatalogPreview({
   const hasWhatsapp = whatsappPhone.length > 0;
 
   return (
-    <div className="relative space-y-6 pb-24">
+    <div className="relative space-y-8 pb-24 sm:space-y-10">
       {previewMode && (
-        <div className="rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm text-primary">
+        <div className="rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm text-primary shadow-sm">
           Preview do catálogo público. Esta visualização acompanha os dados
           atuais do formulário.
         </div>
       )}
 
-      <Header
-        ownerName={ownerName}
-        ownerImageUrl={ownerImageUrl}
-        studioName={studioName}
-        address={address}
-      />
+      <div className="animate-in fade-in-20 slide-in-from-top-4 duration-700">
+        <Header
+          ownerName={ownerName}
+          ownerImageUrl={ownerImageUrl}
+          studioName={studioName}
+        />
+      </div>
 
-      <StudioSection about={about} />
+      <div className="animate-in fade-in-20 slide-in-from-bottom-4 duration-700">
+        <StudioSection about={about} />
+      </div>
 
-      <ServicesSection
-        services={services}
-        slug={slug}
-        previewMode={previewMode}
-      />
+      <div className="animate-in fade-in-20 slide-in-from-bottom-4 duration-700 delay-150">
+        <ServicesSection
+          services={services}
+          slug={slug}
+          previewMode={previewMode}
+        />
+      </div>
 
-      <PromotionsSection promotions={promotions} />
+      <div className="animate-in fade-in-20 slide-in-from-bottom-4 duration-700 delay-300">
+        <PromotionsSection promotions={promotions} />
+      </div>
 
-      <section className="space-y-3 rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
-        <h2 className="font-(family-name:--font-unbounded) text-lg text-primary">
-          Portfólio
-        </h2>
+      <section className="space-y-3 rounded-3xl border border-border/70 bg-card/90 p-5 shadow-sm backdrop-blur-sm">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-(family-name:--font-unbounded) text-lg uppercase tracking-[0.12em] text-primary sm:text-xl">
+            Galeria
+          </h2>
+          <span className="rounded-full border border-border/70 bg-background/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Portfólio
+          </span>
+        </div>
+
+        <p className="text-sm text-muted-foreground">
+          Cada peça carrega estilo, técnica e personalidade.
+        </p>
+
         <WorkImagesGrid
           images={workImages}
           emptyMessage="Nenhum trabalho foi adicionado ainda."
@@ -82,7 +99,7 @@ export function CatalogPreview({
           className="fixed bottom-4 right-4 z-40 md:bottom-6 md:right-6"
           aria-label="Entrar em contato pelo WhatsApp"
         >
-          <div className="group flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-500 px-4 py-3 text-white shadow-lg shadow-emerald-900/30 transition-all hover:bg-emerald-600 hover:shadow-emerald-900/40">
+          <div className="group flex items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-500 px-4 py-3 text-white shadow-lg shadow-emerald-900/30 transition-all hover:scale-105 hover:bg-emerald-600 hover:shadow-emerald-900/40">
             <MessageCircleIcon className="size-5" />
             <span className="hidden text-sm font-medium sm:inline">
               Falar no WhatsApp
@@ -90,11 +107,14 @@ export function CatalogPreview({
           </div>
         </Link>
       )}
-      <LocalizationSection
-        studioName={studioName}
-        address={address}
-        previewMode={previewMode}
-      />
+
+      <div className="animate-in fade-in-20 slide-in-from-bottom-4 duration-700 delay-500">
+        <LocalizationSection
+          studioName={studioName}
+          address={address}
+          previewMode={previewMode}
+        />
+      </div>
     </div>
   );
 }
