@@ -1,5 +1,4 @@
 import { Header } from "@/components/catalog/header";
-import { Logo } from "@/components/logo";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { notFound } from "next/navigation";
@@ -42,13 +41,8 @@ export default async function PublicBudget({
 
   return (
     <main className="min-h-screen bg-linear-to-b from-muted/40 via-background to-background">
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border/50">
-        <div className="container max-w-4xl mx-auto h-14 flex items-center justify-center">
-          <Logo />
-        </div>
-      </header>
       <div
-        className="container max-w-4xl mx-auto px-4 py-6 space-y-6"
+        className="container max-w-6xl mx-auto py-6 space-y-6"
         style={budgetThemeStyle}
       >
         <Header

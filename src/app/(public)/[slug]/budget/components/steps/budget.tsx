@@ -81,9 +81,9 @@ export function BudgetStep({ availableServices }: BudgetStepFormProps) {
         control={control}
         name="referenceImages"
         label="Fotos da referência"
-        placeholder={`Envie até 2 fotos da tatuagem que deseja, as fotos ajudam o tatuador a entender melhor o que você quer!`}
+        placeholder={`Envie até 4 fotos de referências, as fotos ajudam o tatuador a entender melhor o que você quer!`}
         multiple
-        limit={2}
+        limit={4}
       />
 
       <ControlledTextarea

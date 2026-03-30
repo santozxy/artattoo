@@ -177,14 +177,11 @@ export function CatalogSettings({ user }: { user: User }) {
                   label="Tema de exibição"
                   placeholder="Selecione o tema"
                   options={catalogThemeOptions}
+                  className="w-full"
                   rules={{
                     required: "Selecione um tema",
                   }}
                 />
-                <p className="text-xs text-muted-foreground">
-                  Defina se o catálogo público deve ser exibido em tema claro ou
-                  escuro.
-                </p>
               </div>
 
               <div className="grid gap-2 sm:max-w-xs">
@@ -200,10 +197,6 @@ export function CatalogSettings({ user }: { user: User }) {
                     required: "Selecione uma cor",
                   }}
                 />
-                <p className="text-xs text-muted-foreground">
-                  Esta cor será usada no destaque principal da página do seu
-                  catálogo público.
-                </p>
               </div>
             </div>
 
