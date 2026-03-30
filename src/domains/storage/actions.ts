@@ -6,13 +6,12 @@ import sharp from "sharp";
 const storage = getStorage().bucket();
 
 export async function uploadImage(base64: string | File, folder: string) {
-  const width = 900;
-  const quality = 60;
+  const quality = 80;
 
   if (base64 instanceof File) {
     const buffer = await base64.arrayBuffer();
     const compressedBuffer = await sharp(Buffer.from(buffer))
-      .resize({ width, withoutEnlargement: true })
+      .resize({ withoutEnlargement: true })
       .webp({ quality })
       .toBuffer();
 
@@ -37,7 +36,7 @@ export async function uploadImage(base64: string | File, folder: string) {
   );
 
   const compressedBuffer = await sharp(buffer)
-    .resize({ width, withoutEnlargement: true })
+    .resize({ withoutEnlargement: true })
     .webp({ quality })
     .toBuffer();
 

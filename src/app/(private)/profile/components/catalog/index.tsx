@@ -208,7 +208,7 @@ export function CatalogSettings({ user }: { user: User }) {
             </div>
 
             {isDirty && (
-              <div className="flex justify-end gap-2 border-t border-border/70 pt-4">
+              <div className="flex justify-end gap-2">
                 <Button variant="outline" type="button" onClick={() => reset()}>
                   Cancelar
                 </Button>

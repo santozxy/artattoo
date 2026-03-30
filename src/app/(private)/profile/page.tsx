@@ -23,7 +23,6 @@ export default async function ProfilePage() {
 
   return (
     <>
-      {" "}
       <div className="flex flex-col gap-6 p-6">
         <Tabs defaultValue="profile">
           <TabsList>

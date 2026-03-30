@@ -37,12 +37,12 @@ export function Header({
             Catálogo ativo
           </div>
 
-          <div className="flex items-center rounded-full border border-border/70 bg-background/65 px-4 py-1.5 gap-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="flex items-center rounded-full border border-border/70 bg-background/65 px-4 py-1.5 gap-2 ">
+            <p className=" font-semibold uppercase tracking-[0.2em] text-muted-foreground text-xs">
               Powered by
             </p>
             <Link href="/" className="flex items-center gap-2 font-medium">
-              <span className="font-(family-name:--font-unbounded) text-lg font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
+              <span className="font-(family-name:--font-unbounded)  font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
                 Artattoo
               </span>
             </Link>
@@ -86,7 +86,7 @@ export function Header({
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                   Artista responsável
                 </p>
-                <p className="font-(family-name:--font-unbounded) text-lg font-semibold uppercase text-foreground">
+                <p className="font-(family-name:--font-unbounded) font-semibold uppercase text-foreground">
                   {ownerName || studioName}
                 </p>
               </div>

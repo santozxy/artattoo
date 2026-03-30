@@ -2,7 +2,7 @@ import { Service } from "@/utils/services";
 import { ArtistStyle } from "@/utils/styles";
 import { MessageCircleIcon } from "lucide-react";
 import Link from "next/link";
-import { WorkImagesGrid } from "./grid-images";
+import { WorkImagesGrid } from "./images";
 import { Header } from "./header";
 import { LocalizationSection } from "./localization";
 import { CatalogPromotionPreview, PromotionsSection } from "./promotions";
