@@ -1,13 +1,5 @@
 "use client";
 
-import * as React from "react";
-import { Check, ChevronsUpDown } from "lucide-react";
-import {
-  Controller,
-  type FieldValues,
-  type UseControllerProps,
-} from "react-hook-form";
-import { cn } from "@/lib/shadcn/utils";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -17,16 +9,26 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
+import { Label } from "@/components/ui/label";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/shadcn/utils";
+import { Check, ChevronsUpDown } from "lucide-react";
+import * as React from "react";
+import {
+  Controller,
+  type FieldValues,
+  type UseControllerProps,
+} from "react-hook-form";
 
 interface ComboboxOption {
   id: string | number;
   name: string;
+  customItem?: React.ReactNode;
+  searchTerms?: string;
 }
 
 interface ControlledComboboxProps<
@@ -110,7 +112,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
                       {options.map((option) => (
                         <CommandItem
                           key={option.id}
-                          value={option.name}
+                          value={`${option.name} ${option.id} ${option.searchTerms || ""}`}
                           onSelect={() => {
                             onChange(value === option.id ? "" : option.id);
                             setOpen(false);
@@ -124,7 +126,7 @@ export function ControlledCombobox<FormType extends FieldValues>({
                                 : "opacity-0",
                             )}
                           />
-                          {option.name}
+                          {option.customItem || option.name}
                         </CommandItem>
                       ))}
                     </CommandGroup>

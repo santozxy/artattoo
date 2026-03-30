@@ -3,6 +3,7 @@
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
+import { deleteImage, uploadImage } from "../storage/actions";
 import {
     CreatePromotion,
     CreatePromotionFirestore,
@@ -14,8 +15,18 @@ export async function createPromotion(
   promotion: CreatePromotion,
 ): Promise<ResponseServerAction<{ id: string }>> {
   try {
+    let imageUrl: string | null = null;
+
+    if (promotion.imageUrl) {
+      imageUrl = await uploadImage(
+        promotion.imageUrl,
+        `${studioId}/promotions`,
+      );
+    }
+
     const body: CreatePromotionFirestore = {
       ...promotion,
+      imageUrl,
       startsAt: firestore.Timestamp.fromDate(promotion.startsAt),
       endsAt: firestore.Timestamp.fromDate(promotion.endsAt),
       createdAt: firestore.Timestamp.now(),
@@ -48,6 +59,15 @@ export async function updatePromotion(
   promotion: UpdatePromotion,
 ): Promise<ResponseServerAction> {
   try {
+    const promotionRef = db
+      .collection(Collections.users)
+      .doc(studioId)
+      .collection(Collections.promotions)
+      .doc(promotionId);
+
+    const promotionDoc = await promotionRef.get();
+    const currentData = promotionDoc.data();
+
     const body: Record<string, unknown> = {
       updatedAt: firestore.Timestamp.now(),
     };
@@ -70,12 +90,30 @@ export async function updatePromotion(
     }
     if (promotion.active !== undefined) body.active = promotion.active;
 
-    await db
-      .collection(Collections.users)
-      .doc(studioId)
-      .collection(Collections.promotions)
-      .doc(promotionId)
-      .update(body);
+    if (promotion.imageUrl !== undefined) {
+      if (promotion.imageUrl instanceof File) {
+        const uploadedImage = await uploadImage(
+          promotion.imageUrl,
+          `${studioId}/promotions`,
+        );
+        body.imageUrl = uploadedImage;
+
+        if (typeof currentData?.imageUrl === "string") {
+          await deleteImage(currentData.imageUrl);
+        }
+      } else {
+        body.imageUrl = promotion.imageUrl;
+
+        if (
+          promotion.imageUrl === null &&
+          typeof currentData?.imageUrl === "string"
+        ) {
+          await deleteImage(currentData.imageUrl);
+        }
+      }
+    }
+
+    await promotionRef.update(body);
 
     return {
       status: StatusServer.success,
@@ -95,12 +133,20 @@ export async function deletePromotion(
   promotionId: string,
 ): Promise<ResponseServerAction> {
   try {
-    await db
+    const promotionRef = db
       .collection(Collections.users)
       .doc(studioId)
       .collection(Collections.promotions)
-      .doc(promotionId)
-      .delete();
+      .doc(promotionId);
+
+    const promotionDoc = await promotionRef.get();
+    const promotionData = promotionDoc.data();
+
+    if (promotionData?.imageUrl) {
+      await deleteImage(promotionData.imageUrl);
+    }
+
+    await promotionRef.delete();
 
     return {
       status: StatusServer.success,

@@ -24,12 +24,17 @@ export async function getPromotions(studioId: string): Promise<Promotion[]> {
     const createdAt = timestampToDate(data.createdAt) ?? startsAt;
 
     return {
-      ...data,
       id: promotionDoc.id,
+      title: data.title,
+      description: data.description ?? null,
+      imageUrl: data.imageUrl ?? null,
+      promotionalPrice: data.promotionalPrice,
+      originalPrice: data.originalPrice ?? null,
       startsAt,
       endsAt,
+      active: Boolean(data.active),
       createdAt,
       updatedAt: timestampToDate(data.updatedAt),
-    } as Promotion;
+    };
   });
 }

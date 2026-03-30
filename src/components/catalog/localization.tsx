@@ -6,11 +6,13 @@ import Link from "next/link";
 interface LocalizationSectionProps {
   studioName: string;
   address: string;
+  previewMode?: boolean;
 }
 
 export function LocalizationSection({
   studioName,
   address,
+  previewMode = false,
 }: LocalizationSectionProps) {
   const mapsQuery = encodeURIComponent(address || studioName);
   const mapsEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
@@ -24,13 +26,19 @@ export function LocalizationSection({
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="overflow-hidden rounded-xl border border-border/60">
-          <iframe
-            title={`Mapa de localização de ${studioName}`}
-            src={mapsEmbedUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-64 w-full sm:h-72"
-          />
+          {previewMode ? (
+            <div className="bg-muted/30 flex h-64 w-full items-center justify-center px-4 text-center text-sm text-muted-foreground sm:h-72">
+              Mapa desativado no preview para melhorar a performance.
+            </div>
+          ) : (
+            <iframe
+              title={`Mapa de localização de ${studioName}`}
+              src={mapsEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-64 w-full sm:h-72"
+            />
+          )}
         </div>
 
         <Link

@@ -1,8 +1,8 @@
 "use client";
 
 import { CatalogPreview } from "@/components/catalog/preview";
+import { ControlledCombobox } from "@/components/form/controllers/controlled-combobox";
 import { ControlledImages } from "@/components/form/controllers/controlled-images";
-import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,9 +23,11 @@ import { useList } from "@/hooks/use-list";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import {
+  DEFAULT_CATALOG_PRIMARY_COLOR,
   DEFAULT_CATALOG_THEME_MODE,
   getStyleForCatalogColor,
 } from "@/utils/catalog";
+import { catalogNamedColorOptions } from "@/utils/colors";
 import { formatAddress } from "@/utils/location";
 import { UsersIcon } from "lucide-react";
 import { useEffect, useMemo } from "react";
@@ -50,6 +52,9 @@ export function CatalogSettings({ user }: { user: User }) {
   } = useForm<CatalogSettingsForm>({
     defaultValues: {
       ...user.catalog,
+      primaryColor: (
+        user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR
+      ).toUpperCase(),
       theme: user.catalog?.theme || DEFAULT_CATALOG_THEME_MODE,
     },
   });
@@ -99,6 +104,26 @@ export function CatalogSettings({ user }: { user: User }) {
       { id: "light", name: "Claro" },
       { id: "dark", name: "Escuro" },
     ],
+    [],
+  );
+
+  const catalogColorOptions = useMemo(
+    () =>
+      catalogNamedColorOptions.map((color) => ({
+        ...color,
+        customItem: (
+          <div className="flex w-full items-center gap-2">
+            <span
+              className="h-4 w-4 shrink-0 rounded-full border border-border/60"
+              style={{ backgroundColor: color.id }}
+            />
+            <span className="truncate">{color.name}</span>
+            <span className="ml-auto text-xs text-muted-foreground">
+              {color.id}
+            </span>
+          </div>
+        ),
+      })),
     [],
   );
 
@@ -163,22 +188,17 @@ export function CatalogSettings({ user }: { user: User }) {
               </div>
 
               <div className="grid gap-2 sm:max-w-xs">
-                <ControlledInput
+                <ControlledCombobox
                   control={control}
                   name="primaryColor"
-                  type="color"
                   label="Cor primária do catálogo"
-                  placeholder="#B98A06"
+                  placeholder="Selecione uma cor"
+                  searchPlaceholder="Busque por nome (ex: rosa choque, azul neon)"
+                  noOptionsMessage="Nenhuma cor encontrada"
+                  options={catalogColorOptions}
                   rules={{
-                    validate: (value) => {
-                      if (!value || typeof value !== "string") return true;
-                      return (
-                        /^#[0-9A-Fa-f]{6}$/.test(value) ||
-                        "Selecione uma cor hexadecimal válida"
-                      );
-                    },
+                    required: "Selecione uma cor",
                   }}
-                  className="h-11 w-full cursor-pointer p-1"
                 />
                 <p className="text-xs text-muted-foreground">
                   Esta cor será usada no destaque principal da página do seu

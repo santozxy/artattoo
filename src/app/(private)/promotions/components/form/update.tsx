@@ -1,6 +1,7 @@
 "use client";
 
 import { ControlledDatePicker } from "@/components/form/controllers/controlled-date-picker";
+import { ControlledImages } from "@/components/form/controllers/controlled-images";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { ControlledSwitch } from "@/components/form/controllers/controlled-switch";
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
@@ -44,6 +45,7 @@ export function UpdatePromotion({
     defaultValues: {
       title: promotion.title,
       description: promotion.description,
+      imageUrl: promotion.imageUrl,
       promotionalPrice: promotion.promotionalPrice,
       originalPrice: promotion.originalPrice,
       startsAt: promotion.startsAt,
@@ -58,7 +60,8 @@ export function UpdatePromotion({
     await mutateAsync({
       ...data,
       description: data.description || null,
-      originalPrice: data.originalPrice || null,
+      imageUrl: data.imageUrl ?? null,
+      originalPrice: data.originalPrice ?? null,
     });
   };
 
@@ -81,6 +84,13 @@ export function UpdatePromotion({
         label="Descrição"
         placeholder="Detalhes da promoção"
         limit={180}
+      />
+
+      <ControlledImages
+        control={control}
+        name="imageUrl"
+        label="Imagem de exibição"
+        placeholder="Selecione uma imagem para destacar a promoção"
       />
 
       <div className="grid grid-cols-2 gap-4">

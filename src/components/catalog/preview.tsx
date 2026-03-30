@@ -90,7 +90,11 @@ export function CatalogPreview({
           </div>
         </Link>
       )}
-      <LocalizationSection studioName={studioName} address={address} />
+      <LocalizationSection
+        studioName={studioName}
+        address={address}
+        previewMode={previewMode}
+      />
     </div>
   );
 }

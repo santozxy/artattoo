@@ -1,11 +1,14 @@
 import { formatDate } from "@/utils/date";
 import { formatCurrency } from "@/utils/text";
 import { BadgePercentIcon } from "lucide-react";
+import Image from "next/image";
+import { Badge } from "../ui/badge";
 
 export interface CatalogPromotionPreview {
   id: string;
   title: string;
   description: string | null;
+  imageUrl: string | null;
   promotionalPrice: number;
   originalPrice: number | null;
   startsAt: Date;
@@ -51,18 +54,30 @@ export function PromotionsSection({ promotions }: PromotionsSectionProps) {
           return (
             <article
               key={promotion.id}
-                  className="space-y-3 rounded-xl border border-border/70 bg-primary/5 p-4"
+              className="space-y-3 rounded-xl border border-border/70 bg-primary/5 p-4"
             >
+              {promotion.imageUrl ? (
+                <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border/50">
+                  <Image
+                    src={promotion.imageUrl}
+                    alt={promotion.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                </div>
+              ) : null}
+
               <div className="flex items-start justify-between gap-2">
                 <h3 className="line-clamp-2 font-semibold text-foreground">
                   {promotion.title}
                 </h3>
 
                 {discountPercentage ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                  <Badge variant={"success"}>
                     <BadgePercentIcon className="size-3" />
                     {discountPercentage}%
-                  </span>
+                  </Badge>
                 ) : null}
               </div>
 
@@ -84,7 +99,8 @@ export function PromotionsSection({ promotions }: PromotionsSectionProps) {
               </div>
 
               <p className="text-xs text-muted-foreground">
-                Válida de {formatDate(promotion.startsAt)} até {formatDate(promotion.endsAt)}
+                Válida de {formatDate(promotion.startsAt)} até{" "}
+                {formatDate(promotion.endsAt)}
               </p>
             </article>
           );

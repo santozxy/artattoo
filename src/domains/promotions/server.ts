@@ -20,13 +20,18 @@ export async function getPromotionsByStudioId(
     const createdAt = timestampToDate(data.createdAt) ?? startsAt;
 
     return {
-      ...data,
       id: docItem.id,
+      title: data.title,
+      description: data.description ?? null,
+      imageUrl: data.imageUrl ?? null,
+      promotionalPrice: data.promotionalPrice,
+      originalPrice: data.originalPrice ?? null,
       startsAt,
       endsAt,
+      active: Boolean(data.active),
       createdAt,
       updatedAt: timestampToDate(data.updatedAt),
-    } as Promotion;
+    };
   });
 }
 

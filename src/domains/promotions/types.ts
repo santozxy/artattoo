@@ -2,6 +2,7 @@ export interface Promotion {
   id: string;
   title: string;
   description: string | null;
+  imageUrl: string | null;
   promotionalPrice: number;
   originalPrice: number | null;
   startsAt: Date;
@@ -14,6 +15,7 @@ export interface Promotion {
 export interface CreatePromotion {
   title: string;
   description: string | null;
+  imageUrl: string | File | null;
   promotionalPrice: number;
   originalPrice: number | null;
   startsAt: Date;

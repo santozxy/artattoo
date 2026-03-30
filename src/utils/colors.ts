@@ -121,3 +121,47 @@ export const colors = [
   "#2d2d2d", // custom gray
   "#5d5d5d", // custom gray
 ];
+
+export interface CatalogNamedColorOption {
+  id: string;
+  name: string;
+  searchTerms?: string;
+}
+
+export const catalogNamedColorOptions: CatalogNamedColorOption[] = [
+  { id: "#B98A06", name: "Dourado", searchTerms: "ouro amarelo premium" },
+  { id: "#F59E0B", name: "Ambar", searchTerms: "laranja dourado" },
+  { id: "#F97316", name: "Laranja vibrante", searchTerms: "orange" },
+  { id: "#EA580C", name: "Laranja queimado", searchTerms: "terracota" },
+  { id: "#EF4444", name: "Vermelho vivo", searchTerms: "red" },
+  { id: "#B91C1C", name: "Vermelho vinho", searchTerms: "bordo" },
+  { id: "#EC4899", name: "Rosa pink", searchTerms: "pink" },
+  { id: "#FF1493", name: "Rosa choque", searchTerms: "rosa shock neon" },
+  { id: "#FF69B4", name: "Rosa chiclete", searchTerms: "pink claro" },
+  { id: "#D946EF", name: "Magenta", searchTerms: "fucsia" },
+  { id: "#A855F7", name: "Roxo vibrante", searchTerms: "purple" },
+  { id: "#7C3AED", name: "Violeta intenso", searchTerms: "violet" },
+  { id: "#6366F1", name: "Indigo", searchTerms: "anil" },
+  { id: "#3B82F6", name: "Azul royal", searchTerms: "azul forte" },
+  { id: "#00F5FF", name: "Azul neon", searchTerms: "neon ciano" },
+  { id: "#0EA5E9", name: "Azul ceu", searchTerms: "sky" },
+  { id: "#06B6D4", name: "Ciano", searchTerms: "cyan" },
+  { id: "#14B8A6", name: "Turquesa", searchTerms: "aqua" },
+  { id: "#10B981", name: "Verde esmeralda", searchTerms: "emerald" },
+  { id: "#22C55E", name: "Verde vivo", searchTerms: "green" },
+  { id: "#39FF14", name: "Verde neon", searchTerms: "lime neon" },
+  { id: "#84CC16", name: "Verde lima", searchTerms: "lime" },
+  { id: "#FACC15", name: "Amarelo sol", searchTerms: "yellow" },
+  { id: "#EAB308", name: "Amarelo ouro", searchTerms: "gold" },
+  { id: "#FFFFFF", name: "Branco", searchTerms: "white" },
+  { id: "#F4F4F5", name: "Cinza claro", searchTerms: "light gray" },
+  { id: "#A1A1AA", name: "Cinza medio", searchTerms: "gray" },
+  { id: "#52525B", name: "Cinza grafite", searchTerms: "grafite escuro" },
+  { id: "#171717", name: "Preto", searchTerms: "black" },
+  { id: "#1E293B", name: "Azul noturno", searchTerms: "navy" },
+  { id: "#7C2D12", name: "Marrom terracota", searchTerms: "marrom" },
+  { id: "#F5F5DC", name: "Bege", searchTerms: "nude creme" },
+].map((color) => ({
+  ...color,
+  id: color.id.toUpperCase(),
+}));
