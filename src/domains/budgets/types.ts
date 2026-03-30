@@ -138,3 +138,20 @@ export interface PublicBudgetReceipt {
   clientName: string;
   service: Service | null;
 }
+
+export interface BudgetPriceSuggestionInput {
+  service: Service;
+  bodyPlacement: BodyPlacement | null;
+  size: number | null;
+  description: string | null;
+  preferredShifts: PreferredShift[];
+  preferredWeekDays?: WeekDay[];
+  currentPrice: number | null;
+  referenceImages: string[];
+  referenceImagesCount: number;
+}
+
+export interface BudgetPriceSuggestion {
+  suggestedPrice: number | null;
+  reason: string;
+}

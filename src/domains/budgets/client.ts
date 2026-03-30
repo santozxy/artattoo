@@ -4,16 +4,21 @@ import { Collections } from "@/lib/firebase/collections";
 import { db } from "@/lib/firebase/firebase";
 import { timestampToDate } from "@/utils/firebase";
 import {
-    collection,
-    doc,
-    getDoc,
-    getDocs,
-    orderBy,
-    query,
-    QueryConstraint,
-    where,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  orderBy,
+  query,
+  QueryConstraint,
+  where,
 } from "firebase/firestore";
-import { Budget, BudgetStatus } from "./types";
+import {
+  Budget,
+  BudgetPriceSuggestion,
+  BudgetPriceSuggestionInput,
+  BudgetStatus,
+} from "./types";
 
 export async function getBudgets(userId: string, status?: BudgetStatus) {
   try {
@@ -80,5 +85,39 @@ export async function getBudgetById(userId: string, budgetId: string) {
   } catch (error) {
     console.error("Error getting budget by id", error);
     return null;
+  }
+}
+
+export async function getBudgetPriceSuggestion(
+  payload: BudgetPriceSuggestionInput,
+): Promise<BudgetPriceSuggestion> {
+  try {
+    const response = await fetch("/api/gemini/budget/price", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ budget: payload }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Falha ao gerar sugestão de preço com IA");
+    }
+
+    const data = (await response.json()) as BudgetPriceSuggestion;
+
+    return {
+      suggestedPrice:
+        typeof data.suggestedPrice === "number" && Number.isFinite(data.suggestedPrice)
+          ? data.suggestedPrice
+          : null,
+      reason:
+        typeof data.reason === "string" && data.reason.trim().length
+          ? data.reason.trim()
+          : "A IA não conseguiu informar uma justificativa no momento.",
+    };
+  } catch (error) {
+    console.error("Error getting budget price suggestion", error);
+    throw new Error("Erro ao buscar sugestão de preço com IA");
   }
 }

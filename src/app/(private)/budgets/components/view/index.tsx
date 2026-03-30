@@ -58,6 +58,7 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
             />
 
             <EditSidebar
+              budget={budget}
               price={price}
               initialPrice={budget.price}
               studioId={user.studio.id}
