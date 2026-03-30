@@ -1,18 +1,19 @@
 "use client";
 
+import { ControlledCheckbox } from "@/components/form/controllers/controlled-checkbox";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
-import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { Button } from "@/components/ui/button";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { updateStudio } from "@/domains/user/actions";
 import { type UpdateStudioData, type User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
+import { styles } from "@/utils/styles";
 import { useForm } from "react-hook-form";
 
 export function Studio({ user }: { user: User }) {
@@ -27,7 +28,8 @@ export function Studio({ user }: { user: User }) {
       email: user.studio?.email || "",
       phone: user.studio?.phone || "",
       cnpj: user.studio?.cnpj || "",
-      about: user.studio?.about || null,
+      slogan: user.studio?.slogan || null,
+      styles: user.studio?.styles || [],
       address: {
         ...user.studio?.address,
       },
@@ -89,12 +91,26 @@ export function Studio({ user }: { user: User }) {
               />
             </div>
 
-            <ControlledTextarea
+            <ControlledInput
               control={control}
-              name="about"
-              label="Sobre o estúdio"
-              placeholder="Descreva o estúdio, seus diferenciais e estilo de atendimento."
-              limit={400}
+              name="slogan"
+              label="Slogan do estúdio"
+              placeholder="Ex: Tinta com atitude e identidade"
+              rules={{ required: "Slogan é obrigatório" }}
+            />
+
+            <ControlledCheckbox
+              control={control}
+              name="styles"
+              label="Estilos que o estúdio aborda"
+              description="Esses estilos aparecem no topo do catálogo público."
+              options={styles}
+              orientation="horizontal"
+              rules={{
+                validate: (value) =>
+                  (Array.isArray(value) && value.length > 0) ||
+                  "Selecione pelo menos um estilo",
+              }}
             />
           </div>
 

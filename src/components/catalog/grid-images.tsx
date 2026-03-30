@@ -1,13 +1,38 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
     DialogDescription,
     DialogTitle,
 } from "@/components/ui/dialog";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+
+function getTileSpanClasses(index: number, total: number) {
+  if (total === 1) {
+    return "col-span-2 row-span-3 sm:col-span-6 sm:row-span-4";
+  }
+
+  if (total === 2) {
+    return index === 0
+      ? "col-span-2 row-span-2 sm:col-span-4 sm:row-span-3"
+      : "col-span-2 row-span-2 sm:col-span-2 sm:row-span-3";
+  }
+
+  const pattern = [
+    "col-span-2 row-span-2 sm:col-span-3 sm:row-span-3",
+    "col-span-1 row-span-1 sm:col-span-3 sm:row-span-1",
+    "col-span-1 row-span-1 sm:col-span-2 sm:row-span-2",
+    "col-span-1 row-span-1 sm:col-span-2 sm:row-span-2",
+    "col-span-2 row-span-1 sm:col-span-2 sm:row-span-1",
+    "col-span-2 row-span-2 sm:col-span-4 sm:row-span-2",
+  ];
+
+  return pattern[index % pattern.length];
+}
 
 export function WorkImagesGrid({
   images,
@@ -17,6 +42,25 @@ export function WorkImagesGrid({
   emptyMessage: string;
 }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const hasMultipleImages = images.length > 1;
+
+  const goToNextImage = () => {
+    if (!images.length) return;
+
+    setSelectedIndex((prev) => {
+      if (prev === null) return 0;
+      return (prev + 1) % images.length;
+    });
+  };
+
+  const goToPreviousImage = () => {
+    if (!images.length) return;
+
+    setSelectedIndex((prev) => {
+      if (prev === null) return 0;
+      return (prev - 1 + images.length) % images.length;
+    });
+  };
 
   if (images.length === 0) {
     return (
@@ -28,13 +72,13 @@ export function WorkImagesGrid({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 auto-rows-[100px] gap-3 sm:grid-cols-6 sm:auto-rows-[110px] lg:auto-rows-[130px]">
         {images.map((imageUrl, index) => (
           <button
             key={`${imageUrl}-${index}`}
             type="button"
             onClick={() => setSelectedIndex(index)}
-            className="group relative aspect-square overflow-hidden rounded-2xl border border-border/70 text-left outline-none transition duration-300 hover:-rotate-1 hover:shadow-[0_14px_35px_-18px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary"
+            className={`group relative h-full w-full overflow-hidden rounded-2xl border border-border/70 text-left outline-none transition duration-300 hover:shadow-[0_14px_35px_-18px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary ${getTileSpanClasses(index, images.length)} ${index % 2 === 0 ? "sm:rotate-[0.2deg]" : "sm:-rotate-[0.2deg]"}`}
             aria-label={`Abrir imagem ${index + 1} em tamanho completo`}
           >
             <Image
@@ -44,6 +88,11 @@ export function WorkImagesGrid({
               className="object-cover transition duration-300 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+            {index === 0 && images.length > 2 ? (
+              <span className="absolute left-2 top-2 rounded-full border border-white/20 bg-black/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+                Destaque
+              </span>
+            ) : null}
             <span className="absolute bottom-2 left-2 rounded-full border border-white/20 bg-black/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white opacity-0 transition group-hover:opacity-100">
               Toque para ampliar
             </span>
@@ -76,12 +125,65 @@ export function WorkImagesGrid({
                 priority
               />
             ) : null}
+
+            {selectedIndex !== null && hasMultipleImages ? (
+              <>
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="secondary"
+                  onClick={goToPreviousImage}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/85"
+                  aria-label="Imagem anterior"
+                >
+                  <ChevronLeftIcon className="size-4" />
+                </Button>
+
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="secondary"
+                  onClick={goToNextImage}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/85"
+                  aria-label="Próxima imagem"
+                >
+                  <ChevronRightIcon className="size-4" />
+                </Button>
+              </>
+            ) : null}
           </div>
 
           {selectedIndex !== null ? (
-            <p className="px-2 pb-1 text-center text-xs text-muted-foreground">
-              Imagem {selectedIndex + 1} de {images.length}
-            </p>
+            <div className="space-y-2 px-1 pb-1">
+              <p className="text-center text-xs text-muted-foreground">
+                Imagem {selectedIndex + 1} de {images.length}
+              </p>
+
+              {hasMultipleImages ? (
+                <div className="flex gap-2 overflow-x-auto px-1 pb-1">
+                  {images.map((thumbUrl, thumbIndex) => {
+                    const isActive = thumbIndex === selectedIndex;
+
+                    return (
+                      <button
+                        key={`${thumbUrl}-${thumbIndex}-thumb`}
+                        type="button"
+                        onClick={() => setSelectedIndex(thumbIndex)}
+                        aria-label={`Ir para imagem ${thumbIndex + 1}`}
+                        className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border transition ${isActive ? "border-primary ring-2 ring-primary/35" : "border-border/70 opacity-70 hover:opacity-100"}`}
+                      >
+                        <Image
+                          src={thumbUrl}
+                          alt={`Miniatura ${thumbIndex + 1}`}
+                          fill
+                          className="object-cover"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
           ) : null}
         </DialogContent>
       </Dialog>

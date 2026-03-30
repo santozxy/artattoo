@@ -40,9 +40,11 @@ export default async function Catalog({
           studioName={owner.studio.name}
           studioPhone={owner.studio.phone || owner.phone}
           address={formatAddress(owner.studio.address)}
+          slogan={owner.studio.slogan || null}
+          styles={owner.studio.styles || []}
           ownerName={owner.name}
           ownerImageUrl={owner.imageUrl}
-          about={owner.studio.about || owner.bio}
+          about={owner.bio}
           services={owner.services || []}
           workImages={owner.catalog?.workImages || []}
           promotions={promotions}

@@ -8,7 +8,10 @@ import {
   FirebaseAuthError,
   handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
-import { DEFAULT_CATALOG_PRIMARY_COLOR, DEFAULT_CATALOG_THEME_MODE } from "@/utils/catalog";
+import {
+  DEFAULT_CATALOG_PRIMARY_COLOR,
+  DEFAULT_CATALOG_THEME_MODE,
+} from "@/utils/catalog";
 import { createSlug } from "@/utils/text";
 import { auth } from "firebase-admin";
 import { deleteImage, uploadImage } from "../storage/actions";
@@ -33,6 +36,8 @@ export async function createUser(data: CreateUser) {
       studio: {
         ...data.studio,
         slug: createSlug(data.studio.name),
+        slogan: data.studio?.slogan || null,
+        styles: data.studio?.styles || [],
       },
       subscription: {
         isTrial: true,
@@ -174,7 +179,8 @@ export async function updateStudio(
         "studio.slug": studioSlug,
         "studio.email": data.email,
         "studio.phone": data.phone,
-        "studio.about": data.about,
+        "studio.slogan": data.slogan,
+        "studio.styles": data.styles,
         "studio.address": data.address,
         "studio.cnpj": data.cnpj,
         updatedAt,

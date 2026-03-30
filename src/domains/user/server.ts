@@ -2,9 +2,9 @@ import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getUserSession } from "@/lib/next-auth/auth";
 import {
-  DEFAULT_CATALOG_PRIMARY_COLOR,
-  DEFAULT_CATALOG_THEME_MODE,
-  resolveCatalogThemeMode,
+    DEFAULT_CATALOG_PRIMARY_COLOR,
+    DEFAULT_CATALOG_THEME_MODE,
+    resolveCatalogThemeMode,
 } from "@/utils/catalog";
 import { timestampToDate } from "@/utils/firebase";
 import { redirect } from "next/navigation";
@@ -38,7 +38,8 @@ export async function getUser() {
     catalog,
     studio: {
       ...user.studio,
-      about: user.studio?.about || null,
+      slogan: user.studio?.slogan || null,
+      styles: user.studio?.styles || [],
     },
     subscription: {
       ...user.subscription,
@@ -106,7 +107,8 @@ export async function getUserBySlugStudio(slug: string) {
     },
     studio: {
       ...user.studio,
-      about: user.studio?.about || null,
+      slogan: user.studio?.slogan || null,
+      styles: user.studio?.styles || [],
     },
     services: user.services,
     subscription: {

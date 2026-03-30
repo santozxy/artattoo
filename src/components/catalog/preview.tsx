@@ -1,4 +1,5 @@
 import { Service } from "@/utils/services";
+import { ArtistStyle } from "@/utils/styles";
 import { MessageCircleIcon } from "lucide-react";
 import Link from "next/link";
 import { WorkImagesGrid } from "./grid-images";
@@ -13,6 +14,8 @@ export interface CatalogPagePreviewData {
   studioName: string;
   studioPhone: string;
   address: string;
+  slogan: string | null;
+  styles: ArtistStyle[];
   ownerName: string;
   ownerImageUrl: string | null;
   about: string | null;
@@ -27,6 +30,8 @@ export function CatalogPreview({
   studioName,
   studioPhone,
   address,
+  slogan,
+  styles,
   ownerName,
   ownerImageUrl,
   about,
@@ -52,6 +57,8 @@ export function CatalogPreview({
           ownerName={ownerName}
           ownerImageUrl={ownerImageUrl}
           studioName={studioName}
+          slogan={slogan}
+          styles={styles}
         />
       </div>
 
@@ -82,7 +89,8 @@ export function CatalogPreview({
         </div>
 
         <p className="text-sm text-muted-foreground">
-          Cada peça carrega estilo, técnica e personalidade.
+          Um mosaico vivo das peças, com cortes e composições que destacam o
+          estilo do estúdio.
         </p>
 
         <WorkImagesGrid

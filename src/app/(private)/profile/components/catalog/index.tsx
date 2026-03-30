@@ -249,9 +249,11 @@ export function CatalogSettings({ user }: { user: User }) {
             studioName={user.studio.name}
             studioPhone={user.studio.phone || user.phone}
             address={formatAddress(user.studio.address)}
+            slogan={user.studio.slogan || null}
+            styles={user.studio.styles || []}
             ownerName={user.name}
             ownerImageUrl={user.imageUrl}
-            about={user.studio.about || user.bio}
+            about={user.bio}
             services={user.services || []}
             workImages={previewWorkImages}
             promotions={previewPromotions}

@@ -2,7 +2,6 @@ import { Header } from "@/components/catalog/header";
 import { Logo } from "@/components/logo";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
-import { formatAddress } from "@/utils/location";
 import { notFound } from "next/navigation";
 import { CreatePublicBudget } from "./components/form/create-public-budget";
 
@@ -13,7 +12,6 @@ export default async function PublicBudget({
 }) {
   const { slug } = await params;
   const user = await getUserBySlugStudio(slug);
-  const address = formatAddress(user?.studio.address);
   const budgetThemeStyle = getStyleForCatalogColor(
     user?.catalog?.primaryColor,
     user?.catalog?.theme,
@@ -54,10 +52,11 @@ export default async function PublicBudget({
         style={budgetThemeStyle}
       >
         <Header
-          address={address}
           studioName={user.studio.name}
           ownerImageUrl={user.imageUrl}
           ownerName={user.name}
+          slogan={null}
+          styles={user.studio.styles || []}
         />
         <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden">
           <CreatePublicBudget user={user} />

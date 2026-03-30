@@ -1,4 +1,5 @@
 import { Service } from "@/utils/services";
+import { ArtistStyle } from "@/utils/styles";
 import type { CatalogSettings } from "../catalog/types";
 import { Role } from "./enums";
 
@@ -14,7 +15,8 @@ export interface Studio {
   instagram: string | null;
   facebook: string | null;
   address: Address;
-  about?: string | null;
+  slogan?: string | null;
+  styles?: ArtistStyle[];
 }
 
 export interface User {
@@ -61,7 +63,8 @@ export interface UpdateStudioData {
   email: string;
   phone: string;
   cnpj: string | null;
-  about: string | null;
+  slogan: string | null;
+  styles: ArtistStyle[];
   address: Address;
 }
 

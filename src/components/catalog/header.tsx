@@ -1,15 +1,28 @@
-import { Logo } from "@/components/logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ArtistStyle, styleLabel } from "@/utils/styles";
 import { getUserInitials } from "@/utils/text";
 import { FlameIcon } from "lucide-react";
+import Link from "next/link";
 
 interface HeaderProps {
   ownerName: string;
   ownerImageUrl: string | null;
   studioName: string;
+  slogan: string | null;
+  styles: ArtistStyle[];
 }
 
-export function Header({ ownerName, ownerImageUrl, studioName }: HeaderProps) {
+export function Header({
+  ownerName,
+  ownerImageUrl,
+  studioName,
+  slogan,
+  styles,
+}: HeaderProps) {
+  const visibleStyles = styles.length
+    ? styles
+    : [ArtistStyle.street, ArtistStyle.graffiti, ArtistStyle.oldSchool];
+
   return (
     <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-linear-to-br from-card via-card to-card/80 p-6 text-foreground shadow-xl backdrop-blur-sm sm:p-8">
       <div className="absolute -left-20 top-20 h-52 w-52 rounded-full bg-primary/30 blur-3xl" />
@@ -24,11 +37,15 @@ export function Header({ ownerName, ownerImageUrl, studioName }: HeaderProps) {
             Catálogo ativo
           </div>
 
-          <div className="flex items-center rounded-full border border-border/70 bg-background/65 px-4 py-2 gap-2">
+          <div className="flex items-center rounded-full border border-border/70 bg-background/65 px-4 py-1.5 gap-2">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Powered by
             </p>
-            <Logo />
+            <Link href="/" className="flex items-center gap-2 font-medium">
+              <span className="font-(family-name:--font-unbounded) text-lg font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
+                Artattoo
+              </span>
+            </Link>
           </div>
         </div>
 
@@ -38,20 +55,19 @@ export function Header({ ownerName, ownerImageUrl, studioName }: HeaderProps) {
               {studioName}
             </h1>
             <p className="max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Tinta, identidade e atitude. Um espaço para projetos autorais com
-              influência street, old school e cultura urbana.
+              {slogan?.trim() ||
+                "Tinta, identidade e atitude. Um espaço para projetos autorais com influência street, old school e cultura urbana."}
             </p>
 
             <div className="flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground">
-              <span className="rounded-full border border-border/70 bg-background/65 px-3 py-1">
-                Street
-              </span>
-              <span className="rounded-full border border-border/70 bg-background/65 px-3 py-1">
-                Graffiti
-              </span>
-              <span className="rounded-full border border-border/70 bg-background/65 px-3 py-1">
-                Old School
-              </span>
+              {visibleStyles.map((style) => (
+                <span
+                  key={style}
+                  className="rounded-full border border-border/70 bg-background/65 px-3 py-1"
+                >
+                  {styleLabel[style]}
+                </span>
+              ))}
             </div>
           </div>
 
