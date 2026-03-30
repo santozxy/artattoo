@@ -4,7 +4,7 @@ import { getUserInitials } from "@/utils/text";
 import { FlameIcon } from "lucide-react";
 import Link from "next/link";
 
-type ShowProps = "artist" | "slogan" | "styles" | "catalogStatus" | "poweredBy";
+type ShowProps = "slogan" | "styles" | "catalogStatus" | "poweredBy";
 
 interface HeaderProps {
   ownerName: string;
@@ -21,11 +21,11 @@ export function Header({
   studioName,
   slogan,
   styles,
-  show = ["artist", "slogan", "styles", "catalogStatus", "poweredBy"],
+  show = ["slogan", "styles", "catalogStatus", "poweredBy"],
 }: HeaderProps) {
   const visibleStyles = styles.length
     ? styles
-    : [ArtistStyle.street, ArtistStyle.graffiti, ArtistStyle.oldSchool];
+    : [ArtistStyle.street, ArtistStyle.oldSchool];
 
   return (
     <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-linear-to-br from-card via-card to-card/80 p-4 text-foreground shadow-xl backdrop-blur-sm sm:p-8">
@@ -34,9 +34,9 @@ export function Header({
       <div className="absolute inset-0 bg-[radial-gradient(#00000012_1px,transparent_1px)] bg-size-[14px_14px] opacity-40" />
       <div className="absolute inset-0 bg-linear-to-br from-transparent via-transparent to-foreground/10" />
 
-      <div className="relative space-y-6">
+      <div className="relative space-y-4 sm:space-y-6">
         {show.includes("catalogStatus") || show.includes("poweredBy") ? (
-          <div className="flex  items-center justify-between gap-1">
+          <div className="flex  items-center justify-center gap-1">
             {show.includes("catalogStatus") && (
               <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/65 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-foreground/90">
                 <FlameIcon className="size-3.5 text-primary" />
@@ -61,11 +61,21 @@ export function Header({
           </div>
         ) : null}
 
-        <div className="grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:items-end">
+        <div className="grid gap-6  md:items-end">
           <div className="space-y-4">
-            <h1 className="font-(family-name:--font-unbounded) text-3xl font-black uppercase leading-tight sm:text-5xl">
-              {studioName}
-            </h1>
+            <div className="flex items-center gap-2">
+              <Avatar className="h-20 w-20 border-2 border-border max-sm:h-16 max-sm:w-16">
+                {ownerImageUrl ? (
+                  <AvatarImage src={ownerImageUrl} alt={studioName} />
+                ) : null}
+                <AvatarFallback className="bg-primary/20 text-primary">
+                  {getUserInitials(ownerName || studioName)}
+                </AvatarFallback>
+              </Avatar>
+              <h1 className="font-(family-name:--font-unbounded)  font-bold  text-2xl  uppercase sm:text-4xl">
+                {studioName}
+              </h1>
+            </div>
             {show.includes("slogan") && (
               <p className="max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
                 {slogan?.trim() ||
@@ -85,30 +95,6 @@ export function Header({
               </div>
             )}
           </div>
-
-          {show.includes("artist") && (
-            <div className="rounded-3xl border border-border/70 bg-background/60 p-4">
-              <div className="flex items-center gap-4">
-                <Avatar className="h-20 w-20 border-2 border-border">
-                  {ownerImageUrl ? (
-                    <AvatarImage src={ownerImageUrl} alt={studioName} />
-                  ) : null}
-                  <AvatarFallback className="bg-primary/20 text-primary">
-                    {getUserInitials(ownerName || studioName)}
-                  </AvatarFallback>
-                </Avatar>
-
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                    Artista responsável
-                  </p>
-                  <p className="font-(family-name:--font-unbounded) font-semibold uppercase text-foreground">
-                    {ownerName || studioName}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

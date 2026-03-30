@@ -85,12 +85,11 @@ export function BudgetStep({ availableServices }: BudgetStepFormProps) {
         multiple
         limit={4}
       />
-
       <ControlledTextarea
         control={control}
         name="description"
         label="Descrição detalhada do que deseja"
-        placeholder={`Descreva detalhadamente o que deseja, incluindo estilo, cores, elementos, etc. Quanto mais detalhes, melhor!`}
+        placeholder={`Descreva o que deseja, incluindo estilo, cores, etc. Quanto mais detalhes, melhor!`}
       />
       <ControlledMultiSelect
         control={control}

@@ -1,6 +1,5 @@
 export enum ArtistStyle {
   street = "street",
-  graffiti = "graffiti",
   oldSchool = "oldSchool",
   blackwork = "blackwork",
   realism = "realism",
@@ -13,7 +12,6 @@ export enum ArtistStyle {
 
 export const styleLabel = {
   [ArtistStyle.street]: "Street",
-  [ArtistStyle.graffiti]: "Graffiti",
   [ArtistStyle.oldSchool]: "Old School",
   [ArtistStyle.blackwork]: "Blackwork",
   [ArtistStyle.realism]: "Realismo",
@@ -26,7 +24,6 @@ export const styleLabel = {
 
 export const styles = [
   { name: styleLabel[ArtistStyle.street], id: ArtistStyle.street },
-  { name: styleLabel[ArtistStyle.graffiti], id: ArtistStyle.graffiti },
   { name: styleLabel[ArtistStyle.oldSchool], id: ArtistStyle.oldSchool },
   { name: styleLabel[ArtistStyle.blackwork], id: ArtistStyle.blackwork },
   { name: styleLabel[ArtistStyle.realism], id: ArtistStyle.realism },
