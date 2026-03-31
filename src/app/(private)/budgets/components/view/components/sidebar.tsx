@@ -18,6 +18,7 @@ interface EditSidebarProps {
   budget: Budget;
   price: string;
   initialPrice: number | null;
+  isPro: boolean;
   studioAddress?: {
     city?: string | null;
     state?: string | null;
@@ -32,6 +33,7 @@ export function EditSidebar({
   budget,
   price,
   initialPrice,
+  isPro,
   studioAddress,
   studioId,
   budgetId,
@@ -76,6 +78,10 @@ export function EditSidebar({
   });
 
   const handleApplySuggestedPrice = async () => {
+    if (!isPro) {
+      return;
+    }
+
     if (
       typeof suggestion?.suggestedPrice !== "number" ||
       !Number.isFinite(suggestion.suggestedPrice) ||
@@ -90,6 +96,11 @@ export function EditSidebar({
   };
 
   const handleGenerateSuggestion = async () => {
+    if (!isPro) {
+      setSuggestionError("A sugestão por IA está disponível apenas no plano Pro.");
+      return;
+    }
+
     setSuggestionError(null);
     setIsLoadingSuggestion(true);
 
@@ -175,6 +186,10 @@ export function EditSidebar({
                   Gerando sugestão da IA...
                 </p>
               </div>
+            ) : !isPro ? (
+              <div className="rounded-lg border border-dashed border-border/70 bg-background/70 p-3 text-sm text-muted-foreground">
+                Recurso disponível apenas para assinantes Pro.
+              </div>
             ) : suggestion ? (
               <div className="space-y-3">
                 <div className="rounded-lg border border-border/70 bg-background/90 p-3">
@@ -238,10 +253,14 @@ export function EditSidebar({
               onClick={handleGenerateSuggestion}
               className="mt-3 w-full"
               variant={suggestion ? "outline" : "default"}
-              disabled={isLoadingSuggestion}
+              disabled={isLoadingSuggestion || !isPro}
             >
               <WandSparkles className="mr-2 h-4 w-4" />
-              {suggestion ? "Atualizar sugestão" : "Gerar sugestão com IA"}
+              {isPro
+                ? suggestion
+                  ? "Atualizar sugestão"
+                  : "Gerar sugestão com IA"
+                : "Disponível no plano Pro"}
             </Button>
           </div>
         </div>

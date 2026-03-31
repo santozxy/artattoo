@@ -64,6 +64,7 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
               studioId={user.studio.id}
               budgetId={budget.id}
               studioAddress={user.studio.address}
+              isPro={user.subscription.isPro}
             />
           </div>
         </div>
