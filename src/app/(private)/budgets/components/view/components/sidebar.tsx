@@ -40,6 +40,9 @@ export function EditSidebar({
   const [suggestion, setSuggestion] = useState<BudgetPriceSuggestion | null>(
     null,
   );
+  const [lastAppliedSuggestedPrice, setLastAppliedSuggestedPrice] = useState<
+    number | null
+  >(null);
   const [suggestionError, setSuggestionError] = useState<string | null>(null);
   const [isLoadingSuggestion, setIsLoadingSuggestion] = useState(false);
 
@@ -83,6 +86,7 @@ export function EditSidebar({
 
     setSuggestionError(null);
     await mutateAsync({ price: suggestion.suggestedPrice });
+    setLastAppliedSuggestedPrice(suggestion.suggestedPrice);
   };
 
   const handleGenerateSuggestion = async () => {
@@ -125,6 +129,12 @@ export function EditSidebar({
     typeof suggestion?.suggestedPrice === "number"
       ? formatCurrency(suggestion.suggestedPrice)
       : "Sem valor sugerido";
+
+  const canApplySuggestedPrice =
+    typeof suggestion?.suggestedPrice === "number" &&
+    Number.isFinite(suggestion.suggestedPrice) &&
+    suggestion.suggestedPrice > 0 &&
+    suggestion.suggestedPrice !== lastAppliedSuggestedPrice;
 
   useEffect(() => {
     reset({ price: initialPrice });
@@ -185,28 +195,30 @@ export function EditSidebar({
                   </p>
                 </div>
 
-                <Button
-                  type="button"
-                  className="w-full"
-                  onClick={handleApplySuggestedPrice}
-                  disabled={
-                    isPending ||
-                    typeof suggestion.suggestedPrice !== "number" ||
-                    suggestion.suggestedPrice <= 0
-                  }
-                >
-                  {isPending ? (
-                    <>
-                      <Spinner className="mr-1.5 h-4 w-4" />
-                      Aplicando...
-                    </>
-                  ) : (
-                    <>
-                      <Check className="mr-1.5 h-4 w-4" />
-                      Usar preço sugerido
-                    </>
-                  )}
-                </Button>
+                {canApplySuggestedPrice ? (
+                  <Button
+                    type="button"
+                    className="w-full"
+                    onClick={handleApplySuggestedPrice}
+                    disabled={isPending}
+                  >
+                    {isPending ? (
+                      <>
+                        <Spinner className="mr-1.5 h-4 w-4" />
+                        Aplicando...
+                      </>
+                    ) : (
+                      <>
+                        <Check className="mr-1.5 h-4 w-4" />
+                        Usar preço sugerido
+                      </>
+                    )}
+                  </Button>
+                ) : (
+                  <p className="rounded-md border border-border/60 bg-background/80 p-2 text-center text-xs text-muted-foreground">
+                    Gere uma nova sugestão para aplicar outro valor.
+                  </p>
+                )}
               </div>
             ) : (
               <div className="rounded-lg border border-dashed border-border/70 bg-background/70 p-3 text-sm text-muted-foreground">

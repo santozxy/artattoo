@@ -14,7 +14,7 @@ export function InfoCard({
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-muted-foreground">{label}</p>
-        <p className="mt-0.5 truncate text-sm font-medium text-foreground">
+        <p className="mt-0.5 text-sm font-medium text-foreground">
           {value}
         </p>
       </div>
