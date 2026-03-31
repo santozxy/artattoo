@@ -149,6 +149,14 @@ export interface BudgetPriceSuggestionInput {
   currentPrice: number | null;
   referenceImages: string[];
   referenceImagesCount: number;
+  marketContext?: {
+    city?: string | null;
+    state?: string | null;
+    neighborhood?: string | null;
+    zipCode?: string | null;
+    country?: string | null;
+    currency?: string | null;
+  };
 }
 
 export interface BudgetPriceSuggestion {

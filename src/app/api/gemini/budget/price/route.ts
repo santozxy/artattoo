@@ -75,6 +75,33 @@ function parseSuggestion(raw: string): BudgetPriceSuggestion | null {
   }
 }
 
+function applyMarketGuard(
+  suggestion: BudgetPriceSuggestion,
+  currentPrice: number | null,
+): BudgetPriceSuggestion {
+  if (
+    typeof suggestion.suggestedPrice !== "number" ||
+    !Number.isFinite(suggestion.suggestedPrice) ||
+    suggestion.suggestedPrice <= 0 ||
+    typeof currentPrice !== "number" ||
+    !Number.isFinite(currentPrice) ||
+    currentPrice <= 0
+  ) {
+    return suggestion;
+  }
+
+  const maxAnchoredPrice = Number((currentPrice * 1.35).toFixed(2));
+
+  if (suggestion.suggestedPrice <= maxAnchoredPrice) {
+    return suggestion;
+  }
+
+  return {
+    suggestedPrice: maxAnchoredPrice,
+    reason: `${suggestion.reason} Ajuste aplicado com base no preço atual para manter aderência ao mercado local e evitar superestimativa.`.trim(),
+  };
+}
+
 export async function POST(req: Request): Promise<Response> {
   try {
     const data = await req.json();
@@ -96,6 +123,14 @@ export async function POST(req: Request): Promise<Response> {
       ...budget,
       serviceLabel: serviceLabel[budget.service] || "Serviço não informado",
       bodyPlacementLabel: getBodyPlacementLabel(budget.bodyPlacement),
+      marketContext: {
+        city: budget.marketContext?.city || "Não informado",
+        state: budget.marketContext?.state || "Não informado",
+        neighborhood: budget.marketContext?.neighborhood || "Não informado",
+        zipCode: budget.marketContext?.zipCode || "Não informado",
+        country: budget.marketContext?.country || "Brasil",
+        currency: budget.marketContext?.currency || "BRL",
+      },
     };
 
     const referenceImages = Array.isArray(budget.referenceImages)
@@ -129,6 +164,9 @@ Regras obrigatórias:
 - Não invente informações além do payload.
 - A análise visual das imagens de referência deve ter peso principal na precificação.
 - Julgue os campos do formulário em conjunto com as imagens: serviço, tamanho, local do corpo, descrição e preferências.
+- Considere o contexto de mercado brasileiro da localização enviada (cidade/estado/bairro/CEP) para calibrar o valor.
+- Priorize preço justo e competitivo para o mercado local, evitando superestimativa.
+- Se houver preço atual informado, use como âncora e só ultrapasse muito esse valor quando a complexidade visual justificar claramente.
 - Em reason, explique quais aspectos visuais e de complexidade influenciaram o preço.
 - Retorne reason em português brasileiro, em tom consultivo e claro para o tatuador.
 
@@ -144,6 +182,7 @@ ${JSON.stringify(normalizedBudget)}
 Contexto de imagens:
 - Quantidade de URLs recebidas: ${referenceImages.length}
 - Quantidade de imagens anexadas para análise visual: ${imageParts.length}
+- Localização de mercado: ${normalizedBudget.marketContext.city}/${normalizedBudget.marketContext.state}
 `;
 
     const result = await genAI.models.generateContent({
@@ -169,7 +208,9 @@ Contexto de imagens:
       );
     }
 
-    return new Response(JSON.stringify(parsed), {
+    const guardedSuggestion = applyMarketGuard(parsed, budget.currentPrice);
+
+    return new Response(JSON.stringify(guardedSuggestion), {
       headers: { "Content-Type": "application/json" },
     });
   } catch (error) {

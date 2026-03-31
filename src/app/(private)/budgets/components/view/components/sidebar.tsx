@@ -18,6 +18,12 @@ interface EditSidebarProps {
   budget: Budget;
   price: string;
   initialPrice: number | null;
+  studioAddress?: {
+    city?: string | null;
+    state?: string | null;
+    neighborhood?: string | null;
+    zipCode?: string | null;
+  };
   studioId: string;
   budgetId: string;
 }
@@ -26,6 +32,7 @@ export function EditSidebar({
   budget,
   price,
   initialPrice,
+  studioAddress,
   studioId,
   budgetId,
 }: EditSidebarProps) {
@@ -84,6 +91,14 @@ export function EditSidebar({
         currentPrice: initialPrice,
         referenceImages: budget.referenceImages ?? [],
         referenceImagesCount: budget.referenceImages?.length ?? 0,
+        marketContext: {
+          city: studioAddress?.city,
+          state: studioAddress?.state,
+          neighborhood: studioAddress?.neighborhood,
+          zipCode: studioAddress?.zipCode,
+          country: "Brasil",
+          currency: "BRL",
+        },
       });
 
       setSuggestion(result);
@@ -122,7 +137,7 @@ export function EditSidebar({
             variant="outline"
           >
             <Pencil className="mr-2 h-4 w-4" />
-            Editar
+            Editar preço
           </Button>
 
           <div className="rounded-xl border border-primary/25 bg-linear-to-br from-primary/15 via-background to-primary/5 p-4 shadow-sm flex flex-col gap-3">

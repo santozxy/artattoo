@@ -85,9 +85,13 @@ export async function updateBudget(
   budget: UpdateBudget,
 ): Promise<ResponseServerAction> {
   try {
+    const hasPriceUpdate = Object.prototype.hasOwnProperty.call(budget, "price");
+
     const body = {
       ...budget,
-      status: budget.price ? "approved" : budget.status || "pending",
+      ...(hasPriceUpdate
+        ? { status: budget.price ? "approved" : budget.status || "pending" }
+        : {}),
       updatedAt: firestore.Timestamp.now(),
     }
 

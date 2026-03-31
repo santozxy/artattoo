@@ -1,5 +1,6 @@
 "use client";
 
+import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
   Card,
   CardContent,
@@ -16,12 +17,14 @@ import { User } from "@/domains/user/types";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { serviceLabel } from "@/utils/services";
 import { useQuery } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { Pencil, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CancelBudget } from "../form/cancel";
 import { BudgetWhatsappButton } from "../form/send";
+import { BudgetUpdateDetails } from "../form/update-details";
 import { BudgetViewDialog } from "../view";
 import { columns } from "./helpers";
+import { Button } from "@/components/ui/button";
 
 interface BudgetListProps {
   user: User;
@@ -86,6 +89,24 @@ export function BudgetList({ user }: BudgetListProps) {
             actions={(budget) => (
               <>
                 <BudgetViewDialog budget={budget} user={user} />
+                <SheetForm
+                  title="Editar orçamento"
+                  description="Atualize somente os campos principais do orçamento solicitado pelo cliente."
+                  formComponent={BudgetUpdateDetails}
+                  formProps={{ budget, studioId: user.studio.id }}
+                  side="right"
+                  className="w-full overflow-y-auto px-4 pb-4 sm:max-w-xl"
+                  customButton={
+                    <Button
+                      size="icon"
+                      variant="outline"
+                      className="h-8 w-8 sm:hover:bg-transparent"
+                      title="Editar orçamento"
+                    >
+                      <Pencil className="h-4 w-4 text-info" />
+                    </Button>
+                  }
+                />
                 <BudgetWhatsappButton budget={budget} />
                 <CancelBudget budget={budget} studioId={user.studio.id} />
               </>
