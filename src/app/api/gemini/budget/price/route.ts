@@ -166,7 +166,9 @@ Regras obrigatórias:
 - Julgue os campos do formulário em conjunto com as imagens: serviço, tamanho, local do corpo, descrição e preferências.
 - Considere o contexto de mercado brasileiro da localização enviada (cidade/estado/bairro/CEP) para calibrar o valor.
 - Priorize preço justo e competitivo para o mercado local, evitando superestimativa.
+- Adote viés conservador de precificação: em cenários de dúvida, prefira valores mais acessíveis.
 - Se houver preço atual informado, use como âncora e só ultrapasse muito esse valor quando a complexidade visual justificar claramente.
+- Como regra, tente retornar um valor final em torno de 10% a 30% abaixo da sua estimativa inicial para aumentar competitividade no fechamento. Tenha em mente que é melhor fechar um orçamento com preço mais baixo do que perder a venda por superestimar.
 - Em reason, explique quais aspectos visuais e de complexidade influenciaram o preço.
 - Retorne reason em português brasileiro, em tom consultivo e claro para o tatuador.
 

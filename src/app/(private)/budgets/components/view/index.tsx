@@ -63,6 +63,7 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
               initialPrice={budget.price}
               studioId={user.studio.id}
               budgetId={budget.id}
+              studioAddress={user.studio.address}
             />
           </div>
         </div>

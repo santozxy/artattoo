@@ -54,10 +54,6 @@ export function EditSidebar({
     },
   });
 
-  useEffect(() => {
-    reset({ price: initialPrice });
-  }, [initialPrice, reset]);
-
   const { mutateAsync, isPending } = useServerAction<UpdateForm>({
     mutationFn: (data) => updateBudget(studioId, budgetId, data),
     onSuccess: async (_, variables) => {
@@ -75,6 +71,19 @@ export function EditSidebar({
   const handleEditSubmit = handleSubmit(async (data) => {
     await mutateAsync(data);
   });
+
+  const handleApplySuggestedPrice = async () => {
+    if (
+      typeof suggestion?.suggestedPrice !== "number" ||
+      !Number.isFinite(suggestion.suggestedPrice) ||
+      suggestion.suggestedPrice <= 0
+    ) {
+      return;
+    }
+
+    setSuggestionError(null);
+    await mutateAsync({ price: suggestion.suggestedPrice });
+  };
 
   const handleGenerateSuggestion = async () => {
     setSuggestionError(null);
@@ -116,6 +125,10 @@ export function EditSidebar({
     typeof suggestion?.suggestedPrice === "number"
       ? formatCurrency(suggestion.suggestedPrice)
       : "Sem valor sugerido";
+
+  useEffect(() => {
+    reset({ price: initialPrice });
+  }, [initialPrice, reset]);
 
   return (
     <div className="w-full shrink-0 sm:border border-t bg-muted/20 p-6 lg:w-80 sm:m-6 sm:rounded-xl">
@@ -171,6 +184,29 @@ export function EditSidebar({
                     {suggestion.reason}
                   </p>
                 </div>
+
+                <Button
+                  type="button"
+                  className="w-full"
+                  onClick={handleApplySuggestedPrice}
+                  disabled={
+                    isPending ||
+                    typeof suggestion.suggestedPrice !== "number" ||
+                    suggestion.suggestedPrice <= 0
+                  }
+                >
+                  {isPending ? (
+                    <>
+                      <Spinner className="mr-1.5 h-4 w-4" />
+                      Aplicando...
+                    </>
+                  ) : (
+                    <>
+                      <Check className="mr-1.5 h-4 w-4" />
+                      Usar preço sugerido
+                    </>
+                  )}
+                </Button>
               </div>
             ) : (
               <div className="rounded-lg border border-dashed border-border/70 bg-background/70 p-3 text-sm text-muted-foreground">
