@@ -8,19 +8,19 @@ import { appointmentStatusLabel } from "@/utils/appointment";
 import { serviceLabel } from "@/utils/services";
 import { useQuery } from "@tanstack/react-query";
 import {
-    addMonths,
-    eachDayOfInterval,
-    endOfMonth,
-    endOfWeek,
-    format,
-    getMonth,
-    getYear,
-    isSameDay,
-    isSameMonth,
-    isToday,
-    startOfMonth,
-    startOfWeek,
-    subMonths,
+  addMonths,
+  eachDayOfInterval,
+  endOfMonth,
+  endOfWeek,
+  format,
+  getMonth,
+  getYear,
+  isSameDay,
+  isSameMonth,
+  isToday,
+  startOfMonth,
+  startOfWeek,
+  subMonths,
 } from "date-fns";
 import { useMemo, useState } from "react";
 import { AppointmentsDay } from "./appointments-day";
@@ -30,6 +30,8 @@ import { weekDays } from "./helpers";
 import { Legend } from "./legend";
 import { CalendarLoading } from "./loading";
 import { Week } from "./week";
+import { SheetForm } from "@/components/form/containers/sheet-form";
+import { AppointmentCreate } from "../form/create";
 
 interface AppointmentCalendarProps {
   user: User;
@@ -45,12 +47,17 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
   const month = getMonth(currentMonth) + 1;
 
   const { data: appointments = [], isLoading } = useQuery({
-    queryKey: [queryKeys.appointments.list({ studioId: user.studio.id, year, month })],
+    queryKey: [
+      queryKeys.appointments.list({ studioId: user.studio.id, year, month }),
+    ],
     queryFn: () => getAppointments(user.studio.id, undefined, year, month),
   });
 
   const appointmentsInMonth = useMemo(
-    () => appointments.filter((appointment) => isSameMonth(appointment.date, currentMonth)),
+    () =>
+      appointments.filter((appointment) =>
+        isSameMonth(appointment.date, currentMonth),
+      ),
     [appointments, currentMonth],
   );
 
@@ -77,27 +84,29 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
     ? appointmentsByDate.get(format(selectedDate, "yyyy-MM-dd")) || []
     : [];
 
-  const filteredAppointments = selectedDateAppointments.filter((appointment) => {
-    const term = search.toLowerCase().trim();
+  const filteredAppointments = selectedDateAppointments.filter(
+    (appointment) => {
+      const term = search.toLowerCase().trim();
 
-    if (!term) {
-      return true;
-    }
+      if (!term) {
+        return true;
+      }
 
-    const service = appointment.service
-      ? (serviceLabel[appointment.service] || "").toLowerCase()
-      : "";
+      const service = appointment.service
+        ? (serviceLabel[appointment.service] || "").toLowerCase()
+        : "";
 
-    const status = appointmentStatusLabel[appointment.status].toLowerCase();
+      const status = appointmentStatusLabel[appointment.status].toLowerCase();
 
-    return (
-      appointment.client.name.toLowerCase().includes(term) ||
-      service.includes(term) ||
-      status.includes(term) ||
-      (appointment.description || "").toLowerCase().includes(term) ||
-      (appointment.notes || "").toLowerCase().includes(term)
-    );
-  });
+      return (
+        appointment.client.name.toLowerCase().includes(term) ||
+        service.includes(term) ||
+        status.includes(term) ||
+        (appointment.description || "").toLowerCase().includes(term) ||
+        (appointment.notes || "").toLowerCase().includes(term)
+      );
+    },
+  );
 
   const handlePrevMonth = () => setCurrentMonth(subMonths(currentMonth, 1));
   const handleNextMonth = () => setCurrentMonth(addMonths(currentMonth, 1));
@@ -116,15 +125,25 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <Header
-        currentMonth={currentMonth}
-        monthAppointmentsCount={appointmentsInMonth.length}
-        isLoading={isLoading}
-        onPrevMonth={handlePrevMonth}
-        onNextMonth={handleNextMonth}
-        onToday={handleToday}
-      />
-
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Header
+          currentMonth={currentMonth}
+          monthAppointmentsCount={appointmentsInMonth.length}
+          isLoading={isLoading}
+          onPrevMonth={handlePrevMonth}
+          onNextMonth={handleNextMonth}
+          onToday={handleToday}
+        />
+        <div className="hidden sm:block">
+          <SheetForm
+            title="Adicionar agendamento"
+            description="Cadastre um novo agendamento para o cliente."
+            formComponent={AppointmentCreate}
+            formProps={{ user }}
+            buttonText="Cadastrar"
+          />
+        </div>
+      </div>
       <div className="flex flex-col gap-2">
         <div className="overflow-hidden rounded-xl border border-border bg-card">
           <Week weekDays={weekDays} />

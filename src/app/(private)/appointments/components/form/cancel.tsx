@@ -53,8 +53,8 @@ export function CancelAppointment({
       <DialogTrigger asChild>
         <Button
           size="icon"
-          variant="outline"
-          className="h-8 w-8 sm:hover:bg-transparent"
+          variant="ghost"
+          className="h-8 w-8 hover:bg-destructive/10 hover:text-destructive"
           title={
             isCanceled ? "Agendamento já cancelado" : "Cancelar agendamento"
           }

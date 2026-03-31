@@ -42,15 +42,7 @@ export default async function Appointments() {
             }
           />
         </div>
-        <div className="hidden sm:block">
-          <SheetForm
-            title="Adicionar agendamento"
-            description="Cadastre um novo agendamento para o cliente."
-            formComponent={AppointmentCreate}
-            formProps={{ user }}
-            buttonText="Novo agendamento"
-          />
-        </div>
+     
       </div>
       <AppointmentCalendar user={user} />
     </>

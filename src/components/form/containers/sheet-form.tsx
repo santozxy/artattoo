@@ -67,9 +67,9 @@ export function SheetForm({
       <SheetTrigger asChild>
         {isEdit ? (
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
-            className="h-8 w-8 sm:hover:bg-transparent"
+            className="h-8 w-8 hover:bg-warning/10 hover:text-warning"
             title="Editar"
           >
             <PenBoxIcon className="h-4 w-4 text-warning" />

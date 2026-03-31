@@ -49,8 +49,8 @@ export function ConcludeAppointment({
       <DialogTrigger asChild>
         <Button
           size="icon"
-          variant="outline"
-          className="h-8 w-8 sm:hover:bg-transparent"
+          variant="ghost"
+          className="h-8 w-8 hover:bg-success/10 hover:text-success"
           title={
             isCompleted ? "Agendamento já concluído" : "Concluir agendamento"
           }
