@@ -62,7 +62,7 @@ export function EditSidebar({
   const { mutateAsync, isPending } = useServerAction<UpdateForm>({
     mutationFn: (data) => updateBudget(studioId, budgetId, data),
     onSuccess: async (_, variables) => {
-      await refetchQuery([queryKeys.budgets.lists()]);
+      await refetchQuery(queryKeys.budgets.lists());
       setIsEditing(false);
       reset(variables);
     },

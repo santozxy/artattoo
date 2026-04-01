@@ -104,8 +104,8 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
     mutationFn: (data) => createAppointment(user.studio.id, data),
     onSuccess: async () => {
       await Promise.all([
-        refetchQuery([queryKeys.appointments.lists()]),
-        refetchQuery([queryKeys.clients.lists()]),
+        refetchQuery(queryKeys.appointments.lists()),
+        refetchQuery(queryKeys.clients.lists()),
       ]);
       onSuccess();
       reset({

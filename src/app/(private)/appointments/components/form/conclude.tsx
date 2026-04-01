@@ -2,13 +2,13 @@
 
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
 } from "@/components/ui/dialog";
 import { updateAppointmentStatus } from "@/domains/appointments/actions";
 import { Appointment } from "@/domains/appointments/types";
@@ -35,7 +35,7 @@ export function ConcludeAppointment({
     mutationFn: async () =>
       updateAppointmentStatus(studioId, appointment.id, "completed"),
     onSuccess: async () => {
-      await refetchQuery([queryKeys.appointments.lists()]);
+      await refetchQuery(queryKeys.appointments.lists());
       setOpen(false);
     },
   });

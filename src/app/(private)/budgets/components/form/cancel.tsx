@@ -2,13 +2,13 @@
 
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
 } from "@/components/ui/dialog";
 import { cancelBudget } from "@/domains/budgets/actions";
 import type { Budget } from "@/domains/budgets/types";
@@ -29,7 +29,7 @@ export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
   const { mutateAsync, isPending } = useServerAction({
     mutationFn: async () => cancelBudget(studioId, budget.id),
     onSuccess: async () => {
-      await refetchQuery([queryKeys.budgets.lists()]);
+      await refetchQuery(queryKeys.budgets.lists());
       setOpen(false);
     },
   });

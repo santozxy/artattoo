@@ -46,12 +46,12 @@ export function AppointmentUpdate({
   onSuccess,
 }: UpdateAppointmentProps) {
   const { data: budgets = [] } = useQuery({
-    queryKey: [queryKeys.budgets.list({ studioId: user.studio.id })],
+    queryKey: queryKeys.budgets.list({ studioId: user.studio.id }),
     queryFn: () => getBudgets(user.studio.id),
   });
 
   const { data: clients = [] } = useQuery({
-    queryKey: [queryKeys.clients.list({ studioId: user.studio.id })],
+    queryKey: queryKeys.clients.list({ studioId: user.studio.id }),
     queryFn: () => getClients(user.studio.id),
   });
 
@@ -129,8 +129,8 @@ export function AppointmentUpdate({
     mutationFn: (data) => updateAppointment(user.studio.id, appointment.id, data),
     onSuccess: async () => {
       await Promise.all([
-        refetchQuery([queryKeys.appointments.lists()]),
-        refetchQuery([queryKeys.clients.lists()]),
+        refetchQuery(queryKeys.appointments.lists()),
+        refetchQuery(queryKeys.clients.lists()),
       ]);
       onSuccess();
     },

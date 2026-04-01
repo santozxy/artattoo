@@ -30,7 +30,7 @@ export function UpdatePromotion({
   const { mutateAsync, isPending } = useServerAction<UpdatePromotionData>({
     mutationFn: (data) => updatePromotion(studioId, promotion.id, data),
     onSuccess: async () => {
-      await refetchQuery([queryKeys.promotions.lists()]);
+      await refetchQuery(queryKeys.promotions.lists());
       onSuccess();
       reset();
     },

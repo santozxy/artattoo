@@ -2,13 +2,13 @@
 
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
 } from "@/components/ui/dialog";
 import { deleteExpense } from "@/domains/expenses/actions";
 import type { Expense } from "@/domains/expenses/types";
@@ -32,7 +32,7 @@ export function DeleteExpense({
   const { mutateAsync, isPending } = useServerAction({
     mutationFn: async () => deleteExpense(studioId, expense.id),
     onSuccess: async () => {
-      await refetchQuery([queryKeys.expenses.lists()]);
+      await refetchQuery(queryKeys.expenses.lists());
     },
   });
   const [open, setOpen] = useState(false);

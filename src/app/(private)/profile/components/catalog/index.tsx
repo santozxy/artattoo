@@ -6,16 +6,16 @@ import { ControlledImages } from "@/components/form/controllers/controlled-image
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
 import {
-  CatalogSettingsForm,
-  type CatalogSettings,
+    CatalogSettingsForm,
+    type CatalogSettings,
 } from "@/domains/catalog/types";
 import { getPromotions } from "@/domains/promotions/client";
 import type { User } from "@/domains/user/types";
@@ -23,9 +23,9 @@ import { useList } from "@/hooks/use-list";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import {
-  DEFAULT_CATALOG_PRIMARY_COLOR,
-  DEFAULT_CATALOG_THEME_MODE,
-  getStyleForCatalogColor,
+    DEFAULT_CATALOG_PRIMARY_COLOR,
+    DEFAULT_CATALOG_THEME_MODE,
+    getStyleForCatalogColor,
 } from "@/utils/catalog";
 import { catalogNamedColorOptions } from "@/utils/colors";
 import { formatAddress } from "@/utils/location";
@@ -128,7 +128,7 @@ export function CatalogSettings({ user }: { user: User }) {
   );
 
   const { items: promotions } = useList({
-    queryKey: [queryKeys.promotions.list({ studioId: user.studio.id })],
+    queryKey: queryKeys.promotions.list({ studioId: user.studio.id }),
     queryFn: () => getPromotions(user.studio.id),
   });
 

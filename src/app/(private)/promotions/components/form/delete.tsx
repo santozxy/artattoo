@@ -29,7 +29,7 @@ export function DeletePromotion({ studioId, promotion }: DeletePromotionProps) {
   const { mutateAsync, isPending } = useServerAction({
     mutationFn: async () => deletePromotion(studioId, promotion.id),
     onSuccess: async () => {
-      await refetchQuery([queryKeys.promotions.lists()]);
+      await refetchQuery(queryKeys.promotions.lists());
     },
   });
 

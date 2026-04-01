@@ -22,7 +22,7 @@ export function CreatePromotion({ studioId, onSuccess }: CreatePromotionProps) {
   const { mutateAsync, isPending } = useServerAction<CreatePromotionData>({
     mutationFn: (data) => createPromotion(studioId, data),
     onSuccess: async () => {
-      await refetchQuery([queryKeys.promotions.lists()]);
+      await refetchQuery(queryKeys.promotions.lists());
       onSuccess();
       reset();
     },

@@ -1,14 +1,14 @@
 "use client";
 
-import { DataTable } from "@/components/ui/data-table";
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
+import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { getExpenses } from "@/domains/expenses/client";
@@ -21,9 +21,9 @@ import { useMemo, useState } from "react";
 import { DeleteExpense } from "../form/delete";
 import { UpdateExpense } from "../form/update";
 import { columns } from "./helpers";
+import { Overview } from "./overview";
 import { SelectMonth } from "./select-month";
 import { SelectYear } from "./select-year";
-import { Overview } from "./overview";
 
 interface ExpensesListProps {
   user: User;
@@ -35,13 +35,11 @@ export function ExpensesList({ user }: ExpensesListProps) {
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
 
   const { items, isLoading } = useList({
-    queryKey: [
-      queryKeys.expenses.list({
-        studioId: user.studio.id,
-        month: selectedMonth,
-        year: selectedYear,
-      }),
-    ],
+    queryKey: queryKeys.expenses.list({
+      studioId: user.studio.id,
+      month: selectedMonth,
+      year: selectedYear,
+    }),
     queryFn: async () => getExpenses(user.id, selectedMonth, selectedYear),
   });
 

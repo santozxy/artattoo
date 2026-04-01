@@ -8,10 +8,10 @@ import { ControlledTextarea } from "@/components/form/controllers/controlled-tex
 import { Button } from "@/components/ui/button";
 import { updateBudget } from "@/domains/budgets/actions";
 import {
-  BodyPlacement,
-  Budget,
-  PreferredShift,
-  WeekDay,
+    BodyPlacement,
+    Budget,
+    PreferredShift,
+    WeekDay,
 } from "@/domains/budgets/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
@@ -64,7 +64,7 @@ export function BudgetUpdateDetails({
         description: data.description?.trim() || null,
       }),
     onSuccess: async () => {
-      await refetchQuery([queryKeys.budgets.lists()]);
+      await refetchQuery(queryKeys.budgets.lists());
       onSuccess();
     },
   });

@@ -28,7 +28,7 @@ export function PromotionsList({ studioId }: PromotionsListProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
   const { items, isLoading } = useList({
-    queryKey: [queryKeys.promotions.list({ studioId })],
+    queryKey: queryKeys.promotions.list({ studioId }),
     queryFn: () => getPromotions(studioId),
   });
 

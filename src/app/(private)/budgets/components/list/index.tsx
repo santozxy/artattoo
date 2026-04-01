@@ -34,7 +34,7 @@ export function BudgetList({ user }: BudgetListProps) {
   const [search, setSearch] = useState("");
 
   const { data: budgets, isLoading } = useQuery({
-    queryKey: [queryKeys.budgets.list({ studioId: user.studio.id })],
+    queryKey: queryKeys.budgets.list({ studioId: user.studio.id }),
     queryFn: () => getBudgets(user.studio.id),
   });
 
