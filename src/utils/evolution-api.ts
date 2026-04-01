@@ -79,21 +79,29 @@ export function buildPublicBudgetReceivedMessage(
   input: PublicBudgetMessageInput,
 ) {
   return [
-    `Olá ${input.clientName}, recebemos seu orçamento no estúdio ${input.studioName}.`,
+    `Olá, ${input.clientName}! 👋`,
     "",
-    "Obrigado pelo interesse. Em breve entraremos em contato para alinhar os próximos passos.",
+    `Recebemos seu orçamento no estúdio ${input.studioName} 🖤`,
+    "",
+    "✨ Obrigado pelo interesse no nosso trabalho!",
+    "Em breve entraremos em contato para alinhar os próximos passos.",
+    "",
+    "Se quiser adiantar alguma informação, é só responder por aqui 💬",
   ].join("\n");
 }
 
 export function buildBudgetReadyMessage(input: BudgetReadyMessageInput) {
   return [
-    `Olá ${input.clientName}, seu orçamento no estúdio ${input.studioName} foi atualizado.`,
+    `Olá, ${input.clientName}! 👋`,
     "",
-    `Serviço: ${input.service}`,
-    `Local do corpo: ${input.bodyPlacement}`,
-    `Valor: ${input.price}`,
+    `Seu orçamento no estúdio ${input.studioName} foi atualizado ✅`,
     "",
-    "Se tiver dúvidas, podemos continuar o atendimento por aqui.",
+    "🧾 Resumo do orçamento:",
+    `• Serviço: ${input.service}`,
+    `• Local do corpo: ${input.bodyPlacement}`,
+    `• Valor: ${input.price}`,
+    "",
+    "Se tiver dúvidas, seguimos o atendimento por aqui 💬",
   ].join("\n");
 }
 
@@ -101,11 +109,15 @@ export function buildAppointmentConfirmationMessage(
   input: AppointmentConfirmationMessageInput,
 ) {
   return [
-    `Olá ${input.clientName}, seu agendamento está confirmado no estúdio ${input.studioName}.`,
+    `Olá, ${input.clientName}! 👋`,
     "",
-    `Serviço: ${input.service}`,
-    `Data e horário: ${input.dateTime}`,
+    `Seu agendamento no estúdio ${input.studioName} está confirmado ✅`,
     "",
-    "Qualquer dúvida, estou à disposição por aqui.",
+    "📌 Detalhes:",
+    `• Serviço: ${input.service}`,
+    `• Data e horário: ${input.dateTime}`,
+    "",
+    "Nos vemos em breve! ✨",
+    "Se precisar de algo, estou à disposição por aqui 💬",
   ].join("\n");
 }

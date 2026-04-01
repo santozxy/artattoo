@@ -20,12 +20,19 @@ export function ClientUpdate({
   onSuccess,
   client,
 }: ClientUpdateProps) {
-  const defaultValues = {
-    name: client.name,
-    email: client.email,
-    phone: client.phone,
-    birthday: client.birthday,
-  };
+  const {
+    control,
+    reset,
+    handleSubmit,
+    formState: { isDirty },
+  } = useForm<UpdateClient>({
+    defaultValues: {
+      name: client.name,
+      email: client.email,
+      phone: client.phone,
+      birthday: client.birthday,
+    },
+  });
 
   const { mutateAsync, isPending } = useServerAction<UpdateClient>({
     mutationFn: (data) => updateClient(studioId, client.id, data),
@@ -34,14 +41,6 @@ export function ClientUpdate({
       onSuccess();
       reset();
     },
-  });
-  const {
-    control,
-    reset,
-    handleSubmit,
-    formState: { isDirty },
-  } = useForm<UpdateClient>({
-    defaultValues: defaultValues,
   });
 
   const onSubmit = async (data: UpdateClient) => {
