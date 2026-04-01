@@ -9,32 +9,31 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { regenerateWhatsappQrCode } from "@/domains/evolution-api/actions";
+import { getWhatsappAutomationStatus } from "@/domains/evolution-api/client";
 import {
-  getWhatsappAutomationStatus,
-  regenerateWhatsappQrCode,
-} from "@/domains/evolution-api/actions";
-import { WhatsappAutomationStatus } from "@/domains/evolution-api/types";
+  WhatsappAutomationSettings,
+  WhatsappAutomationStatus,
+} from "@/domains/evolution-api/types";
 import { useServerAction } from "@/hooks/use-server-action";
+import { queryClient } from "@/lib/tanstack-query/client";
+import { queryKeys } from "@/lib/tanstack-query/keys";
+import { useQuery } from "@tanstack/react-query";
 import { QrCode, RefreshCw, Smartphone } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
+import { getConnectionLabel, getConnectionVariant } from "./helpers";
 import { QrCodePanel } from "./qr-code";
-import { getConnectionVariant, getConnectionLabel } from "./helpers";
 
 interface ConnectionProps {
   instance: string;
+  settings: WhatsappAutomationSettings;
 }
 
-export function Connection({ instance }: ConnectionProps) {
-  const [data, setData] = useState<WhatsappAutomationStatus | null>(null);
-
-  const { mutateAsync: loadStatus, isPending: isLoadingStatus } =
-    useServerAction<void, WhatsappAutomationStatus>({
-      mutationFn: async () => getWhatsappAutomationStatus(),
-      disableSuccessToast: true,
-      onSuccess: (response) => {
-        if (!response.data) return;
-        setData(response.data);
-      },
+export function Connection({ instance, settings }: ConnectionProps) {
+  const { data, isLoading, isFetching, refetch } =
+    useQuery<WhatsappAutomationStatus>({
+      queryKey: queryKeys.whatsapp.status({ instance }),
+      queryFn: () => getWhatsappAutomationStatus(instance, settings),
     });
 
   const { mutateAsync: refreshQrCode, isPending: isRefreshingQr } =
@@ -42,21 +41,21 @@ export function Connection({ instance }: ConnectionProps) {
       mutationFn: async () => regenerateWhatsappQrCode(),
       onSuccess: (response) => {
         if (!response.data) return;
-        setData(response.data);
+        queryClient.setQueryData(
+          queryKeys.whatsapp.status({ instance }),
+          response.data,
+        );
       },
     });
 
   const state = data?.state || "close";
   const currentInstance = data?.instance || instance;
+  const isLoadingStatus = isLoading || isFetching;
   const isBusy = isLoadingStatus || isRefreshingQr;
   const canShowQr = useMemo(
-    () => Boolean(data?.qrCodeBase64 && state !== "open"),
-    [state, data?.qrCodeBase64],
+    () => Boolean(data?.qrCode && state !== "open"),
+    [state, data?.qrCode],
   );
-
-  useEffect(() => {
-    void loadStatus(undefined);
-  }, [loadStatus]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -92,7 +91,7 @@ export function Connection({ instance }: ConnectionProps) {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => void loadStatus(undefined)}
+                onClick={() => void refetch()}
                 disabled={isBusy}
                 loading={isLoadingStatus}
                 loadingTitle="Atualizando..."
@@ -103,7 +102,7 @@ export function Connection({ instance }: ConnectionProps) {
 
               <Button
                 type="button"
-                onClick={() => void refreshQrCode(undefined)}
+                onClick={() => refreshQrCode()}
                 disabled={isBusy || state === "open"}
                 loading={isRefreshingQr}
                 loadingTitle="Gerando..."
@@ -118,7 +117,7 @@ export function Connection({ instance }: ConnectionProps) {
 
       <QrCodePanel
         visible={canShowQr}
-        qrCodeBase64={data?.qrCodeBase64 || null}
+        qrCode={data?.qrCode || null}
         pairingCode={data?.pairingCode || null}
       />
     </div>

@@ -9,7 +9,7 @@ interface WhatsappProfileTabProps {
 export function WhatsappManager({ user }: WhatsappProfileTabProps) {
   return (
     <div className="flex flex-col gap-6">
-      <Connection instance={user.instance} />
+      <Connection instance={user.instance} settings={user.whatsapp} />
       <Automations whatsapp={user.whatsapp} />
     </div>
   );

@@ -1,7 +1,7 @@
 import { HandleError } from "@/api/error";
 import { StatusServer } from "@/api/types";
 
-export async function fetchEvolutionApi<T>(
+export async function fetchServerEvolutionApi<T>(
   path: string,
   options?: Omit<RequestInit, "body"> & { body?: object },
 ) {

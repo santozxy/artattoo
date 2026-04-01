@@ -26,27 +26,23 @@ export function Automations({ whatsapp }: AutomationsProps) {
     reset,
     formState: { isDirty },
   } = useForm<WhatsappAutomationSettings>({
-    defaultValues: {
-      newAppointment: whatsapp.newAppointment,
-      newBudget: whatsapp.newBudget,
+    defaultValues: { ...whatsapp },
+  });
+
+  const { mutateAsync, isPending: isSavingSettings } = useServerAction<
+    WhatsappAutomationSettings,
+    WhatsappAutomationSettings
+  >({
+    mutationFn: async (data) => updateWhatsappAutomationSettings(data),
+    onSuccess: (response) => {
+      const settings = response.data;
+      if (!settings) return;
+      reset(settings);
     },
   });
 
-  const { mutateAsync: saveSettings, isPending: isSavingSettings } =
-    useServerAction<
-      Partial<WhatsappAutomationSettings>,
-      WhatsappAutomationSettings
-    >({
-      mutationFn: async (data) => updateWhatsappAutomationSettings(data),
-      onSuccess: (response) => {
-        const settings = response.data;
-        if (!settings) return;
-        reset(settings);
-      },
-    });
-
   const onSubmit = async (data: WhatsappAutomationSettings) => {
-    await saveSettings(data);
+    await mutateAsync(data);
   };
 
   return (

@@ -1,17 +1,17 @@
 import Image from "next/image";
 
 interface QrCodePanelProps {
-  qrCodeBase64: string | null;
+  qrCode: string | null;
   pairingCode: string | null;
   visible: boolean;
 }
 
 export function QrCodePanel({
-  qrCodeBase64,
+  qrCode,
   pairingCode,
   visible,
 }: QrCodePanelProps) {
-  if (!visible || !qrCodeBase64) {
+  if (!visible || !qrCode) {
     return null;
   }
 
@@ -23,7 +23,7 @@ export function QrCodePanel({
 
       <div className="w-full flex justify-center">
         <Image
-          src={qrCodeBase64}
+          src={qrCode}
           alt="QR Code de conexao do WhatsApp"
           width={208}
           height={208}

@@ -55,6 +55,11 @@ const dashboardKeys = {
     [...dashboardKeys.all, "annual-gains", params ?? {}] as const,
 };
 
+const whatsappKeys = {
+  all: ["whatsapp"] as const,
+  status: (params?: Params) => [...whatsappKeys.all, "status", params ?? {}] as const,
+};
+
 export const queryKeys = {
   appointments: appointmentsKeys,
   budgets: budgetsKeys,
@@ -62,4 +67,5 @@ export const queryKeys = {
   expenses: expensesKeys,
   promotions: promotionsKeys,
   dashboard: dashboardKeys,
+  whatsapp: whatsappKeys,
 };

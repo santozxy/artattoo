@@ -1,11 +1,11 @@
-import { fetchEvolutionApi } from "@/lib/evolution-api/fetch";
+import { fetchServerEvolutionApi } from "@/lib/evolution-api/server";
 import {
   EvolutionConnectInstanceResponse,
   EvolutionConnectionStateResponse,
 } from "./types";
 
 export async function connectEvolutionInstance(instanceName: string) {
-  return fetchEvolutionApi<EvolutionConnectInstanceResponse>(
+  return fetchServerEvolutionApi<EvolutionConnectInstanceResponse>(
     `/instance/connect/${instanceName}`,
     {
       method: "GET",
@@ -14,7 +14,7 @@ export async function connectEvolutionInstance(instanceName: string) {
 }
 
 export async function getEvolutionConnectionState(instanceName: string) {
-  return fetchEvolutionApi<EvolutionConnectionStateResponse>(
+  return fetchServerEvolutionApi<EvolutionConnectionStateResponse>(
     `/instance/connectionState/${instanceName}`,
     {
       method: "GET",

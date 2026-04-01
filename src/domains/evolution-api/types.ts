@@ -48,7 +48,7 @@ export interface WhatsappAutomationStatus {
   instance: string;
   state: EvolutionConnectionState;
   connected: boolean;
-  qrCodeBase64: string | null;
+  qrCode: string | null;
   pairingCode: string | null;
   settings: WhatsappAutomationSettings;
 }

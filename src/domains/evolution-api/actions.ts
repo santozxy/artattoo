@@ -1,7 +1,7 @@
 "use server";
 
 import { ResponseServerAction, StatusServer } from "@/api/types";
-import { fetchEvolutionApi } from "@/lib/evolution-api/fetch";
+import { fetchServerEvolutionApi } from "@/lib/evolution-api/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import {
@@ -17,7 +17,6 @@ import {
   getEvolutionConnectionState,
 } from "./server";
 import {
-  EvolutionConnectionState,
   EvolutionCreateInstanceResponse,
   EvolutionSendTextPayload,
   EvolutionSendTextResponse,
@@ -32,7 +31,7 @@ import {
 const DEFAULT_DELAY = 100;
 
 async function createEvolutionInstance(instanceName: string) {
-  return fetchEvolutionApi<EvolutionCreateInstanceResponse>(
+  return fetchServerEvolutionApi<EvolutionCreateInstanceResponse>(
     "/instance/create",
     {
       method: "POST",
@@ -40,6 +39,12 @@ async function createEvolutionInstance(instanceName: string) {
         instanceName,
         qrcode: true,
         integration: "WHATSAPP-BAILEYS",
+        rejectCall: false,
+        groupsIgnore: false,
+        alwaysOnline: false,
+        readMessages: false,
+        readStatus: false,
+        syncFullHistory: false,
       },
     },
   );
@@ -49,7 +54,7 @@ async function sendEvolutionTextMessage(
   instanceName: string,
   payload: EvolutionSendTextPayload,
 ) {
-  return fetchEvolutionApi<EvolutionSendTextResponse>(
+  return fetchServerEvolutionApi<EvolutionSendTextResponse>(
     `/message/sendText/${instanceName}`,
     {
       method: "POST",
@@ -68,7 +73,6 @@ async function ensureEvolutionInstanceExists(instance: string) {
     return;
   } catch (error) {
     const message = getEvolutionErrorMessage(error);
-
     if (!isEvolutionInstanceNotFound(message)) {
       throw error;
     }
@@ -148,144 +152,6 @@ async function sendWhatsappMessageByStudioData(
   }
 }
 
-async function buildWhatsappAutomationStatus(
-  instance: string,
-  settings: WhatsappAutomationSettings,
-): Promise<WhatsappAutomationStatus> {
-  let state: EvolutionConnectionState = "close";
-  let qrCodeBase64: string | null = null;
-  let pairingCode: string | null = null;
-
-  await ensureEvolutionInstanceExists(instance);
-
-  try {
-    const connection = await getEvolutionConnectionState(instance);
-    state = normalizeEvolutionConnectionState(connection.instance?.state);
-  } catch {
-    state = "close";
-  }
-
-  if (state !== "open") {
-    try {
-      const connect = await connectEvolutionInstance(instance);
-      qrCodeBase64 = connect.base64 || null;
-      pairingCode = connect.code || connect.pairingCode || null;
-
-      if (qrCodeBase64 || pairingCode) {
-        state = "connecting";
-      }
-    } catch (error) {
-      console.error("Error getting WhatsApp qr code", error);
-    }
-  }
-
-  return {
-    instance,
-    state,
-    connected: state === "open",
-    qrCodeBase64,
-    pairingCode,
-    settings,
-  };
-}
-
-export async function createWhatsappInstance(): Promise<
-  ResponseServerAction<WhatsappAutomationStatus>
-> {
-  const user = await getUser();
-
-  if (!user) {
-    return {
-      status: StatusServer.error,
-      message: "Usuário não autenticado",
-    };
-  }
-
-  try {
-    const instance = user.instance;
-
-    if (user.instance !== instance) {
-      await db.collection(Collections.users).doc(user.id).update({
-        instance,
-        updatedAt: firestore.Timestamp.now(),
-      });
-    }
-
-    const settings: WhatsappAutomationSettings = {
-      newAppointment: Boolean(user.whatsapp?.newAppointment),
-      newBudget: Boolean(user.whatsapp?.newBudget),
-    };
-
-    try {
-      await createEvolutionInstance(instance);
-    } catch (error) {
-      const message = getEvolutionErrorMessage(error);
-      if (!isEvolutionInstanceAlreadyExists(message)) {
-        throw error;
-      }
-    }
-
-    const status = await buildWhatsappAutomationStatus(instance, settings);
-
-    return {
-      status: StatusServer.success,
-      message: "Instância do WhatsApp preparada com sucesso",
-      data: status,
-    };
-  } catch (error) {
-    console.error("Error creating WhatsApp instance", error);
-
-    return {
-      status: StatusServer.error,
-      message: getEvolutionErrorMessage(error),
-    };
-  }
-}
-
-export async function getWhatsappAutomationStatus(): Promise<
-  ResponseServerAction<WhatsappAutomationStatus>
-> {
-  const user = await getUser();
-
-  if (!user) {
-    return {
-      status: StatusServer.error,
-      message: "Usuário não autenticado",
-    };
-  }
-
-  try {
-    const instance = user.instance;
-
-    if (user.instance !== instance) {
-      await db.collection(Collections.users).doc(user.id).update({
-        instance,
-        updatedAt: firestore.Timestamp.now(),
-      });
-    }
-
-    const settings: WhatsappAutomationSettings = {
-      newAppointment: Boolean(user.whatsapp?.newAppointment),
-      newBudget: Boolean(user.whatsapp?.newBudget),
-    };
-
-    const status = await buildWhatsappAutomationStatus(instance, settings);
-
-    return {
-      status: StatusServer.success,
-      message: "Status do WhatsApp carregado",
-      data: status,
-    };
-  } catch (error) {
-    console.error("Error loading WhatsApp status", error);
-
-    return {
-      status: StatusServer.error,
-      message: getEvolutionErrorMessage(error),
-    };
-  }
-}
-
 export async function regenerateWhatsappQrCode(): Promise<
   ResponseServerAction<WhatsappAutomationStatus>
 > {
@@ -300,13 +166,6 @@ export async function regenerateWhatsappQrCode(): Promise<
 
   try {
     const instance = user.instance;
-
-    if (user.instance !== instance) {
-      await db.collection(Collections.users).doc(user.id).update({
-        instance,
-        updatedAt: firestore.Timestamp.now(),
-      });
-    }
 
     const settings: WhatsappAutomationSettings = {
       newAppointment: Boolean(user.whatsapp?.newAppointment),
@@ -330,7 +189,7 @@ export async function regenerateWhatsappQrCode(): Promise<
           instance,
           state,
           connected: true,
-          qrCodeBase64: null,
+          qrCode: null,
           pairingCode: null,
           settings,
         },
@@ -346,7 +205,7 @@ export async function regenerateWhatsappQrCode(): Promise<
         instance,
         state: "connecting",
         connected: false,
-        qrCodeBase64: connect.base64 || null,
+        qrCode: connect.base64 || null,
         pairingCode: connect.code || connect.pairingCode || null,
         settings,
       },

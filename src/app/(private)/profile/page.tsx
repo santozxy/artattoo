@@ -18,6 +18,8 @@ export const metadata: Metadata = {
 export default async function ProfilePage() {
   const user = await getUser();
 
+  console.log("Fetched user data in ProfilePage:", user);
+
   if (!user) {
     redirect("/login");
   }
