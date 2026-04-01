@@ -68,7 +68,7 @@ export function ClientUpdate({
         rules={{
           required: "O email é obrigatório",
           pattern: {
-            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+            value: regexPatterns.email,
             message: "Email inválido",
           },
         }}
