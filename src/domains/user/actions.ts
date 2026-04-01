@@ -39,6 +39,7 @@ export async function createUser(data: CreateUser) {
         slogan: data.studio?.slogan || null,
         styles: data.studio?.styles || [],
       },
+      instance: `artattoo-${create.uid}`,
       subscription: {
         isTrial: true,
         isPro: false,
