@@ -1,43 +1,52 @@
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import Image from "next/image";
 
 interface QrCodePanelProps {
   qrCode: string | null;
-  pairingCode: string | null;
-  visible: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
 export function QrCodePanel({
   qrCode,
-  pairingCode,
-  visible,
+  open,
+  onOpenChange,
 }: QrCodePanelProps) {
-  if (!visible || !qrCode) {
+  if (!qrCode) {
     return null;
   }
 
   return (
-    <div className="rounded-xl border border-border/70 p-4 space-y-3">
-      <p className="text-sm text-muted-foreground">
-        Escaneie o QR Code abaixo com o WhatsApp para concluir a conexao.
-      </p>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="w-[calc(100%-1.5rem)] max-w-md rounded-2xl p-4 sm:p-6">
+        <DialogHeader>
+          <DialogTitle>Conectar WhatsApp</DialogTitle>
+          <DialogDescription>
+            Escaneie o QR Code abaixo no WhatsApp para concluir a conexão.
+          </DialogDescription>
+        </DialogHeader>
 
-      <div className="w-full flex justify-center">
-        <Image
-          src={qrCode}
-          alt="QR Code de conexao do WhatsApp"
-          width={208}
-          height={208}
-          unoptimized
-          className="h-52 w-52 rounded-lg border border-border/70 bg-white p-2"
-        />
-      </div>
+        <div className="mx-auto w-full max-w-72 rounded-xl border border-border/70 bg-white p-2 sm:p-3">
+          <Image
+            src={qrCode}
+            alt="QR Code de conexão do WhatsApp"
+            width={320}
+            height={320}
+            unoptimized
+            className="h-auto w-full"
+          />
+        </div>
 
-      {pairingCode ? (
-        <p className="text-center text-sm text-muted-foreground">
-          Codigo de pareamento:{" "}
-          <span className="font-medium">{pairingCode}</span>
+        <p className="text-center text-xs text-muted-foreground">
+          O status será atualizado automaticamente após a leitura.
         </p>
-      ) : null}
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

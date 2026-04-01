@@ -31,24 +31,43 @@ export async function fetchClientEvolutionApi<T>(
     });
   });
 
-  const data: T = await response.json().catch(() => null);
+  const raw = await response.text().catch(() => "");
+
+  let data: T | null = null;
+  if (raw) {
+    try {
+      data = JSON.parse(raw) as T;
+    } catch {
+      data = raw as T;
+    }
+  }
 
   if (!response.ok) {
-    const errorData = data as {
-      message: string;
-      status: number;
-    };
+    const errorData = data as
+      | {
+          message?: string;
+          status?: number;
+        }
+      | string
+      | null;
+
+    const parsedMessage =
+      typeof errorData === "string"
+        ? errorData
+        : errorData?.message || `Erro na requisição (${response.status})`;
+
     if (options?.method !== "GET") {
       throw {
-        message: errorData?.message,
-        status: errorData?.status,
+        message: parsedMessage,
+        status: response.status,
       };
     }
+
     throw new HandleError({
-      message: errorData?.message || "Erro ao processar a requisição.",
+      message: parsedMessage,
       status: StatusServer.error,
     });
   }
 
-  return data;
+  return data as T;
 }

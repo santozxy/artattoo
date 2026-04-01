@@ -96,6 +96,8 @@ export const mask: { [key in MaskKey]: MaskType } = {
   ],
   cep: [/\d/, /\d/, /\d/, /\d/, /\d/, "-", /\d/, /\d/, /\d/],
   phoneFixed: [
+    /\d/,
+    /\d/,
     "(",
     /\d/,
     /\d/,
@@ -112,10 +114,12 @@ export const mask: { [key in MaskKey]: MaskType } = {
     /\d/,
   ],
   phoneMobile: [
-    "(",
+    "+",
     /\d/,
     /\d/,
-    ")",
+    " ",
+    /\d/,
+    /\d/,
     " ",
     /\d/,
     /\d/,

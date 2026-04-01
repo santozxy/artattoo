@@ -35,7 +35,7 @@ export function isEvolutionInstanceAlreadyExists(message: string) {
 }
 
 export function isEvolutionInstanceNotFound(message: string) {
-  return /not\s*found|nao\s*encontrad|não\s*encontrad|instance\s*not\s*found|instan(cia|ce).*(nao|não|not)/i.test(
+  return /\b404\b|not\s*found|nao\s*encontrad|não\s*encontrad|instance\s*not\s*found|instan(cia|ce).*(nao|não|not)/i.test(
     message,
   );
 }

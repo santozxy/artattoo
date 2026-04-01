@@ -43,7 +43,7 @@ export function ClientsStep() {
         control={control}
         name="client.phone"
         label="Telefone (Whatsapp)"
-        placeholder="(99) 99999-9999"
+        placeholder="+55 86 99999-9999"
         maskType="phoneMobile"
         rules={{ required: "Telefone é obrigatório" }}
       />

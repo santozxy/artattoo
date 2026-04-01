@@ -7,7 +7,6 @@ import {
   normalizeEvolutionConnectionState,
 } from "@/utils/evolution-api";
 import {
-  EvolutionConnectInstanceResponse,
   EvolutionConnectionState,
   EvolutionConnectionStateResponse,
   WhatsappAutomationSettings,
@@ -19,8 +18,6 @@ export async function getWhatsappAutomationStatus(
   settings: WhatsappAutomationSettings,
 ): Promise<WhatsappAutomationStatus> {
   let state: EvolutionConnectionState = "close";
-  let qrCode: string | null = null;
-  let pairingCode: string | null = null;
 
   try {
     const connection =
@@ -49,33 +46,12 @@ export async function getWhatsappAutomationStatus(
     };
   }
 
-  if (state !== "open") {
-    try {
-      const connect =
-        await fetchClientEvolutionApi<EvolutionConnectInstanceResponse>(
-          `/instance/connect/${instance}`,
-          {
-            method: "GET",
-          },
-        );
-
-      qrCode = connect.base64 || null;
-      pairingCode = connect.code || connect.pairingCode || null;
-
-      if (qrCode || pairingCode) {
-        state = "connecting";
-      }
-    } catch (error) {
-      throw new Error(getEvolutionErrorMessage(error));
-    }
-  }
-
   return {
     instance,
     state,
     connected: state === "open",
-    qrCode,
-    pairingCode,
+    qrCode: null,
+    pairingCode: null,
     settings,
   };
 }

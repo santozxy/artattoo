@@ -48,9 +48,9 @@ export function Automations({ whatsapp }: AutomationsProps) {
   return (
     <Card className="w-full border-border/70 shadow-sm">
       <CardHeader className="space-y-1">
-        <CardTitle>Automacoes de mensagem</CardTitle>
+        <CardTitle>Automações de mensagens</CardTitle>
         <CardDescription>
-          Ative os disparos automaticos para orcamento e confirmacao de
+          Ative os disparos automáticos para orçamento e confirmação de
           agendamento.
         </CardDescription>
       </CardHeader>
@@ -60,15 +60,15 @@ export function Automations({ whatsapp }: AutomationsProps) {
           <ControlledSwitch
             control={control}
             name="newBudget"
-            label="Novo orcamento"
-            description="Dispara mensagem quando um orcamento publico for recebido e quando o preco for definido."
+            label="Novo orçamento"
+            description="Dispara uma mensagem quando um orçamento público é recebido e quando o preço é definido."
           />
 
           <ControlledSwitch
             control={control}
             name="newAppointment"
             label="Novo agendamento"
-            description="Dispara mensagem de confirmacao quando o agendamento for criado."
+            description="Dispara uma mensagem de confirmação quando o agendamento for criado."
           />
 
           <div className="flex justify-end pt-2 border-t border-border/70">
@@ -78,7 +78,7 @@ export function Automations({ whatsapp }: AutomationsProps) {
               loading={isSavingSettings}
               loadingTitle="Salvando..."
             >
-              Salvar configuracoes
+              Salvar configurações
             </Button>
           </div>
         </form>
