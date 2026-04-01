@@ -40,6 +40,10 @@ export async function createUser(data: CreateUser) {
         styles: data.studio?.styles || [],
       },
       instance: `artattoo-${create.uid}`,
+      whatsapp: {
+        newAppointment: false,
+        newBudget: false,
+      },
       subscription: {
         isTrial: true,
         isPro: false,
