@@ -1,12 +1,13 @@
 "use client";
 
 import { SheetForm } from "@/components/form/containers/sheet-form";
+import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
@@ -24,7 +25,6 @@ import { BudgetWhatsappButton } from "../form/send";
 import { BudgetUpdateDetails } from "../form/update-details";
 import { BudgetViewDialog } from "../view";
 import { columns } from "./helpers";
-import { Button } from "@/components/ui/button";
 
 interface BudgetListProps {
   user: User;
@@ -107,7 +107,7 @@ export function BudgetList({ user }: BudgetListProps) {
                     </Button>
                   }
                 />
-                <BudgetWhatsappButton budget={budget} />
+                <BudgetWhatsappButton studioId={user.studio.id} budget={budget} />
                 <CancelBudget budget={budget} studioId={user.studio.id} />
               </>
             )}

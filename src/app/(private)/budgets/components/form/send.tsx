@@ -1,50 +1,27 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { sendBudgetToClient } from "@/domains/budgets/actions";
 import { Budget } from "@/domains/budgets/types";
-import { budgetStatusLabel, getBodyPlacementLabel } from "@/utils/budget";
-import { serviceLabel } from "@/utils/services";
-import { cleanPhoneNumber, formatCurrency } from "@/utils/text";
+import { useServerAction } from "@/hooks/use-server-action";
 import { MessageCircle } from "lucide-react";
-import { useMemo } from "react";
 
 interface BudgetWhatsappButtonProps {
+  studioId: string;
   budget: Budget;
 }
 
-function buildBudgetWhatsappMessage(budget: Budget) {
-  const service = serviceLabel[budget.service] || "Serviço";
-  const bodyPlacement = getBodyPlacementLabel(budget.bodyPlacement) || "Não informado";
-  const price = budget.price == null ? "A combinar" : formatCurrency(budget.price);
-
-  return [
-    `Olá ${budget.client.name}, tudo bem?`,
-    "",
-    "Segue o seu orçamento:",
-    `Serviço: ${service}`,
-    `Local do corpo: ${bodyPlacement}`,
-    `Valor: ${price}`,
-    `Status: ${budgetStatusLabel[budget.status]}`,
-    "",
-    "Se quiser, podemos continuar por aqui.",
-  ].join("\n");
-}
-
 export function BudgetWhatsappButton({
+  studioId,
   budget,
 }: BudgetWhatsappButtonProps) {
-  const whatsappLink = useMemo(() => {
-    const clientPhone = budget.client.phone;
+  const hasPhone = Boolean(budget.client.phone);
+  const hasPrice = typeof budget.price === "number" && budget.price > 0;
+  const canSend = hasPhone && hasPrice;
 
-    if (!clientPhone) return null;
-
-    const phone = cleanPhoneNumber(clientPhone);
-    if (!phone) return null;
-
-    const message = buildBudgetWhatsappMessage(budget);
-
-    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-  }, [budget]);
+  const { mutateAsync, isPending } = useServerAction({
+    mutationFn: async () => sendBudgetToClient(studioId, budget.id),
+  });
 
   return (
     <Button
@@ -53,14 +30,18 @@ export function BudgetWhatsappButton({
       size="icon"
       className="h-8 w-8 sm:hover:bg-transparent"
       title={
-        whatsappLink
+        canSend
           ? "Enviar orçamento no WhatsApp"
-          : "Cliente sem telefone para WhatsApp"
+          : !hasPrice
+            ? "Defina o preço antes de enviar"
+            : "Cliente sem telefone para WhatsApp"
       }
-      disabled={!whatsappLink}
-      onClick={() => {
-        if (!whatsappLink) return;
-        window.open(whatsappLink, "_blank", "noopener,noreferrer");
+      disabled={!canSend || isPending}
+      loading={isPending}
+      loadingTitle="Enviando..."
+      onClick={async () => {
+        if (!canSend) return;
+        await mutateAsync(undefined);
       }}
     >
       <MessageCircle className="h-4 w-4 text-success" />

@@ -161,9 +161,7 @@ export function SubscriptionManagement({ user }: DetailsSignatureProps) {
               loadingTitle="Cancelando assinatura..."
               actionTitle="Cancelar"
               actionVariant="destructive"
-              messageAlert="O cancelamento será imediato e você perderá o acesso aos recursos do sistema.
-
-Se quiser continuar aproveitando os benefícios, pode manter sua assinatura ativa."
+              messageAlert="O cancelamento será imediato e você perderá o acesso aos recursos do sistema. Se quiser continuar aproveitando os benefícios, pode manter sua assinatura ativa."
               description="Tem certeza de que deseja cancelar sua assinatura?"
               trigger={
                 <Button

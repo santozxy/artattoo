@@ -3,15 +3,28 @@
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
+import { getBodyPlacementLabel } from "@/utils/budget";
+import {
+    buildBudgetReadyMessage,
+    buildPublicBudgetReceivedMessage,
+    getWhatsappSendErrorMessage,
+} from "@/utils/evolution-api";
+import { serviceLabel } from "@/utils/services";
+import { formatCurrency } from "@/utils/text";
 import { createClientPublic } from "../clients/actions";
 import { getClientById } from "../clients/server";
+import {
+    sendStudioWhatsappAutomationMessage,
+    sendStudioWhatsappMessage,
+} from "../evolution-api/actions";
 import { uploadImages } from "../storage/actions";
 import { Studio } from "../user/types";
 import {
-  BudgetStatus,
-  CreateBudgetFirestore,
-  CreateBudgetForm,
-  UpdateBudget
+    Budget,
+    BudgetStatus,
+    CreateBudgetFirestore,
+    CreateBudgetForm,
+    UpdateBudget,
 } from "./types";
 
 export async function createPublicBudget(
@@ -58,6 +71,16 @@ export async function createPublicBudget(
       .collection(Collections.budgets)
       .add(body);
 
+    await sendStudioWhatsappAutomationMessage({
+      studioId: studio.id,
+      automation: "newBudget",
+      number: client.phone,
+      text: buildPublicBudgetReceivedMessage({
+        clientName: client.name,
+        studioName: studio.name,
+      }),
+    });
+
     return {
       status: StatusServer.success,
       message: "Orçamento criado com sucesso",
@@ -85,6 +108,21 @@ export async function updateBudget(
   budget: UpdateBudget,
 ): Promise<ResponseServerAction> {
   try {
+    const budgetRef = db
+      .collection(Collections.users)
+      .doc(userId)
+      .collection(Collections.budgets)
+      .doc(budgetId);
+
+    const budgetDoc = await budgetRef.get();
+    if (!budgetDoc.exists) {
+      return {
+        status: StatusServer.error,
+        message: "Orçamento não encontrado",
+      };
+    }
+
+    const currentBudget = budgetDoc.data() as Budget;
     const hasPriceUpdate = Object.prototype.hasOwnProperty.call(budget, "price");
 
     const body = {
@@ -95,12 +133,29 @@ export async function updateBudget(
       updatedAt: firestore.Timestamp.now(),
     }
 
-    await db
-      .collection(Collections.users)
-      .doc(userId)
-      .collection(Collections.budgets)
-      .doc(budgetId)
-      .update(body);
+    await budgetRef.update(body);
+
+    if (hasPriceUpdate && typeof budget.price === "number" && budget.price > 0) {
+      const studioDoc = await db.collection(Collections.users).doc(userId).get();
+      const studioName =
+        (studioDoc.data()?.studio?.name as string | undefined) || "Artattoo";
+
+      const service = budget.service || currentBudget.service;
+      const bodyPlacement = budget.bodyPlacement || currentBudget.bodyPlacement;
+
+      await sendStudioWhatsappAutomationMessage({
+        studioId: userId,
+        automation: "newBudget",
+        number: currentBudget.client.phone,
+        text: buildBudgetReadyMessage({
+          clientName: currentBudget.client.name,
+          studioName,
+          service: serviceLabel[service] || "Serviço",
+          bodyPlacement: getBodyPlacementLabel(bodyPlacement) || "Não informado",
+          price: formatCurrency(budget.price),
+        }),
+      });
+    }
 
     return {
       status: StatusServer.success,
@@ -109,6 +164,72 @@ export async function updateBudget(
   } catch (error) {
     console.error("Error updating budget", error);
     const err = error as Error;
+    return {
+      status: StatusServer.error,
+      message: err.message,
+    };
+  }
+}
+
+export async function sendBudgetToClient(
+  userId: string,
+  budgetId: string,
+): Promise<ResponseServerAction> {
+  try {
+    const budgetDoc = await db
+      .collection(Collections.users)
+      .doc(userId)
+      .collection(Collections.budgets)
+      .doc(budgetId)
+      .get();
+
+    if (!budgetDoc.exists) {
+      return {
+        status: StatusServer.error,
+        message: "Orçamento não encontrado",
+      };
+    }
+
+    const budget = budgetDoc.data() as Budget;
+
+    if (!budget.price || budget.price <= 0) {
+      return {
+        status: StatusServer.error,
+        message: "Defina o preço antes de enviar o orçamento pelo WhatsApp",
+      };
+    }
+
+    const studioDoc = await db.collection(Collections.users).doc(userId).get();
+    const studioName =
+      (studioDoc.data()?.studio?.name as string | undefined) || "Artattoo";
+
+    const result = await sendStudioWhatsappMessage({
+      studioId: userId,
+      number: budget.client.phone,
+      text: buildBudgetReadyMessage({
+        clientName: budget.client.name,
+        studioName,
+        service: serviceLabel[budget.service] || "Serviço",
+        bodyPlacement: getBodyPlacementLabel(budget.bodyPlacement) || "Não informado",
+        price: formatCurrency(budget.price),
+      }),
+    });
+
+    if (!result.sent) {
+      return {
+        status: StatusServer.error,
+        message: getWhatsappSendErrorMessage(result.reason),
+      };
+    }
+
+    return {
+      status: StatusServer.success,
+      message: "Orçamento enviado no WhatsApp com sucesso",
+    };
+  } catch (error) {
+    console.error("Error sending budget to WhatsApp", error);
+    const err = error as Error;
+
     return {
       status: StatusServer.error,
       message: err.message,
