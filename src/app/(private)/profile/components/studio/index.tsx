@@ -4,15 +4,16 @@ import { ControlledCheckbox } from "@/components/form/controllers/controlled-che
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
 import { updateStudio } from "@/domains/user/actions";
 import { type UpdateStudioData, type User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
+import { regexPatterns } from "@/utils/regex";
 import { styles } from "@/utils/styles";
 import { useForm } from "react-hook-form";
 
@@ -79,8 +80,15 @@ export function Studio({ user }: { user: User }) {
                 name="phone"
                 maskType="phoneMobile"
                 label="Telefone comercial"
-                placeholder="(00) 00000-0000"
-                rules={{ required: "Telefone comercial é obrigatório" }}
+                placeholder="+55 86 99999-9999"
+                rules={{
+                  required: "Telefone comercial é obrigatório",
+                  pattern: {
+                    value: regexPatterns.phoneMobile,
+                    message:
+                      "Telefone inválido. Use o formato +55 86 99999-9999",
+                  },
+                }}
               />
               <ControlledInput
                 control={control}

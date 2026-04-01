@@ -1,5 +1,6 @@
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { validateDate } from "@/utils/date";
+import { regexPatterns } from "@/utils/regex";
 import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 
@@ -45,7 +46,13 @@ export function ClientsStep() {
         label="Telefone (Whatsapp)"
         placeholder="+55 86 99999-9999"
         maskType="phoneMobile"
-        rules={{ required: "Telefone é obrigatório" }}
+        rules={{
+          required: "Telefone é obrigatório",
+          pattern: {
+            value: regexPatterns.phoneMobile,
+            message: "Telefone inválido. Use o formato +55 86 99999-9999",
+          },
+        }}
       />
 
       <ControlledInput

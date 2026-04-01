@@ -4,6 +4,7 @@ import { ControlledCheckbox } from "@/components/form/controllers/controlled-che
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { CreateUser } from "@/domains/user/types";
+import { regexPatterns } from "@/utils/regex";
 import { services } from "@/utils/services";
 import { useFormContext } from "react-hook-form";
 
@@ -24,9 +25,15 @@ export function UserForm() {
           control={control}
           name="phone"
           label="Telefone"
-          placeholder="Telefone"
+          placeholder="+55 86 99999-9999"
           maskType="phoneMobile"
-          rules={{ required: "Telefone é obrigatório" }}
+          rules={{
+            required: "Telefone é obrigatório",
+            pattern: {
+              value: regexPatterns.phoneMobile,
+              message: "Telefone inválido. Use o formato +55 86 99999-9999",
+            },
+          }}
         />
         <ControlledInput
           control={control}

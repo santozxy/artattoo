@@ -3,6 +3,7 @@
 import { ControlledCheckbox } from "@/components/form/controllers/controlled-checkbox";
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
 import { CreateUser } from "@/domains/user/types";
+import { regexPatterns } from "@/utils/regex";
 import { styles } from "@/utils/styles";
 import { useFormContext } from "react-hook-form";
 
@@ -28,10 +29,16 @@ export function StudioForm() {
       <ControlledInput
         control={control}
         name="studio.phone"
-        label="Telefone com whatsapp"
-        placeholder="Digite o telefone do estúdio"
+        label="Telefone com WhatsApp"
+        placeholder="+55 86 99999-9999"
         maskType="phoneMobile"
-        rules={{ required: "Telefone é obrigatório" }}
+        rules={{
+          required: "Telefone é obrigatório",
+          pattern: {
+            value: regexPatterns.phoneMobile,
+            message: "Telefone inválido. Use o formato +55 86 99999-9999",
+          },
+        }}
       />
 
       <ControlledInput

@@ -1,6 +1,7 @@
 export const regexPatterns = {
   email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
   phone: /^\+?\d{1,3}?[-.\s]?\(?\d{1,4}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/,
+  phoneMobile: /^\+\d{2}\s\d{2}\s\d{5}-\d{4}$/,
   postalCode: /^\d{5}-\d{3}$/,
   price: /^\d+(\.\d{1,2})?$/,
   decimalNumber: /^\d+(\.\d+)?$/,

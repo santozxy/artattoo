@@ -15,6 +15,7 @@ import {
 import { updateUser } from "@/domains/user/actions";
 import { type UpdateProfile, type User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
+import { regexPatterns } from "@/utils/regex";
 import { services } from "@/utils/services";
 import { useForm } from "react-hook-form";
 
@@ -101,8 +102,15 @@ export function Profile({ user }: { user: User }) {
                     name="phone"
                     maskType="phoneMobile"
                     label="Telefone"
-                    placeholder="(00) 00000-0000"
-                    rules={{ required: "Telefone é obrigatório" }}
+                    placeholder="+55 86 99999-9999"
+                    rules={{
+                      required: "Telefone é obrigatório",
+                      pattern: {
+                        value: regexPatterns.phoneMobile,
+                        message:
+                          "Telefone inválido. Use o formato +55 86 99999-9999",
+                      },
+                    }}
                   />
 
                   <ControlledInput

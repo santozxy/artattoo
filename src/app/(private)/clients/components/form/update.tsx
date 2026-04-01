@@ -6,6 +6,7 @@ import { Client, UpdateClient } from "@/domains/clients/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { refetchQuery } from "@/lib/tanstack-query/methods";
+import { regexPatterns } from "@/utils/regex";
 import { useForm } from "react-hook-form";
 
 interface ClientUpdateProps {
@@ -86,9 +87,13 @@ export function ClientUpdate({
         name="phone"
         label="Telefone Whatsapp*"
         maskType="phoneMobile"
-        placeholder="(99) 99999-9999"
+        placeholder="+55 86 99999-9999"
         rules={{
           required: "O telefone é obrigatório",
+          pattern: {
+            value: regexPatterns.phoneMobile,
+            message: "Telefone inválido. Use o formato +55 86 99999-9999",
+          },
         }}
       />
 

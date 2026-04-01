@@ -7,6 +7,7 @@ import type { CreateClient } from "@/domains/clients/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { refetchQuery } from "@/lib/tanstack-query/methods";
+import { regexPatterns } from "@/utils/regex";
 import { useForm } from "react-hook-form";
 
 interface CreateClientProps {
@@ -46,10 +47,14 @@ export function CreateClient({ studioId, onSuccess }: CreateClientProps) {
           name="phone"
           control={control}
           label="Telefone"
-          placeholder="Digite o telefone do cliente"
+          placeholder="+55 86 99999-9999"
           maskType="phoneMobile"
           rules={{
             required: "O telefone é obrigatório",
+            pattern: {
+              value: regexPatterns.phoneMobile,
+              message: "Telefone inválido. Use o formato +55 86 99999-9999",
+            },
           }}
         />
         <ControlledInput
