@@ -127,7 +127,7 @@ export function AppointmentUpdate({
     await mutateAsync({
       budgetId: data.budgetId || null,
       clientId: data.clientId,
-      service: data.service ? (data.service as Service) : null,
+      service: data.service as Service,
       bodyPlacement: data.bodyPlacement ? (data.bodyPlacement as BodyPlacement) : null,
       date: data.date,
       price: data.price && data.price > 0 ? Number(data.price) : null,

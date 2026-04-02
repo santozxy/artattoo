@@ -7,7 +7,7 @@ export interface Appointment {
   id: string;
   status: AppointmentStatus;
   budgetId: string | null;
-  service: Service | null;
+  service: Service;
   bodyPlacement: BodyPlacement | null;
   referenceImages: string[];
   size: number | null;
@@ -23,7 +23,7 @@ export interface Appointment {
 
 export interface CreateAppointment {
   budgetId: string | null;
-  service: Service | null;
+  service: Service;
   bodyPlacement: BodyPlacement | null;
   referenceImages: string[];
   size: number | null;

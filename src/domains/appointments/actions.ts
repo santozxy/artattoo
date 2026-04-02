@@ -26,9 +26,7 @@ interface ClientAppointmentSummary {
   price: number;
 }
 
-function getAppointmentSummaryName(service: Service | null) {
-  if (!service) return "Agendamento";
-
+function getAppointmentSummaryName(service: Service) {
   return serviceLabel[service] || "Agendamento";
 }
 

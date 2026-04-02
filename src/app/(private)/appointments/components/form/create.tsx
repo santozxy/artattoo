@@ -17,6 +17,7 @@ import { queryKeys } from "@/lib/tanstack-query/keys";
 import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { bodyPlacements } from "@/utils/budget";
 import { Service, serviceLabel, services } from "@/utils/services";
+import { formatCurrency } from "@/utils/text";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -24,18 +25,6 @@ import { useForm, useWatch } from "react-hook-form";
 interface CreateAppointmentProps {
   user: User;
   onSuccess: () => void;
-}
-
-interface AppointmentCreateFormData {
-  budgetId: string;
-  clientId: string;
-  service: Service | "";
-  bodyPlacement: BodyPlacement | "";
-  date: Date;
-  price: number | null;
-  size: number | null;
-  description: string;
-  notes: string;
 }
 
 export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
@@ -52,20 +41,21 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
     queryFn: () => getClients(user.studio.id),
   });
 
-  const { control, handleSubmit, reset, setValue } =
-    useForm<AppointmentCreateFormData>({
+  const { control, handleSubmit, reset, setValue } = useForm<CreateAppointment>(
+    {
       defaultValues: {
         budgetId: "",
         clientId: "",
-        service: "",
-        bodyPlacement: "",
+        bodyPlacement: null,
+        service: Service.tattoo,
         date: new Date(),
         price: null,
         size: null,
         description: "",
         notes: "",
       },
-    });
+    },
+  );
 
   const budgetId = useWatch({ control, name: "budgetId" });
   const selectedService = useWatch({ control, name: "service" });
@@ -80,7 +70,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
 
     setValue("clientId", selectedBudget.client.id, { shouldDirty: true });
     setValue("service", selectedBudget.service || "", { shouldDirty: true });
-    setValue("bodyPlacement", selectedBudget.bodyPlacement || "", {
+    setValue("bodyPlacement", selectedBudget.bodyPlacement || null, {
       shouldDirty: true,
     });
     setValue("description", selectedBudget.description || "", {
@@ -96,7 +86,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         id: budget.id,
         name: `${budget.client.name} - ${
           budget.service ? serviceLabel[budget.service] : "Serviço"
-        }`,
+        } - ${formatCurrency(budget.price || 0)}`,
       })),
     [budgets],
   );
@@ -110,33 +100,23 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         refetchQuery(queryKeys.clients.lists()),
       ]);
       onSuccess();
-      reset({
-        budgetId: "",
-        clientId: "",
-        service: "",
-        bodyPlacement: "",
-        date: new Date(),
-        price: null,
-        size: null,
-        description: "",
-        notes: "",
-      });
+      reset();
     },
   });
 
-  const onSubmit = async (data: AppointmentCreateFormData) => {
+  const onSubmit = async (data: CreateAppointment) => {
     await mutateAsync({
       budgetId: data.budgetId || null,
       clientId: data.clientId,
-      service: data.service ? (data.service as Service) : null,
+      service: data.service as Service,
       bodyPlacement: data.bodyPlacement
         ? (data.bodyPlacement as BodyPlacement)
         : null,
       date: data.date,
       price: data.price && data.price > 0 ? Number(data.price) : null,
       size: data.size && data.size > 0 ? Number(data.size) : null,
-      description: data.description.trim() || null,
-      notes: data.notes.trim() || null,
+      description: data.description?.trim() || null,
+      notes: data.notes?.trim() || null,
       referenceImages: selectedBudget?.referenceImages || [],
     });
   };
