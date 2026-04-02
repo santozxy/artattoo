@@ -14,7 +14,6 @@ import { Appointment } from "@/domains/appointments/types";
 import {
   appointmentStatusLabel,
   appointmentStatusVariant,
-  formatDuration,
 } from "@/utils/appointment";
 import { getBodyPlacementLabel } from "@/utils/budget";
 import { formatDate } from "@/utils/date";
@@ -23,7 +22,6 @@ import { formatCurrency } from "@/utils/text";
 import {
   CalendarDays,
   CheckCircle2,
-  Clock3,
   DollarSign,
   Expand,
   Eye,
@@ -53,7 +51,6 @@ export function AppointmentViewDialog({
     ? formatCurrency(appointment.price)
     : "A combinar";
   const dateLabel = formatDate(appointment.date, "dd/MM/yyyy HH:mm");
-  const duration = formatDuration(appointment.durationMinutes);
   const status = appointmentStatusLabel[appointment.status];
 
   const quickSummary = useMemo(() => {
@@ -154,7 +151,6 @@ export function AppointmentViewDialog({
                     label="Data e hora"
                     value={dateLabel}
                   />
-                  <InfoCard icon={Clock3} label="Duração" value={duration} />
                 </div>
 
                 <div className="mt-6 space-y-5">

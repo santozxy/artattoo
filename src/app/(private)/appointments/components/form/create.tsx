@@ -32,7 +32,6 @@ interface AppointmentCreateFormData {
   service: Service | "";
   bodyPlacement: BodyPlacement | "";
   date: Date;
-  durationMinutes: number;
   price: number | null;
   size: number | null;
   description: string;
@@ -61,7 +60,6 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         service: "",
         bodyPlacement: "",
         date: new Date(),
-        durationMinutes: 120,
         price: null,
         size: null,
         description: "",
@@ -118,7 +116,6 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         service: "",
         bodyPlacement: "",
         date: new Date(),
-        durationMinutes: 120,
         price: null,
         size: null,
         description: "",
@@ -136,10 +133,6 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         ? (data.bodyPlacement as BodyPlacement)
         : null,
       date: data.date,
-      durationMinutes:
-        data.durationMinutes && data.durationMinutes > 0
-          ? Number(data.durationMinutes)
-          : null,
       price: data.price && data.price > 0 ? Number(data.price) : null,
       size: data.size && data.size > 0 ? Number(data.size) : null,
       description: data.description.trim() || null,
@@ -199,34 +192,15 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ControlledDateTimePicker
-          control={control}
-          name="date"
-          label="Data e horário"
-          placeholder="Selecione a data e horário"
-          rules={{
-            required: "A data é obrigatória",
-          }}
-        />
-
-        <ControlledInput
-          control={control}
-          name="durationMinutes"
-          type="number"
-          min={30}
-          max={600}
-          label="Duração (min)"
-          placeholder="Ex: 120"
-          rules={{
-            required: "A duração é obrigatória",
-            min: {
-              value: 30,
-              message: "A duração mínima é de 30 minutos",
-            },
-          }}
-        />
-      </div>
+      <ControlledDateTimePicker
+        control={control}
+        name="date"
+        label="Data e horário"
+        placeholder="Selecione a data e horário"
+        rules={{
+          required: "A data é obrigatória",
+        }}
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ControlledInput

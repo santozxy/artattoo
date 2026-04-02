@@ -33,7 +33,6 @@ interface AppointmentUpdateFormData {
   service: Service | "";
   bodyPlacement: BodyPlacement | "";
   date: Date;
-  durationMinutes: number;
   price: number | null;
   size: number | null;
   description: string;
@@ -63,7 +62,6 @@ export function AppointmentUpdate({
         service: appointment.service || "",
         bodyPlacement: appointment.bodyPlacement || "",
         date: appointment.date,
-        durationMinutes: appointment.durationMinutes || 120,
         price: appointment.price || null,
         size: appointment.size || null,
         description: appointment.description || "",
@@ -93,17 +91,6 @@ export function AppointmentUpdate({
     setValue("size", selectedBudget.size || null, { shouldDirty: true });
     setValue("price", selectedBudget.price || null, { shouldDirty: true });
   }, [selectedBudget, setValue]);
-
-  const bodyPlacementOptions = useMemo(() => {
-    if (!selectedService) return [];
-
-    const options = bodyPlacements[selectedService as Service] || [];
-
-    return options.map((option) => ({
-      id: option.id,
-      name: option.name,
-    }));
-  }, [selectedService]);
 
   const budgetOptions = useMemo(
     () =>
@@ -143,10 +130,6 @@ export function AppointmentUpdate({
       service: data.service ? (data.service as Service) : null,
       bodyPlacement: data.bodyPlacement ? (data.bodyPlacement as BodyPlacement) : null,
       date: data.date,
-      durationMinutes:
-        data.durationMinutes && data.durationMinutes > 0
-          ? Number(data.durationMinutes)
-          : null,
       price: data.price && data.price > 0 ? Number(data.price) : null,
       size: data.size && data.size > 0 ? Number(data.size) : null,
       description: data.description.trim() || null,
@@ -169,7 +152,7 @@ export function AppointmentUpdate({
         options={budgetOptions}
       />
 
-      <ControlledSelect
+      <ControlledCombobox
         control={control}
         name="clientId"
         label="Cliente*"
@@ -177,6 +160,7 @@ export function AppointmentUpdate({
         rules={{
           required: "O cliente é obrigatório",
         }}
+        className="w-full"
         options={clientOptions}
       />
 
@@ -189,50 +173,33 @@ export function AppointmentUpdate({
           rules={{
             required: "O serviço é obrigatório",
           }}
+          className="w-full"
           options={services}
         />
 
-        <ControlledSelect
+        <ControlledCombobox
           control={control}
           name="bodyPlacement"
-          label="Local do corpo*"
+          label="Local do corpo"
           placeholder="Selecione o local"
           rules={{
             required: "O local é obrigatório",
           }}
-          options={bodyPlacementOptions}
+          className="w-full"
+          options={bodyPlacements[selectedService as Service]}
           disabled={!selectedService}
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ControlledDateTimePicker
-          control={control}
-          name="date"
-          label="Data e horário"
-          placeholder="Selecione a data e horário"
-          rules={{
-            required: "A data é obrigatória",
-          }}
-        />
-
-        <ControlledInput
-          control={control}
-          name="durationMinutes"
-          type="number"
-          min={30}
-          max={600}
-          label="Duração (min)*"
-          placeholder="Ex: 120"
-          rules={{
-            required: "A duração é obrigatória",
-            min: {
-              value: 30,
-              message: "A duração mínima é de 30 minutos",
-            },
-          }}
-        />
-      </div>
+      <ControlledDateTimePicker
+        control={control}
+        name="date"
+        label="Data e horário"
+        placeholder="Selecione a data e horário"
+        rules={{
+          required: "A data é obrigatória",
+        }}
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ControlledInput
@@ -257,8 +224,8 @@ export function AppointmentUpdate({
       <ControlledTextarea
         control={control}
         name="description"
-        label="Descrição"
-        placeholder="Descreva os detalhes do agendamento"
+        label="Descrição do cliente"
+        placeholder="Descreva os detalhes do que o cliente deseja (opcional)"
         limit={240}
       />
 

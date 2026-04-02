@@ -13,7 +13,6 @@ export interface Appointment {
   size: number | null;
   description: string | null;
   notes: string | null;
-  durationMinutes: number | null;
   price: number | null;
   client: BudgetClient;
   date: Date;
@@ -30,7 +29,6 @@ export interface CreateAppointment {
   size: number | null;
   description: string | null;
   notes: string | null;
-  durationMinutes: number | null;
   price: number | null;
   clientId: string;
   date: Date;

@@ -122,7 +122,6 @@ export async function createAppointment(
       size: appointment.size,
       description: appointment.description || null,
       notes: appointment.notes || null,
-      durationMinutes: appointment.durationMinutes || null,
       price: appointment.price || null,
       client: {
         id: client.id,
@@ -292,9 +291,6 @@ export async function updateAppointment(
       body.description = appointment.description;
     }
     if (appointment.notes !== undefined) body.notes = appointment.notes;
-    if (appointment.durationMinutes !== undefined) {
-      body.durationMinutes = appointment.durationMinutes;
-    }
     if (appointment.price !== undefined) body.price = appointment.price;
 
     await appointmentRef.update(body);

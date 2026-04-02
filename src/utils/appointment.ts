@@ -14,20 +14,3 @@ export const appointmentStatusVariant: Record<
   completed: "success",
   canceled: "secondary",
 };
-
-export function formatDuration(durationMinutes?: number | null) {
-  if (!durationMinutes) return "Não informado";
-
-  const hours = Math.floor(durationMinutes / 60);
-  const minutes = durationMinutes % 60;
-
-  if (!hours) {
-    return `${minutes} min`;
-  }
-
-  if (!minutes) {
-    return `${hours}h`;
-  }
-
-  return `${hours}h ${minutes}min`;
-}
