@@ -14,10 +14,10 @@ interface BudgetReadyMessageInput {
 }
 
 interface AppointmentConfirmationMessageInput {
-  clientName: string;
-  studioName: string;
+  client: string;
+  studio: string;
   service: string;
-  dateTime: string;
+  date: string;
 }
 
 export function normalizeEvolutionConnectionState(
@@ -55,26 +55,6 @@ export function getEvolutionErrorMessage(error: unknown) {
   return "Erro ao integrar com WhatsApp";
 }
 
-export function getWhatsappSendErrorMessage(reason?: string) {
-  if (reason === "instance-not-connected") {
-    return "WhatsApp não está conectado. Gere o QR Code na aba de WhatsApp.";
-  }
-
-  if (reason === "phone-invalid") {
-    return "Telefone do cliente inválido para envio no WhatsApp.";
-  }
-
-  if (reason === "text-invalid") {
-    return "Mensagem de WhatsApp inválida.";
-  }
-
-  if (reason === "studio-not-found") {
-    return "Estúdio não encontrado para envio no WhatsApp.";
-  }
-
-  return "Não foi possível enviar mensagem no WhatsApp agora.";
-}
-
 export function buildPublicBudgetReceivedMessage(
   input: PublicBudgetMessageInput,
 ) {
@@ -109,13 +89,13 @@ export function buildAppointmentConfirmationMessage(
   input: AppointmentConfirmationMessageInput,
 ) {
   return [
-    `Olá, ${input.clientName}! 👋`,
+    `Olá, ${input.client}! 👋`,
     "",
-    `Seu agendamento no estúdio ${input.studioName} está confirmado ✅`,
+    `Seu agendamento no estúdio ${input.studio} está confirmado ✅`,
     "",
     "📌 Detalhes:",
     `• Serviço: ${input.service}`,
-    `• Data e horário: ${input.dateTime}`,
+    `• Data e horário: ${input.date}`,
     "",
     "Nos vemos em breve! ✨",
     "Se precisar de algo, estou à disposição por aqui 💬",

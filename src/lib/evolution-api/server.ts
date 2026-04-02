@@ -41,6 +41,12 @@ export async function fetchServerEvolutionApi<T>(
   }
 
   if (!response.ok) {
+    console.error("Fetch error response:", {
+      url,
+      status: response.status,
+      body: options?.body,
+      response: data,
+    });
     const errorData = data as
       | {
           message?: string;

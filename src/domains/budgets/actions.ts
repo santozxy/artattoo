@@ -7,16 +7,12 @@ import { getBodyPlacementLabel } from "@/utils/budget";
 import {
   buildBudgetReadyMessage,
   buildPublicBudgetReceivedMessage,
-  getWhatsappSendErrorMessage,
 } from "@/utils/evolution-api";
 import { serviceLabel } from "@/utils/services";
 import { formatCurrency } from "@/utils/text";
 import { createClientPublic } from "../clients/actions";
 import { getClientById } from "../clients/server";
-import {
-  sendStudioWhatsappAutomationMessage,
-  sendStudioWhatsappMessage,
-} from "../evolution-api/actions";
+import { sendWhatsappMessage } from "../evolution-api/actions";
 import { uploadImages } from "../storage/actions";
 import { Studio } from "../user/types";
 import {
@@ -71,7 +67,7 @@ export async function createPublicBudget(
       .collection(Collections.budgets)
       .add(body);
 
-    await sendStudioWhatsappAutomationMessage({
+    await sendWhatsappMessage({
       studioId: studio.id,
       automation: "newBudget",
       number: client.phone,
@@ -153,7 +149,7 @@ export async function updateBudget(
       const service = budget.service || currentBudget.service;
       const bodyPlacement = budget.bodyPlacement || currentBudget.bodyPlacement;
 
-      await sendStudioWhatsappAutomationMessage({
+      await sendWhatsappMessage({
         studioId: userId,
         automation: "newBudget",
         number: currentBudget.client.phone,
@@ -213,7 +209,7 @@ export async function sendBudgetToClient(
     const studioDoc = await db.collection(Collections.users).doc(userId).get();
     const studioName = studioDoc.data()?.studio?.name;
 
-    const result = await sendStudioWhatsappMessage({
+    const result = await sendWhatsappMessage({
       studioId: userId,
       number: budget.client.phone,
       text: buildBudgetReadyMessage({
@@ -226,11 +222,8 @@ export async function sendBudgetToClient(
       }),
     });
 
-    if (!result.sent) {
-      return {
-        status: StatusServer.error,
-        message: getWhatsappSendErrorMessage(result.reason),
-      };
+    if (result.status === StatusServer.error) {
+      return result;
     }
 
     return {

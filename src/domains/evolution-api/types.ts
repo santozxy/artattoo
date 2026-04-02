@@ -53,31 +53,9 @@ export interface WhatsappAutomationStatus {
   settings: WhatsappAutomationSettings;
 }
 
-export interface SendStudioWhatsappMessageInput {
+export interface SendWhatsappMessageInput {
   studioId: string;
   number: string;
   text: string;
-  delay?: number;
-}
-
-export interface SendStudioWhatsappAutomationMessageInput extends SendStudioWhatsappMessageInput {
-  automation: WhatsappAutomationKey;
-}
-
-export interface SendStudioWhatsappMessageResult {
-  sent: boolean;
-  reason?:
-    | "feature-locked"
-    | "studio-not-found"
-    | "instance-missing"
-    | "phone-invalid"
-    | "text-invalid"
-    | "instance-not-connected"
-    | "automation-disabled"
-    | "send-failed";
-}
-
-export interface StudioWhatsappData {
-  instance: string;
-  settings: WhatsappAutomationSettings;
+  automation?: WhatsappAutomationKey;
 }

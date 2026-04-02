@@ -10,7 +10,6 @@ import {
   isEvolutionInstanceNotFound,
   normalizeEvolutionConnectionState,
 } from "@/utils/evolution-api";
-import { cleanPhoneNumber } from "@/utils/text";
 import { getUser } from "../user/server";
 import {
   connectEvolutionInstance,
@@ -20,15 +19,12 @@ import {
   EvolutionCreateInstanceResponse,
   EvolutionSendTextPayload,
   EvolutionSendTextResponse,
-  SendStudioWhatsappAutomationMessageInput,
-  SendStudioWhatsappMessageInput,
-  SendStudioWhatsappMessageResult,
-  StudioWhatsappData,
+  SendWhatsappMessageInput,
   WhatsappAutomationSettings,
   WhatsappAutomationStatus,
 } from "./types";
 
-const DEFAULT_DELAY = 100;
+const DEFAULT_DELAY = 1000;
 
 async function createEvolutionInstance(instanceName: string) {
   return fetchServerEvolutionApi<EvolutionCreateInstanceResponse>(
@@ -61,15 +57,15 @@ async function sendEvolutionTextMessage(
       body: {
         number: payload.number,
         text: payload.text,
-        delay: payload.delay ?? DEFAULT_DELAY,
+        delay: DEFAULT_DELAY,
       },
     },
   );
 }
 
-async function ensureEvolutionInstanceExists(instance: string) {
+async function ensureEvolutionInstanceExists(instanceName: string) {
   try {
-    await getEvolutionConnectionState(instance);
+    await getEvolutionConnectionState(instanceName);
     return;
   } catch (error) {
     const message = getEvolutionErrorMessage(error);
@@ -79,77 +75,75 @@ async function ensureEvolutionInstanceExists(instance: string) {
   }
 
   try {
-    await createEvolutionInstance(instance);
+    await createEvolutionInstance(instanceName);
   } catch (error) {
-    const createMessage = getEvolutionErrorMessage(error);
-    if (!isEvolutionInstanceAlreadyExists(createMessage)) {
+    const message = getEvolutionErrorMessage(error);
+    if (!isEvolutionInstanceAlreadyExists(message)) {
       throw error;
     }
   }
 }
 
-async function sendWhatsappMessageByStudioData(
-  studioWhatsappData: StudioWhatsappData,
-  payload: Pick<SendStudioWhatsappMessageInput, "number" | "text" | "delay">,
-): Promise<SendStudioWhatsappMessageResult> {
-  if (!studioWhatsappData.instance) {
-    return {
-      sent: false,
-      reason: "instance-missing",
-    };
-  }
-
-  const normalizedPhone = cleanPhoneNumber(payload.number || "");
-  if (!normalizedPhone || normalizedPhone.length < 12) {
-    return {
-      sent: false,
-      reason: "phone-invalid",
-    };
-  }
-
-  const normalizedText = payload.text?.trim();
-  if (!normalizedText) {
-    return {
-      sent: false,
-      reason: "text-invalid",
-    };
-  }
-
+async function dispatchStudioWhatsappMessage(
+  instance: string,
+  payload: Pick<SendWhatsappMessageInput, "number" | "text">,
+): Promise<ResponseServerAction> {
   try {
-    await ensureEvolutionInstanceExists(studioWhatsappData.instance);
-
-    const connection = await getEvolutionConnectionState(
-      studioWhatsappData.instance,
-    );
+    await ensureEvolutionInstanceExists(instance);
+    const connection = await getEvolutionConnectionState(instance);
     const state = normalizeEvolutionConnectionState(connection.instance?.state);
-
     if (state !== "open") {
       return {
-        sent: false,
-        reason: "instance-not-connected",
+        status: StatusServer.error,
+        message:
+          "WhatsApp não está conectado. Gere o QR Code na aba de WhatsApp.",
       };
     }
-
-    await sendEvolutionTextMessage(studioWhatsappData.instance, {
-      number: normalizedPhone,
-      text: normalizedText,
-      delay: payload.delay,
-    });
-
+    await sendEvolutionTextMessage(instance, payload);
     return {
-      sent: true,
+      status: StatusServer.success,
+      message: "Mensagem enviada no WhatsApp com sucesso",
     };
   } catch (error) {
     console.error(
       "Error sending WhatsApp message through Evolution API",
       error,
     );
-
     return {
-      sent: false,
-      reason: "send-failed",
+      status: StatusServer.error,
+      message: getEvolutionErrorMessage(error),
     };
   }
+}
+
+export async function sendWhatsappMessage(
+  payload: SendWhatsappMessageInput,
+): Promise<ResponseServerAction> {
+  const user = await getUser();
+  if (!user) {
+    return {
+      status: StatusServer.error,
+      message: "Usuário não autenticado",
+    };
+  }
+  const instance = user.instance;
+  const settings = user.whatsapp;
+
+  if (!user.subscription.isPro) {
+    return {
+      status: StatusServer.error,
+      message: "Recurso disponível apenas para assinantes Pro.",
+    };
+  }
+
+  if (payload.automation && !settings[payload.automation]) {
+    return {
+      status: StatusServer.error,
+      message: "Automação de WhatsApp desativada para este estúdio.",
+    };
+  }
+
+  return dispatchStudioWhatsappMessage(instance, payload);
 }
 
 export async function regenerateWhatsappQrCode(): Promise<
@@ -167,16 +161,16 @@ export async function regenerateWhatsappQrCode(): Promise<
   if (!user.subscription.isPro) {
     return {
       status: StatusServer.error,
-      message: "Recurso disponível apenas para assinantes Pro com WhatsApp.",
+      message: "Recurso disponível apenas para assinantes Pro.",
     };
   }
 
   try {
     const instance = user.instance;
 
-    const settings: WhatsappAutomationSettings = {
-      newAppointment: Boolean(user.whatsapp?.newAppointment),
-      newBudget: Boolean(user.whatsapp?.newBudget),
+    const settings = {
+      newAppointment: user.whatsapp?.newAppointment,
+      newBudget: user.whatsapp?.newBudget,
     };
 
     await ensureEvolutionInstanceExists(instance);
@@ -218,8 +212,6 @@ export async function regenerateWhatsappQrCode(): Promise<
       },
     };
   } catch (error) {
-    console.error("Error refreshing WhatsApp qr code", error);
-
     return {
       status: StatusServer.error,
       message: getEvolutionErrorMessage(error),
@@ -242,16 +234,14 @@ export async function updateWhatsappAutomationSettings(
   if (!user.subscription.isPro) {
     return {
       status: StatusServer.error,
-      message:
-        "Recurso disponível apenas para assinantes Pro com WhatsApp ilimitado",
+      message: "Recurso disponível apenas para assinantes Pro.",
     };
   }
 
   try {
     const nextSettings: WhatsappAutomationSettings = {
-      newAppointment:
-        settings.newAppointment ?? Boolean(user.whatsapp?.newAppointment),
-      newBudget: settings.newBudget ?? Boolean(user.whatsapp?.newBudget),
+      newAppointment: settings.newAppointment ?? user.whatsapp?.newAppointment,
+      newBudget: settings.newBudget ?? user.whatsapp?.newBudget,
     };
 
     await db.collection(Collections.users).doc(user.id).update({
@@ -266,88 +256,9 @@ export async function updateWhatsappAutomationSettings(
     };
   } catch (error) {
     console.error("Error updating WhatsApp settings", error);
-
     return {
       status: StatusServer.error,
       message: getEvolutionErrorMessage(error),
     };
   }
-}
-
-export async function sendStudioWhatsappMessage(
-  payload: SendStudioWhatsappMessageInput,
-): Promise<SendStudioWhatsappMessageResult> {
-  const user = await getUser();
-
-  if (!user) {
-    return {
-      sent: false,
-      reason: "studio-not-found",
-    };
-  }
-
-  if (!user.subscription.isPro) {
-    return {
-      sent: false,
-      reason: "feature-locked",
-    };
-  }
-
-  const instance = user.instance;
-
-  const studioWhatsappData: StudioWhatsappData = {
-    instance,
-    settings: {
-      newAppointment: user.whatsapp?.newAppointment,
-      newBudget: user.whatsapp?.newBudget,
-    },
-  };
-
-  return sendWhatsappMessageByStudioData(studioWhatsappData, payload);
-}
-
-export async function sendStudioWhatsappAutomationMessage(
-  payload: SendStudioWhatsappAutomationMessageInput,
-): Promise<SendStudioWhatsappMessageResult> {
-  const user = await getUser();
-
-  if (!user) {
-    return {
-      sent: false,
-      reason: "studio-not-found",
-    };
-  }
-
-  if (!user.subscription.isPro) {
-    return {
-      sent: false,
-      reason: "feature-locked",
-    };
-  }
-
-  const instance = user.instance;
-
-  if (user.instance !== instance) {
-    await db.collection(Collections.users).doc(user.id).update({
-      instance,
-      updatedAt: firestore.Timestamp.now(),
-    });
-  }
-
-  const studioWhatsappData: StudioWhatsappData = {
-    instance,
-    settings: {
-      newAppointment: Boolean(user.whatsapp?.newAppointment),
-      newBudget: Boolean(user.whatsapp?.newBudget),
-    },
-  };
-
-  if (!studioWhatsappData.settings[payload.automation]) {
-    return {
-      sent: false,
-      reason: "automation-disabled",
-    };
-  }
-
-  return sendWhatsappMessageByStudioData(studioWhatsappData, payload);
 }

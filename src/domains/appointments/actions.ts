@@ -8,7 +8,7 @@ import { timestampToDate } from "@/utils/firebase";
 import { Service, serviceLabel } from "@/utils/services";
 import { getClientById } from "../clients/server";
 import { Client } from "../clients/types";
-import { sendStudioWhatsappAutomationMessage } from "../evolution-api/actions";
+import { sendWhatsappMessage } from "../evolution-api/actions";
 import {
   Appointment,
   AppointmentStatus,
@@ -16,6 +16,8 @@ import {
   CreateAppointmentFirestore,
   UpdateAppointment,
 } from "./types";
+import { getUser } from "../user/server";
+import { formatDate } from "@/utils/date";
 
 interface ClientAppointmentSummary {
   id: string;
@@ -93,11 +95,17 @@ async function removeClientAppointmentSummary(
 }
 
 export async function createAppointment(
-  studioId: string,
   appointment: CreateAppointment,
 ): Promise<ResponseServerAction<{ id: string }>> {
+  const user = await getUser();
+  if (!user) {
+    return {
+      status: StatusServer.error,
+      message: "Usuário não autenticado",
+    };
+  }
   try {
-    const client = await getClientById(studioId, appointment.clientId);
+    const client = await getClientById(user.id, appointment.clientId);
     if (!client) {
       return {
         status: StatusServer.error,
@@ -130,7 +138,7 @@ export async function createAppointment(
 
     const appointmentRef = db
       .collection(Collections.users)
-      .doc(studioId)
+      .doc(user.id)
       .collection(Collections.appointments)
       .doc();
 
@@ -140,7 +148,7 @@ export async function createAppointment(
     if (appointment.budgetId) {
       const budgetRef = db
         .collection(Collections.users)
-        .doc(studioId)
+        .doc(user.id)
         .collection(Collections.budgets)
         .doc(appointment.budgetId);
 
@@ -152,33 +160,22 @@ export async function createAppointment(
 
     await batch.commit();
 
-    await upsertClientAppointmentSummary(studioId, client.id, {
+    await upsertClientAppointmentSummary(user.id, client.id, {
       id: appointmentRef.id,
       name: getAppointmentSummaryName(appointment.service),
       date: appointment.date,
       price: appointment.price || 0,
     });
 
-    const studioDoc = await db.collection(Collections.users).doc(studioId).get();
-    const studioName =
-      (studioDoc.data()?.studio?.name as string | undefined) || "Artattoo";
-
-    const formattedDate = new Intl.DateTimeFormat("pt-BR", {
-      dateStyle: "full",
-      timeStyle: "short",
-    }).format(appointment.date);
-
-    await sendStudioWhatsappAutomationMessage({
-      studioId,
+    sendWhatsappMessage({
+      studioId: user.id,
       automation: "newAppointment",
       number: client.phone,
       text: buildAppointmentConfirmationMessage({
-        clientName: client.name,
-        studioName,
-        service: appointment.service
-          ? serviceLabel[appointment.service] || "Serviço"
-          : "Atendimento",
-        dateTime: formattedDate,
+        client: client.name,
+        studio: user.studio.name,
+        service: serviceLabel[appointment.service || ""],
+        date: formatDate(appointment.date, "PPPP 'às' p"),
       }),
     });
 

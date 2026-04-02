@@ -41,7 +41,10 @@ interface AppointmentCreateFormData {
 
 export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   const { data: budgets = [] } = useQuery({
-    queryKey: queryKeys.budgets.list({ studioId: user.studio.id, status: "approved" }),
+    queryKey: queryKeys.budgets.list({
+      studioId: user.studio.id,
+      status: "approved",
+    }),
     queryFn: () => getBudgets(user.studio.id, "approved"),
   });
 
@@ -101,7 +104,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   );
 
   const { mutateAsync, isPending } = useServerAction<CreateAppointment>({
-    mutationFn: (data) => createAppointment(user.studio.id, data),
+    mutationFn: (data) => createAppointment(data),
     onSuccess: async () => {
       await Promise.all([
         refetchQuery(queryKeys.appointments.lists()),

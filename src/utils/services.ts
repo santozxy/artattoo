@@ -1,5 +1,3 @@
-
-
 export enum Service {
   tattoo = "tattoo",
   piercing = "piercing",
@@ -12,6 +10,7 @@ export const serviceLabel = {
   [Service.piercing]: "Piercing",
   [Service.micropigmentation]: "Micropigmentação",
   [Service.removal]: "Remoção",
+  [""]: "Sem serviço",
 };
 
 export const services = [
