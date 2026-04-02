@@ -1,5 +1,5 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
-// import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
+import { UnlockProExpenses } from "@/components/unlock-pro/expenses";
 import { getUser } from "@/domains/user/server";
 import { redirect } from "next/navigation";
 import { CreateExpense } from "./components/form/create";
@@ -12,16 +12,9 @@ export default async function Expenses() {
     redirect("/login");
   }
 
-  // if (
-  //   !user?.subscription.isSubscribed ||
-  //   !user.subscription.plan.includes("Pro")
-  // ) {
-  //   return (
-  //     <div className="flex flex-col gap-6 p-6">
-  //       <CardsSubscriptions />
-  //     </div>
-  //   );
-  // }
+  if (user.subscription.isPro) {
+    return <UnlockProExpenses />;
+  }
 
   return (
     <>
