@@ -143,8 +143,7 @@ export async function updateBudget(
         .collection(Collections.users)
         .doc(userId)
         .get();
-      const studioName =
-        (studioDoc.data()?.studio?.name as string | undefined) || "Artattoo";
+      const studioName = studioDoc.data()?.studio?.name;
 
       const service = budget.service || currentBudget.service;
       const bodyPlacement = budget.bodyPlacement || currentBudget.bodyPlacement;
