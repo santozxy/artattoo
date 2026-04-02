@@ -82,7 +82,7 @@ export function AppointmentViewDialog({
       <Dialog>
         <DialogTrigger asChild>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             className="h-8 w-8 hover:bg-info/10 hover:text-info"
             title="Visualizar agendamento"

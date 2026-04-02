@@ -24,7 +24,6 @@ export default async function PromotionsPage() {
           formProps={{ studioId: user.studio.id }}
         />
       </div>
-
       <PromotionsList studioId={user.studio.id} />
     </>
   );

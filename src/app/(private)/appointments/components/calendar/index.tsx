@@ -9,19 +9,19 @@ import { appointmentStatusLabel } from "@/utils/appointment";
 import { serviceLabel } from "@/utils/services";
 import { useQuery } from "@tanstack/react-query";
 import {
-    addMonths,
-    eachDayOfInterval,
-    endOfMonth,
-    endOfWeek,
-    format,
-    getMonth,
-    getYear,
-    isSameDay,
-    isSameMonth,
-    isToday,
-    startOfMonth,
-    startOfWeek,
-    subMonths,
+  addMonths,
+  eachDayOfInterval,
+  endOfMonth,
+  endOfWeek,
+  format,
+  getMonth,
+  getYear,
+  isSameDay,
+  isSameMonth,
+  isToday,
+  startOfMonth,
+  startOfWeek,
+  subMonths,
 } from "date-fns";
 import { useMemo, useState } from "react";
 import { AppointmentCreate } from "../form/create";
@@ -47,7 +47,11 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
   const month = getMonth(currentMonth) + 1;
 
   const { data: appointments = [], isLoading } = useQuery({
-    queryKey: queryKeys.appointments.list({ studioId: user.studio.id, year, month }),
+    queryKey: queryKeys.appointments.list({
+      studioId: user.studio.id,
+      year,
+      month,
+    }),
     queryFn: () => getAppointments(user.studio.id, undefined, year, month),
   });
 

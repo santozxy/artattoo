@@ -12,8 +12,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { VariantProps } from "class-variance-authority";
+import { Pencil } from "lucide-react";
 import { useState } from "react";
-import { PenBoxIcon } from "lucide-react";
 
 interface SheetFormProps {
   title: string;
@@ -67,12 +67,12 @@ export function SheetForm({
       <SheetTrigger asChild>
         {isEdit ? (
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
-            className="h-8 w-8 hover:bg-warning/10 hover:text-warning"
+            className="h-8 w-8 hover:bg-info/10 hover:text-info"
             title="Editar"
           >
-            <PenBoxIcon className="h-4 w-4 text-warning" />
+            <Pencil className="h-4 w-4 text-info" />
           </Button>
         ) : (
           customButton || (

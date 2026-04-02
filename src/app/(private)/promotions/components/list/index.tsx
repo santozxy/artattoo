@@ -2,11 +2,11 @@
 
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
@@ -51,21 +51,21 @@ export function PromotionsList({ studioId }: PromotionsListProps) {
   return (
     <Card>
       <CardHeader className="pb-4">
-        <div className="flex w-full flex-row items-center justify-between gap-3">
-          <div className="space-y-1">
+        <div className="flex flex-row justify-between items-center w-full">
+          <div className="flex flex-col gap-1">
             <CardTitle>Promoções</CardTitle>
             <CardDescription>
               Promoções ativas aparecem automaticamente no catálogo público.
             </CardDescription>
           </div>
-
-          <Input
-            placeholder="Pesquisar promoção"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            icon={<Search className="h-4 w-4" />}
-            className="max-w-xs"
-          />
+          <div>
+            <Input
+              placeholder="Pesquisar promoção"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              icon={<Search className="h-4 w-4" />}
+            />
+          </div>
         </div>
       </CardHeader>
 
