@@ -164,6 +164,13 @@ export async function regenerateWhatsappQrCode(): Promise<
     };
   }
 
+  if (!user.subscription.isPro) {
+    return {
+      status: StatusServer.error,
+      message: "Recurso disponível apenas para assinantes Pro com WhatsApp.",
+    };
+  }
+
   try {
     const instance = user.instance;
 
@@ -232,6 +239,14 @@ export async function updateWhatsappAutomationSettings(
     };
   }
 
+  if (!user.subscription.isPro) {
+    return {
+      status: StatusServer.error,
+      message:
+        "Recurso disponível apenas para assinantes Pro com WhatsApp ilimitado",
+    };
+  }
+
   try {
     const nextSettings: WhatsappAutomationSettings = {
       newAppointment:
@@ -271,20 +286,20 @@ export async function sendStudioWhatsappMessage(
     };
   }
 
-  const instance = user.instance;
-
-  if (user.instance !== instance) {
-    await db.collection(Collections.users).doc(user.id).update({
-      instance,
-      updatedAt: firestore.Timestamp.now(),
-    });
+  if (!user.subscription.isPro) {
+    return {
+      sent: false,
+      reason: "feature-locked",
+    };
   }
+
+  const instance = user.instance;
 
   const studioWhatsappData: StudioWhatsappData = {
     instance,
     settings: {
-      newAppointment: Boolean(user.whatsapp?.newAppointment),
-      newBudget: Boolean(user.whatsapp?.newBudget),
+      newAppointment: user.whatsapp?.newAppointment,
+      newBudget: user.whatsapp?.newBudget,
     },
   };
 
@@ -300,6 +315,13 @@ export async function sendStudioWhatsappAutomationMessage(
     return {
       sent: false,
       reason: "studio-not-found",
+    };
+  }
+
+  if (!user.subscription.isPro) {
+    return {
+      sent: false,
+      reason: "feature-locked",
     };
   }
 

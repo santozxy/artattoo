@@ -67,6 +67,7 @@ export interface SendStudioWhatsappAutomationMessageInput extends SendStudioWhat
 export interface SendStudioWhatsappMessageResult {
   sent: boolean;
   reason?:
+    | "feature-locked"
     | "studio-not-found"
     | "instance-missing"
     | "phone-invalid"

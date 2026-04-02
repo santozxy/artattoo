@@ -5,26 +5,26 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getBodyPlacementLabel } from "@/utils/budget";
 import {
-    buildBudgetReadyMessage,
-    buildPublicBudgetReceivedMessage,
-    getWhatsappSendErrorMessage,
+  buildBudgetReadyMessage,
+  buildPublicBudgetReceivedMessage,
+  getWhatsappSendErrorMessage,
 } from "@/utils/evolution-api";
 import { serviceLabel } from "@/utils/services";
 import { formatCurrency } from "@/utils/text";
 import { createClientPublic } from "../clients/actions";
 import { getClientById } from "../clients/server";
 import {
-    sendStudioWhatsappAutomationMessage,
-    sendStudioWhatsappMessage,
+  sendStudioWhatsappAutomationMessage,
+  sendStudioWhatsappMessage,
 } from "../evolution-api/actions";
 import { uploadImages } from "../storage/actions";
 import { Studio } from "../user/types";
 import {
-    Budget,
-    BudgetStatus,
-    CreateBudgetFirestore,
-    CreateBudgetForm,
-    UpdateBudget,
+  Budget,
+  BudgetStatus,
+  CreateBudgetFirestore,
+  CreateBudgetForm,
+  UpdateBudget,
 } from "./types";
 
 export async function createPublicBudget(
@@ -123,7 +123,10 @@ export async function updateBudget(
     }
 
     const currentBudget = budgetDoc.data() as Budget;
-    const hasPriceUpdate = Object.prototype.hasOwnProperty.call(budget, "price");
+    const hasPriceUpdate = Object.prototype.hasOwnProperty.call(
+      budget,
+      "price",
+    );
 
     const body = {
       ...budget,
@@ -131,12 +134,19 @@ export async function updateBudget(
         ? { status: budget.price ? "approved" : budget.status || "pending" }
         : {}),
       updatedAt: firestore.Timestamp.now(),
-    }
+    };
 
     await budgetRef.update(body);
 
-    if (hasPriceUpdate && typeof budget.price === "number" && budget.price > 0) {
-      const studioDoc = await db.collection(Collections.users).doc(userId).get();
+    if (
+      hasPriceUpdate &&
+      typeof budget.price === "number" &&
+      budget.price > 0
+    ) {
+      const studioDoc = await db
+        .collection(Collections.users)
+        .doc(userId)
+        .get();
       const studioName =
         (studioDoc.data()?.studio?.name as string | undefined) || "Artattoo";
 
@@ -151,7 +161,8 @@ export async function updateBudget(
           clientName: currentBudget.client.name,
           studioName,
           service: serviceLabel[service] || "Serviço",
-          bodyPlacement: getBodyPlacementLabel(bodyPlacement) || "Não informado",
+          bodyPlacement:
+            getBodyPlacementLabel(bodyPlacement) || "Não informado",
           price: formatCurrency(budget.price),
         }),
       });
@@ -200,8 +211,7 @@ export async function sendBudgetToClient(
     }
 
     const studioDoc = await db.collection(Collections.users).doc(userId).get();
-    const studioName =
-      (studioDoc.data()?.studio?.name as string | undefined) || "Artattoo";
+    const studioName = studioDoc.data()?.studio?.name;
 
     const result = await sendStudioWhatsappMessage({
       studioId: userId,
@@ -210,7 +220,8 @@ export async function sendBudgetToClient(
         clientName: budget.client.name,
         studioName,
         service: serviceLabel[budget.service] || "Serviço",
-        bodyPlacement: getBodyPlacementLabel(budget.bodyPlacement) || "Não informado",
+        bodyPlacement:
+          getBodyPlacementLabel(budget.bodyPlacement) || "Não informado",
         price: formatCurrency(budget.price),
       }),
     });

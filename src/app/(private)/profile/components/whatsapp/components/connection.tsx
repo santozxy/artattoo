@@ -40,7 +40,7 @@ export function Connection({ instance, settings }: ConnectionProps) {
       if (!currentState || currentState === "open") {
         return false;
       }
-      return 3000;
+      return 6000;
     },
   });
 
