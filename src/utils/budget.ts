@@ -9,18 +9,18 @@ import { Service } from "@/utils/services";
 
 export const budgetStatusLabel: Record<BudgetStatus, string> = {
   pending: "Pendente",
-  approved: "Aprovado",
-  canceled: "Cancelado",
+  quoted: "Fechado",
   scheduled: "Agendado",
-  finalized: "Finalizado",
+  completed: "Finalizado",
+  canceled: "Cancelado",
 };
 
 export const budgetStatusVariant = {
   pending: "warning",
-  approved: "success",
+  quoted: "info",
+  scheduled: "success",
+  completed: "default",
   canceled: "destructive",
-  scheduled: "info",
-  finalized: "success",
 } as const;
 
 export const weekDayLabel: Record<WeekDay, string> = {

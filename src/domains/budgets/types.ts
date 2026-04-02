@@ -2,11 +2,11 @@ import { Service } from "@/utils/services";
 import { CreateClient } from "../clients/types";
 
 export type BudgetStatus =
-  | "pending"
-  | "approved"
-  | "canceled"
-  | "scheduled"
-  | "finalized";
+  | "pending" // Cliente enviou pedido, aguardando cotação do artista
+  | "quoted" // Artista definiu preço, aguardando resposta do cliente
+  | "scheduled" // Cliente aceitou e agendamento foi criado
+  | "completed" // Serviço finalizado
+  | "canceled"; // Cancelado pelo artista ou cliente
 
 export type PreferredShift =
   | "morning"

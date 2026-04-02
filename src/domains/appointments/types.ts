@@ -22,15 +22,15 @@ export interface Appointment {
 }
 
 export interface CreateAppointment {
-  budgetId: string | null;
+  budgetId: string;
+  clientId: string;
   service: Service;
-  bodyPlacement: BodyPlacement | null;
+  bodyPlacement: BodyPlacement
   referenceImages: string[];
   size: number | null;
-  description: string | null;
-  notes: string | null;
+  description: string;
+  notes: string;
   price: number | null;
-  clientId: string;
   date: Date;
 }
 

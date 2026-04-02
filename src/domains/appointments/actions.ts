@@ -3,12 +3,14 @@
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
+import { formatDate } from "@/utils/date";
 import { buildAppointmentConfirmationMessage } from "@/utils/evolution-api";
 import { timestampToDate } from "@/utils/firebase";
 import { Service, serviceLabel } from "@/utils/services";
 import { getClientById } from "../clients/server";
 import { Client } from "../clients/types";
 import { sendWhatsappMessage } from "../evolution-api/actions";
+import { getUser } from "../user/server";
 import {
   Appointment,
   AppointmentStatus,
@@ -16,8 +18,6 @@ import {
   CreateAppointmentFirestore,
   UpdateAppointment,
 } from "./types";
-import { getUser } from "../user/server";
-import { formatDate } from "@/utils/date";
 
 interface ClientAppointmentSummary {
   id: string;
@@ -26,7 +26,8 @@ interface ClientAppointmentSummary {
   price: number;
 }
 
-function getAppointmentSummaryName(service: Service) {
+function getAppointmentSummaryName(service: Service | "") {
+  if (!service) return "Agendamento";
   return serviceLabel[service] || "Agendamento";
 }
 
@@ -102,6 +103,14 @@ export async function createAppointment(
       message: "Usuário não autenticado",
     };
   }
+
+  if (!appointment.service) {
+    return {
+      status: StatusServer.error,
+      message: "O serviço é obrigatório",
+    };
+  }
+
   try {
     const client = await getClientById(user.id, appointment.clientId);
     if (!client) {
@@ -113,9 +122,9 @@ export async function createAppointment(
 
     const body: CreateAppointmentFirestore = {
       status: "scheduled",
-      budgetId: appointment.budgetId,
-      service: appointment.service,
-      bodyPlacement: appointment.bodyPlacement,
+      budgetId: appointment.budgetId || null,
+      service: appointment.service as Service,
+      bodyPlacement: appointment.bodyPlacement || null,
       referenceImages: appointment.referenceImages || [],
       size: appointment.size,
       description: appointment.description || null,
@@ -426,7 +435,20 @@ export async function updateAppointmentStatus(
         .doc(budgetId);
 
       batch.update(budgetRef, {
-        status: "approved",
+        status: "quoted",
+        updatedAt: firestore.Timestamp.now(),
+      });
+    }
+
+    if (status === "completed" && budgetId) {
+      const budgetRef = db
+        .collection(Collections.users)
+        .doc(studioId)
+        .collection(Collections.budgets)
+        .doc(budgetId);
+
+      batch.update(budgetRef, {
+        status: "completed",
         updatedAt: firestore.Timestamp.now(),
       });
     }

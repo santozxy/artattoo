@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { updateAppointment } from "@/domains/appointments/actions";
 import { Appointment, UpdateAppointment } from "@/domains/appointments/types";
 import { getBudgets } from "@/domains/budgets/client";
-import { BodyPlacement } from "@/domains/budgets/types";
 import { getClients } from "@/domains/clients/client";
 import { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
@@ -27,18 +26,6 @@ interface UpdateAppointmentProps {
   onSuccess: () => void;
 }
 
-interface AppointmentUpdateFormData {
-  budgetId: string;
-  clientId: string;
-  service: Service | "";
-  bodyPlacement: BodyPlacement | "";
-  date: Date;
-  price: number | null;
-  size: number | null;
-  description: string;
-  notes: string;
-}
-
 export function AppointmentUpdate({
   user,
   appointment,
@@ -54,20 +41,26 @@ export function AppointmentUpdate({
     queryFn: () => getClients(user.studio.id),
   });
 
-  const { control, handleSubmit, setValue, reset, formState: { isDirty } } =
-    useForm<AppointmentUpdateFormData>({
-      defaultValues: {
-        budgetId: appointment.budgetId || "",
-        clientId: appointment.client.id,
-        service: appointment.service || "",
-        bodyPlacement: appointment.bodyPlacement || "",
-        date: appointment.date,
-        price: appointment.price || null,
-        size: appointment.size || null,
-        description: appointment.description || "",
-        notes: appointment.notes || "",
-      },
-    });
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { isDirty },
+  } = useForm<UpdateAppointment>({
+    defaultValues: {
+      budgetId: appointment.budgetId || "",
+      clientId: appointment.client.id,
+      service: appointment.service || "",
+      bodyPlacement: appointment.bodyPlacement || undefined,
+      date: appointment.date,
+      price: appointment.price || null,
+      size: appointment.size || null,
+      description: appointment.description || "",
+      notes: appointment.notes || "",
+      referenceImages: appointment.referenceImages || [],
+    },
+  });
 
   const budgetId = useWatch({ control, name: "budgetId" });
   const selectedService = useWatch({ control, name: "service" });
@@ -113,7 +106,8 @@ export function AppointmentUpdate({
   );
 
   const { mutateAsync, isPending } = useServerAction<UpdateAppointment>({
-    mutationFn: (data) => updateAppointment(user.studio.id, appointment.id, data),
+    mutationFn: (data) =>
+      updateAppointment(user.studio.id, appointment.id, data),
     onSuccess: async () => {
       await Promise.all([
         refetchQuery(queryKeys.appointments.lists()),
@@ -123,18 +117,11 @@ export function AppointmentUpdate({
     },
   });
 
-  const onSubmit = async (data: AppointmentUpdateFormData) => {
+  const onSubmit = async (data: UpdateAppointment) => {
     await mutateAsync({
-      budgetId: data.budgetId || null,
-      clientId: data.clientId,
-      service: data.service as Service,
-      bodyPlacement: data.bodyPlacement ? (data.bodyPlacement as BodyPlacement) : null,
-      date: data.date,
-      price: data.price && data.price > 0 ? Number(data.price) : null,
-      size: data.size && data.size > 0 ? Number(data.size) : null,
-      description: data.description.trim() || null,
-      notes: data.notes.trim() || null,
-      referenceImages: selectedBudget?.referenceImages || appointment.referenceImages,
+      ...data,
+      referenceImages:
+        selectedBudget?.referenceImages || appointment.referenceImages,
     });
 
     reset(data);

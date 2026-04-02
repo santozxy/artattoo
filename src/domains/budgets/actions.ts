@@ -127,7 +127,7 @@ export async function updateBudget(
     const body = {
       ...budget,
       ...(hasPriceUpdate
-        ? { status: budget.price ? "approved" : budget.status || "pending" }
+        ? { status: budget.price ? "quoted" : budget.status || "pending" }
         : {}),
       updatedAt: firestore.Timestamp.now(),
     };

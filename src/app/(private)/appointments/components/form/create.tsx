@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { createAppointment } from "@/domains/appointments/actions";
 import { CreateAppointment } from "@/domains/appointments/types";
 import { getBudgets } from "@/domains/budgets/client";
-import { BodyPlacement } from "@/domains/budgets/types";
 import { getClients } from "@/domains/clients/client";
 import { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
@@ -17,7 +16,6 @@ import { queryKeys } from "@/lib/tanstack-query/keys";
 import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { bodyPlacements } from "@/utils/budget";
 import { Service, serviceLabel, services } from "@/utils/services";
-import { formatCurrency } from "@/utils/text";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -31,9 +29,9 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   const { data: budgets = [] } = useQuery({
     queryKey: queryKeys.budgets.list({
       studioId: user.studio.id,
-      status: "approved",
+      status: "quoted",
     }),
-    queryFn: () => getBudgets(user.studio.id, "approved"),
+    queryFn: () => getBudgets(user.studio.id, "quoted"),
   });
 
   const { data: clients = [] } = useQuery({
@@ -44,15 +42,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   const { control, handleSubmit, reset, setValue } = useForm<CreateAppointment>(
     {
       defaultValues: {
-        budgetId: "",
-        clientId: "",
-        bodyPlacement: null,
-        service: Service.tattoo,
         date: new Date(),
-        price: null,
-        size: null,
-        description: "",
-        notes: "",
       },
     },
   );
@@ -70,7 +60,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
 
     setValue("clientId", selectedBudget.client.id, { shouldDirty: true });
     setValue("service", selectedBudget.service || "", { shouldDirty: true });
-    setValue("bodyPlacement", selectedBudget.bodyPlacement || null, {
+    setValue("bodyPlacement", selectedBudget.bodyPlacement || "", {
       shouldDirty: true,
     });
     setValue("description", selectedBudget.description || "", {
@@ -86,7 +76,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
         id: budget.id,
         name: `${budget.client.name} - ${
           budget.service ? serviceLabel[budget.service] : "Serviço"
-        } - ${formatCurrency(budget.price || 0)}`,
+        }`,
       })),
     [budgets],
   );
@@ -106,17 +96,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
 
   const onSubmit = async (data: CreateAppointment) => {
     await mutateAsync({
-      budgetId: data.budgetId || null,
-      clientId: data.clientId,
-      service: data.service as Service,
-      bodyPlacement: data.bodyPlacement
-        ? (data.bodyPlacement as BodyPlacement)
-        : null,
-      date: data.date,
-      price: data.price && data.price > 0 ? Number(data.price) : null,
-      size: data.size && data.size > 0 ? Number(data.size) : null,
-      description: data.description?.trim() || null,
-      notes: data.notes?.trim() || null,
+      ...data,
       referenceImages: selectedBudget?.referenceImages || [],
     });
   };
