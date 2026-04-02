@@ -14,8 +14,6 @@ import {
   endOfMonth,
   endOfWeek,
   format,
-  getMonth,
-  getYear,
   isSameDay,
   isSameMonth,
   isToday,
@@ -43,16 +41,27 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [search, setSearch] = useState("");
 
-  const year = getYear(currentMonth);
-  const month = getMonth(currentMonth) + 1;
+  const calendarRange = useMemo(() => {
+    const start = startOfWeek(startOfMonth(currentMonth), { weekStartsOn: 0 });
+    const end = endOfWeek(endOfMonth(currentMonth), { weekStartsOn: 0 });
+    return { start, end };
+  }, [currentMonth]);
 
   const { data: appointments = [], isLoading } = useQuery({
     queryKey: queryKeys.appointments.list({
       studioId: user.studio.id,
-      year,
-      month,
+      calendarStart: calendarRange.start.toISOString(),
+      calendarEnd: calendarRange.end.toISOString(),
     }),
-    queryFn: () => getAppointments(user.studio.id, undefined, year, month),
+    queryFn: () =>
+      getAppointments(
+        user.studio.id,
+        undefined,
+        undefined,
+        undefined,
+        calendarRange.start,
+        calendarRange.end,
+      ),
   });
 
   const appointmentsInMonth = useMemo(
@@ -65,8 +74,7 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
 
   const appointmentsByDate = useMemo(() => {
     const grouped = new Map<string, Appointment[]>();
-
-    for (const appointment of appointmentsInMonth) {
+    for (const appointment of appointments) {
       const dateKey = format(appointment.date, "yyyy-MM-dd");
       const existing = grouped.get(dateKey) || [];
       existing.push(appointment);
@@ -74,13 +82,11 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
     }
 
     return grouped;
-  }, [appointmentsInMonth]);
+  }, [appointments]);
 
   const calendarDays = useMemo(() => {
-    const start = startOfWeek(startOfMonth(currentMonth), { weekStartsOn: 0 });
-    const end = endOfWeek(endOfMonth(currentMonth), { weekStartsOn: 0 });
-    return eachDayOfInterval({ start, end });
-  }, [currentMonth]);
+    return eachDayOfInterval(calendarRange);
+  }, [calendarRange]);
 
   const selectedDateAppointments = selectedDate
     ? appointmentsByDate.get(format(selectedDate, "yyyy-MM-dd")) || []

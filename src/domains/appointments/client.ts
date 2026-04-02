@@ -21,6 +21,8 @@ export async function getAppointments(
   status?: AppointmentStatus,
   year?: number,
   month?: number,
+  calendarStart?: Date,
+  calendarEnd?: Date,
 ) {
   try {
     const appointmentsRef = collection(
@@ -36,7 +38,11 @@ export async function getAppointments(
       constraints.push(where("status", "==", status));
     }
 
-    if (year && month) {
+    // Se datas de calendário forem fornecidas, usa o intervalo visual completo
+    if (calendarStart && calendarEnd) {
+      constraints.push(where("date", ">=", calendarStart));
+      constraints.push(where("date", "<=", calendarEnd));
+    } else if (year && month) {
       const normalizedMonth = Math.min(12, Math.max(1, month));
       const startOfMonth = new Date(year, normalizedMonth - 1, 1);
       const endOfMonth = new Date(year, normalizedMonth, 1);
