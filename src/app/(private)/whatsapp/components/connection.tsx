@@ -10,31 +10,27 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { regenerateWhatsappQrCode } from "@/domains/evolution-api/actions";
-import { getWhatsappAutomationStatus } from "@/domains/evolution-api/client";
-import {
-  WhatsappAutomationSettings,
-  WhatsappAutomationStatus,
-} from "@/domains/evolution-api/types";
+import { getEvolutionConnection } from "@/domains/evolution-api/client";
+import { WhatsappAutomationStatus } from "@/domains/evolution-api/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { useQuery } from "@tanstack/react-query";
 import { QrCode, RefreshCw, Smartphone } from "lucide-react";
 import { useMemo, useState } from "react";
-import { getConnectionLabel, getConnectionVariant } from "./helpers";
+import { getConnectionLabel, getConnectionVariant } from "../helpers";
 import { QrCodePanel } from "./qr-code";
 
 interface ConnectionProps {
   instance: string;
-  settings: WhatsappAutomationSettings;
 }
 
-export function Connection({ instance, settings }: ConnectionProps) {
+export function Connection({ instance }: ConnectionProps) {
   const [qrCode, setQrCode] = useState<string | null>(null);
   const [isQrDialogOpen, setIsQrDialogOpen] = useState(false);
 
   const { data, isLoading, isFetching, refetch } = useQuery({
     queryKey: queryKeys.whatsapp.status({ instance }),
-    queryFn: () => getWhatsappAutomationStatus(instance, settings),
+    queryFn: () => getEvolutionConnection(instance),
     refetchInterval: (query) => {
       const currentState = query.state.data?.state;
       if (!currentState || currentState === "open") {

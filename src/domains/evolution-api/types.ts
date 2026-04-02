@@ -13,14 +13,14 @@ export interface EvolutionCreateInstanceResponse {
   [key: string]: unknown;
 }
 
-export interface EvolutionConnectInstanceResponse {
+export interface EvolutionConnectQrCode {
   pairingCode: string | null;
   code: string | null;
   base64: string | null;
   count: number;
 }
 
-export interface EvolutionConnectionStateResponse {
+export interface EvolutionConnection{
   instance: {
     instanceName: string;
     state: EvolutionConnectionState;
@@ -46,7 +46,7 @@ export type WhatsappAutomationKey = keyof WhatsappAutomationSettings;
 
 export interface WhatsappAutomationStatus {
   instance: string;
-  state: EvolutionConnectionState;
+  state: "connecting" | "open" | "close";
   connected: boolean;
   qrCode: string | null;
   pairingCode: string | null;

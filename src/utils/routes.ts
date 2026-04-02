@@ -46,6 +46,16 @@ export const routes: RouteConfig[] = [
     whenAuthed: "not-redirect",
   },
   {
+    path: "/catalog",
+    isPublic: false,
+    whenAuthed: "not-redirect",
+  },
+  {
+    path: "/whatsapp",
+    isPublic: false,
+    whenAuthed: "not-redirect",
+  },
+  {
     path: "/reports",
     isPublic: false,
     whenAuthed: "not-redirect",

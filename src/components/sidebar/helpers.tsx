@@ -3,7 +3,9 @@ import {
     BadgeDollarSign,
     BarChart,
     BarChart3,
+    BookImage,
     CalendarCheck,
+    MessageCircle,
     Tags,
     Users,
 } from "lucide-react";
@@ -43,6 +45,16 @@ export const navItems = [
     href: "/promotions",
   },
   {
+    title: "Catálogo",
+    icon: <BookImage />,
+    href: "/catalog",
+  },
+  {
+    title: "WhatsApp",
+    icon: <MessageCircle />,
+    href: "/whatsapp",
+  },
+  {
     title: "Relatórios",
     icon: <BarChart3 />,
     href: `/reports?year=${year}&month=${month}`,
@@ -56,5 +68,7 @@ export const identifierLinks: { [key: string]: string } = {
   "/clients": "Clientes",
   "/expenses": "Despesas",
   "/promotions": "Promoções",
+  "/catalog": "Catálogo",
+  "/whatsapp": "WhatsApp",
   "/reports": "Relatórios",
 };

@@ -11,10 +11,7 @@ import {
   normalizeEvolutionConnectionState,
 } from "@/utils/evolution-api";
 import { getUser } from "../user/server";
-import {
-  connectEvolutionInstance,
-  getEvolutionConnectionState,
-} from "./server";
+import { connectEvolutionInstance, getEvolutionConnection } from "./server";
 import {
   EvolutionCreateInstanceResponse,
   EvolutionSendTextPayload,
@@ -65,7 +62,7 @@ async function sendEvolutionTextMessage(
 
 async function ensureEvolutionInstanceExists(instanceName: string) {
   try {
-    await getEvolutionConnectionState(instanceName);
+    await getEvolutionConnection(instanceName);
     return;
   } catch (error) {
     const message = getEvolutionErrorMessage(error);
@@ -90,7 +87,7 @@ async function dispatchStudioWhatsappMessage(
 ): Promise<ResponseServerAction> {
   try {
     await ensureEvolutionInstanceExists(instance);
-    const connection = await getEvolutionConnectionState(instance);
+    const connection = await getEvolutionConnection(instance);
     const state = normalizeEvolutionConnectionState(connection.instance?.state);
     if (state !== "open") {
       return {
@@ -175,9 +172,7 @@ export async function regenerateWhatsappQrCode(): Promise<
 
     await ensureEvolutionInstanceExists(instance);
 
-    const connection = await getEvolutionConnectionState(instance).catch(
-      () => null,
-    );
+    const connection = await getEvolutionConnection(instance).catch(() => null);
     const state = normalizeEvolutionConnectionState(
       connection?.instance?.state,
     );

@@ -9,7 +9,7 @@ import {
   DEFAULT_CATALOG_THEME_MODE,
   normalizeHexColor,
   resolveCatalogThemeMode,
-} from "../../utils/catalog";
+} from "@/utils/catalog";
 import { deleteImage, uploadImages } from "../storage/actions";
 import { CatalogSettings, CatalogSettingsForm } from "./types";
 
