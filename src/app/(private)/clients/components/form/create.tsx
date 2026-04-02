@@ -21,7 +21,7 @@ export function CreateClient({ studioId, onSuccess }: CreateClientProps) {
   const { mutateAsync, isPending } = useServerAction<CreateClient>({
     mutationFn: (data) => createClient(studioId, data),
     onSuccess: async () => {
-      await refetchQuery(queryKeys.clients.list({ studioId }));
+      await refetchQuery(queryKeys.clients.lists());
       onSuccess();
       reset();
     },

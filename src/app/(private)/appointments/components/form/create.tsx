@@ -105,6 +105,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
     onSuccess: async () => {
       await Promise.all([
         refetchQuery(queryKeys.appointments.lists()),
+        refetchQuery(queryKeys.budgets.lists()),
         refetchQuery(queryKeys.clients.lists()),
       ]);
       onSuccess();
