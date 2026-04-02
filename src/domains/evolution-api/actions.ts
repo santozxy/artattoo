@@ -165,9 +165,11 @@ export async function regenerateWhatsappQrCode(): Promise<
   try {
     const instance = user.instance;
 
-    const settings = {
-      newAppointment: user.whatsapp?.newAppointment,
-      newBudget: user.whatsapp?.newBudget,
+    const settings: WhatsappAutomationSettings = {
+      newAppointment: user.whatsapp?.newAppointment ?? false,
+      newBudget: user.whatsapp?.newBudget ?? false,
+      updateAppointment: user.whatsapp?.updateAppointment ?? false,
+      cancelAppointment: user.whatsapp?.cancelAppointment ?? false,
     };
 
     await ensureEvolutionInstanceExists(instance);
@@ -235,8 +237,10 @@ export async function updateWhatsappAutomationSettings(
 
   try {
     const nextSettings: WhatsappAutomationSettings = {
-      newAppointment: settings.newAppointment ?? user.whatsapp?.newAppointment,
-      newBudget: settings.newBudget ?? user.whatsapp?.newBudget,
+      newAppointment: settings.newAppointment ?? user.whatsapp?.newAppointment ?? false,
+      newBudget: settings.newBudget ?? user.whatsapp?.newBudget ?? false,
+      updateAppointment: settings.updateAppointment ?? user.whatsapp?.updateAppointment ?? false,
+      cancelAppointment: settings.cancelAppointment ?? user.whatsapp?.cancelAppointment ?? false,
     };
 
     await db.collection(Collections.users).doc(user.id).update({

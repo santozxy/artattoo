@@ -4,7 +4,10 @@ import { ResponseServerAction, StatusServer } from "@/api/types";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { formatDate } from "@/utils/date";
-import { buildAppointmentConfirmationMessage } from "@/utils/evolution-api";
+import {
+  buildAppointmentConfirmationMessage,
+  buildAppointmentUpdateMessage,
+} from "@/utils/evolution-api";
 import { timestampToDate } from "@/utils/firebase";
 import { Service, serviceLabel } from "@/utils/services";
 import { getClientById } from "../clients/server";
@@ -308,6 +311,32 @@ export async function updateAppointment(
     const nextDate = appointment.date || currentDate;
     const nextPrice =
       appointment.price !== undefined ? appointment.price || 0 : currentPrice;
+
+    // Verifica se houve mudança relevante para notificar o cliente (data/horário)
+    const dateChanged =
+      appointment.date &&
+      currentDate.getTime() !== appointment.date.getTime();
+
+    if (dateChanged) {
+      const user = await getUser();
+      const clientPhone =
+        (body.client as { phone?: string })?.phone || currentData.client.phone;
+
+      if (clientPhone && user?.studio?.name) {
+        await sendWhatsappMessage({
+          studioId,
+          automation: "updateAppointment",
+          number: clientPhone,
+          text: buildAppointmentUpdateMessage({
+            client:
+              (body.client as { name?: string })?.name || currentData.client.name,
+            studio: user.studio.name,
+            service: serviceLabel[nextService] || "Serviço",
+            date: formatDate(nextDate, "PPPp"),
+          }),
+        });
+      }
+    }
 
     if (currentClientId && nextClientId && currentClientId !== nextClientId) {
       await removeClientAppointmentSummary(

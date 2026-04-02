@@ -109,6 +109,8 @@ export interface Subscription {
 export interface WhatsappSettings {
   newAppointment: boolean;
   newBudget: boolean;
+  updateAppointment: boolean;
+  cancelAppointment: boolean;
 }
 
 export interface CatalogUserOption {

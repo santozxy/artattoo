@@ -71,6 +71,13 @@ export function Automations({ whatsapp }: AutomationsProps) {
             description="Dispara uma mensagem de confirmação quando o agendamento for criado."
           />
 
+          <ControlledSwitch
+            control={control}
+            name="updateAppointment"
+            label="Alteração de agendamento"
+            description="Dispara uma mensagem quando a data ou horário do agendamento for alterado."
+          />
+
           <div className="flex justify-end pt-2 border-t border-border/70">
             <Button
               type="submit"

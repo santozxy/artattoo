@@ -43,6 +43,8 @@ export async function createUser(data: CreateUser) {
       whatsapp: {
         newAppointment: false,
         newBudget: false,
+        updateAppointment: false,
+        cancelAppointment: false,
       },
       subscription: {
         isTrial: true,

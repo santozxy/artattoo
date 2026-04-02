@@ -40,6 +40,8 @@ export interface EvolutionSendTextResponse {
 export interface WhatsappAutomationSettings {
   newAppointment: boolean;
   newBudget: boolean;
+  updateAppointment: boolean;
+  cancelAppointment: boolean;
 }
 
 export type WhatsappAutomationKey = keyof WhatsappAutomationSettings;

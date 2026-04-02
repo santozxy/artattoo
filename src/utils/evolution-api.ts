@@ -20,6 +20,13 @@ interface AppointmentConfirmationMessageInput {
   date: string;
 }
 
+interface AppointmentUpdateMessageInput {
+  client: string;
+  studio: string;
+  service: string;
+  date: string;
+}
+
 export function normalizeEvolutionConnectionState(
   state: string | undefined,
 ): EvolutionConnectionState {
@@ -99,5 +106,21 @@ export function buildAppointmentConfirmationMessage(
     "",
     "Nos vemos em breve! ✨",
     "Se precisar de algo, estou à disposição por aqui 💬",
+  ].join("\n");
+}
+
+export function buildAppointmentUpdateMessage(
+  input: AppointmentUpdateMessageInput,
+) {
+  return [
+    `Olá, ${input.client}! 👋`,
+    "",
+    `Seu agendamento no estúdio ${input.studio} foi alterado 📝`,
+    "",
+    "📌 Novos detalhes:",
+    `• Serviço: ${input.service}`,
+    `• Data e horário: ${input.date}`,
+    "",
+    "Se tiver alguma dúvida, estou à disposição por aqui 💬",
   ].join("\n");
 }

@@ -23,9 +23,14 @@ import { useForm, useWatch } from "react-hook-form";
 interface CreateAppointmentProps {
   user: User;
   onSuccess: () => void;
+  date?: Date;
 }
 
-export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
+export function AppointmentCreate({
+  user,
+  onSuccess,
+  date,
+}: CreateAppointmentProps) {
   const { data: budgets = [] } = useQuery({
     queryKey: queryKeys.budgets.list({
       studioId: user.studio.id,
@@ -42,7 +47,7 @@ export function AppointmentCreate({ user, onSuccess }: CreateAppointmentProps) {
   const { control, handleSubmit, reset, setValue } = useForm<CreateAppointment>(
     {
       defaultValues: {
-        date: new Date(),
+        date: date || new Date(),
       },
     },
   );
