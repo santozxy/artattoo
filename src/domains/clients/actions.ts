@@ -165,6 +165,20 @@ export async function deleteClient(
   clientId: string,
 ): Promise<ResponseServerAction> {
   try {
+    const hasAppointmentsRef = await db
+      .collection(Collections.users)
+      .doc(studioId)
+      .collection(Collections.appointments)
+      .where("client.id", "==", clientId)
+      .limit(1)
+      .get();
+
+    if (!hasAppointmentsRef.empty) {
+      throw new Error(
+        "Não é possível remover cliente com agendamentos vinculados",
+      );
+    }
+
     await db
       .collection(Collections.users)
       .doc(studioId)

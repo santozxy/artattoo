@@ -1,23 +1,24 @@
 "use client";
-import { DataTable } from "@/components/ui/data-table";
-import { getClients } from "@/domains/clients/client";
-import { Client } from "@/domains/clients/types";
-import { useQuery } from "@tanstack/react-query";
-import { columns } from "./helpers";
-import { queryKeys } from "@/lib/tanstack-query/keys";
+import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
+import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { getClients } from "@/domains/clients/client";
+import { Client } from "@/domains/clients/types";
+import { queryKeys } from "@/lib/tanstack-query/keys";
+import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { SheetForm } from "@/components/form/containers/sheet-form";
+import { DeleteClient } from "../form/delete";
 import { ClientUpdate } from "../form/update";
+import { columns } from "./helpers";
 
 export function ClientList({ studioId }: { studioId: string }) {
   const [search, setSearch] = useState("");
@@ -76,6 +77,7 @@ export function ClientList({ studioId }: { studioId: string }) {
                   formProps={{ studioId, onSuccess: () => {}, client }}
                   isEdit
                 />
+                <DeleteClient studioId={studioId} client={client} />
               </>
             )}
           />
