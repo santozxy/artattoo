@@ -62,19 +62,22 @@ export function Header({ children, user }: HeaderProps) {
               Olá {user.name.split(" ")[0]} 👋
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem asChild>
               <Link href="/profile" prefetch className="w-full">
                 Perfil
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuLabel className="text-xs text-muted-foreground">
+              Tema
+            </DropdownMenuLabel>
+            <div className="px-2 py-1">
               <ToggleTheme />
-            </DropdownMenuItem>
+            </div>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <div className="px-1 pb-1">
               <ButtonLogout />
-            </DropdownMenuItem>
+            </div>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

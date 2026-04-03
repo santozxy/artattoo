@@ -38,7 +38,10 @@ export function ButtonLogout({ showDialog = true }: ButtonLogoutProps) {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="ghost" className="w-full items-start flex justify-start pl-2">
+        <Button
+          variant="ghost"
+          className="w-full justify-start"
+        >
           Sair
         </Button>
       </AlertDialogTrigger>
