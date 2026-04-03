@@ -31,10 +31,10 @@ export function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
         <Logo />
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -46,7 +46,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Link href="/login">
             <Button
               variant="ghost"
@@ -62,7 +62,7 @@ export function Navbar() {
           </Link>
         </div>
         <button
-          className="text-foreground md:hidden"
+          className="shrink-0 text-foreground lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
         >
@@ -74,7 +74,7 @@ export function Navbar() {
         </button>
       </nav>
       {mobileOpen && (
-        <div className="animate-fade-in-down border-t border-border/50 bg-background/95 backdrop-blur-xl md:hidden">
+        <div className="animate-fade-in-down border-t border-border/50 bg-background/95 backdrop-blur-xl lg:hidden">
           <div className="flex flex-col gap-4 px-6 py-6">
             {navLinks.map((link) => (
               <Link
