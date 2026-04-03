@@ -2,17 +2,14 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { Appointment } from "@/domains/appointments/types";
 import { User } from "@/domains/user/types";
 import { cn } from "@/lib/shadcn/utils";
 import { appointmentStatusLabel } from "@/utils/appointment";
 import { formatDate } from "@/utils/date";
 import { serviceLabel } from "@/utils/services";
-import {
-  formatCurrency,
-  getFirstAndLastName,
-  getUserInitials,
-} from "@/utils/text";
+import { formatCurrency, getFirstAndLastName } from "@/utils/text";
 import { AppointmentsActions } from "../form/actions";
 import { statusBadgeClass } from "./helpers";
 
@@ -36,9 +33,7 @@ export function AppointmentItem({ appointment, user }: AppointmentItemProps) {
         {/* Header: Avatar + Info + Status/Price */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-br from-primary/20 to-primary/5 text-primary font-bold text-base shrink-0">
-              {getUserInitials(appointment.client.name)}
-            </div>
+            <ClientAvatar name={appointment.client.name} size="lg" />
             <div className="flex flex-col min-w-0">
               <span className="font-semibold text-foreground truncate">
                 {getFirstAndLastName(appointment.client.name)}

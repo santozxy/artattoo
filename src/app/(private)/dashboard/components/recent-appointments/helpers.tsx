@@ -1,9 +1,10 @@
 import { Badge } from "@/components/ui/badge";
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { ColumnDef } from "@/components/ui/data-table";
 import { Appointment } from "@/domains/appointments/types";
 import {
-    appointmentStatusLabel,
-    appointmentStatusVariant,
+  appointmentStatusLabel,
+  appointmentStatusVariant,
 } from "@/utils/appointment";
 import { formatDate } from "@/utils/date";
 import { formatCurrency, getFirstAndLastName } from "@/utils/text";
@@ -12,11 +13,17 @@ export const columns: ColumnDef<Appointment>[] = [
   {
     key: "client",
     header: "Cliente",
-    className: "truncate font-medium",
+    className: "font-medium",
     primary: true,
     render: (value) => {
       const client = value as Appointment["client"];
-      return getFirstAndLastName(client?.name);
+      const name = client?.name || "-";
+      return (
+        <div className="flex items-center gap-2">
+          <ClientAvatar name={name} size="sm" />
+          <span className="truncate">{getFirstAndLastName(name)}</span>
+        </div>
+      );
     },
   },
   {

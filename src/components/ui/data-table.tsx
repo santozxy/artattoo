@@ -2,12 +2,12 @@
 
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/shadcn/utils";
 import type { ReactNode } from "react";
@@ -66,7 +66,7 @@ export function DataTable<T>({
   const primaryColumn = columns.find((col) => col.primary) || columns[0];
   const statusColumn = columns.find((col) => col.isStatus);
   const secondaryColumns = columns.filter(
-    (col) => col !== primaryColumn && !col.isStatus && !col.hideOnMobile
+    (col) => col !== primaryColumn && !col.isStatus && !col.hideOnMobile,
   );
 
   return (
@@ -75,7 +75,7 @@ export function DataTable<T>({
       <div
         className={cn(
           "hidden lg:block rounded-md border border-border",
-          className
+          className,
         )}
       >
         <Table>
@@ -245,7 +245,7 @@ export function DataTable<T>({
 
                   {/* Middle: Secondary Fields */}
                   {secondaryColumns.length > 0 && (
-                    <div className="mt-3 space-y-1">
+                    <div className="flex flex-wrap items-start gap-4 mt-3">
                       {secondaryColumns.map((col) => {
                         const value = row[col.key];
                         const renderedValue = col.render
@@ -257,9 +257,9 @@ export function DataTable<T>({
                         return (
                           <div
                             key={String(col.key)}
-                            className="flex items-center gap-2 text-sm"
+                            className="flex flex-col gap-1 text-sm"
                           >
-                            <span className="text-muted-foreground shrink-0">
+                            <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium shrink-0">
                               {col.header}:
                             </span>
                             <span className="text-foreground truncate">
