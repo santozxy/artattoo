@@ -10,7 +10,7 @@ import {
   isEvolutionInstanceNotFound,
   normalizeEvolutionConnectionState,
 } from "@/utils/evolution-api";
-import { getUser } from "../user/server";
+import { getUser, getUserById } from "../user/server";
 import { connectEvolutionInstance, getEvolutionConnection } from "./server";
 import {
   EvolutionCreateInstanceResponse,
@@ -116,17 +116,17 @@ async function dispatchStudioWhatsappMessage(
 export async function sendWhatsappMessage(
   payload: SendWhatsappMessageInput,
 ): Promise<ResponseServerAction> {
-  const user = await getUser();
-  if (!user) {
+  const studioUser = await getUserById(payload.studioId);
+  if (!studioUser) {
     return {
       status: StatusServer.error,
-      message: "Usuário não autenticado",
+      message: "Estúdio não encontrado",
     };
   }
-  const instance = user.instance;
-  const settings = user.whatsapp;
+  const instance = studioUser.instance;
+  const settings = studioUser.whatsapp;
 
-  if (!user.subscription.limits.whatsapp) {
+  if (!studioUser.subscription.limits.whatsapp) {
     return {
       status: StatusServer.error,
       message: "Recurso disponível apenas para assinantes Pro.",
