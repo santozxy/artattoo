@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { LinearParticles } from "@/components/ui/linear-particles";
 import { ArrowRight, Play } from "lucide-react";
+import Link from "next/link";
 
 export function Hero() {
   return (
@@ -62,14 +63,16 @@ export function Hero() {
             Comece Grátis
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="h-14 gap-2 rounded-xl border-border/60 px-8 text-base text-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5"
-          >
-            <Play className="h-4 w-4" />
-            Veja como funciona
-          </Button>
+          <Link href="#como-funciona">
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-14 gap-2 rounded-xl border-border/60 px-8 text-base text-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5"
+            >
+              <Play className="h-4 w-4" />
+              Veja como funciona
+            </Button>
+          </Link>
         </div>
 
         {/* Stats */}

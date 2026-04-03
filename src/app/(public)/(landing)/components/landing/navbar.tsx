@@ -7,10 +7,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const navLinks = [
+  { label: "Início", href: "#" },
   { label: "Funcionalidades", href: "#funcionalidades" },
+  { label: "IA", href: "#inteligencia-artificial" },
   { label: "Como Funciona", href: "#como-funciona" },
   { label: "Planos", href: "#planos" },
-  { label: "Depoimentos", href: "#depoimentos" },
 ];
 
 export function Navbar() {

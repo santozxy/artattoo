@@ -91,6 +91,7 @@ export function AIShowcase() {
   return (
     <section
       ref={ref}
+      id="inteligencia-artificial"
       className="relative border-y border-border/30 bg-secondary/20 py-24 md:py-32"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
