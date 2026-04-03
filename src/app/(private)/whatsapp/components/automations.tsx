@@ -75,7 +75,14 @@ export function Automations({ whatsapp }: AutomationsProps) {
             control={control}
             name="updateAppointment"
             label="Alteração de agendamento"
-            description="Dispara uma mensagem quando a data ou horário do agendamento for alterado."
+            description="Dispara uma mensagem apenas quando o agendamento for editado (ex.: data/horário). Não inclui cancelamento ou conclusão."
+          />
+
+          <ControlledSwitch
+            control={control}
+            name="cancelAppointment"
+            label="Cancelamento de agendamento"
+            description="Dispara uma mensagem quando o agendamento for cancelado."
           />
 
           <div className="flex justify-end pt-2 border-t border-border/70">

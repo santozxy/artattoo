@@ -27,6 +27,13 @@ interface AppointmentUpdateMessageInput {
   date: string;
 }
 
+interface AppointmentCancelMessageInput {
+  client: string;
+  studio: string;
+  service: string;
+  date: string;
+}
+
 export function normalizeEvolutionConnectionState(
   state: string | undefined,
 ): EvolutionConnectionState {
@@ -122,5 +129,21 @@ export function buildAppointmentUpdateMessage(
     `• Data e horário: ${input.date}`,
     "",
     "Se tiver alguma dúvida, estou à disposição por aqui 💬",
+  ].join("\n");
+}
+
+export function buildAppointmentCancelMessage(
+  input: AppointmentCancelMessageInput,
+) {
+  return [
+    `Olá, ${input.client}! 👋`,
+    "",
+    `Seu agendamento no estúdio ${input.studio} foi cancelado.`,
+    "",
+    "📌 Detalhes do agendamento cancelado:",
+    `• Serviço: ${input.service}`,
+    `• Data e horário: ${input.date}`,
+    "",
+    "Se quiser, podemos te ajudar a remarcar por aqui 💬",
   ].join("\n");
 }

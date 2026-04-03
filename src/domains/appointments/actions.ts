@@ -6,6 +6,7 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { formatDate } from "@/utils/date";
 import {
+  buildAppointmentCancelMessage,
   buildAppointmentConfirmationMessage,
   buildAppointmentUpdateMessage,
 } from "@/utils/evolution-api";
@@ -439,7 +440,7 @@ export async function updateAppointmentStatus(
       };
     }
 
-    const appointmentData = appointmentDoc.data();
+    const appointmentData = appointmentDoc.data() as Appointment;
     const budgetId = appointmentData?.budgetId || null;
 
     const body: Record<string, unknown> = {
@@ -485,6 +486,34 @@ export async function updateAppointmentStatus(
     }
 
     await batch.commit();
+
+    if (status === "canceled") {
+      const user = await getUser();
+      const appointmentDate =
+        timestampToDate(appointmentData?.date) ?? new Date();
+      const clientPhone = appointmentData?.client?.phone;
+      const clientName = appointmentData?.client?.name;
+      const appointmentService = appointmentData?.service;
+
+      if (
+        clientPhone &&
+        clientName &&
+        user?.studio?.name &&
+        appointmentService
+      ) {
+        await sendWhatsappMessage({
+          studioId,
+          automation: "cancelAppointment",
+          number: clientPhone,
+          text: buildAppointmentCancelMessage({
+            client: clientName,
+            studio: user.studio.name,
+            service: serviceLabel[appointmentService] || "Serviço",
+            date: formatDate(appointmentDate, "PPPp"),
+          }),
+        });
+      }
+    }
 
     return {
       status: StatusServer.success,
