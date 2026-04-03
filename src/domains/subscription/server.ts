@@ -17,9 +17,8 @@ export async function updateSubscriptionForStudioUsers(
     return;
   }
 
-  const ownerData = ownerDoc.data();
-  const studioId =
-    (ownerData?.studio as { id?: string } | undefined)?.id || userId;
+  const ownerData = ownerDoc.data() as User;
+  const studioId = ownerData?.studio.id || userId;
   const usersSnapshot = await db
     .collection(Collections.users)
     .where("studio.id", "==", studioId)

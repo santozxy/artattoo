@@ -1,7 +1,7 @@
 import {
-    updateSubscription,
-    updateSubscriptionForStudioUsers,
-} from "@/domains/subscription/requests";
+  updateSubscription,
+  updateSubscriptionForStudioUsers,
+} from "@/domains/subscription/server";
 import { stripe } from "@/lib/stripe/stripe";
 
 import { NextResponse } from "next/server";

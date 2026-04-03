@@ -1,13 +1,13 @@
 import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
 import { UnlockProDashboard } from "@/components/unlock-pro/dashboard";
-import { validateIsTrial } from "@/domains/subscription/requests";
+import { validateIsTrial } from "@/domains/subscription/server";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { AnnualComparative } from "./components/annual-comparative";
 import { MensalDistribution } from "./components/mensal-distribution";
 import { Overview } from "./components/overview";
 import { RecentAppointments } from "./components/recent-appointments";
-import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Dashboard",

@@ -52,7 +52,7 @@ export async function createCheckoutSession(origin: string, priceId: string) {
       custom_text: {
         terms_of_service_acceptance: {
           message:
-            "Eu declaro que estou de acordo com [termos de serviço](https://example.com/terms)",
+            "Eu declaro que estou de acordo com [termos de serviço](https://artattoo.com/terms) e [política de privacidade](https://artattoo.com/policy-and-privacy).",
         },
       },
     });

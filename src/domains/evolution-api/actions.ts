@@ -113,9 +113,7 @@ async function dispatchStudioWhatsappMessage(
   }
 }
 
-export async function sendWhatsappMessage(
-  payload: SendWhatsappMessageInput,
-): Promise<ResponseServerAction> {
+export async function sendWhatsappMessage(payload: SendWhatsappMessageInput) {
   const studioUser = await getUserById(payload.studioId);
   if (!studioUser) {
     return {
