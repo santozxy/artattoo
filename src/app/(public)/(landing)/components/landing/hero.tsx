@@ -6,12 +6,12 @@ import { ArrowRight, Play } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-24 pb-12 md:pb-16 [@media_(max-height:760px)]:items-start">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16">
       <LinearParticles
-        quantity={100}
+        quantity={60}
         className="pointer-events-none absolute inset-0 z-0"
       />
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center gap-6 px-6 overflow-hidden text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center gap-6 px-6 overflow-hidden text-center md:gap-8">
         {/* Badge */}
         <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-center text-sm text-primary backdrop-blur-sm animate-fade-in">
           <span className="relative flex h-2 w-2">
@@ -92,7 +92,7 @@ export function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="hidden absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in [animation-delay:1s]">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in [animation-delay:1s]">
         <div className="flex flex-col items-center gap-2">
           <span className="text-xs text-muted-foreground">Role para baixo</span>
           <div className="h-10 w-6 rounded-full border-2 border-muted-foreground/30 p-1">
