@@ -63,6 +63,7 @@ export const movementColumns: ColumnDef<ReportMovement>[] = [
   {
     key: "status",
     header: "Status",
+    isStatus: true,
     render: (value) => {
       const status = value as string;
       return (

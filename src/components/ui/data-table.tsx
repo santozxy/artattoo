@@ -21,6 +21,8 @@ export interface ColumnDef<T, K extends keyof T = keyof T> {
   className?: HTMLTableCellElement["className"];
   /** Se true, esta coluna será destacada como título no card mobile */
   primary?: boolean;
+  /** Se true, esta coluna será exibida como status no canto superior direito */
+  isStatus?: boolean;
   /** Se true, esta coluna não será exibida no modo mobile */
   hideOnMobile?: boolean;
 }
@@ -62,8 +64,9 @@ export function DataTable<T>({
   const totalColumns = columns.length + (hasActions ? 1 : 0);
 
   const primaryColumn = columns.find((col) => col.primary) || columns[0];
+  const statusColumn = columns.find((col) => col.isStatus);
   const secondaryColumns = columns.filter(
-    (col) => col !== primaryColumn && !col.hideOnMobile
+    (col) => col !== primaryColumn && !col.isStatus && !col.hideOnMobile
   );
 
   return (
@@ -216,58 +219,64 @@ export function DataTable<T>({
             {data.map((row, rowIdx) => {
               const key = getRowKey ? getRowKey(row, rowIdx) : rowIdx;
               const primaryValue = row[primaryColumn.key];
+              const statusValue = statusColumn ? row[statusColumn.key] : null;
 
               return (
                 <div
                   key={key}
                   className="rounded-lg border border-border bg-card p-4 transition-colors active:bg-muted/50"
                 >
+                  {/* Header: Title + Status */}
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex-1 min-w-0">
-                      {/* Primary Field (Title) */}
-                      <div className="font-medium text-foreground truncate">
-                        {primaryColumn.render
-                          ? primaryColumn.render(primaryValue, row)
-                          : String(primaryValue ?? "")}
-                      </div>
-
-                      {/* Secondary Fields */}
-                      {secondaryColumns.length > 0 && (
-                        <div className="mt-2 space-y-1">
-                          {secondaryColumns.map((col) => {
-                            const value = row[col.key];
-                            const renderedValue = col.render
-                              ? col.render(value, row)
-                              : String(value ?? "");
-
-                            if (!renderedValue && renderedValue !== 0)
-                              return null;
-
-                            return (
-                              <div
-                                key={String(col.key)}
-                                className="flex items-center gap-2 text-sm"
-                              >
-                                <span className="text-muted-foreground shrink-0">
-                                  {col.header}:
-                                </span>
-                                <span className="text-foreground truncate">
-                                  {renderedValue}
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
+                    <div className="font-medium text-foreground truncate flex-1 min-w-0">
+                      {primaryColumn.render
+                        ? primaryColumn.render(primaryValue, row)
+                        : String(primaryValue ?? "")}
                     </div>
 
-                    {/* Actions */}
-                    {hasActions && (
-                      <div className="flex items-center gap-1 shrink-0">
-                        {actions(row)}
+                    {statusColumn && statusValue !== null && (
+                      <div className="shrink-0">
+                        {statusColumn.render
+                          ? statusColumn.render(statusValue, row)
+                          : String(statusValue ?? "")}
                       </div>
                     )}
                   </div>
+
+                  {/* Middle: Secondary Fields */}
+                  {secondaryColumns.length > 0 && (
+                    <div className="mt-3 space-y-1">
+                      {secondaryColumns.map((col) => {
+                        const value = row[col.key];
+                        const renderedValue = col.render
+                          ? col.render(value, row)
+                          : String(value ?? "");
+
+                        if (!renderedValue && renderedValue !== 0) return null;
+
+                        return (
+                          <div
+                            key={String(col.key)}
+                            className="flex items-center gap-2 text-sm"
+                          >
+                            <span className="text-muted-foreground shrink-0">
+                              {col.header}:
+                            </span>
+                            <span className="text-foreground truncate">
+                              {renderedValue}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Footer: Actions */}
+                  {hasActions && (
+                    <div className="mt-3 pt-3 border-t border-border flex justify-end gap-1">
+                      {actions(row)}
+                    </div>
+                  )}
                 </div>
               );
             })}

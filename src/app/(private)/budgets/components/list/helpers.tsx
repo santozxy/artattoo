@@ -41,6 +41,7 @@ export const columns: ColumnDef<Budget>[] = [
   {
     key: "status",
     header: "Status",
+    isStatus: true,
     render: (value) => {
       const status = value as BudgetStatus;
 

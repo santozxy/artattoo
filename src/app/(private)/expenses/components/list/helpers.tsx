@@ -18,6 +18,7 @@ export const columns: ColumnDef<Expense>[] = [
   {
     key: "type",
     header: "Tipo",
+    isStatus: true,
     render: (value) => {
       const type = value as Expense["type"];
       return (

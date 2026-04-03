@@ -32,6 +32,7 @@ export const columns: ColumnDef<Appointment>[] = [
   {
     key: "status",
     header: "Status",
+    isStatus: true,
     render: (value) => {
       const status = value as Appointment["status"];
 

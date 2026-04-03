@@ -81,6 +81,7 @@ export const columns: ColumnDef<Promotion>[] = [
   {
     key: "active",
     header: "Status",
+    isStatus: true,
     render: (_, row) => {
       const status = getPromotionStatus(row);
 
