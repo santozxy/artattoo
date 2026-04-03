@@ -68,9 +68,6 @@ export function Header({ children, user }: HeaderProps) {
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel className="text-xs text-muted-foreground">
-              Tema
-            </DropdownMenuLabel>
             <div className="px-2 py-1">
               <ToggleTheme />
             </div>
