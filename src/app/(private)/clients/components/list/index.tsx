@@ -1,11 +1,11 @@
 "use client";
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,7 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { DeleteClient } from "../form/delete";
 import { ClientUpdate } from "../form/update";
+import { ClientViewDialog } from "../view";
 import { columns } from "./helpers";
 
 export function ClientList({ studioId }: { studioId: string }) {
@@ -70,6 +71,7 @@ export function ClientList({ studioId }: { studioId: string }) {
             emptyMessage="Nenhum cliente encontrado."
             actions={(client) => (
               <>
+                <ClientViewDialog client={client} />
                 <SheetForm
                   title="Editar cliente"
                   description="Atualize as informações do cliente."

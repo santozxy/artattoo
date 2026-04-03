@@ -26,14 +26,10 @@ import {
 
 interface ClientAppointmentSummary {
   id: string;
-  name: string;
+  status: AppointmentStatus;
+  service: Service;
   date: Date;
   price: number;
-}
-
-function getAppointmentSummaryName(service: Service | "") {
-  if (!service) return "Agendamento";
-  return serviceLabel[service] || "Agendamento";
 }
 
 async function upsertClientAppointmentSummary(
@@ -59,7 +55,8 @@ async function upsertClientAppointmentSummary(
     ...currentAppointments.filter((item) => item.id !== summary.id),
     {
       id: summary.id,
-      name: summary.name,
+      status: summary.status,
+      service: summary.service,
       date: firestore.Timestamp.fromDate(summary.date),
       price: summary.price,
     },
@@ -174,7 +171,8 @@ export async function createAppointment(
 
     await upsertClientAppointmentSummary(user.id, client.id, {
       id: appointmentRef.id,
-      name: getAppointmentSummaryName(appointment.service),
+      status: "scheduled",
+      service: appointment.service,
       date: appointment.date,
       price: appointment.price || 0,
     });
@@ -239,6 +237,7 @@ export async function updateAppointment(
 
     const currentClientId = currentData.client.id || null;
     const currentService = currentData.service;
+    const currentStatus = currentData.status;
     const currentPrice = currentData.price || 0;
     const currentDate = timestampToDate(currentData.date) ?? new Date();
 
@@ -311,6 +310,7 @@ export async function updateAppointment(
     const nextClientId = appointment.clientId || currentClientId;
     const nextService =
       appointment.service !== undefined ? appointment.service : currentService;
+    const nextStatus = appointment.status || currentStatus;
     const nextDate = appointment.date || currentDate;
     const nextPrice =
       appointment.price !== undefined ? appointment.price || 0 : currentPrice;
@@ -349,14 +349,16 @@ export async function updateAppointment(
       );
       await upsertClientAppointmentSummary(studioId, nextClientId, {
         id: appointmentId,
-        name: getAppointmentSummaryName(nextService),
+        status: nextStatus,
+        service: nextService,
         date: nextDate,
         price: nextPrice,
       });
     } else if (nextClientId) {
       await upsertClientAppointmentSummary(studioId, nextClientId, {
         id: appointmentId,
-        name: getAppointmentSummaryName(nextService),
+        status: nextStatus,
+        service: nextService,
         date: nextDate,
         price: nextPrice,
       });
@@ -503,6 +505,17 @@ export async function updateAppointmentStatus(
     }
 
     await batch.commit();
+
+    const clientId = appointmentData?.client?.id;
+    if (clientId) {
+      await upsertClientAppointmentSummary(studioId, clientId, {
+        id: appointmentId,
+        status,
+        service: appointmentData.service,
+        date: timestampToDate(appointmentData.date) ?? new Date(),
+        price: appointmentData.price || 0,
+      });
+    }
 
     if (status === "canceled") {
       const user = await getUser();

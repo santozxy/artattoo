@@ -1,3 +1,6 @@
+import type { Service } from "@/utils/services";
+import type { AppointmentStatus } from "../appointments/types";
+
 export interface Client {
   id: string;
   name: string;
@@ -11,8 +14,9 @@ export interface Client {
 
 export interface ClientAppointment {
   id: string;
-  name: string;
-  date: Date;
+  status: AppointmentStatus;
+  service: Service;
+  date: Date | null;
   price: number;
 }
 

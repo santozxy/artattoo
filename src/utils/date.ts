@@ -34,7 +34,10 @@ export const monthFullNames = [
   "Dezembro",
 ] as const;
 
-export function formatDate(dateStr?: string | Date, format = "dd/MM/yyyy") {
+export function formatDate(
+  dateStr?: string | Date | null,
+  format = "dd/MM/yyyy",
+) {
   if (!dateStr) return "N/A";
   return formatInTimeZone(dateStr, TIMEZONE, format, {
     locale: ptBR,

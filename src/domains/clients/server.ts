@@ -1,6 +1,7 @@
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { timestampToDate } from "@/utils/firebase";
+import { normalizeClientAppointments } from "../../utils/clients";
 import { Client } from "./types";
 
 export async function getTotalClients(userId: string) {
@@ -40,6 +41,7 @@ export async function getClientById(userId: string, clientId: string) {
     return {
       ...client,
       id: clientDoc.id,
+      appointments: normalizeClientAppointments(client.appointments),
       createdAt: timestampToDate(client.createdAt) ?? new Date(),
       updatedAt: timestampToDate(client.updatedAt),
     } as Client;

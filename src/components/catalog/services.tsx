@@ -49,7 +49,7 @@ export function ServicesSection({
           target={previewMode ? "_blank" : undefined}
           rel={previewMode ? "noreferrer" : undefined}
         >
-          <Button className="font-semibold uppercase tracking-widest" variant={"outline"}>
+          <Button className="font-semibold uppercase tracking-widest" variant={"outline"} size={"sm"}>
             Solicitar orçamento
           </Button>
         </Link>

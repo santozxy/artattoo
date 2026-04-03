@@ -18,10 +18,4 @@ export const columns: ColumnDef<Client>[] = [
     header: "Aniversário",
     className: "w-40 max-w-36",
   },
-  {
-    key: "appointments",
-    header: "Agendamentos",
-    className: "w-40 max-w-36",
-    render: (_, row) => row.appointments?.length || 0,
-  },
 ];

@@ -10,6 +10,7 @@ import {
   orderBy,
   query,
 } from "firebase/firestore";
+import { normalizeClientAppointments } from "../../utils/clients";
 import type { Client } from "./types";
 
 export async function getClients(userId: string) {
@@ -25,6 +26,7 @@ export async function getClients(userId: string) {
     const data = doc.data();
     return {
       ...data,
+      appointments: normalizeClientAppointments(data.appointments),
       createdAt: timestampToDate(data.createdAt) ?? new Date(),
       updatedAt: timestampToDate(data.updatedAt),
       id: doc.id,
@@ -47,6 +49,7 @@ export async function getClientById(userId: string, clientId: string) {
   return {
     ...clientDoc.data(),
     id: clientDoc.id,
+    appointments: normalizeClientAppointments(clientDoc.data().appointments),
     createdAt: timestampToDate(clientDoc.data().createdAt) ?? new Date(),
     updatedAt: timestampToDate(clientDoc.data().updatedAt),
   } as Client;
