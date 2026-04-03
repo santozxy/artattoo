@@ -71,4 +71,5 @@ export const identifierLinks: { [key: string]: string } = {
   "/catalog": "Catálogo",
   "/whatsapp": "WhatsApp",
   "/reports": "Relatórios",
+  "/profile": "Perfil",
 };
