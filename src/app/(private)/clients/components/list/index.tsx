@@ -10,12 +10,13 @@ import {
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { getClients } from "@/domains/clients/client";
+import { getClientsPaginated } from "@/domains/clients/client";
 import { Client } from "@/domains/clients/types";
+import { usePaginatedFirebaseList } from "@/hooks/use-paginated-firebase-list";
 import { queryKeys } from "@/lib/tanstack-query/keys";
-import { useQuery } from "@tanstack/react-query";
+import { DocumentSnapshot } from "firebase/firestore";
 import { Search } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { DeleteClient } from "../form/delete";
 import { ClientUpdate } from "../form/update";
 import { ClientViewDialog } from "../view";
@@ -23,21 +24,34 @@ import { columns } from "./helpers";
 
 export function ClientList({ studioId }: { studioId: string }) {
   const [search, setSearch] = useState("");
-  const { data: clients, isLoading } = useQuery({
+
+  const {
+    data: clients,
+    isLoading,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+  } = usePaginatedFirebaseList<Client, DocumentSnapshot>({
     queryKey: queryKeys.clients.list({ studioId }),
-    queryFn: () => getClients(studioId),
+    queryFn: (pageParam) => getClientsPaginated(studioId, pageParam),
   });
 
-  const filteredClients =
-    clients?.filter((client) => {
-      const searchLower = search.toLowerCase();
+  const filteredClients = useMemo(() => {
+    const searchLower = search.toLowerCase().trim();
+
+    if (!searchLower) {
+      return clients;
+    }
+
+    return clients.filter((client) => {
       return (
         client.name.toLowerCase().includes(searchLower) ||
         client.phone.toLowerCase().includes(searchLower) ||
         client.email?.toLowerCase().includes(searchLower) ||
         client.birthday?.toLowerCase().includes(searchLower)
       );
-    }) || [];
+    });
+  }, [clients, search]);
 
   return (
     <Card>
@@ -62,13 +76,17 @@ export function ClientList({ studioId }: { studioId: string }) {
       </CardHeader>
 
       <CardContent>
-        <ScrollArea className="pr-4 h-120">
+        <ScrollArea className="pr-4 h-120 lg:h-120">
           <DataTable<Client>
             data={filteredClients}
             columns={columns}
             getRowKey={(client) => client.id}
             loading={isLoading}
             emptyMessage="Nenhum cliente encontrado."
+            infiniteScroll
+            hasNextPage={hasNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            onLoadMore={fetchNextPage}
             actions={(client) => (
               <>
                 <ClientViewDialog client={client} />

@@ -1,16 +1,20 @@
 "use client";
 
+import { pageSize, PaginatedResponse } from "@/hooks/use-paginated-firebase-list";
 import { Collections } from "@/lib/firebase/collections";
 import { db } from "@/lib/firebase/firebase";
 import { timestampToDate } from "@/utils/firebase";
 import {
   collection,
   doc,
+  DocumentSnapshot,
   getDoc,
   getDocs,
+  limit,
   orderBy,
   query,
   QueryConstraint,
+  startAfter,
   where,
 } from "firebase/firestore";
 import {
@@ -19,6 +23,7 @@ import {
   BudgetPriceSuggestionInput,
   BudgetStatus,
 } from "./types";
+
 
 export async function getBudgets(userId: string, status?: BudgetStatus) {
   try {
@@ -55,6 +60,59 @@ export async function getBudgets(userId: string, status?: BudgetStatus) {
   } catch (error) {
     console.error("Error getting budgets", error);
     return [];
+  }
+}
+
+export async function getBudgetsPaginated(
+  userId: string,
+  pageParam: DocumentSnapshot | null,
+  status?: BudgetStatus,
+): Promise<PaginatedResponse<Budget, DocumentSnapshot>> {
+  try {
+    const budgetsRef = collection(
+      db,
+      Collections.users,
+      userId,
+      Collections.budgets,
+    );
+
+    const constraints: QueryConstraint[] = [];
+
+    if (status) {
+      constraints.push(where("status", "==", status));
+    }
+
+    constraints.push(orderBy("createdAt", "desc"));
+    constraints.push(limit(pageSize));
+
+    if (pageParam) {
+      constraints.push(startAfter(pageParam));
+    }
+
+    const budgetsQuery = query(budgetsRef, ...constraints);
+    const querySnapshot = await getDocs(budgetsQuery);
+
+    const items = querySnapshot.docs.map((doc) => {
+      const data = doc.data();
+      const createdAt = timestampToDate(data.createdAt) ?? new Date();
+
+      return {
+        ...data,
+        id: doc.id,
+        createdAt,
+        updatedAt: timestampToDate(data.updatedAt),
+      } as Budget;
+    });
+
+    const lastDoc = querySnapshot.docs[querySnapshot.docs.length - 1] ?? null;
+
+    return {
+      items,
+      lastVisible: querySnapshot.docs.length === pageSize ? lastDoc : null,
+    };
+  } catch (error) {
+    console.error("Error getting budgets paginated", error);
+    return { items: [], lastVisible: null };
   }
 }
 

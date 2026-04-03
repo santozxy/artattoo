@@ -5,19 +5,21 @@ export interface PaginatedResponse<T, TPageParam> {
   lastVisible: TPageParam | null;
 }
 
-interface UsePaginatedListParams<TItem, TPageParam> {
-  queryKey: unknown[];
+interface UsePaginatedFirebaseListParams<TItem, TPageParam> {
+  queryKey: readonly unknown[];
   queryFn: (
-    pageParam: TPageParam | null
+    pageParam: TPageParam | null,
   ) => Promise<PaginatedResponse<TItem, TPageParam>>;
   enabled?: boolean;
 }
 
-export function usePaginatedList<TItem, TPageParam>({
+export const pageSize = 10;
+
+export function usePaginatedFirebaseList<TItem, TPageParam>({
   queryKey,
   queryFn,
   enabled = true,
-}: UsePaginatedListParams<TItem, TPageParam>) {
+}: UsePaginatedFirebaseListParams<TItem, TPageParam>) {
   const query = useInfiniteQuery({
     queryKey,
     queryFn: ({ pageParam }) => queryFn(pageParam as TPageParam | null),
@@ -29,7 +31,7 @@ export function usePaginatedList<TItem, TPageParam>({
   const items = query.data?.pages.flatMap((page) => page.items) ?? [];
 
   return {
-    items,
+    data: items,
     hasNextPage: query.hasNextPage,
     isFetchingNextPage: query.isFetchingNextPage,
     fetchNextPage: query.fetchNextPage,
