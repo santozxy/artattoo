@@ -2,8 +2,8 @@ import { Badge } from "@/components/ui/badge";
 import { ColumnDef } from "@/components/ui/data-table";
 import { Appointment } from "@/domains/appointments/types";
 import {
-  appointmentStatusLabel,
-  appointmentStatusVariant,
+    appointmentStatusLabel,
+    appointmentStatusVariant,
 } from "@/utils/appointment";
 import { formatDate } from "@/utils/date";
 import { formatCurrency, getFirstAndLastName } from "@/utils/text";
@@ -13,6 +13,7 @@ export const columns: ColumnDef<Appointment>[] = [
     key: "client",
     header: "Cliente",
     className: "truncate font-medium",
+    primary: true,
     render: (value) => {
       const client = value as Appointment["client"];
       return getFirstAndLastName(client?.name);

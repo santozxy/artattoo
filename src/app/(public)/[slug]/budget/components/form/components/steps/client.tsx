@@ -26,8 +26,8 @@ export function ClientsStep() {
       const data = JSON.parse(saved);
       if (data.name) setValue("client.name", data.name);
       if (data.phone) setValue("client.phone", data.phone);
-      if (data.email) setValue("client.email", data.email);
-      if (data.birthday) setValue("client.birthday", data.birthday);
+      if (data.email) setValue("client.email", data.email || null);
+      if (data.birthday) setValue("client.birthday", data.birthday || null);
     }
   }, [setValue]);
   return (

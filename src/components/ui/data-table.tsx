@@ -2,22 +2,27 @@
 
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/shadcn/utils";
 import type { ReactNode } from "react";
 import { LoadMore } from "../pagination/load-more";
+import { LoadMoreMobile } from "../pagination/load-more-mobile";
 
 export interface ColumnDef<T, K extends keyof T = keyof T> {
   key: K;
   header: string;
   render?: (value: T[K], row: T) => ReactNode;
   className?: HTMLTableCellElement["className"];
+  /** Se true, esta coluna será destacada como título no card mobile */
+  primary?: boolean;
+  /** Se true, esta coluna não será exibida no modo mobile */
+  hideOnMobile?: boolean;
 }
 
 export interface DataTableProps<T> {
@@ -56,102 +61,228 @@ export function DataTable<T>({
   const hasActions = !!actions;
   const totalColumns = columns.length + (hasActions ? 1 : 0);
 
+  const primaryColumn = columns.find((col) => col.primary) || columns[0];
+  const secondaryColumns = columns.filter(
+    (col) => col !== primaryColumn && !col.hideOnMobile
+  );
+
   return (
-    <div className={cn("rounded-md border border-border", className)}>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            {columns.map((col) => (
-              <TableHead
-                key={String(col.key)}
-                className={cn("font-semibold", col.className)}
-              >
-                {col.header}
-              </TableHead>
-            ))}
-
-            {hasActions && (
-              <TableHead className={cn("text-center", actionsClassName)}>
-                {actionsHeader}
-              </TableHead>
-            )}
-          </TableRow>
-        </TableHeader>
-
-        <TableBody>
-          {loading &&
-            Array.from({ length: loadingRows }).map((_, rowIdx) => (
-              <TableRow key={`skeleton-${rowIdx}`}>
-                {columns.map((col) => (
-                  <TableCell key={String(col.key)} className={col.className}>
-                    <Skeleton className="h-4 w-[60%] rounded" />
-                  </TableCell>
-                ))}
-
-                {hasActions && (
-                  <TableCell className={cn("text-center", actionsClassName)}>
-                    <div className="flex items-center justify-center gap-2">
-                      <Skeleton className="h-8 w-8 rounded" />
-                      <Skeleton className="h-8 w-8 rounded" />
-                    </div>
-                  </TableCell>
-                )}
-              </TableRow>
-            ))}
-
-          {!loading && data.length === 0 && (
+    <>
+      {/* Desktop Table View */}
+      <div
+        className={cn(
+          "hidden lg:block rounded-md border border-border",
+          className
+        )}
+      >
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableCell
-                colSpan={totalColumns}
-                className="h-24 text-center text-muted-foreground"
-              >
-                {emptyMessage}
-              </TableCell>
+              {columns.map((col) => (
+                <TableHead
+                  key={String(col.key)}
+                  className={cn("font-semibold", col.className)}
+                >
+                  {col.header}
+                </TableHead>
+              ))}
+
+              {hasActions && (
+                <TableHead className={cn("text-center", actionsClassName)}>
+                  {actionsHeader}
+                </TableHead>
+              )}
             </TableRow>
-          )}
+          </TableHeader>
 
-          {!loading &&
-            data.map((row, rowIdx) => {
-              const key = getRowKey ? getRowKey(row, rowIdx) : rowIdx;
-
-              return (
-                <TableRow key={key}>
-                  {columns.map((col) => {
-                    const value = row[col.key];
-
-                    return (
-                      <TableCell
-                        key={String(col.key)}
-                        className={col.className}
-                      >
-                        {col.render
-                          ? col.render(value, row)
-                          : String(value ?? "")}
-                      </TableCell>
-                    );
-                  })}
+          <TableBody>
+            {loading &&
+              Array.from({ length: loadingRows }).map((_, rowIdx) => (
+                <TableRow key={`skeleton-${rowIdx}`}>
+                  {columns.map((col) => (
+                    <TableCell key={String(col.key)} className={col.className}>
+                      <Skeleton className="h-4 w-[60%] rounded" />
+                    </TableCell>
+                  ))}
 
                   {hasActions && (
                     <TableCell className={cn("text-center", actionsClassName)}>
                       <div className="flex items-center justify-center gap-2">
-                        {actions(row)}
+                        <Skeleton className="h-8 w-8 rounded" />
+                        <Skeleton className="h-8 w-8 rounded" />
                       </div>
                     </TableCell>
                   )}
                 </TableRow>
+              ))}
+
+            {!loading && data.length === 0 && (
+              <TableRow>
+                <TableCell
+                  colSpan={totalColumns}
+                  className="h-24 text-center text-muted-foreground"
+                >
+                  {emptyMessage}
+                </TableCell>
+              </TableRow>
+            )}
+
+            {!loading &&
+              data.map((row, rowIdx) => {
+                const key = getRowKey ? getRowKey(row, rowIdx) : rowIdx;
+
+                return (
+                  <TableRow key={key}>
+                    {columns.map((col) => {
+                      const value = row[col.key];
+
+                      return (
+                        <TableCell
+                          key={String(col.key)}
+                          className={col.className}
+                        >
+                          {col.render
+                            ? col.render(value, row)
+                            : String(value ?? "")}
+                        </TableCell>
+                      );
+                    })}
+
+                    {hasActions && (
+                      <TableCell
+                        className={cn("text-center", actionsClassName)}
+                      >
+                        <div className="flex items-center justify-center gap-2">
+                          {actions(row)}
+                        </div>
+                      </TableCell>
+                    )}
+                  </TableRow>
+                );
+              })}
+
+            {infiniteScroll && onLoadMore && (
+              <LoadMore
+                hasNextPage={hasNextPage}
+                isFetchingNextPage={isFetchingNextPage}
+                fetchNextPage={onLoadMore}
+                colSpan={totalColumns}
+              />
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {/* Mobile/Tablet Card List View */}
+      <div className={cn("lg:hidden", className)}>
+        {/* Loading State */}
+        {loading && (
+          <div className="space-y-3">
+            {Array.from({ length: loadingRows }).map((_, idx) => (
+              <div
+                key={`mobile-skeleton-${idx}`}
+                className="rounded-lg border border-border bg-card p-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex-1 space-y-3">
+                    <Skeleton className="h-5 w-[70%] rounded" />
+                    <div className="space-y-2">
+                      <Skeleton className="h-4 w-[50%] rounded" />
+                      <Skeleton className="h-4 w-[60%] rounded" />
+                    </div>
+                  </div>
+                  {hasActions && (
+                    <div className="flex items-center gap-2">
+                      <Skeleton className="h-9 w-9 rounded-md" />
+                      <Skeleton className="h-9 w-9 rounded-md" />
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!loading && data.length === 0 && (
+          <div className="flex h-32 items-center justify-center rounded-lg border border-border bg-card">
+            <p className="text-sm text-muted-foreground">{emptyMessage}</p>
+          </div>
+        )}
+
+        {/* Data List */}
+        {!loading && data.length > 0 && (
+          <div className="space-y-3">
+            {data.map((row, rowIdx) => {
+              const key = getRowKey ? getRowKey(row, rowIdx) : rowIdx;
+              const primaryValue = row[primaryColumn.key];
+
+              return (
+                <div
+                  key={key}
+                  className="rounded-lg border border-border bg-card p-4 transition-colors active:bg-muted/50"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      {/* Primary Field (Title) */}
+                      <div className="font-medium text-foreground truncate">
+                        {primaryColumn.render
+                          ? primaryColumn.render(primaryValue, row)
+                          : String(primaryValue ?? "")}
+                      </div>
+
+                      {/* Secondary Fields */}
+                      {secondaryColumns.length > 0 && (
+                        <div className="mt-2 space-y-1">
+                          {secondaryColumns.map((col) => {
+                            const value = row[col.key];
+                            const renderedValue = col.render
+                              ? col.render(value, row)
+                              : String(value ?? "");
+
+                            if (!renderedValue && renderedValue !== 0)
+                              return null;
+
+                            return (
+                              <div
+                                key={String(col.key)}
+                                className="flex items-center gap-2 text-sm"
+                              >
+                                <span className="text-muted-foreground shrink-0">
+                                  {col.header}:
+                                </span>
+                                <span className="text-foreground truncate">
+                                  {renderedValue}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Actions */}
+                    {hasActions && (
+                      <div className="flex items-center gap-1 shrink-0">
+                        {actions(row)}
+                      </div>
+                    )}
+                  </div>
+                </div>
               );
             })}
 
-          {infiniteScroll && onLoadMore && (
-            <LoadMore
-              hasNextPage={hasNextPage}
-              isFetchingNextPage={isFetchingNextPage}
-              fetchNextPage={onLoadMore}
-              colSpan={totalColumns}
-            />
-          )}
-        </TableBody>
-      </Table>
-    </div>
+            {/* Infinite Scroll for Mobile */}
+            {infiniteScroll && onLoadMore && (
+              <LoadMoreMobile
+                hasNextPage={hasNextPage}
+                isFetchingNextPage={isFetchingNextPage}
+                fetchNextPage={onLoadMore}
+              />
+            )}
+          </div>
+        )}
+      </div>
+    </>
   );
 }

@@ -6,6 +6,7 @@ export const columns: ColumnDef<Client>[] = [
     key: "name",
     header: "Nome",
     className: "w-48 max-w-48 truncate",
+    primary: true,
   },
   { key: "email", header: "Email", className: "w-60 max-w-48 truncate" },
   {

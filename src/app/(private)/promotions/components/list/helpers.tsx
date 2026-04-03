@@ -39,6 +39,7 @@ export const columns: ColumnDef<Promotion>[] = [
     key: "title",
     header: "Promoção",
     className: "max-w-56",
+    primary: true,
     render: (value, row) => (
       <div className="space-y-1">
         <p className="truncate font-medium">{String(value || "-")}</p>

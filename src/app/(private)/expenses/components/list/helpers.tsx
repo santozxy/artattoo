@@ -7,6 +7,7 @@ export const columns: ColumnDef<Expense>[] = [
   {
     key: "name",
     header: "Nome",
+    primary: true,
   },
   {
     key: "description",

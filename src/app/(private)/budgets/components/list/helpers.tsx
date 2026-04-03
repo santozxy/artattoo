@@ -2,9 +2,9 @@ import { Badge } from "@/components/ui/badge";
 import { ColumnDef } from "@/components/ui/data-table";
 import { Budget, BudgetStatus } from "@/domains/budgets/types";
 import {
-  budgetStatusLabel,
-  budgetStatusVariant,
-  getBodyPlacementLabel,
+    budgetStatusLabel,
+    budgetStatusVariant,
+    getBodyPlacementLabel,
 } from "@/utils/budget";
 import { serviceLabel } from "@/utils/services";
 import { formatCurrency } from "@/utils/text";
@@ -14,6 +14,7 @@ export const columns: ColumnDef<Budget>[] = [
     key: "client",
     header: "Cliente",
     className: "max-w-44 truncate",
+    primary: true,
     render: (value) => (value as Budget["client"])?.name || "-",
   },
   {

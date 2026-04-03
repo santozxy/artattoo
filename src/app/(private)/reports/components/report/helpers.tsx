@@ -53,6 +53,7 @@ export const movementColumns: ColumnDef<ReportMovement>[] = [
     key: "description",
     header: "Descrição",
     className: "max-w-56 truncate",
+    primary: true,
   },
   {
     key: "client",
