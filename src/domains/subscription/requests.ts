@@ -67,23 +67,23 @@ export async function updateSubscription({
   }
 }
 
-export async function validateIsTrial(user: User | null | undefined) {
+export async function validateIsTrial(user: User | null) {
   if (!user) return null;
   try {
     const isTrial = user?.subscription?.isTrial;
     if (isTrial) {
       const differece = differenceInDays(new Date(), new Date(user.createdAt));
-      console.log("Tempo da versão trials:", 15 - differece);
       if (differece > 15) {
         await updateSubscriptionForStudioUsers(user.id, {
           "subscription.isTrial": false,
         });
-
         revalidatePath("(private)", "layout");
       }
     }
   } catch (error) {
-    console.log("Erro ao validar trial:", error);
+    if (error instanceof Error) {
+      throw error;
+    }
     throw new Error("Erro ao validar trial");
   }
 }

@@ -8,12 +8,10 @@ import { Button, ButtonProps } from "../../ui/button";
 
 interface ButtonUpdateProps extends ButtonProps {
   priceId: string;
-  password: string;
 }
 
 export  function ButtonUpdate({
   priceId,
-  password,
   ...props
 }: ButtonUpdateProps) {
   const [loading, setLoading] = useState(false);
@@ -33,11 +31,11 @@ export  function ButtonUpdate({
   return (
     <SecurityDialog
       action={updateSubscription}
-      password={password}
       title="Atualizar assinatura"
       loadingTitle="Atualizando..."
       actionTitle="Atualizar"
       actionVariant="success"
+      confirmationText="ATUALIZAR"
       description="Tem certeza de que deseja atualizar sua assinatura?"
       trigger={
         <Button

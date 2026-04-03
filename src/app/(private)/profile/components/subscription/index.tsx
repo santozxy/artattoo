@@ -23,7 +23,7 @@ interface DetailsSignatureProps {
 }
 
 export function SubscriptionManagement({ user }: DetailsSignatureProps) {
-  const { subscription, password } = user;
+  const { subscription } = user;
 
   const nextCharge =
     typeof subscription?.nextCharge === "number"
@@ -157,10 +157,10 @@ export function SubscriptionManagement({ user }: DetailsSignatureProps) {
           <CardFooter>
             <SecurityDialog
               action={async () => cancelSubscription(subscription.id)}
-              password={password}
               loadingTitle="Cancelando assinatura..."
               actionTitle="Cancelar"
               actionVariant="destructive"
+              confirmationText="CANCELAR"
               messageAlert="O cancelamento será imediato e você perderá o acesso aos recursos do sistema. Se quiser continuar aproveitando os benefícios, pode manter sua assinatura ativa."
               description="Tem certeza de que deseja cancelar sua assinatura?"
               trigger={

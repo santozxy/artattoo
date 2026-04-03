@@ -398,8 +398,25 @@ export async function deleteAppointment(
 
     const appointment = appointmentDoc.data() as Appointment;
     const clientId = appointment.client.id || null;
+    const budgetId = appointment.budgetId || null;
 
-    await appointmentRef.delete();
+    const batch = db.batch();
+    batch.delete(appointmentRef);
+
+    if (budgetId) {
+      const budgetRef = db
+        .collection(Collections.users)
+        .doc(studioId)
+        .collection(Collections.budgets)
+        .doc(budgetId);
+
+      batch.update(budgetRef, {
+        status: "quoted",
+        updatedAt: firestore.Timestamp.now(),
+      });
+    }
+
+    await batch.commit();
 
     if (clientId) {
       await removeClientAppointmentSummary(studioId, clientId, appointmentId);

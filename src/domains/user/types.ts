@@ -25,7 +25,7 @@ export interface User {
   name: string;
   email: string;
   phone: string;
-  password: string;
+  password?: string;
   cpf: string;
   bio: string | null;
   birthday: string | null;
@@ -43,7 +43,9 @@ export interface User {
   catalog: CatalogSettings;
 }
 
-export interface CreateUser extends Omit<User, "id" | "createdAt"> {
+export interface CreateUser
+  extends Omit<User, "id" | "createdAt" | "password"> {
+  password: string;
   confirmPassword?: string;
 }
 

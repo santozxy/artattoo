@@ -68,10 +68,10 @@ export function DeleteAccount({ user }: { user: User }) {
 
       <SecurityDialog
         action={() => handleCancelAccount()}
-        password={user.password}
         loadingTitle="Excluindo..."
         actionTitle="Excluir "
         actionVariant="destructive"
+        confirmationText="EXCLUIR"
         messageAlert="Essa ação é irreversível! Todos os seus dados serão permanentemente excluídos e você não poderá recuperá-los."
         trigger={
           <Button

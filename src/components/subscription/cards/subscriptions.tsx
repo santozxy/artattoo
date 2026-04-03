@@ -1,28 +1,33 @@
 import { Badge } from "@/components/ui/badge";
 import { getUser } from "@/domains/user/server";
+import { getCurrentPlanLimits } from "@/domains/limits/server";
 import { CheckSquareIcon, Sparkles } from "lucide-react";
 import { buildSubscriptionPlans } from "./helpers";
 
 export async function CardsSubscriptions() {
   const user = await getUser();
 
+  const limits = user?.subscription?.limits
+    ? user.subscription.limits
+    : getCurrentPlanLimits(user?.subscription?.plan);
+
+  const isProPlan = limits.ai && limits.whatsapp;
+  const isBasicPlan =
+    !isProPlan && user?.subscription.status === "active" && !user?.subscription.isTrial;
+
   const updateBasic =
     user?.subscription.status === "active" &&
-    user.subscription.plan !== "Artattoo - Básico" &&
+    !isBasicPlan &&
     user.subscription.plan !== "Teste";
 
   const updatePro =
     user?.subscription.status === "active" &&
-    user.subscription.plan !== "Artattoo - Pro" &&
+    !isProPlan &&
     user.subscription.plan !== "Teste";
 
-  const activePro =
-    user?.subscription.status === "active" &&
-    user.subscription.plan === "Artattoo - Pro";
+  const activePro = user?.subscription.status === "active" && isProPlan;
 
-  const activeBasic =
-    user?.subscription.status === "active" &&
-    user.subscription.plan === "Artattoo - Básico";
+  const activeBasic = user?.subscription.status === "active" && isBasicPlan;
 
   const plans = buildSubscriptionPlans({
     isTrial: Boolean(user?.subscription.isTrial),
@@ -31,7 +36,6 @@ export async function CardsSubscriptions() {
     updatePro,
     activeBasic,
     activePro,
-    password: user?.password ?? "",
   });
 
   return (

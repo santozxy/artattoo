@@ -17,7 +17,6 @@ import { z } from "zod";
 import { ControlledInput } from "../form/controllers/controlled-input";
 
 interface SecurityDialogProps {
-  password: string;
   action: () => Promise<void>;
   messageAlert?: string;
   trigger: React.ReactNode;
@@ -26,22 +25,22 @@ interface SecurityDialogProps {
   loadingTitle: string;
   actionVariant: "destructive" | "secondary" | "success" | "warning";
   actionTitle: string;
+  confirmationText?: string;
 }
 
 const formSchema = z
   .object({
     reference: z.string(),
-    password: z.string().min(1, "Senha é obrigatória"),
+    confirmation: z.string().min(1, "Confirmação é obrigatória"),
   })
-  .refine((data) => data.reference === data.password, {
-    message: "As senhas não coincidem",
-    path: ["password"],
+  .refine((data) => data.reference === data.confirmation, {
+    message: "A confirmação não corresponde",
+    path: ["confirmation"],
   });
 
 type FormValues = z.infer<typeof formSchema>;
 
 export function SecurityDialog({
-  password,
   action,
   trigger,
   messageAlert,
@@ -50,14 +49,15 @@ export function SecurityDialog({
   actionTitle,
   actionVariant,
   loadingTitle,
+  confirmationText = "CONFIRMAR",
 }: SecurityDialogProps) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const { control, reset, handleSubmit } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      reference: password,
-      password: "",
+      reference: confirmationText,
+      confirmation: "",
     },
   });
 
@@ -89,10 +89,10 @@ export function SecurityDialog({
         )}
         <ControlledInput
           control={control}
-          name="password"
-          label="Confirme sua senha"
-          placeholder="Digite sua senha."
-          type="password"
+          name="confirmation"
+          label={`Digite "${confirmationText}" para confirmar`}
+          placeholder={confirmationText}
+          type="text"
           maxLength={20}
         />
         <DialogFooter className="">

@@ -25,7 +25,8 @@ export async function createUser(data: CreateUser) {
       email: data.email,
       password: data.password,
     });
-    const body: CreateUser = {
+
+    const body = {
       ...data,
       role: Role.Admin,
       active: true,
@@ -60,6 +61,8 @@ export async function createUser(data: CreateUser) {
         limits: PLAN_LIMITS.trial,
       },
     };
+
+    delete body.password;
 
     if (body.confirmPassword) {
       delete body.confirmPassword;
@@ -213,14 +216,36 @@ export async function changePassword(
 ) {
   try {
     const user = await getUser();
-    if (user?.password !== currentPass) {
+    if (!user?.email) {
+      throw new Error("Usuário não autenticado");
+    }
+
+    const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+    if (!apiKey) {
+      throw new Error("Configuração de autenticação inválida");
+    }
+
+    const authResponse = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: user.email,
+          password: currentPass,
+          returnSecureToken: false,
+        }),
+      },
+    );
+
+    if (!authResponse.ok) {
       throw new Error("Senha atual incorreta");
     }
+
     await auth().updateUser(uid, { password: newPass });
-    await db
-      .collection(Collections.users)
-      .doc(uid)
-      .update({ password: newPass });
+
     return {
       status: StatusServer.success,
       message: "Senha atualizada com sucesso",

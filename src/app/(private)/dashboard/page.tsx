@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 export default async function Dashboard() {
   const user = await getUser();
 
-  await validateIsTrial(user);
-
   if (!user) {
     redirect("/unauthorized");
   }
+
+  await validateIsTrial(user);
 
   const isPro = user.subscription.isPro;
   const userId = user.id;

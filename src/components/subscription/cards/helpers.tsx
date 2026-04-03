@@ -44,7 +44,6 @@ interface BuildSubscriptionPlansParams {
   updatePro: boolean;
   activeBasic: boolean;
   activePro: boolean;
-  password: string;
 }
 
 export function buildSubscriptionPlans({
@@ -54,7 +53,6 @@ export function buildSubscriptionPlans({
   updatePro,
   activeBasic,
   activePro,
-  password,
 }: BuildSubscriptionPlansParams): SubscriptionPlan[] {
   const trialCta = (
     <Button
@@ -70,7 +68,6 @@ export function buildSubscriptionPlans({
       {updateBasic && (
         <ButtonUpdate
           priceId={process.env.STRIPE_BASIC_PRICE_ID!}
-          password={password}
           size="lg"
           variant="secondary"
         />
@@ -103,7 +100,6 @@ export function buildSubscriptionPlans({
       {updatePro && (
         <ButtonUpdate
           priceId={process.env.STRIPE_PROFESSIONAL_PRICE_ID!}
-          password={password}
           size="lg"
           className="bg-primary text-primary-foreground hover:bg-primary/90"
         >

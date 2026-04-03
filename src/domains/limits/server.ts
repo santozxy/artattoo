@@ -1,6 +1,6 @@
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
-import { startOfMonth, endOfMonth } from "date-fns";
+import { differenceInDays, startOfMonth, endOfMonth } from "date-fns";
 import { PLAN_LIMITS, UsageStatus, type LimitValidation } from "./types";
 
 export async function getMonthlyBudgetsCount(studioId: string) {
@@ -181,6 +181,36 @@ export async function validateMonthlyLimit(
   studioId: string,
   resource: "budgets" | "appointments" | "clients",
 ): Promise<void> {
+  const userDoc = await db.collection(Collections.users).doc(studioId).get();
+
+  if (!userDoc.exists) {
+    throw new Error("Usuário não encontrado para validação de limite.");
+  }
+
+  const userData = userDoc.data();
+  if (!userData) {
+    throw new Error("Dados do usuário inválidos para validação de limite.");
+  }
+
+  if (userData.subscription?.isTrial) {
+    const createdAtValue = userData.createdAt;
+    const createdAtDate =
+      createdAtValue instanceof Date
+        ? createdAtValue
+        : createdAtValue?.toDate?.() ?? null;
+
+    if (!createdAtDate) {
+      throw new Error("Não foi possível validar a data do período de teste.");
+    }
+
+    const trialDays = differenceInDays(new Date(), createdAtDate);
+    if (trialDays > 15) {
+      throw new Error(
+        "Seu período de teste expirou. Faça upgrade para continuar.",
+      );
+    }
+  }
+
   const usage = await getStudioUsageStatus(studioId);
 
   if (!usage) {
