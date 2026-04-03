@@ -13,11 +13,13 @@ import {
   DEFAULT_CATALOG_THEME_MODE,
 } from "@/utils/catalog";
 import { createSlug } from "@/utils/text";
-import { auth } from "firebase-admin";
 import { deleteImage, uploadImage } from "../storage/actions";
 import { PLAN_LIMITS } from "../limits/types";
 import { Role } from "./enums";
 import { CreateUser, UpdateProfile, UpdateStudioData } from "./types";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth as authClient } from "@/lib/firebase/firebase";
+import { auth } from "firebase-admin";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -62,10 +64,9 @@ export async function createUser(data: CreateUser) {
       },
     };
 
-    delete body.password;
-
     if (body.confirmPassword) {
       delete body.confirmPassword;
+      delete (body as Partial<CreateUser>).password;
     }
     await db
       .collection(Collections.users)
@@ -220,27 +221,13 @@ export async function changePassword(
       throw new Error("Usuário não autenticado");
     }
 
-    const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-    if (!apiKey) {
-      throw new Error("Configuração de autenticação inválida");
-    }
-
-    const authResponse = await fetch(
-      `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: user.email,
-          password: currentPass,
-          returnSecureToken: false,
-        }),
-      },
+    const login = await signInWithEmailAndPassword(
+      authClient,
+      user.email,
+      currentPass,
     );
 
-    if (!authResponse.ok) {
+    if (!login.user.uid) {
       throw new Error("Senha atual incorreta");
     }
 
