@@ -1,3 +1,4 @@
+import { InfoCard } from "@/app/(private)/budgets/components/view/components/info-card";
 import { Budget } from "@/domains/budgets/types";
 import {
   CalendarDays,
@@ -10,7 +11,6 @@ import {
   User as UserIcon,
 } from "lucide-react";
 import Image from "next/image";
-import { InfoCard } from "@/components/ui/info-card";
 
 interface DetailsSectionProps {
   budget: Budget;

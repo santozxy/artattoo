@@ -47,7 +47,7 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
     return { start, end };
   }, [currentMonth]);
 
-  const { data: appointments = [], isLoading } = useQuery({
+  const { data: appointments = [], isLoading, refetch, isRefetching } = useQuery({
     queryKey: queryKeys.appointments.list({
       studioId: user.studio.id,
       calendarStart: calendarRange.start.toISOString(),
@@ -138,9 +138,11 @@ export function AppointmentCalendar({ user }: AppointmentCalendarProps) {
           currentMonth={currentMonth}
           monthAppointmentsCount={appointmentsInMonth.length}
           isLoading={isLoading}
+          isRefetching={isRefetching}
           onPrevMonth={handlePrevMonth}
           onNextMonth={handleNextMonth}
           onToday={handleToday}
+          onRefresh={refetch}
         />
         <div className="hidden sm:block">
           <SheetForm

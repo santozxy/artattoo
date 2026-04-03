@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { getBudgetsPaginated } from "@/domains/budgets/client";
 import { Budget } from "@/domains/budgets/types";
@@ -35,6 +36,8 @@ export function BudgetList({ user }: BudgetListProps) {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
+    refetch,
+    isRefetching,
   } = usePaginatedFirebaseList<Budget, DocumentSnapshot>({
     queryKey: queryKeys.budgets.list({ studioId: user.studio.id }),
     queryFn: (pageParam) => getBudgetsPaginated(user.studio.id, pageParam),
@@ -74,6 +77,10 @@ export function BudgetList({ user }: BudgetListProps) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               icon={<Search className="h-4 w-4" />}
+            />
+            <RefreshButton
+              onRefresh={refetch}
+              isRefreshing={isRefetching}
             />
           </div>
         </div>

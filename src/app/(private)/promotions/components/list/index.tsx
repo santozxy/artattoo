@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { getPromotions } from "@/domains/promotions/client";
 import { Promotion } from "@/domains/promotions/types";
@@ -27,7 +28,7 @@ interface PromotionsListProps {
 export function PromotionsList({ studioId }: PromotionsListProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
-  const { items, isLoading } = useList({
+  const { items, isLoading, refetch, isRefetching } = useList({
     queryKey: queryKeys.promotions.list({ studioId }),
     queryFn: () => getPromotions(studioId),
   });
@@ -58,13 +59,14 @@ export function PromotionsList({ studioId }: PromotionsListProps) {
               Promoções ativas aparecem automaticamente no catálogo público.
             </CardDescription>
           </div>
-          <div>
+          <div className="flex gap-2">
             <Input
               placeholder="Pesquisar promoção"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               icon={<Search className="h-4 w-4" />}
             />
+            <RefreshButton onRefresh={refetch} isRefreshing={isRefetching} />
           </div>
         </div>
       </CardHeader>

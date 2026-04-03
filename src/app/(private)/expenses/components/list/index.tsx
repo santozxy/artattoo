@@ -2,14 +2,15 @@
 
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { getExpenses } from "@/domains/expenses/client";
 import { Expense } from "@/domains/expenses/types";
@@ -34,7 +35,7 @@ export function ExpensesList({ user }: ExpensesListProps) {
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
 
-  const { items, isLoading } = useList({
+  const { items, isLoading, refetch, isRefetching } = useList({
     queryKey: queryKeys.expenses.list({
       studioId: user.studio.id,
       month: selectedMonth,
@@ -95,6 +96,10 @@ export function ExpensesList({ user }: ExpensesListProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 icon={<Search className="h-4 w-4" />}
               />
+              <RefreshButton
+                onRefresh={refetch}
+                isRefreshing={isRefetching}
+              />
             </div>
           </div>
         </CardHeader>
@@ -112,10 +117,7 @@ export function ExpensesList({ user }: ExpensesListProps) {
                     formProps={{ user, expense }}
                     isEdit
                   />
-                  <DeleteExpense
-                    expense={expense}
-                    studioId={user.studio.id}
-                  />
+                  <DeleteExpense expense={expense} studioId={user.studio.id} />
                 </>
               )}
               loading={isLoading}

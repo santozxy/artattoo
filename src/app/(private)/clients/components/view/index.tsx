@@ -1,5 +1,6 @@
 "use client";
 
+import { InfoCard } from "@/app/(private)/budgets/components/view/components/info-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,7 +11,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { InfoCard } from "@/components/ui/info-card";
 import { Client } from "@/domains/clients/types";
 import {
   appointmentStatusLabel,

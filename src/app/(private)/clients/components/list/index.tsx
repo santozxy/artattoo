@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { getClientsPaginated } from "@/domains/clients/client";
 import { Client } from "@/domains/clients/types";
@@ -31,6 +32,8 @@ export function ClientList({ studioId }: { studioId: string }) {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
+    refetch,
+    isRefetching,
   } = usePaginatedFirebaseList<Client, DocumentSnapshot>({
     queryKey: queryKeys.clients.list({ studioId }),
     queryFn: (pageParam) => getClientsPaginated(studioId, pageParam),
@@ -71,6 +74,7 @@ export function ClientList({ studioId }: { studioId: string }) {
               onChange={(e) => setSearch(e.target.value)}
               icon={<Search className="h-4 w-4" />}
             />
+            <RefreshButton onRefresh={refetch} isRefreshing={isRefetching} />
           </div>
         </div>
       </CardHeader>

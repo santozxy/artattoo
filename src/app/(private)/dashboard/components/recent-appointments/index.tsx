@@ -2,6 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { getRecentAppointments } from "@/domains/appointments/client";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { useQuery } from "@tanstack/react-query";
@@ -15,7 +16,7 @@ interface RecentAppointmentsProps {
 }
 
 export function RecentAppointments({ userId }: RecentAppointmentsProps) {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch, isRefetching } = useQuery({
     queryKey: queryKeys.dashboard.recentAppointments({ userId }),
     queryFn: () => getRecentAppointments(userId, 20),
   });
@@ -37,6 +38,7 @@ export function RecentAppointments({ userId }: RecentAppointmentsProps) {
           <CalendarClock className="h-4 w-4 text-primary" />
           Agendamentos recentes
         </CardTitle>
+        <RefreshButton onRefresh={refetch} isRefreshing={isRefetching} />
       </CardHeader>
 
       <CardContent>

@@ -39,5 +39,6 @@ export function usePaginatedFirebaseList<TItem, TPageParam>({
     isError: query.isError,
     error: query.error,
     refetch: query.refetch,
+    isRefetching: query.isRefetching,
   };
 }
