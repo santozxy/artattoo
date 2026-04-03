@@ -46,7 +46,8 @@ export async function createUser(data: CreateUser) {
       instance: `artattoo-${create.uid}`,
       whatsapp: {
         newAppointment: false,
-        newBudget: false,
+        newBudgetCreated: false,
+        budgetPriceDefined: false,
         updateAppointment: false,
         cancelAppointment: false,
       },

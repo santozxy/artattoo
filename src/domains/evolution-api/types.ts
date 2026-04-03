@@ -39,7 +39,8 @@ export interface EvolutionSendTextResponse {
 
 export interface WhatsappAutomationSettings {
   newAppointment: boolean;
-  newBudget: boolean;
+  newBudgetCreated: boolean;
+  budgetPriceDefined: boolean;
   updateAppointment: boolean;
   cancelAppointment: boolean;
 }

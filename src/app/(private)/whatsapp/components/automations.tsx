@@ -59,9 +59,16 @@ export function Automations({ whatsapp }: AutomationsProps) {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <ControlledSwitch
             control={control}
-            name="newBudget"
-            label="Novo orçamento"
-            description="Dispara uma mensagem quando um orçamento público é recebido e quando o preço é definido."
+            name="newBudgetCreated"
+            label="Criação de orçamento"
+            description="Dispara uma mensagem quando um orçamento público é recebido."
+          />
+
+          <ControlledSwitch
+            control={control}
+            name="budgetPriceDefined"
+            label="Preço definido no orçamento"
+            description="Dispara uma mensagem quando o preço do orçamento é definido."
           />
 
           <ControlledSwitch

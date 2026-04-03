@@ -80,7 +80,7 @@ export async function createPublicBudget(
 
     await sendWhatsappMessage({
       studioId: studio.id,
-      automation: "newBudget",
+      automation: "newBudgetCreated",
       number: client.phone,
       text: buildPublicBudgetReceivedMessage({
         clientName: client.name,
@@ -161,7 +161,7 @@ export async function updateBudget(
 
       await sendWhatsappMessage({
         studioId: userId,
-        automation: "newBudget",
+        automation: "budgetPriceDefined",
         number: currentBudget.client.phone,
         text: buildBudgetReadyMessage({
           clientName: currentBudget.client.name,

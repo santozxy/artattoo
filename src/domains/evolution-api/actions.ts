@@ -167,7 +167,10 @@ export async function regenerateWhatsappQrCode(): Promise<
 
     const settings: WhatsappAutomationSettings = {
       newAppointment: user.whatsapp?.newAppointment ?? false,
-      newBudget: user.whatsapp?.newBudget ?? false,
+      newBudgetCreated:
+        user.whatsapp?.newBudgetCreated ?? user.whatsapp?.newBudget ?? false,
+      budgetPriceDefined:
+        user.whatsapp?.budgetPriceDefined ?? user.whatsapp?.newBudget ?? false,
       updateAppointment: user.whatsapp?.updateAppointment ?? false,
       cancelAppointment: user.whatsapp?.cancelAppointment ?? false,
     };
@@ -239,7 +242,16 @@ export async function updateWhatsappAutomationSettings(
     const nextSettings: WhatsappAutomationSettings = {
       newAppointment:
         settings.newAppointment ?? user.whatsapp?.newAppointment ?? false,
-      newBudget: settings.newBudget ?? user.whatsapp?.newBudget ?? false,
+      newBudgetCreated:
+        settings.newBudgetCreated ??
+        user.whatsapp?.newBudgetCreated ??
+        user.whatsapp?.newBudget ??
+        false,
+      budgetPriceDefined:
+        settings.budgetPriceDefined ??
+        user.whatsapp?.budgetPriceDefined ??
+        user.whatsapp?.newBudget ??
+        false,
       updateAppointment:
         settings.updateAppointment ?? user.whatsapp?.updateAppointment ?? false,
       cancelAppointment:

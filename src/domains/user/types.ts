@@ -110,7 +110,9 @@ export interface Subscription {
 
 export interface WhatsappSettings {
   newAppointment: boolean;
-  newBudget: boolean;
+  newBudget?: boolean; // legado
+  newBudgetCreated: boolean;
+  budgetPriceDefined: boolean;
   updateAppointment: boolean;
   cancelAppointment: boolean;
 }
