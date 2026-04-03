@@ -43,7 +43,6 @@ export function AppointmentItem({ appointment, user }: AppointmentItemProps) {
               </span>
             </div>
           </div>
-
           <div className="flex flex-col items-end gap-1.5 shrink-0">
             <Badge
               variant="outline"
@@ -51,25 +50,24 @@ export function AppointmentItem({ appointment, user }: AppointmentItemProps) {
             >
               {appointmentStatusLabel[appointment.status]}
             </Badge>
-            <span className={cn("font-bold text-sm", priceColor[appointment.status])}>
+            <span
+              className={cn(
+                "font-bold text-sm",
+                priceColor[appointment.status],
+              )}
+            >
               {formatCurrency(appointment.price || 0)}
             </span>
           </div>
         </div>
-
-        <div className="h-px bg-border" />
-
-        {/* Service */}
         <div className="flex flex-col gap-1.5">
           <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
             Serviço
           </span>
           <Badge variant="secondary" className="w-fit">
-            {appointment.service ? serviceLabel[appointment.service] : "Não informado"}
+            {serviceLabel[appointment.service]}
           </Badge>
         </div>
-
-        {/* Actions */}
         <AppointmentsActions appointment={appointment} user={user} />
       </div>
     </Card>
