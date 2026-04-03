@@ -10,7 +10,7 @@ import {
   User as UserIcon,
 } from "lucide-react";
 import Image from "next/image";
-import { InfoCard } from "./info-card";
+import { InfoCard } from "@/components/ui/info-card";
 
 interface DetailsSectionProps {
   budget: Budget;
@@ -31,7 +31,7 @@ export function DetailsSection({
 }: DetailsSectionProps) {
   return (
     <div className="flex-1 p-6">
-      <div className="mb-6 rounded-xl border border-primary/20 bg-linear-to-br from-primary/10 via-primary/5 to-transparent p-5">
+      <div className="mb-6 rounded-xl border border-primary/20 bg-linear-to-br from-primary/10 via-primary/5 to-transparent p-4">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -82,7 +82,7 @@ export function DetailsSection({
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Referências ({budget.referenceImages.length})
           </h3>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
             {budget.referenceImages.map((imageUrl, index) => (
               <button
                 key={imageUrl}
@@ -94,36 +94,17 @@ export function DetailsSection({
                   src={imageUrl}
                   alt={`Referência ${index + 1}`}
                   fill
-                  sizes="(max-width: 640px) 33vw, 25vw"
+                  sizes="(max-width: 640px) 25vw, 20vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/40">
-                  <Expand className="h-5 w-5 text-white opacity-0 transition-opacity group-hover:opacity-100" />
+                  <Expand className="h-4 w-4 text-white opacity-0 transition-opacity group-hover:opacity-100" />
                 </div>
               </button>
             ))}
           </div>
         </div>
       ) : null}
-
-      <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted-foreground">
-        <span>
-          Criado em{" "}
-          {budget.createdAt.toLocaleDateString("pt-BR", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          })}
-        </span>
-        <span>
-          Atualizado em{" "}
-          {(budget.updatedAt || budget.createdAt).toLocaleDateString("pt-BR", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          })}
-        </span>
-      </div>
     </div>
   );
 }

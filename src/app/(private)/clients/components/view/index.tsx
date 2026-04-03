@@ -10,6 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { InfoCard } from "@/components/ui/info-card";
 import { Client } from "@/domains/clients/types";
 import {
   appointmentStatusLabel,
@@ -58,45 +59,18 @@ export function ClientViewDialog({ client }: ClientViewDialogProps) {
 
         <div className="max-h-[calc(90vh-96px)] space-y-6 overflow-y-auto p-6">
           <section className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border bg-muted/20 p-4">
-              <p className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">
-                Nome
-              </p>
-              <p className="flex items-center gap-2 font-medium">
-                <User className="h-4 w-4 text-primary" />
-                {client.name}
-              </p>
-            </div>
-
-            <div className="rounded-lg border bg-muted/20 p-4">
-              <p className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">
-                Telefone
-              </p>
-              <p className="flex items-center gap-2 font-medium">
-                <Phone className="h-4 w-4 text-primary" />
-                {client.phone}
-              </p>
-            </div>
-
-            <div className="rounded-lg border bg-muted/20 p-4">
-              <p className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">
-                Email
-              </p>
-              <p className="flex items-center gap-2 font-medium">
-                <Mail className="h-4 w-4 text-primary" />
-                {client.email || "Não informado"}
-              </p>
-            </div>
-
-            <div className="rounded-lg border bg-muted/20 p-4">
-              <p className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">
-                Aniversário
-              </p>
-              <p className="flex items-center gap-2 font-medium">
-                <CalendarDays className="h-4 w-4 text-primary" />
-                {client.birthday || "Não informado"}
-              </p>
-            </div>
+            <InfoCard icon={User} label="Nome" value={client.name} />
+            <InfoCard icon={Phone} label="Telefone" value={client.phone} />
+            <InfoCard
+              icon={Mail}
+              label="Email"
+              value={client.email || "Não informado"}
+            />
+            <InfoCard
+              icon={CalendarDays}
+              label="Aniversário"
+              value={client.birthday || "Não informado"}
+            />
           </section>
 
           <section>

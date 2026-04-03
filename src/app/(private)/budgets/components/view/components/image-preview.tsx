@@ -5,7 +5,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 
 interface ImagePreviewDialogProps {
@@ -37,17 +36,6 @@ export function ImagePreviewDialog({
             />
           </div>
         )}
-        <div className="flex justify-end border-t border-border/50 p-3">
-          <a
-            href={previewImage || ""}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80"
-          >
-            Abrir original
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </div>
       </DialogContent>
     </Dialog>
   );
