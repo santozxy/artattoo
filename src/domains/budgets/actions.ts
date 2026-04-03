@@ -65,7 +65,7 @@ export async function createPublicBudget(
       client: {
         id: client.id,
         name: client.name,
-        email: client.email,
+        email: client.email || null,
         phone: client.phone,
       },
       createdAt: firestore.Timestamp.now(),

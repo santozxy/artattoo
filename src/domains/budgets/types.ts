@@ -84,7 +84,7 @@ export type BodyPlacement = BodyPlacementTattoo | BodyPlacementPiercing;
 export interface BudgetClient {
   id: string;
   name: string;
-  email?: string;
+  email?: string | null;
   phone: string;
 }
 
