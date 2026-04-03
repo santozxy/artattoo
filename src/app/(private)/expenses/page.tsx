@@ -12,7 +12,7 @@ export default async function Expenses() {
     redirect("/login");
   }
 
-  if (user.subscription.isPro) {
+  if (!user.subscription.limits.expenses) {
     return <UnlockProExpenses />;
   }
 

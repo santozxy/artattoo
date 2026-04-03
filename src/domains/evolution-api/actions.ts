@@ -126,7 +126,7 @@ export async function sendWhatsappMessage(
   const instance = user.instance;
   const settings = user.whatsapp;
 
-  if (!user.subscription.isPro) {
+  if (!user.subscription.limits.whatsapp) {
     return {
       status: StatusServer.error,
       message: "Recurso disponível apenas para assinantes Pro.",
@@ -155,7 +155,7 @@ export async function regenerateWhatsappQrCode(): Promise<
     };
   }
 
-  if (!user.subscription.isPro) {
+  if (!user.subscription.limits.whatsapp) {
     return {
       status: StatusServer.error,
       message: "Recurso disponível apenas para assinantes Pro.",
@@ -228,7 +228,7 @@ export async function updateWhatsappAutomationSettings(
     };
   }
 
-  if (!user.subscription.isPro) {
+  if (!user.subscription.limits.whatsapp) {
     return {
       status: StatusServer.error,
       message: "Recurso disponível apenas para assinantes Pro.",
@@ -237,10 +237,13 @@ export async function updateWhatsappAutomationSettings(
 
   try {
     const nextSettings: WhatsappAutomationSettings = {
-      newAppointment: settings.newAppointment ?? user.whatsapp?.newAppointment ?? false,
+      newAppointment:
+        settings.newAppointment ?? user.whatsapp?.newAppointment ?? false,
       newBudget: settings.newBudget ?? user.whatsapp?.newBudget ?? false,
-      updateAppointment: settings.updateAppointment ?? user.whatsapp?.updateAppointment ?? false,
-      cancelAppointment: settings.cancelAppointment ?? user.whatsapp?.cancelAppointment ?? false,
+      updateAppointment:
+        settings.updateAppointment ?? user.whatsapp?.updateAppointment ?? false,
+      cancelAppointment:
+        settings.cancelAppointment ?? user.whatsapp?.cancelAppointment ?? false,
     };
 
     await db.collection(Collections.users).doc(user.id).update({

@@ -25,7 +25,7 @@ export default async function Reports() {
       ownerName={user.name}
       studioName={user.studio.name}
       createdAt={user.createdAt}
-      isPro={user.subscription.isPro}
+      isPro={user.subscription.limits.ai}
     />
   );
 }

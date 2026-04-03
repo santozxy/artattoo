@@ -3,6 +3,7 @@ import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Account } from "./components/account";
+import { Limits } from "./components/limits";
 import { Profile } from "./components/profile";
 import { Studio } from "./components/studio";
 import { SubscriptionManagement } from "./components/subscription";
@@ -27,6 +28,7 @@ export default async function ProfilePage() {
           <TabsTrigger value="profile">Perfil</TabsTrigger>
           <TabsTrigger value="studio">Estúdio</TabsTrigger>
           <TabsTrigger value="subscription">Assinatura</TabsTrigger>
+          <TabsTrigger value="limits">Limites</TabsTrigger>
           <TabsTrigger value="account">Conta</TabsTrigger>
         </TabsList>
         <TabsContent value="profile">
@@ -37,6 +39,9 @@ export default async function ProfilePage() {
         </TabsContent>
         <TabsContent value="subscription">
           <SubscriptionManagement user={user} />
+        </TabsContent>
+        <TabsContent value="limits">
+          <Limits user={user} />
         </TabsContent>
         <TabsContent value="account">
           <Account user={user} />

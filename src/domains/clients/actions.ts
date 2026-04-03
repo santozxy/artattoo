@@ -1,5 +1,6 @@
 "use server";
 import { ResponseServerAction, StatusServer } from "@/api/types";
+import { validateMonthlyLimit } from "@/domains/limits/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { CreateClient, UpdateClient } from "./types";
@@ -9,6 +10,8 @@ export async function createClient(
   client: CreateClient,
 ): Promise<ResponseServerAction<{ clientId: string }>> {
   try {
+    await validateMonthlyLimit(studioId, "clients");
+
     const clientsRef = await db
       .collection(Collections.users)
       .doc(studioId)
@@ -83,6 +86,8 @@ export async function createClientPublic(
         },
       };
     }
+
+    await validateMonthlyLimit(studioId, "clients");
 
     const body = {
       ...client,

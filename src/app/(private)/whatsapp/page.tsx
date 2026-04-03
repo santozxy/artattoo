@@ -17,7 +17,7 @@ export default async function WhatsappPage() {
     redirect("/login");
   }
 
-  if (!user.subscription.isPro) {
+  if (!user.subscription.limits.whatsapp) {
     return <UnlockProWhatsapp />;
   }
 

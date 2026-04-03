@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { plans, plansFeatures } from "@/utils/subscription";
 import { CheckSquareIcon, Sparkles, X } from "lucide-react";
 
 interface PlanFeature {
@@ -20,74 +21,18 @@ interface Plan {
   features: PlanFeature[];
 }
 
-const plans: Plan[] = [
+const plansList: Plan[] = [
   {
-    name: "Starter",
-    price: "Grátis",
-    period: "por 15 dias",
-    description:
-      "Ideal para conhecer a plataforma e testar todas as funcionalidades essenciais.",
-    cta: "Começar agora",
-    features: [
-      { text: "Dashboard básico", included: true },
-      { text: "Até 60 orçamentos", included: true, limit: "60/mês" },
-      { text: "Até 60 agendamentos", included: true, limit: "60/mês" },
-      { text: "Até 60 clientes", included: true, limit: "60/mês" },
-      { text: "Link público de orçamento", included: true },
-      { text: "Controle de despesas", included: true },
-      { text: "Suporte prioritário", included: true },
-      { text: "Análise de preço com IA", included: false },
-      { text: "Relatórios com IA", included: false },
-      { text: "Integração WhatsApp", included: false },
-    ],
+    ...plans.trial,
+    features: plansFeatures.trial,
   },
   {
-    name: "Basic",
-    price: "R$ 49,90",
-    period: "/mês",
-    description: "Para tatuadores que querem organizar a gestão do dia a dia.",
-    badge: "Popular",
-
-    cta: "Assinar Basic",
-    features: [
-      { text: "Dashboard completo", included: true },
-      { text: "Até 60 orçamentos", included: true, limit: "60/mês" },
-      { text: "Até 60 agendamentos", included: true, limit: "60/mês" },
-      { text: "Até 60 clientes", included: true, limit: "60/mês" },
-      { text: "Link público de orçamento", included: true },
-      { text: "Controle de despesas", included: true },
-      { text: "Relatórios básicos", included: true },
-      { text: "Suporte prioritário", included: true },
-      { text: "Análise de preço com IA", included: false },
-      { text: "Integração WhatsApp", included: false },
-    ],
+    ...plans.basic,
+    features: plansFeatures.basic,
   },
   {
-    name: "Pro",
-    popular: true,
-    price: "R$ 89,90",
-    originalPrice: "R$ 99,90",
-    period: "/mês",
-    description:
-      "Para estúdios e tatuadores que querem o máximo de performance e automação.",
-    badge: "Melhor Custo",
-    cta: "Assinar Pro",
-    features: [
-      { text: "Dashboard completo + insights IA", included: true },
-      { text: "Orçamentos ilimitados", included: true },
-      { text: "Agendamentos ilimitados", included: true },
-      { text: "Clientes ilimitados", included: true },
-      { text: "Link público de orçamento", included: true },
-      { text: "Análise de preço com IA ilimitada", included: true },
-      { text: "Controle de despesas completo", included: true },
-      { text: "Relatórios avançados com IA", included: true },
-      {
-        text: "Integração WhatsApp completa",
-        included: true,
-        limit: "Automações",
-      },
-      { text: "Suporte prioritário", included: true },
-    ],
+    ...plans.pro,
+    features: plansFeatures.pro,
   },
 ];
 
@@ -116,7 +61,7 @@ export function Pricing() {
 
         {/* Cards */}
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {plans.map((plan, i) => (
+          {plansList.map((plan, i) => (
             <div
               key={i}
               className={`relative flex flex-col rounded-2xl border p-8 transition-all ${

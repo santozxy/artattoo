@@ -57,15 +57,15 @@ export function BudgetViewDialog({ budget, user }: BudgetViewDialogProps) {
               onPreviewImage={setPreviewImage}
             />
 
-            <EditSidebar
-              budget={budget}
-              price={price}
-              initialPrice={budget.price}
-              studioId={user.studio.id}
-              budgetId={budget.id}
-              studioAddress={user.studio.address}
-              isPro={user.subscription.isPro}
-            />
+              <EditSidebar
+                budget={budget}
+                price={price}
+                initialPrice={budget.price}
+                studioId={user.studio.id}
+                budgetId={budget.id}
+                studioAddress={user.studio.address}
+                isPro={user.subscription.limits.ai}
+              />
           </div>
         </div>
         <ImagePreviewDialog

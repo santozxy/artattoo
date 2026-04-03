@@ -15,6 +15,7 @@ import {
 import { createSlug } from "@/utils/text";
 import { auth } from "firebase-admin";
 import { deleteImage, uploadImage } from "../storage/actions";
+import { PLAN_LIMITS } from "../limits/types";
 import { Role } from "./enums";
 import { CreateUser, UpdateProfile, UpdateStudioData } from "./types";
 
@@ -56,14 +57,7 @@ export async function createUser(data: CreateUser) {
         start: new Date(),
         plan: "Teste",
         cycle: "Modo teste",
-        limits: {
-          appointments: 60,
-          budgets: 60,
-          clients: 60,
-          expenses: false,
-          ai: false,
-          whatsapp: false,
-        },
+        limits: PLAN_LIMITS.trial,
       },
     };
 

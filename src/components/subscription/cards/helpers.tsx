@@ -1,3 +1,7 @@
+import {
+    plans,
+    plansFeatures,
+} from "@/utils/subscription";
 import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "../../ui/button";
@@ -21,37 +25,17 @@ export interface SubscriptionPlan {
   features: PlanFeature[];
 }
 
-export const trialPlanFeatures: PlanFeature[] = [
-  { text: "Dashboard básico" },
-  { text: "Até 10 orçamentos", limit: "10/mês" },
-  { text: "Até 15 agendamentos", limit: "15/mês" },
-  { text: "Até 20 clientes", limit: "20" },
-  { text: "Link público de orçamento" },
-];
+export const trialPlanFeatures: PlanFeature[] = plansFeatures.trial
+  .filter((feature) => feature.included)
+  .map((feature) => ({ text: feature.text, limit: feature.limit }));
 
-export const basicPlanFeatures: PlanFeature[] = [
-  { text: "Dashboard completo" },
-  { text: "Até 60 orçamentos", limit: "60/mês" },
-  { text: "Até 60 agendamentos", limit: "60/mês" },
-  { text: "Até 200 clientes", limit: "200" },
-  { text: "Link público de orçamento" },
-  { text: "Controle de despesas" },
-  { text: "Relatórios básicos" },
-  { text: "Suporte prioritário" },
-];
+export const basicPlanFeatures: PlanFeature[] = plansFeatures.basic
+  .filter((feature) => feature.included)
+  .map((feature) => ({ text: feature.text, limit: feature.limit }));
 
-export const proPlanFeatures: PlanFeature[] = [
-  { text: "Dashboard completo + insights IA" },
-  { text: "Orçamentos ilimitados" },
-  { text: "Agendamentos ilimitados" },
-  { text: "Clientes ilimitados" },
-  { text: "Link público de orçamento" },
-  { text: "Análise de preço com IA ilimitada" },
-  { text: "Controle de despesas completo" },
-  { text: "Relatórios avançados com IA" },
-  { text: "Integração WhatsApp completa", limit: "Automações" },
-  { text: "Suporte prioritário" },
-];
+export const proPlanFeatures: PlanFeature[] = plansFeatures.pro
+  .filter((feature) => feature.included)
+  .map((feature) => ({ text: feature.text, limit: feature.limit }));
 
 interface BuildSubscriptionPlansParams {
   isTrial: boolean;
@@ -151,34 +135,32 @@ export function buildSubscriptionPlans({
   );
 
   const trialPlan: SubscriptionPlan = {
-    name: "Starter",
-    price: "Grátis",
-    period: "por 15 dias",
-    description:
-      "Ideal para conhecer a plataforma e testar todas as funcionalidades essenciais.",
+    name: plans.trial.name,
+    price: plans.trial.price,
+    period: plans.trial.period,
+    description: plans.trial.description,
     cta: trialCta,
     features: trialPlanFeatures,
   };
 
   const basicPlan: SubscriptionPlan = {
-    name: "Basic",
-    price: "R$ 49,90",
-    period: "/mês",
-    description: "Para tatuadores que querem organizar a gestão do dia a dia.",
-    badge: "Popular",
+    name: plans.basic.name,
+    price: plans.basic.price,
+    period: plans.basic.period,
+    description: plans.basic.description,
+    badge: plans.basic.badge,
     cta: basicCta,
     features: basicPlanFeatures,
   };
 
   const proPlan: SubscriptionPlan = {
-    name: "Pro",
-    price: "R$ 79,90",
-    originalPrice: "R$ 89,90",
-    period: "/mês",
-    description:
-      "Para estúdios e tatuadores que querem o máximo de performance e automação.",
-    badge: "Melhor Custo",
-    popular: true,
+    name: plans.pro.name,
+    price: plans.pro.price,
+    originalPrice: plans.pro.originalPrice,
+    period: plans.pro.period,
+    description: plans.pro.description,
+    badge: plans.pro.badge,
+    popular: plans.pro.popular,
     cta: proCta,
     features: proPlanFeatures,
   };

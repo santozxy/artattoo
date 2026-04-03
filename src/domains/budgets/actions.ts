@@ -1,6 +1,7 @@
 "use server";
 
 import { ResponseServerAction, StatusServer } from "@/api/types";
+import { validateMonthlyLimit } from "@/domains/limits/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getBodyPlacementLabel } from "@/utils/budget";
@@ -28,7 +29,16 @@ export async function createPublicBudget(
   budget: CreateBudgetForm,
 ) {
   try {
+    await validateMonthlyLimit(studio.id, "budgets");
+
     const createClient = await createClientPublic(studio.id, budget.client);
+    if (createClient.status === StatusServer.error) {
+      return {
+        status: StatusServer.error,
+        message: createClient.message,
+      };
+    }
+
     const clientId = createClient.data?.id || "";
     const client = await getClientById(studio.id, clientId);
     if (!client) {
@@ -37,6 +47,7 @@ export async function createPublicBudget(
         message: "Cliente não foi encontrado",
       };
     }
+
     const uploadedUrls = await uploadImages(
       budget.referenceImages,
       `${studio.id}/budgets`,

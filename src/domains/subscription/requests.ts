@@ -2,6 +2,7 @@ import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { differenceInDays } from "date-fns";
 import { revalidatePath } from "next/cache";
+import { PLAN_LIMITS } from "../limits/types";
 import { User } from "../user/types";
 import { CustomSubscriptionItem, UpdateSubscriptionProps } from "./types";
 
@@ -43,9 +44,12 @@ export async function updateSubscription({
 }: UpdateSubscriptionProps) {
   try {
     const item = subscription.items.data[0] as CustomSubscriptionItem;
+    const isPro = product.name.includes("Pro");
+    const limits = isPro ? PLAN_LIMITS.pro : PLAN_LIMITS.basic;
+
     await updateSubscriptionForStudioUsers(userId, {
       "subscription.isTrial": false,
-      "subscription.isPro": product.name.includes("Pro"),
+      "subscription.isPro": isPro,
       "subscription.isSubscribed": subscription.status === "active",
       "subscription.status": subscription.status,
       "subscription.plan": product.name,
@@ -54,6 +58,7 @@ export async function updateSubscription({
       "subscription.start": item.current_period_start ?? null,
       "subscription.id": subscription.id,
       "subscription.cycle": "Mensal",
+      "subscription.limits": limits,
       "subscription.updatedAt": new Date(),
     });
   } catch (error) {

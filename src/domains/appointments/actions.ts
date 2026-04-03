@@ -1,6 +1,7 @@
 "use server";
 
 import { ResponseServerAction, StatusServer } from "@/api/types";
+import { validateMonthlyLimit } from "@/domains/limits/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { formatDate } from "@/utils/date";
@@ -115,6 +116,7 @@ export async function createAppointment(
   }
 
   try {
+    await validateMonthlyLimit(user.id, "appointments");
     const client = await getClientById(user.id, appointment.clientId);
     if (!client) {
       return {
@@ -314,8 +316,7 @@ export async function updateAppointment(
 
     // Verifica se houve mudança relevante para notificar o cliente (data/horário)
     const dateChanged =
-      appointment.date &&
-      currentDate.getTime() !== appointment.date.getTime();
+      appointment.date && currentDate.getTime() !== appointment.date.getTime();
 
     if (dateChanged) {
       const user = await getUser();
@@ -329,7 +330,8 @@ export async function updateAppointment(
           number: clientPhone,
           text: buildAppointmentUpdateMessage({
             client:
-              (body.client as { name?: string })?.name || currentData.client.name,
+              (body.client as { name?: string })?.name ||
+              currentData.client.name,
             studio: user.studio.name,
             service: serviceLabel[nextService] || "Serviço",
             date: formatDate(nextDate, "PPPp"),
