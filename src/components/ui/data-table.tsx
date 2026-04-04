@@ -99,7 +99,7 @@ export function DataTable<T>({
     <>
       <div
         className={cn(
-          "hidden lg:block rounded-md border border-border",
+          "hidden lg:block rounded-md border border-border bg-card",
           className,
         )}
       >

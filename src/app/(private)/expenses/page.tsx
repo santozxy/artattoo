@@ -19,7 +19,7 @@ export default async function Expenses() {
   return (
     <>
       <div className="flex justify-between items-center max-sm:gap-6">
-        <p className="text-muted-foreground max-sm:text-center">
+        <p className="text-muted-foreground">
           Gerencie e visualize suas despesas cadastradas.
         </p>
         <div className="block sm:hidden">

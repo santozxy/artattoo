@@ -14,7 +14,7 @@ export default async function PromotionsPage() {
   return (
     <>
       <div className="flex items-center justify-between max-sm:gap-6">
-        <p className="max-sm:text-center text-muted-foreground">
+        <p className="text-muted-foreground">
           Crie e gerencie promoções exibidas no seu catálogo público.
         </p>
         <div className="block sm:hidden">

@@ -17,7 +17,7 @@ export default async function Budgets() {
 
   return (
     <>
-      <p className="text-muted-foreground max-sm:text-center">
+      <p className="text-muted-foreground">
         Gerencie, edite e envie orçamentos para seus clientes.
       </p>
       <BudgetList user={user} />

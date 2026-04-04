@@ -1,11 +1,11 @@
 "use client";
 
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
@@ -55,7 +55,7 @@ export function PromotionsList({ studioId }: PromotionsListProps) {
           <div className="flex flex-col gap-1">
             <CardTitle>Promoções</CardTitle>
             <CardDescription>
-              Promoções ativas aparecem automaticamente no catálogo público.
+              Gerencie as promoções exibidas no catálogo do seu estúdio.
             </CardDescription>
           </div>
           <div className="flex gap-2">
