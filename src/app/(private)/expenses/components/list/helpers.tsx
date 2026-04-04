@@ -7,18 +7,20 @@ export const columns: ColumnDef<Expense>[] = [
   {
     key: "name",
     header: "Nome",
+    className: "w-44 max-w-44",
     primary: true,
   },
   {
     key: "description",
     header: "Descrição",
-    className: "max-w-60 truncate",
+    className: "w-60 max-w-60 truncate",
     render: (value) => (value as string) || "\u2014",
   },
   {
     key: "type",
     header: "Tipo",
     isStatus: true,
+    className: "w-28 max-w-28",
     render: (value) => {
       const type = value as Expense["type"];
       return (
@@ -31,6 +33,7 @@ export const columns: ColumnDef<Expense>[] = [
   {
     key: "date",
     header: "Data",
+    className: "w-36 max-w-36 whitespace-nowrap",
     render: (value) => {
       const date = value as Date;
       return date.toLocaleDateString("pt-BR");
@@ -39,6 +42,7 @@ export const columns: ColumnDef<Expense>[] = [
   {
     key: "amount",
     header: "Valor",
+    className: "w-32 max-w-32 text-right",
     render: (value) => formatCurrency(value as number),
   },
 ];

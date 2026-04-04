@@ -38,7 +38,7 @@ export const columns: ColumnDef<Promotion>[] = [
   {
     key: "title",
     header: "Promoção",
-    className: "max-w-56",
+    className: "w-56 max-w-56",
     primary: true,
     render: (value, row) => (
       <div className="space-y-1">
@@ -54,6 +54,7 @@ export const columns: ColumnDef<Promotion>[] = [
   {
     key: "startsAt",
     header: "Período",
+    className: "w-52 max-w-52 whitespace-nowrap",
     render: (value, row) => {
       const startsAt = value as Date;
       return `${formatDate(startsAt)} - ${formatDate(row.endsAt)}`;
@@ -62,6 +63,7 @@ export const columns: ColumnDef<Promotion>[] = [
   {
     key: "promotionalPrice",
     header: "Preço",
+    className: "w-32 max-w-32",
     render: (value, row) => {
       const promotionalPrice = value as number;
       return (
@@ -82,6 +84,7 @@ export const columns: ColumnDef<Promotion>[] = [
     key: "active",
     header: "Status",
     isStatus: true,
+    className: "w-28 max-w-28",
     render: (_, row) => {
       const status = getPromotionStatus(row);
 

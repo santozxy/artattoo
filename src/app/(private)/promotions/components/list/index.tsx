@@ -77,6 +77,7 @@ export function PromotionsList({ studioId }: PromotionsListProps) {
             columns={columns}
             loading={isLoading}
             loadingActionsCount={2}
+            actionsClassName="w-24"
             getRowKey={(row) => row.id}
             emptyMessage="Nenhuma promoção cadastrada"
             actions={(promotion) => (

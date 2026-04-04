@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { ColumnDef } from "@/components/ui/data-table";
-import { Budget, BudgetStatus } from "@/domains/budgets/types";
+import { Budget } from "@/domains/budgets/types";
 import {
   budgetStatusLabel,
   budgetStatusVariant,
@@ -14,7 +14,7 @@ export const columns: ColumnDef<Budget>[] = [
   {
     key: "client",
     header: "Cliente",
-    className: "max-w-44",
+    className: "w-48 max-w-48",
     primary: true,
     render: (value) => {
       const client = value as Budget["client"];
@@ -30,7 +30,7 @@ export const columns: ColumnDef<Budget>[] = [
   {
     key: "service",
     header: "Serviço",
-    className: "max-w-36",
+    className: "w-36 max-w-36",
     render: (value) => (
       <Badge variant="secondary">
         {serviceLabel[value as keyof typeof serviceLabel] || "-"}
@@ -40,12 +40,14 @@ export const columns: ColumnDef<Budget>[] = [
   {
     key: "bodyPlacement",
     header: "Local",
-    className: "max-w-44 truncate",
+    className: "w-44 max-w-44 truncate",
     render: (value) => getBodyPlacementLabel(value as string) || "-",
   },
   {
     key: "price",
     header: "Preço",
+    className: "w-32 max-w-32",
+
     render: (value) => {
       const price = value as number | null;
       if (price == null) return "A combinar";
@@ -56,14 +58,11 @@ export const columns: ColumnDef<Budget>[] = [
     key: "status",
     header: "Status",
     isStatus: true,
-    render: (value) => {
-      const status = value as BudgetStatus;
-
-      return (
-        <Badge variant={budgetStatusVariant[status]}>
-          {budgetStatusLabel[status]}
-        </Badge>
-      );
-    },
+    className: "w-32 max-w-32",
+    render: (_, row) => (
+      <Badge variant={budgetStatusVariant[row.status]}>
+        {budgetStatusLabel[row.status]}
+      </Badge>
+    ),
   },
 ];

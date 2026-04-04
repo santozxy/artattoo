@@ -84,6 +84,7 @@ export function ClientList({ studioId }: { studioId: string }) {
             getRowKey={(client) => client.id}
             loading={isLoading}
             loadingActionsCount={3}
+            actionsClassName="w-32"
             emptyMessage="Nenhum cliente encontrado."
             infiniteScroll
             hasNextPage={hasNextPage}

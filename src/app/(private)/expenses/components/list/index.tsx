@@ -111,6 +111,7 @@ export function ExpensesList({ user }: ExpensesListProps) {
               )}
               loading={isLoading}
               loadingActionsCount={2}
+              actionsClassName="w-24"
               getRowKey={(row) => row.id}
               emptyMessage="Nenhuma despesa encontrada"
             />

@@ -84,6 +84,8 @@ export function ReviewsList({ studioId }: ReviewsListProps) {
             data={filteredReviews}
             columns={columns}
             loading={isLoading}
+            loadingActionsCount={1}
+            actionsClassName="w-16"
             getRowKey={(row) => row.id}
             emptyMessage="Nenhuma avaliação recebida ainda"
             actions={(review) => (
