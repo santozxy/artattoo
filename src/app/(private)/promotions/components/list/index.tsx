@@ -1,12 +1,11 @@
 "use client";
 
-import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
@@ -18,7 +17,7 @@ import { useList } from "@/hooks/use-list";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { DeletePromotion, UpdatePromotion } from "../form";
+import { PromotionActions } from "./actions";
 import { columns } from "./helpers";
 
 interface PromotionsListProps {
@@ -77,19 +76,11 @@ export function PromotionsList({ studioId }: PromotionsListProps) {
             data={filteredPromotions}
             columns={columns}
             loading={isLoading}
+            loadingActionsCount={2}
             getRowKey={(row) => row.id}
             emptyMessage="Nenhuma promoção cadastrada"
             actions={(promotion) => (
-              <>
-                <SheetForm
-                  title="Editar promoção"
-                  description="Atualize os dados da promoção"
-                  formComponent={UpdatePromotion}
-                  formProps={{ studioId, promotion }}
-                  isEdit
-                />
-                <DeletePromotion studioId={studioId} promotion={promotion} />
-              </>
+              <PromotionActions studioId={studioId} promotion={promotion} />
             )}
           />
           <ScrollBar orientation="horizontal" />

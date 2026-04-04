@@ -1,5 +1,4 @@
 "use client";
-import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
   Card,
   CardContent,
@@ -18,9 +17,7 @@ import { queryKeys } from "@/lib/tanstack-query/keys";
 import { DocumentSnapshot } from "firebase/firestore";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { DeleteClient } from "../form/delete";
-import { ClientUpdate } from "../form/update";
-import { ClientViewDialog } from "../view";
+import { ClientActions } from "./actions";
 import { columns } from "./helpers";
 
 export function ClientList({ studioId }: { studioId: string }) {
@@ -86,23 +83,14 @@ export function ClientList({ studioId }: { studioId: string }) {
             columns={columns}
             getRowKey={(client) => client.id}
             loading={isLoading}
+            loadingActionsCount={3}
             emptyMessage="Nenhum cliente encontrado."
             infiniteScroll
             hasNextPage={hasNextPage}
             isFetchingNextPage={isFetchingNextPage}
             onLoadMore={fetchNextPage}
             actions={(client) => (
-              <>
-                <ClientViewDialog client={client} />
-                <SheetForm
-                  title="Editar cliente"
-                  description="Atualize as informações do cliente."
-                  formComponent={ClientUpdate}
-                  formProps={{ studioId, onSuccess: () => {}, client }}
-                  isEdit
-                />
-                <DeleteClient studioId={studioId} client={client} />
-              </>
+              <ClientActions studioId={studioId} client={client} />
             )}
           />
           <ScrollBar orientation="horizontal" />

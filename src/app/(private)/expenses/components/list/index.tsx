@@ -1,6 +1,5 @@
 "use client";
 
-import { SheetForm } from "@/components/form/containers/sheet-form";
 import {
   Card,
   CardContent,
@@ -19,8 +18,7 @@ import { useList } from "@/hooks/use-list";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { DeleteExpense } from "../form/delete";
-import { UpdateExpense } from "../form/update";
+import { ExpenseActions } from "./actions";
 import { columns } from "./helpers";
 import { Overview } from "./overview";
 import { SelectMonth } from "./select-month";
@@ -109,18 +107,10 @@ export function ExpensesList({ user }: ExpensesListProps) {
               data={filteredExpenses}
               columns={columns}
               actions={(expense) => (
-                <>
-                  <SheetForm
-                    title="Editar despesa"
-                    description="Atualize as informações da despesa."
-                    formComponent={UpdateExpense}
-                    formProps={{ user, expense }}
-                    isEdit
-                  />
-                  <DeleteExpense expense={expense} studioId={user.studio.id} />
-                </>
+                <ExpenseActions expense={expense} user={user} />
               )}
               loading={isLoading}
+              loadingActionsCount={2}
               getRowKey={(row) => row.id}
               emptyMessage="Nenhuma despesa encontrada"
             />
