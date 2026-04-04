@@ -5,10 +5,10 @@ import { getUser } from "@/domains/user/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import {
-  DEFAULT_CATALOG_PRIMARY_COLOR,
-  DEFAULT_CATALOG_THEME_MODE,
-  normalizeHexColor,
-  resolveCatalogThemeMode,
+    DEFAULT_CATALOG_PRIMARY_COLOR,
+    DEFAULT_CATALOG_THEME_MODE,
+    normalizeHexColor,
+    resolveCatalogThemeMode,
 } from "@/utils/catalog";
 import { deleteImage, uploadImages } from "../storage/actions";
 import { CatalogSettings, CatalogSettingsForm } from "./types";
@@ -44,6 +44,11 @@ export async function updateCatalog(
       user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR;
     const requestedPrimaryColor = normalizeHexColor(data.primaryColor);
     const nextPrimaryColor = requestedPrimaryColor || currentPrimaryColor;
+    const nextShowReviewsSection =
+      data.showReviewsSection ??
+      user.catalog?.showReviewsSection ??
+      user.catalog?.showReviewStars ??
+      true;
 
     const nextImagesSet = new Set(workImages);
     const imagesToDelete = previousWorkImages.filter(
@@ -60,6 +65,7 @@ export async function updateCatalog(
       "catalog.workImages": workImages,
       "catalog.theme": nextTheme,
       "catalog.primaryColor": nextPrimaryColor,
+      "catalog.showReviewsSection": nextShowReviewsSection,
       updatedAt: firestore.Timestamp.now(),
     });
 
@@ -70,6 +76,7 @@ export async function updateCatalog(
         theme: nextTheme,
         workImages,
         primaryColor: nextPrimaryColor,
+        showReviewsSection: nextShowReviewsSection,
       },
     };
   } catch (error) {

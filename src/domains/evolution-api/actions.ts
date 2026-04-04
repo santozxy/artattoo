@@ -5,20 +5,20 @@ import { fetchServerEvolutionApi } from "@/lib/evolution-api/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import {
-  getEvolutionErrorMessage,
-  isEvolutionInstanceAlreadyExists,
-  isEvolutionInstanceNotFound,
-  normalizeEvolutionConnectionState,
+    getEvolutionErrorMessage,
+    isEvolutionInstanceAlreadyExists,
+    isEvolutionInstanceNotFound,
+    normalizeEvolutionConnectionState,
 } from "@/utils/evolution-api";
 import { getUser, getUserById } from "../user/server";
 import { connectEvolutionInstance, getEvolutionConnection } from "./server";
 import {
-  EvolutionCreateInstanceResponse,
-  EvolutionSendTextPayload,
-  EvolutionSendTextResponse,
-  SendWhatsappMessageInput,
-  WhatsappAutomationSettings,
-  WhatsappAutomationStatus,
+    EvolutionCreateInstanceResponse,
+    EvolutionSendTextPayload,
+    EvolutionSendTextResponse,
+    SendWhatsappMessageInput,
+    WhatsappAutomationSettings,
+    WhatsappAutomationStatus,
 } from "./types";
 
 const DEFAULT_DELAY = 1000;
@@ -122,7 +122,20 @@ export async function sendWhatsappMessage(payload: SendWhatsappMessageInput) {
     };
   }
   const instance = studioUser.instance;
-  const settings = studioUser.whatsapp;
+  const settings: WhatsappAutomationSettings = {
+    newAppointment: studioUser.whatsapp?.newAppointment ?? false,
+    newBudgetCreated:
+      studioUser.whatsapp?.newBudgetCreated ??
+      studioUser.whatsapp?.newBudget ??
+      false,
+    budgetPriceDefined:
+      studioUser.whatsapp?.budgetPriceDefined ??
+      studioUser.whatsapp?.newBudget ??
+      false,
+    updateAppointment: studioUser.whatsapp?.updateAppointment ?? false,
+    cancelAppointment: studioUser.whatsapp?.cancelAppointment ?? false,
+    appointmentReview: studioUser.whatsapp?.appointmentReview ?? true,
+  };
 
   if (!studioUser.subscription.limits.whatsapp) {
     return {
@@ -171,6 +184,7 @@ export async function regenerateWhatsappQrCode(): Promise<
         user.whatsapp?.budgetPriceDefined ?? user.whatsapp?.newBudget ?? false,
       updateAppointment: user.whatsapp?.updateAppointment ?? false,
       cancelAppointment: user.whatsapp?.cancelAppointment ?? false,
+      appointmentReview: user.whatsapp?.appointmentReview ?? true,
     };
 
     await ensureEvolutionInstanceExists(instance);
@@ -254,6 +268,8 @@ export async function updateWhatsappAutomationSettings(
         settings.updateAppointment ?? user.whatsapp?.updateAppointment ?? false,
       cancelAppointment:
         settings.cancelAppointment ?? user.whatsapp?.cancelAppointment ?? false,
+      appointmentReview:
+        settings.appointmentReview ?? user.whatsapp?.appointmentReview ?? true,
     };
 
     await db.collection(Collections.users).doc(user.id).update({

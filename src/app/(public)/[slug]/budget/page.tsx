@@ -1,9 +1,9 @@
 import { Header } from "@/components/catalog/header";
+import PoweredBy from "@/components/ui/powered-by";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { notFound } from "next/navigation";
 import { CreatePublicBudget } from "./components/form/create";
-import Link from "next/link";
 
 export default async function PublicBudget({
   params,
@@ -44,16 +44,7 @@ export default async function PublicBudget({
       className="min-h-screen bg-linear-to-b from-muted/40 via-background to-background max-sm:px-4"
       style={budgetThemeStyle}
     >
-      <div className="flex items-center text-center px-4 py-4 gap-2 justify-center">
-        <p className=" font-semibold uppercase tracking-[0.2em] text-muted-foreground text-xs">
-          Powered by
-        </p>
-        <Link href="/" className="flex items-center gap-2 font-medium">
-          <span className="font-(family-name:--font-unbounded)  font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
-            Artattoo
-          </span>
-        </Link>
-      </div>
+      <PoweredBy />
       <div className="max-w-6xl mx-auto  space-y-6">
         <Header
           studioName={user.studio.name}

@@ -2,12 +2,14 @@
 
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { validateMonthlyLimit } from "@/domains/limits/server";
+import { env } from "@/env";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { formatDate } from "@/utils/date";
 import {
   buildAppointmentCancelMessage,
   buildAppointmentConfirmationMessage,
+  buildAppointmentReviewRequestMessage,
   buildAppointmentUpdateMessage,
 } from "@/utils/evolution-api";
 import { timestampToDate } from "@/utils/firebase";
@@ -540,6 +542,28 @@ export async function updateAppointmentStatus(
             studio: user.studio.name,
             service: serviceLabel[appointmentService] || "Serviço",
             date: formatDate(appointmentDate, "PPPp"),
+          }),
+        });
+      }
+    }
+
+    if (status === "completed") {
+      const user = await getUser();
+      const clientPhone = appointmentData?.client?.phone;
+      const clientName = appointmentData?.client?.name;
+
+      if (clientPhone && clientName && user?.studio?.name && user?.studio?.slug) {
+        const appUrl = env.NEXT_PUBLIC_URL.replace(/\/$/, "");
+        const reviewUrl = `${appUrl}/${user.studio.slug}/review/${encodeURIComponent(appointmentId)}`;
+
+        await sendWhatsappMessage({
+          studioId,
+          automation: "appointmentReview",
+          number: clientPhone,
+          text: buildAppointmentReviewRequestMessage({
+            client: clientName,
+            studio: user.studio.name,
+            reviewUrl,
           }),
         });
       }

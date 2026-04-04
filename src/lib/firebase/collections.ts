@@ -3,6 +3,7 @@ export enum Collections {
   promotions = "promotions",
   appointments = "appointments",
   budgets = "budgets",
+  reviews = "reviews",
   clients = "clients",
   expenses = "expenses",
   deleted = "deleted",

@@ -2,14 +2,28 @@ import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getUserSession } from "@/lib/next-auth/auth";
 import {
-    DEFAULT_CATALOG_PRIMARY_COLOR,
-    DEFAULT_CATALOG_THEME_MODE,
-    resolveCatalogThemeMode,
+  DEFAULT_CATALOG_PRIMARY_COLOR,
+  DEFAULT_CATALOG_THEME_MODE,
+  resolveCatalogThemeMode,
 } from "@/utils/catalog";
 import { timestampToDate } from "@/utils/firebase";
 import { redirect } from "next/navigation";
 import { Role } from "./enums";
-import { User, UserBySlugStudio } from "./types";
+import { User, UserBySlugStudio, WhatsappSettings } from "./types";
+
+function normalizeWhatsappSettings(
+  whatsapp: Partial<WhatsappSettings> | undefined,
+): WhatsappSettings {
+  return {
+    newAppointment: whatsapp?.newAppointment ?? false,
+    newBudgetCreated: whatsapp?.newBudgetCreated ?? whatsapp?.newBudget ?? false,
+    budgetPriceDefined:
+      whatsapp?.budgetPriceDefined ?? whatsapp?.newBudget ?? false,
+    updateAppointment: whatsapp?.updateAppointment ?? false,
+    cancelAppointment: whatsapp?.cancelAppointment ?? false,
+    appointmentReview: whatsapp?.appointmentReview ?? true,
+  };
+}
 
 export async function getUser() {
   const session = await getUserSession();
@@ -31,10 +45,13 @@ export async function getUser() {
     theme: catalogTheme,
     workImages: user.catalog?.workImages || [],
     primaryColor: user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR,
+    showReviewsSection:
+      user.catalog?.showReviewsSection ?? user.catalog?.showReviewStars ?? true,
   };
 
   return {
     ...user,
+    whatsapp: normalizeWhatsappSettings(user.whatsapp),
     catalog,
     studio: {
       ...user.studio,
@@ -61,6 +78,7 @@ export async function getUserById(userId: string) {
 
   return {
     ...user,
+    whatsapp: normalizeWhatsappSettings(user.whatsapp),
     subscription: {
       ...user.subscription,
       start: timestampToDate(user.subscription?.start),
@@ -104,6 +122,10 @@ export async function getUserBySlugStudio(slug: string) {
       theme: catalogTheme || DEFAULT_CATALOG_THEME_MODE,
       workImages: user.catalog?.workImages || [],
       primaryColor: user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR,
+      showReviewsSection:
+        user.catalog?.showReviewsSection ??
+        user.catalog?.showReviewStars ??
+        true,
     },
     studio: {
       ...user.studio,

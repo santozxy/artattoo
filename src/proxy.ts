@@ -1,8 +1,8 @@
 import { getToken } from "next-auth/jwt";
 import {
-  NextResponse,
-  type MiddlewareConfig,
-  type NextRequest,
+    NextResponse,
+    type MiddlewareConfig,
+    type NextRequest,
 } from "next/server";
 import { RouteConfig, routes } from "./utils/routes";
 
@@ -33,6 +33,11 @@ export default async function proxy(request: NextRequest) {
     segments[1]?.toLowerCase() === "budget" &&
     !!firstSegment &&
     !reservedSingleSegments.has(firstSegment);
+  const isPublicSlugReviewCandidate =
+    (segments.length === 2 || segments.length === 3) &&
+    segments[1]?.toLowerCase() === "review" &&
+    !!firstSegment &&
+    !reservedSingleSegments.has(firstSegment);
 
   const route = routeByPath.get(path);
 
@@ -43,7 +48,12 @@ export default async function proxy(request: NextRequest) {
 
   // Usuário não autenticado
   if (!token) {
-    if (route?.isPublic || isPublicSlugCandidate || isPublicSlugBudgetCandidate) {
+    if (
+      route?.isPublic ||
+      isPublicSlugCandidate ||
+      isPublicSlugBudgetCandidate ||
+      isPublicSlugReviewCandidate
+    ) {
       return NextResponse.next();
     } else {
       const redirectUrl = request.nextUrl.clone();

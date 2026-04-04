@@ -26,7 +26,10 @@ export function Automations({ whatsapp }: AutomationsProps) {
     reset,
     formState: { isDirty },
   } = useForm<WhatsappAutomationSettings>({
-    defaultValues: { ...whatsapp },
+    defaultValues: {
+      ...whatsapp,
+      appointmentReview: whatsapp.appointmentReview ?? true,
+    },
   });
 
   const { mutateAsync, isPending: isSavingSettings } = useServerAction<
@@ -90,6 +93,13 @@ export function Automations({ whatsapp }: AutomationsProps) {
             name="cancelAppointment"
             label="Cancelamento de agendamento"
             description="Dispara uma mensagem quando o agendamento for cancelado."
+          />
+
+          <ControlledSwitch
+            control={control}
+            name="appointmentReview"
+            label="Pedido de avaliação"
+            description="Dispara uma mensagem ao concluir o agendamento com o link para o cliente avaliar o serviço."
           />
 
           <div className="flex justify-end pt-2 border-t border-border/70">
