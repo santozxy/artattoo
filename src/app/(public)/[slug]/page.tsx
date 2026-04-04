@@ -28,7 +28,7 @@ export default async function Catalog({
 
   return (
     <main
-      className="relative min-h-screen overflow-hidden bg-background px-4 py-8 sm:py-10"
+      className="relative min-h-screen overflow-hidden bg-background p-4"
       style={catalogThemeStyle}
     >
       <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />

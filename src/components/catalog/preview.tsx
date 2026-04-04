@@ -6,10 +6,11 @@ import { Header } from "./header";
 import { WorkImagesGrid } from "./images";
 import { LocalizationSection } from "./localization";
 import { CatalogPromotionPreview, PromotionsSection } from "./promotions";
-import { CatalogReviewPreview, ReviewsSection } from "./reviews";
+import { ReviewsSection } from "./reviews";
 import { ServicesSection } from "./services";
 import { StudioSection } from "./studio";
 import PoweredBy from "../ui/powered-by";
+import { Review } from "@/domains/reviews/types";
 
 export interface CatalogPagePreviewData {
   slug: string;
@@ -24,7 +25,7 @@ export interface CatalogPagePreviewData {
   services: Service[];
   workImages: string[];
   promotions?: CatalogPromotionPreview[];
-  reviews?: CatalogReviewPreview[];
+  reviews?: Review[];
   showReviewsSection?: boolean;
   previewMode?: boolean;
 }

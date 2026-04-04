@@ -1,18 +1,12 @@
+import { Review } from "@/domains/reviews/types";
 import { formatDate } from "@/utils/date";
-import { Service, serviceLabel } from "@/utils/services";
+import { serviceLabel } from "@/utils/services";
 import { StarIcon } from "lucide-react";
 
-export interface CatalogReviewPreview {
-  id: string;
-  clientName: string;
-  service: Service;
-  rating: number;
-  comment: string | null;
-  createdAt: Date;
-}
+
 
 interface ReviewsSectionProps {
-  reviews: CatalogReviewPreview[];
+  reviews: Review[];
 }
 
 function renderStars(rating: number) {
@@ -55,7 +49,7 @@ export function ReviewsSection({ reviews }: ReviewsSectionProps) {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-foreground">
-                  {review.clientName}
+                  {review.client.name}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {serviceLabel[review.service] || "Serviço"}

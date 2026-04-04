@@ -38,7 +38,7 @@ export function Header({
   const roundedAverage = hasReviewsRating ? Math.round(reviewsAverage) : 0;
 
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-linear-to-br from-card via-card to-card/80 p-4 text-foreground shadow-xl backdrop-blur-sm sm:p-8">
+    <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-linear-to-br from-card via-card to-card/80 p-4 text-foreground shadow-xl backdrop-blur-sm sm:p-6">
       <div className="absolute -left-20 top-20 h-52 w-52 rounded-full bg-primary/30 blur-3xl" />
       <div className="absolute -right-24 -top-20 h-60 w-60 rounded-full bg-primary/20 blur-3xl" />
       <div className="absolute inset-0 bg-[radial-gradient(#00000012_1px,transparent_1px)] bg-size-[14px_14px] opacity-40" />
