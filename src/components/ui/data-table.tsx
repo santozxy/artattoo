@@ -268,10 +268,14 @@ export function DataTable<T>({
                   className="rounded-lg border border-border bg-card p-4 transition-colors active:bg-muted/50"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="font-medium text-foreground truncate flex-1 min-w-0">
+                    <div className="font-medium text-foreground flex-1 min-w-0 overflow-hidden wrap-break-word">
                       {primaryColumn.render
                         ? primaryColumn.render(primaryValue, row)
-                        : String(primaryValue ?? "")}
+                        : (
+                            <span className="block truncate">
+                              {String(primaryValue ?? "")}
+                            </span>
+                          )}
                     </div>
 
                     {statusColumn && statusValue !== null && (
