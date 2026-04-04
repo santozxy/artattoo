@@ -3,7 +3,9 @@ import { Collections } from "@/lib/firebase/collections";
 import { timestampToDate } from "@/utils/firebase";
 import { Review } from "./types";
 
-export async function getReviewsByStudioId(studioId: string): Promise<Review[]> {
+export async function getReviewsByStudioId(
+  studioId: string,
+): Promise<Review[]> {
   const snapshot = await db
     .collection(Collections.users)
     .doc(studioId)
@@ -11,23 +13,14 @@ export async function getReviewsByStudioId(studioId: string): Promise<Review[]> 
     .orderBy("createdAt", "desc")
     .get();
 
-  return snapshot.docs.map((docItem): Review => {
-    const data = docItem.data();
-    const createdAt = timestampToDate(data.createdAt) ?? new Date();
-
+  return snapshot.docs.map((doc) => {
+    const data = doc.data();
     return {
-      id: docItem.id,
-      appointmentId: String(data.appointmentId || ""),
-      clientId: String(data.clientId || ""),
-      clientName: String(data.clientName || "Cliente"),
-      clientPhone: String(data.clientPhone || ""),
-      service: data.service,
-      rating: Number(data.rating || 0),
-      comment: data.comment ?? null,
-      published: Boolean(data.published),
-      createdAt,
+      ...data,
+      id: doc.id,
+      createdAt: timestampToDate(data.createdAt),
       updatedAt: timestampToDate(data.updatedAt),
-    };
+    } as Review;
   });
 }
 
@@ -44,22 +37,13 @@ export async function getPublishedReviewsByStudioId(
     .limit(maxItems)
     .get();
 
-  return snapshot.docs.map((docItem): Review => {
-    const data = docItem.data();
-    const createdAt = timestampToDate(data.createdAt) ?? new Date();
-
+  return snapshot.docs.map((doc): Review => {
+    const data = doc.data();
     return {
-      id: docItem.id,
-      appointmentId: String(data.appointmentId || ""),
-      clientId: String(data.clientId || ""),
-      clientName: String(data.clientName || "Cliente"),
-      clientPhone: String(data.clientPhone || ""),
-      service: data.service,
-      rating: Number(data.rating || 0),
-      comment: data.comment ?? null,
-      published: true,
-      createdAt,
+      ...data,
+      id: doc.id,
+      createdAt: timestampToDate(data.createdAt),
       updatedAt: timestampToDate(data.updatedAt),
-    };
+    } as Review;
   });
 }

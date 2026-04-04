@@ -14,10 +14,61 @@ import type { ReactNode } from "react";
 import { LoadMore } from "../pagination/load-more";
 import { LoadMoreMobile } from "../pagination/load-more-mobile";
 
-export interface ColumnDef<T, K extends keyof T = keyof T> {
+type Primitive = string | number | boolean | bigint | symbol | null | undefined;
+type AnyFunction = (...args: unknown[]) => unknown;
+type NonNestedValue =
+  | Primitive
+  | Date
+  | RegExp
+  | AnyFunction
+  | readonly unknown[]
+  | Map<unknown, unknown>
+  | Set<unknown>
+  | WeakMap<object, unknown>
+  | WeakSet<object>;
+type StringKeyOf<T> = Extract<keyof T, string>;
+
+export type NestedKeyOf<T> = T extends object
+  ? {
+      [K in StringKeyOf<T>]: NonNullable<T[K]> extends NonNestedValue
+        ? K
+        : K | `${K}.${NestedKeyOf<NonNullable<T[K]>>}`;
+    }[StringKeyOf<T>]
+  : never;
+
+export type PathValue<T, P extends string> = P extends `${infer Head}.${infer Tail}`
+  ? Head extends keyof T
+    ? PathValue<NonNullable<T[Head]>, Tail>
+    : never
+  : P extends keyof T
+    ? T[P]
+    : never;
+
+function getValueByColumnKey<T, K extends NestedKeyOf<T>>(
+  row: T,
+  key: K,
+): PathValue<T, K> {
+  const path = key.split(".");
+
+  const value = path.reduce<unknown>((currentValue, pathPart) => {
+    if (
+      currentValue !== null &&
+      typeof currentValue === "object" &&
+      pathPart in currentValue
+    ) {
+      return (currentValue as Record<string, unknown>)[pathPart];
+    }
+
+    return undefined;
+  }, row as unknown);
+
+  return value as PathValue<T, K>;
+}
+
+export interface ColumnDef<T, K extends NestedKeyOf<T> = NestedKeyOf<T>> {
   key: K;
   header: string;
-  render?: (value: T[K], row: T) => ReactNode;
+  render?: (value: PathValue<T, K>, row: T) => ReactNode;
   className?: HTMLTableCellElement["className"];
   /** Se true, esta coluna será destacada como título no card mobile */
   primary?: boolean;
@@ -137,7 +188,7 @@ export function DataTable<T>({
                 return (
                   <TableRow key={key}>
                     {columns.map((col) => {
-                      const value = row[col.key];
+                      const value = getValueByColumnKey(row, col.key);
 
                       return (
                         <TableCell
@@ -227,8 +278,10 @@ export function DataTable<T>({
           <div className="space-y-3">
             {data.map((row, rowIdx) => {
               const key = getRowKey ? getRowKey(row, rowIdx) : rowIdx;
-              const primaryValue = row[primaryColumn.key];
-              const statusValue = statusColumn ? row[statusColumn.key] : null;
+              const primaryValue = getValueByColumnKey(row, primaryColumn.key);
+              const statusValue = statusColumn
+                ? getValueByColumnKey(row, statusColumn.key)
+                : null;
 
               return (
                 <div
@@ -256,7 +309,7 @@ export function DataTable<T>({
                   {secondaryColumns.length > 0 && (
                     <div className="flex flex-wrap items-start gap-4 mt-3">
                       {secondaryColumns.map((col) => {
-                        const value = row[col.key];
+                        const value = getValueByColumnKey(row, col.key);
                         const renderedValue = col.render
                           ? col.render(value, row)
                           : String(value ?? "");

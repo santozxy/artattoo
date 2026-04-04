@@ -32,13 +32,6 @@ export async function createPublicReview(
       };
     }
 
-    if (review.rating < 1 || review.rating > 5) {
-      return {
-        status: StatusServer.error,
-        message: "Selecione uma nota entre 1 e 5",
-      };
-    }
-
     const appointmentRef = db
       .collection(Collections.users)
       .doc(studio.id)
@@ -57,7 +50,7 @@ export async function createPublicReview(
     if (appointment.status !== "completed") {
       return {
         status: StatusServer.error,
-        message: "A avaliação só pode ser enviada após o atendimento",
+        message: "A avaliação só pode ser enviada após a finalização do serviço",
       };
     }
 
@@ -78,9 +71,11 @@ export async function createPublicReview(
 
     const body: CreateReviewFirestore = {
       appointmentId: review.appointmentId,
-      clientId: appointment.client.id,
-      clientName: appointment.client.name,
-      clientPhone: appointment.client.phone,
+      client: {
+        id: appointment.client.id,
+        name: appointment.client.name,
+        phone: appointment.client.phone,
+      },
       service: appointment.service,
       rating: review.rating,
       comment: review.comment?.trim() || null,
@@ -96,12 +91,16 @@ export async function createPublicReview(
       .add(body);
 
     const cookieStore = await cookies();
-    cookieStore.set(buildReviewCookieName(slug, review.appointmentId), reviewRef.id, {
-      maxAge: REVIEW_COOKIE_MAX_AGE,
-      sameSite: "lax",
-      httpOnly: true,
-      path: `/${slug}/review`,
-    });
+    cookieStore.set(
+      buildReviewCookieName(slug, review.appointmentId),
+      reviewRef.id,
+      {
+        maxAge: REVIEW_COOKIE_MAX_AGE,
+        sameSite: "lax",
+        httpOnly: true,
+        path: `/${slug}/review`,
+      },
+    );
 
     return {
       status: StatusServer.success,

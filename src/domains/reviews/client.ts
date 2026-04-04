@@ -17,22 +17,13 @@ export async function getReviews(studioId: string): Promise<Review[]> {
   const reviewsQuery = query(reviewsRef, orderBy("createdAt", "desc"));
   const querySnapshot = await getDocs(reviewsQuery);
 
-  return querySnapshot.docs.map((reviewDoc): Review => {
-    const data = reviewDoc.data();
-    const createdAt = timestampToDate(data.createdAt) ?? new Date();
-
+  return querySnapshot.docs.map((doc): Review => {
+    const data = doc.data();
     return {
-      id: reviewDoc.id,
-      appointmentId: String(data.appointmentId || ""),
-      clientId: String(data.clientId || ""),
-      clientName: String(data.clientName || "Cliente"),
-      clientPhone: String(data.clientPhone || ""),
-      service: data.service,
-      rating: Number(data.rating || 0),
-      comment: data.comment ?? null,
-      published: Boolean(data.published),
-      createdAt,
+      ...data,
+      id: doc.id,
+      createdAt: timestampToDate(data.createdAt),
       updatedAt: timestampToDate(data.updatedAt),
-    };
+    } as Review;
   });
 }
