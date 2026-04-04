@@ -64,7 +64,10 @@ export function BudgetUpdateDetails({
         description: data.description?.trim() || null,
       }),
     onSuccess: async () => {
-      await refetchQuery(queryKeys.budgets.lists());
+      await Promise.all([
+        refetchQuery(queryKeys.budgets.lists()),
+        refetchQuery(queryKeys.budgets.paginatedList()),
+      ]);
       onSuccess();
     },
   });

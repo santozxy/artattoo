@@ -92,7 +92,9 @@ export function AppointmentCreate({
       await Promise.all([
         refetchQuery(queryKeys.appointments.lists()),
         refetchQuery(queryKeys.budgets.lists()),
+        refetchQuery(queryKeys.budgets.paginatedList()),
         refetchQuery(queryKeys.clients.lists()),
+        refetchQuery(queryKeys.clients.paginatedList()),
       ]);
       onSuccess();
       reset();

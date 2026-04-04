@@ -37,7 +37,10 @@ export function ClientUpdate({
   const { mutateAsync, isPending } = useServerAction<UpdateClient>({
     mutationFn: (data) => updateClient(studioId, client.id, data),
     onSuccess: async () => {
-      await refetchQuery(queryKeys.clients.lists());
+      await Promise.all([
+        refetchQuery(queryKeys.clients.lists()),
+        refetchQuery(queryKeys.clients.paginatedList()),
+      ]);
       onSuccess();
       reset();
     },

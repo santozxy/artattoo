@@ -29,7 +29,10 @@ export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
   const { mutateAsync, isPending } = useServerAction({
     mutationFn: async () => cancelBudget(studioId, budget.id),
     onSuccess: async () => {
-      await refetchQuery(queryKeys.budgets.lists());
+      await Promise.all([
+        refetchQuery(queryKeys.budgets.lists()),
+        refetchQuery(queryKeys.budgets.paginatedList()),
+      ]);
       setOpen(false);
     },
   });

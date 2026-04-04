@@ -63,6 +63,7 @@ export function EditSidebar({
     mutationFn: (data) => updateBudget(studioId, budgetId, data),
     onSuccess: async (_, variables) => {
       await refetchQuery(queryKeys.budgets.lists());
+      await refetchQuery(queryKeys.budgets.paginatedList());
       setIsEditing(false);
       reset(variables);
     },

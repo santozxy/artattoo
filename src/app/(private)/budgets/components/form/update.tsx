@@ -23,7 +23,10 @@ export function BudgetUpdate({ studioId, budget, onSuccess }: BudgetUpdateProps)
   const { mutateAsync, isPending } = useServerAction<BudgetUpdateForm>({
     mutationFn: (data) => updateBudget(studioId, budget.id, data),
     onSuccess: async () => {
-      await refetchQuery(queryKeys.budgets.lists());
+      await Promise.all([
+        refetchQuery(queryKeys.budgets.lists()),
+        refetchQuery(queryKeys.budgets.paginatedList()),
+      ]);
       onSuccess();
     },
   });

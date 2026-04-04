@@ -30,7 +30,10 @@ export function DeleteClient({ studioId, client }: DeleteClientProps) {
   const { mutateAsync, isPending } = useServerAction({
     mutationFn: async () => deleteClient(studioId, client.id),
     onSuccess: async () => {
-      await refetchQuery(queryKeys.clients.lists());
+      await Promise.all([
+        refetchQuery(queryKeys.clients.lists()),
+        refetchQuery(queryKeys.clients.paginatedList()),
+      ]);
     },
   });
 

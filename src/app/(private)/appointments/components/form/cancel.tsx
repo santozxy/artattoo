@@ -39,6 +39,7 @@ export function CancelAppointment({
       await Promise.all([
         refetchQuery(queryKeys.appointments.lists()),
         refetchQuery(queryKeys.budgets.lists()),
+        refetchQuery(queryKeys.budgets.paginatedList()),
       ]);
       setOpen(false);
     },

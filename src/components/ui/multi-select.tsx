@@ -1,16 +1,7 @@
 "use client";
 
-import { cva, type VariantProps } from "class-variance-authority";
-import { CheckIcon, ChevronDown, XIcon } from "lucide-react";
-import { cn } from "@/lib/shadcn/utils";
-import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -20,8 +11,16 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { useState, useRef } from "react";
-import React from "react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/shadcn/utils";
+import { cva, type VariantProps } from "class-variance-authority";
+import { CheckIcon, ChevronDown, XIcon } from "lucide-react";
+import React, { useRef, useState } from "react";
 
 const multiSelectVariants = cva(
   "m-1 transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 duration-300 cursor-pointer",
@@ -148,10 +147,11 @@ export const MultiSelect = React.forwardRef<
         <PopoverTrigger asChild>
           <Button
             ref={ref}
+            variant="outline"
             {...props}
             onClick={handleTogglePopover}
             className={cn(
-              "border-border bg-card dark:bg-secondary  hover:bg-card/80 flex h-auto min-h-10 w-full items-center justify-between rounded-md border p-1",
+              "border-input bg-card text-foreground hover:bg-card/80 hover:text-foreground focus-visible:border-primary focus-visible:ring-primary/50 focus-visible:ring-[3px] flex h-auto min-h-10 w-full items-center justify-between rounded-md border p-1 shadow-xs",
               className,
             )}
           >
