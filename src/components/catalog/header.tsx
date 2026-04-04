@@ -1,10 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ArtistStyle, styleLabel } from "@/utils/styles";
 import { getUserInitials } from "@/utils/text";
-import { FlameIcon } from "lucide-react";
-import Link from "next/link";
+import { FlameIcon, StarIcon } from "lucide-react";
 
-type ShowProps = "slogan" | "styles" | "catalogStatus" | "poweredBy";
+type ShowProps = "slogan" | "styles" | "catalogStatus" | "reviewsRating";
 
 interface HeaderProps {
   ownerName: string;
@@ -12,6 +11,8 @@ interface HeaderProps {
   studioName: string;
   slogan: string | null;
   styles: ArtistStyle[];
+  reviewsAverage?: number | null;
+  reviewsCount?: number;
   show?: ShowProps[];
 }
 
@@ -21,11 +22,20 @@ export function Header({
   studioName,
   slogan,
   styles,
-  show = ["slogan", "styles", "catalogStatus", "poweredBy"],
+  reviewsAverage = null,
+  reviewsCount = 0,
+  show = ["slogan", "styles", "catalogStatus", "reviewsRating"],
 }: HeaderProps) {
   const visibleStyles = styles.length
     ? styles
     : [ArtistStyle.street, ArtistStyle.oldSchool];
+
+  const hasReviewsRating =
+    show.includes("reviewsRating") &&
+    typeof reviewsAverage === "number" &&
+    reviewsCount > 0;
+
+  const roundedAverage = hasReviewsRating ? Math.round(reviewsAverage) : 0;
 
   return (
     <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-linear-to-br from-card via-card to-card/80 p-4 text-foreground shadow-xl backdrop-blur-sm sm:p-8">
@@ -35,7 +45,7 @@ export function Header({
       <div className="absolute inset-0 bg-linear-to-br from-transparent via-transparent to-foreground/10" />
 
       <div className="relative space-y-4 sm:space-y-6">
-        {show.includes("catalogStatus") || show.includes("poweredBy") ? (
+        {show.includes("catalogStatus") || hasReviewsRating ? (
           <div className="flex  items-center justify-center gap-1">
             {show.includes("catalogStatus") && (
               <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/65 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-foreground/90">
@@ -43,19 +53,21 @@ export function Header({
                 Catálogo ativo
               </div>
             )}
-            {show.includes("poweredBy") && (
-              <div className="flex items-center rounded-full border border-border/70 bg-background/65 px-4 py-1.5 gap-2 ">
-                <p className=" font-semibold uppercase tracking-[0.2em] text-muted-foreground text-xs max-sm:hidden">
-                  Powered by
-                </p>
-                <p className=" font-semibold uppercase tracking-[0.2em] text-muted-foreground text-xs sm:hidden">
-                  by
-                </p>
-                <Link href="/" className="flex items-center gap-2 font-medium">
-                  <span className="font-(family-name:--font-unbounded)  font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
-                    Artattoo
-                  </span>
-                </Link>
+            {hasReviewsRating && (
+              <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/65 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground/90">
+                <div className="flex items-center gap-0.5 text-primary">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <StarIcon
+                      key={star}
+                      className={`size-3.5 ${
+                        star <= roundedAverage
+                          ? "fill-primary text-primary"
+                          : "text-muted-foreground/35"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span>{reviewsAverage.toFixed(1)} / 5</span>
               </div>
             )}
           </div>

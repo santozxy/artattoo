@@ -6,6 +6,7 @@ import {
     BookImage,
     CalendarCheck,
     MessageCircle,
+    Star,
     Tags,
     Users,
 } from "lucide-react";
@@ -50,6 +51,11 @@ export const navItems = [
     href: "/catalog",
   },
   {
+    title: "Avaliações",
+    icon: <Star />,
+    href: "/reviews",
+  },
+  {
     title: "WhatsApp",
     icon: <MessageCircle />,
     href: "/whatsapp",
@@ -69,6 +75,7 @@ export const identifierLinks: { [key: string]: string } = {
   "/expenses": "Despesas",
   "/promotions": "Promoções",
   "/catalog": "Catálogo",
+  "/reviews": "Avaliações",
   "/whatsapp": "WhatsApp",
   "/reports": "Relatórios",
   "/profile": "Perfil",

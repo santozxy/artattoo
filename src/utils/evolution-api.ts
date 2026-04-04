@@ -34,6 +34,12 @@ interface AppointmentCancelMessageInput {
   date: string;
 }
 
+interface AppointmentReviewRequestMessageInput {
+  client: string;
+  studio: string;
+  reviewUrl: string;
+}
+
 export function normalizeEvolutionConnectionState(
   state: string | undefined,
 ): EvolutionConnectionState {
@@ -145,5 +151,21 @@ export function buildAppointmentCancelMessage(
     `• Data e horário: ${input.date}`,
     "",
     "Se quiser, podemos te ajudar a remarcar por aqui 💬",
+  ].join("\n");
+}
+
+export function buildAppointmentReviewRequestMessage(
+  input: AppointmentReviewRequestMessageInput,
+) {
+  return [
+    `Olá, ${input.client}! 👋`,
+    "",
+    `Seu atendimento no estúdio ${input.studio} foi concluído com sucesso ✅`,
+    "",
+    "Sua opinião é muito importante para nós.",
+    "Leva menos de 1 minuto para avaliar 👇",
+    input.reviewUrl,
+    "",
+    "Obrigado pela confiança! 🖤",
   ].join("\n");
 }

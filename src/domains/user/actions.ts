@@ -4,22 +4,22 @@ import { ResponseServerAction, StatusServer } from "@/api/types";
 import { getUser } from "@/domains/user/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
+import { auth as authClient } from "@/lib/firebase/firebase";
 import {
-  FirebaseAuthError,
-  handleFirebaseAuthError,
+    FirebaseAuthError,
+    handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
 import {
-  DEFAULT_CATALOG_PRIMARY_COLOR,
-  DEFAULT_CATALOG_THEME_MODE,
+    DEFAULT_CATALOG_PRIMARY_COLOR,
+    DEFAULT_CATALOG_THEME_MODE,
 } from "@/utils/catalog";
 import { createSlug } from "@/utils/text";
-import { deleteImage, uploadImage } from "../storage/actions";
+import { auth } from "firebase-admin";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { PLAN_LIMITS } from "../limits/types";
+import { deleteImage, uploadImage } from "../storage/actions";
 import { Role } from "./enums";
 import { CreateUser, UpdateProfile, UpdateStudioData } from "./types";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth as authClient } from "@/lib/firebase/firebase";
-import { auth } from "firebase-admin";
 
 export async function createUser(data: CreateUser) {
   try {
@@ -36,6 +36,7 @@ export async function createUser(data: CreateUser) {
         theme: DEFAULT_CATALOG_THEME_MODE,
         workImages: [],
         primaryColor: DEFAULT_CATALOG_PRIMARY_COLOR,
+        showReviewsSection: true,
       },
       studio: {
         ...data.studio,
@@ -50,6 +51,7 @@ export async function createUser(data: CreateUser) {
         budgetPriceDefined: false,
         updateAppointment: false,
         cancelAppointment: false,
+        appointmentReview: true,
       },
       subscription: {
         isTrial: true,

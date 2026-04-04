@@ -1,5 +1,6 @@
 import { CatalogPreview } from "@/components/catalog/preview";
 import { getActivePromotionsByStudioId } from "@/domains/promotions/server";
+import { getReviewsByStudioId } from "@/domains/reviews/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
@@ -18,6 +19,7 @@ export default async function Catalog({
   }
 
   const promotions = await getActivePromotionsByStudioId(owner.id);
+  const reviews = await getReviewsByStudioId(owner.id);
 
   const catalogThemeStyle = getStyleForCatalogColor(
     owner.catalog?.primaryColor,
@@ -48,6 +50,8 @@ export default async function Catalog({
           services={owner.services || []}
           workImages={owner.catalog?.workImages || []}
           promotions={promotions}
+          reviews={reviews.slice(0, 8)}
+          showReviewsSection={owner.catalog?.showReviewsSection ?? true}
         />
       </div>
     </main>

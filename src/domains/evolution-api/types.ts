@@ -43,6 +43,7 @@ export interface WhatsappAutomationSettings {
   budgetPriceDefined: boolean;
   updateAppointment: boolean;
   cancelAppointment: boolean;
+  appointmentReview: boolean;
 }
 
 export type WhatsappAutomationKey = keyof WhatsappAutomationSettings;

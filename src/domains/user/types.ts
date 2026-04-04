@@ -115,6 +115,7 @@ export interface WhatsappSettings {
   budgetPriceDefined: boolean;
   updateAppointment: boolean;
   cancelAppointment: boolean;
+  appointmentReview: boolean;
 }
 
 export interface CatalogUserOption {

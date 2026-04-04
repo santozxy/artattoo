@@ -4,28 +4,30 @@ import { CatalogPreview } from "@/components/catalog/preview";
 import { ControlledCombobox } from "@/components/form/controllers/controlled-combobox";
 import { ControlledImages } from "@/components/form/controllers/controlled-images";
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
+import { ControlledSwitch } from "@/components/form/controllers/controlled-switch";
 import { Button } from "@/components/ui/button";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
 import {
-    CatalogSettingsForm,
-    type CatalogSettings,
+  CatalogSettingsForm,
+  type CatalogSettings,
 } from "@/domains/catalog/types";
 import { getPromotions } from "@/domains/promotions/client";
+import { getReviews } from "@/domains/reviews/client";
 import type { User } from "@/domains/user/types";
 import { useList } from "@/hooks/use-list";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import {
-    DEFAULT_CATALOG_PRIMARY_COLOR,
-    DEFAULT_CATALOG_THEME_MODE,
-    getStyleForCatalogColor,
+  DEFAULT_CATALOG_PRIMARY_COLOR,
+  DEFAULT_CATALOG_THEME_MODE,
+  getStyleForCatalogColor,
 } from "@/utils/catalog";
 import { catalogNamedColorOptions } from "@/utils/colors";
 import { formatAddress } from "@/utils/location";
@@ -56,6 +58,7 @@ export function CatalogSettings({ user }: { user: User }) {
         user.catalog?.primaryColor || DEFAULT_CATALOG_PRIMARY_COLOR
       ).toUpperCase(),
       theme: user.catalog?.theme || DEFAULT_CATALOG_THEME_MODE,
+      showReviewsSection: user.catalog?.showReviewsSection ?? true,
     },
   });
 
@@ -71,6 +74,11 @@ export function CatalogSettings({ user }: { user: User }) {
   const catalogThemePreview = useWatch({
     control,
     name: "theme",
+  });
+
+  const showReviewsSectionPreview = useWatch({
+    control,
+    name: "showReviewsSection",
   });
 
   const previewWorkImages = useMemo(
@@ -142,6 +150,13 @@ export function CatalogSettings({ user }: { user: User }) {
     );
   }, [promotions]);
 
+  const { items: reviews } = useList({
+    queryKey: queryKeys.reviews.list({ studioId: user.studio.id }),
+    queryFn: () => getReviews(user.studio.id),
+  });
+
+  const previewReviews = useMemo(() => (reviews || []).slice(0, 8), [reviews]);
+
   const onSubmit = async (data: CatalogSettingsForm) => {
     await mutateAsync(data);
   };
@@ -198,6 +213,13 @@ export function CatalogSettings({ user }: { user: User }) {
                   }}
                 />
               </div>
+
+              <ControlledSwitch
+                control={control}
+                name="showReviewsSection"
+                label="Mostrar seção de avaliações no catálogo"
+                description="Ative para exibir os depoimentos dos clientes no catálogo público."
+              />
             </div>
 
             {isDirty && (
@@ -250,6 +272,8 @@ export function CatalogSettings({ user }: { user: User }) {
             services={user.services || []}
             workImages={previewWorkImages}
             promotions={previewPromotions}
+            reviews={previewReviews}
+            showReviewsSection={showReviewsSectionPreview}
           />
         </CardContent>
       </Card>

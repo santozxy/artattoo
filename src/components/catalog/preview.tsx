@@ -2,12 +2,14 @@ import { Service } from "@/utils/services";
 import { ArtistStyle } from "@/utils/styles";
 import { MessageCircleIcon } from "lucide-react";
 import Link from "next/link";
-import { WorkImagesGrid } from "./images";
 import { Header } from "./header";
+import { WorkImagesGrid } from "./images";
 import { LocalizationSection } from "./localization";
 import { CatalogPromotionPreview, PromotionsSection } from "./promotions";
+import { CatalogReviewPreview, ReviewsSection } from "./reviews";
 import { ServicesSection } from "./services";
 import { StudioSection } from "./studio";
+import PoweredBy from "../ui/powered-by";
 
 export interface CatalogPagePreviewData {
   slug: string;
@@ -22,6 +24,8 @@ export interface CatalogPagePreviewData {
   services: Service[];
   workImages: string[];
   promotions?: CatalogPromotionPreview[];
+  reviews?: CatalogReviewPreview[];
+  showReviewsSection?: boolean;
   previewMode?: boolean;
 }
 
@@ -38,10 +42,15 @@ export function CatalogPreview({
   services,
   workImages,
   promotions = [],
+  reviews = [],
+  showReviewsSection = true,
   previewMode = false,
 }: CatalogPagePreviewData) {
   const whatsappPhone = studioPhone?.replace(/\D/g, "") || "";
   const hasWhatsapp = whatsappPhone.length > 0;
+  const reviewsAverage = reviews.length
+    ? reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length
+    : null;
 
   return (
     <div className="relative space-y-8 pb-24 sm:space-y-10">
@@ -53,12 +62,15 @@ export function CatalogPreview({
       )}
 
       <div className="animate-in fade-in-20 slide-in-from-top-4 duration-700">
+        <PoweredBy />
         <Header
           ownerName={ownerName}
           ownerImageUrl={ownerImageUrl}
           studioName={studioName}
           slogan={slogan}
           styles={styles}
+          reviewsAverage={reviewsAverage}
+          reviewsCount={reviews.length}
         />
       </div>
 
@@ -98,7 +110,11 @@ export function CatalogPreview({
           emptyMessage="Nenhum trabalho foi adicionado ainda."
         />
       </section>
-
+      {showReviewsSection ? (
+        <div className="animate-in fade-in-20 slide-in-from-bottom-4 duration-700 delay-500">
+          <ReviewsSection reviews={reviews} />
+        </div>
+      ) : null}
       {hasWhatsapp && (
         <Link
           href={`https://wa.me/${whatsappPhone}`}
@@ -116,7 +132,7 @@ export function CatalogPreview({
         </Link>
       )}
 
-      <div className="animate-in fade-in-20 slide-in-from-bottom-4 duration-700 delay-500">
+      <div className="animate-in fade-in-20 slide-in-from-bottom-4 duration-700 delay-700">
         <LocalizationSection
           studioName={studioName}
           address={address}

@@ -43,6 +43,14 @@ const promotionsKeys = {
   detail: (id: string) => [...promotionsKeys.details(), id] as const,
 };
 
+const reviewsKeys = {
+  all: ["reviews"] as const,
+  lists: () => [...reviewsKeys.all, "list"] as const,
+  list: (params?: Params) => [...reviewsKeys.lists(), params ?? {}] as const,
+  details: () => [...reviewsKeys.all, "detail"] as const,
+  detail: (id: string) => [...reviewsKeys.details(), id] as const,
+};
+
 const dashboardKeys = {
   all: ["dashboard"] as const,
   overview: (params?: Params) =>
@@ -66,6 +74,7 @@ export const queryKeys = {
   clients: clientsKeys,
   expenses: expensesKeys,
   promotions: promotionsKeys,
+  reviews: reviewsKeys,
   dashboard: dashboardKeys,
   whatsapp: whatsappKeys,
 };
