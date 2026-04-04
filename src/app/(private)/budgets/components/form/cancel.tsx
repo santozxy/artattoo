@@ -1,15 +1,15 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from "@/components/ui/dialog";
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import { cancelBudget } from "@/domains/budgets/actions";
 import type { Budget } from "@/domains/budgets/types";
 import { useServerAction } from "@/hooks/use-server-action";
@@ -39,8 +39,8 @@ export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger asChild>
         <Button
           size="icon"
           variant="outline"
@@ -49,15 +49,15 @@ export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
         >
           <Ban className="h-4 w-4 text-destructive" />
         </Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Cancelar orçamento</DialogTitle>
-          <DialogDescription>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Cancelar orçamento</AlertDialogTitle>
+          <AlertDialogDescription>
             Tem certeza que deseja cancelar o orçamento de {budget.client.name}? O orçamento será mantido no histórico com status cancelado.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="flex flex-col gap-2">
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
           <Button
             type="button"
             variant="outline"
@@ -74,10 +74,10 @@ export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
             loading={isPending}
             loadingTitle="Cancelando..."
           >
-            Confirmar cancelamento
+            Confirmar
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

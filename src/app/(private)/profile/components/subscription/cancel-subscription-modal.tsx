@@ -1,10 +1,10 @@
 import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+    AlertDialog,
+    AlertDialogContent,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import Form from "next/form";
 
@@ -22,18 +22,18 @@ export function CancelSubscriptionModal({
   cancelSubscription,
 }: CancelSubscriptionModalProps) {
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="rounded-xl shadow-2xl border p-6">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-destructive">
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogContent className="rounded-xl shadow-2xl border p-6">
+        <AlertDialogHeader>
+          <AlertDialogTitle className="text-xl font-bold text-destructive">
             Cancelar Assinatura
-          </DialogTitle>
-        </DialogHeader>
+          </AlertDialogTitle>
+        </AlertDialogHeader>
         <p className="text-gray-100 text-sm">
           Tem certeza de que deseja cancelar sua assinatura? Você perderá o
           acesso aos benefícios.
         </p>
-        <DialogFooter className="flex justify-between mt-4">
+        <AlertDialogFooter className="flex justify-between mt-4">
           <Button variant="outline" onClick={() => setOpen(false)}>
             Manter Assinatura
           </Button>
@@ -43,8 +43,8 @@ export function CancelSubscriptionModal({
               Confirmar Cancelamento
             </Button>
           </Form>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
