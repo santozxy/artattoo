@@ -1,5 +1,4 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
-import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { getUser } from "@/domains/user/server";
 import { redirect } from "next/navigation";
 import { CreatePromotion } from "./components/form/create";
@@ -24,7 +23,7 @@ export default async function PromotionsPage() {
             description="Cadastre uma nova promoção para aparecer no seu catálogo"
             formComponent={CreatePromotion}
             formProps={{ studioId: user.studio.id }}
-            customButton={<FloatingActionButton />}
+            isFloatingButton
           />
         </div>
         <div className="hidden sm:block">

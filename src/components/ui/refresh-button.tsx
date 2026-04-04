@@ -25,7 +25,7 @@ export function RefreshButton({
       title="Atualizar"
     >
       <RefreshCw
-        className={cn("h-4 w-4", isRefreshing && "animate-spin")}
+        className={cn("h-4 w-4 text-primary", isRefreshing && "animate-spin")}
       />
     </Button>
   );

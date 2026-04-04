@@ -1,6 +1,5 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
-import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
 import { AppointmentCalendar } from "./components/calendar";
@@ -34,7 +33,7 @@ export default async function Appointments() {
             description="Cadastre um novo agendamento para o cliente."
             formComponent={AppointmentCreate}
             formProps={{ user }}
-            customButton={<FloatingActionButton />}
+            isFloatingButton
           />
         </div>
      

@@ -15,6 +15,9 @@ const budgetsKeys = {
   all: ["budgets"] as const,
   lists: () => [...budgetsKeys.all, "list"] as const,
   list: (params?: Params) => [...budgetsKeys.lists(), params ?? {}] as const,
+  paginatedLists: () => [...budgetsKeys.all, "paginated-list"] as const,
+  paginatedList: (params?: Params) =>
+    [...budgetsKeys.paginatedLists(), params ?? {}] as const,
   details: () => [...budgetsKeys.all, "detail"] as const,
   detail: (id: string) => [...budgetsKeys.details(), id] as const,
 };
@@ -23,6 +26,9 @@ const clientsKeys = {
   all: ["clients"] as const,
   lists: () => [...clientsKeys.all, "list"] as const,
   list: (params?: Params) => [...clientsKeys.lists(), params ?? {}] as const,
+  paginatedLists: () => [...clientsKeys.all, "paginated-list"] as const,
+  paginatedList: (params?: Params) =>
+    [...clientsKeys.paginatedLists(), params ?? {}] as const,
   details: () => [...clientsKeys.all, "detail"] as const,
   detail: (id: string) => [...clientsKeys.details(), id] as const,
 };

@@ -12,7 +12,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { VariantProps } from "class-variance-authority";
-import { Pencil } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 
 interface SheetFormProps {
@@ -24,6 +24,7 @@ interface SheetFormProps {
   formComponent: React.ComponentType<any>;
   formProps: Record<string, unknown>;
   isEdit?: boolean;
+  isFloatingButton?: boolean;
   className?: string;
   description: string;
   side?: "top" | "right" | "bottom" | "left";
@@ -39,6 +40,7 @@ export function SheetForm({
   formComponent: FormComponent,
   formProps,
   isEdit = false,
+  isFloatingButton = false,
   className,
   description,
   side = "right",
@@ -74,6 +76,16 @@ export function SheetForm({
           >
             <Pencil className="h-4 w-4 text-info" />
           </Button>
+        ) : isFloatingButton ? (
+          customButton || (
+            <Button
+              size="icon"
+              className="fixed right-10 bottom-10 z-50 h-14 w-14 rounded-full bg-primary p-3 text-white shadow-lg hover:bg-primary/90"
+              title={buttonText}
+            >
+              <Plus size={20} />
+            </Button>
+          )
         ) : (
           customButton || (
             <Button size={buttonSize} variant={buttonVariant}>

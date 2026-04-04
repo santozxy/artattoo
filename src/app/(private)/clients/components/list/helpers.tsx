@@ -19,7 +19,14 @@ export const columns: ColumnDef<Client>[] = [
       );
     },
   },
-  { key: "email", header: "Email", className: "w-60 max-w-48 truncate" },
+  {
+    key: "email", header: "Email", className: "w-60 max-w-48 truncate",
+    render: (value) => {
+      const email = value as string | undefined;
+      return <span className="truncate">{email || "Não informado"}</span>;
+    }
+
+   },
   {
     key: "phone",
     header: "Telefone",

@@ -35,7 +35,7 @@ export function ClientList({ studioId }: { studioId: string }) {
     refetch,
     isRefetching,
   } = usePaginatedFirebaseList<Client, DocumentSnapshot>({
-    queryKey: queryKeys.clients.list({ studioId }),
+    queryKey: queryKeys.clients.paginatedList({ studioId }),
     queryFn: (pageParam) => getClientsPaginated(studioId, pageParam),
   });
 

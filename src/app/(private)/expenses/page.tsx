@@ -1,5 +1,4 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
-import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { UnlockProExpenses } from "@/components/unlock-pro/expenses";
 import { getUser } from "@/domains/user/server";
 import { redirect } from "next/navigation";
@@ -29,7 +28,7 @@ export default async function Expenses() {
             description="Adicione uma nova despesa ao seu sistema."
             formComponent={CreateExpense}
             formProps={{ user: user }}
-            customButton={<FloatingActionButton />}
+            isFloatingButton
           />
         </div>
         <div className="hidden sm:block">

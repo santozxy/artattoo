@@ -11,12 +11,12 @@ import { Appointment, UpdateAppointment } from "@/domains/appointments/types";
 import { getBudgets } from "@/domains/budgets/client";
 import { getClients } from "@/domains/clients/client";
 import { User } from "@/domains/user/types";
+import { useList } from "@/hooks/use-list";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { bodyPlacements } from "@/utils/budget";
 import { Service, serviceLabel, services } from "@/utils/services";
-import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
@@ -31,12 +31,12 @@ export function AppointmentUpdate({
   appointment,
   onSuccess,
 }: UpdateAppointmentProps) {
-  const { data: budgets = [] } = useQuery({
+  const { items: budgets = [] } = useList({
     queryKey: queryKeys.budgets.list({ studioId: user.studio.id }),
     queryFn: () => getBudgets(user.studio.id),
   });
 
-  const { data: clients = [] } = useQuery({
+  const { items: clients = [] } = useList({
     queryKey: queryKeys.clients.list({ studioId: user.studio.id }),
     queryFn: () => getClients(user.studio.id),
   });
@@ -66,7 +66,7 @@ export function AppointmentUpdate({
   const selectedService = useWatch({ control, name: "service" });
 
   const selectedBudget = useMemo(
-    () => budgets.find((budget) => budget.id === budgetId),
+    () => budgets?.find((budget) => budget.id === budgetId),
     [budgets, budgetId],
   );
 

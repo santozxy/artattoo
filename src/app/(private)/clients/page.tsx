@@ -1,6 +1,5 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
-import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
 import { CreateClient } from "./components/form/create";
@@ -30,7 +29,7 @@ export default async function Clients() {
             description="Adicione um novo cliente ao seu sistema."
             formComponent={CreateClient}
             formProps={{ studioId: user.studio.id }}
-            customButton={<FloatingActionButton />}
+            isFloatingButton
           />
         </div>
         <div className="hidden sm:block">

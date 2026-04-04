@@ -10,60 +10,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/shadcn/utils";
-import type { ReactNode } from "react";
+import { countActionNodes } from "@/utils/array";
+import { type ReactNode, useMemo } from "react";
 import { LoadMore } from "../pagination/load-more";
 import { LoadMoreMobile } from "../pagination/load-more-mobile";
-
-type Primitive = string | number | boolean | bigint | symbol | null | undefined;
-type AnyFunction = (...args: unknown[]) => unknown;
-type NonNestedValue =
-  | Primitive
-  | Date
-  | RegExp
-  | AnyFunction
-  | readonly unknown[]
-  | Map<unknown, unknown>
-  | Set<unknown>
-  | WeakMap<object, unknown>
-  | WeakSet<object>;
-type StringKeyOf<T> = Extract<keyof T, string>;
-
-export type NestedKeyOf<T> = T extends object
-  ? {
-      [K in StringKeyOf<T>]: NonNullable<T[K]> extends NonNestedValue
-        ? K
-        : K | `${K}.${NestedKeyOf<NonNullable<T[K]>>}`;
-    }[StringKeyOf<T>]
-  : never;
-
-export type PathValue<T, P extends string> = P extends `${infer Head}.${infer Tail}`
-  ? Head extends keyof T
-    ? PathValue<NonNullable<T[Head]>, Tail>
-    : never
-  : P extends keyof T
-    ? T[P]
-    : never;
-
-function getValueByColumnKey<T, K extends NestedKeyOf<T>>(
-  row: T,
-  key: K,
-): PathValue<T, K> {
-  const path = key.split(".");
-
-  const value = path.reduce<unknown>((currentValue, pathPart) => {
-    if (
-      currentValue !== null &&
-      typeof currentValue === "object" &&
-      pathPart in currentValue
-    ) {
-      return (currentValue as Record<string, unknown>)[pathPart];
-    }
-
-    return undefined;
-  }, row as unknown);
-
-  return value as PathValue<T, K>;
-}
+import {
+  getValueByColumnKey,
+  NestedKeyOf,
+  PathValue,
+} from "@/utils/data-table";
 
 export interface ColumnDef<T, K extends NestedKeyOf<T> = NestedKeyOf<T>> {
   key: K;
@@ -82,6 +37,7 @@ export interface DataTableProps<T> {
   data: T[];
   columns: ColumnDef<T>[];
   actions?: (row: T) => ReactNode;
+  loadingActionsCount?: number;
   actionsHeader?: string;
   actionsClassName?: string;
   loading?: boolean;
@@ -99,10 +55,11 @@ export function DataTable<T>({
   data,
   columns,
   actions,
+  loadingActionsCount,
   actionsHeader = "Ações",
   actionsClassName,
   loading = false,
-  loadingRows = 10,
+  loadingRows = 8,
   getRowKey,
   emptyMessage = "Nenhum registro encontrado.",
   className,
@@ -113,6 +70,24 @@ export function DataTable<T>({
 }: DataTableProps<T>) {
   const hasActions = !!actions;
   const totalColumns = columns.length + (hasActions ? 1 : 0);
+  const resolvedLoadingActionsCount = useMemo(() => {
+    if (!hasActions) {
+      return 0;
+    }
+    if (loadingActionsCount) return Math.max(1, loadingActionsCount);
+
+    try {
+      const previewActions = actions({} as T);
+      const count = countActionNodes(previewActions);
+
+      if (count > 0) {
+        return count;
+      }
+    } catch {
+      // fallback para contagem padrão quando não for possível inferir
+    }
+    return 2;
+  }, [actions, hasActions, loadingActionsCount]);
 
   const primaryColumn = columns.find((col) => col.primary) || columns[0];
   const statusColumn = columns.find((col) => col.isStatus);
@@ -122,7 +97,6 @@ export function DataTable<T>({
 
   return (
     <>
-      {/* Desktop Table View */}
       <div
         className={cn(
           "hidden lg:block rounded-md border border-border",
@@ -162,8 +136,14 @@ export function DataTable<T>({
                   {hasActions && (
                     <TableCell className={cn("text-center", actionsClassName)}>
                       <div className="flex items-center justify-center gap-2">
-                        <Skeleton className="h-8 w-8 rounded" />
-                        <Skeleton className="h-8 w-8 rounded" />
+                        {Array.from({
+                          length: resolvedLoadingActionsCount,
+                        }).map((_, idx) => (
+                          <Skeleton
+                            key={`desktop-action-skeleton-${rowIdx}-${idx}`}
+                            className="h-8 w-8 rounded"
+                          />
+                        ))}
                       </div>
                     </TableCell>
                   )}
@@ -226,10 +206,7 @@ export function DataTable<T>({
           </TableBody>
         </Table>
       </div>
-
-      {/* Mobile/Tablet Card List View */}
       <div className={cn("lg:hidden", className)}>
-        {/* Loading State */}
         {loading && (
           <div className="space-y-3">
             {Array.from({ length: loadingRows }).map((_, idx) => (
@@ -256,8 +233,14 @@ export function DataTable<T>({
 
                   {hasActions && (
                     <div className="mt-3 flex justify-end gap-1 border-t border-border pt-3">
-                      <Skeleton className="h-9 w-9 rounded-md" />
-                      <Skeleton className="h-9 w-9 rounded-md" />
+                      {Array.from({ length: resolvedLoadingActionsCount }).map(
+                        (_, actionIdx) => (
+                          <Skeleton
+                            key={`mobile-action-skeleton-${idx}-${actionIdx}`}
+                            className="h-9 w-9 rounded-md"
+                          />
+                        ),
+                      )}
                     </div>
                   )}
                 </div>
@@ -265,15 +248,11 @@ export function DataTable<T>({
             ))}
           </div>
         )}
-
-        {/* Empty State */}
         {!loading && data.length === 0 && (
           <div className="flex h-32 items-center justify-center rounded-lg border border-border bg-card">
             <p className="text-sm text-muted-foreground">{emptyMessage}</p>
           </div>
         )}
-
-        {/* Data List */}
         {!loading && data.length > 0 && (
           <div className="space-y-3">
             {data.map((row, rowIdx) => {
@@ -288,7 +267,6 @@ export function DataTable<T>({
                   key={key}
                   className="rounded-lg border border-border bg-card p-4 transition-colors active:bg-muted/50"
                 >
-                  {/* Header: Title + Status */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="font-medium text-foreground truncate flex-1 min-w-0">
                       {primaryColumn.render
@@ -304,8 +282,6 @@ export function DataTable<T>({
                       </div>
                     )}
                   </div>
-
-                  {/* Middle: Secondary Fields */}
                   {secondaryColumns.length > 0 && (
                     <div className="flex flex-wrap items-start gap-4 mt-3">
                       {secondaryColumns.map((col) => {
@@ -332,8 +308,6 @@ export function DataTable<T>({
                       })}
                     </div>
                   )}
-
-                  {/* Footer: Actions */}
                   {hasActions && (
                     <div className="mt-3 pt-3 border-t border-border flex justify-end gap-1">
                       {actions(row)}
@@ -342,8 +316,6 @@ export function DataTable<T>({
                 </div>
               );
             })}
-
-            {/* Infinite Scroll for Mobile */}
             {infiniteScroll && onLoadMore && (
               <LoadMoreMobile
                 hasNextPage={hasNextPage}

@@ -39,7 +39,7 @@ export function BudgetList({ user }: BudgetListProps) {
     refetch,
     isRefetching,
   } = usePaginatedFirebaseList<Budget, DocumentSnapshot>({
-    queryKey: queryKeys.budgets.list({ studioId: user.studio.id }),
+    queryKey: queryKeys.budgets.paginatedList({ studioId: user.studio.id }),
     queryFn: (pageParam) => getBudgetsPaginated(user.studio.id, pageParam),
   });
 
@@ -78,10 +78,7 @@ export function BudgetList({ user }: BudgetListProps) {
               onChange={(e) => setSearch(e.target.value)}
               icon={<Search className="h-4 w-4" />}
             />
-            <RefreshButton
-              onRefresh={refetch}
-              isRefreshing={isRefetching}
-            />
+            <RefreshButton onRefresh={refetch} isRefreshing={isRefetching} />
           </div>
         </div>
       </CardHeader>
@@ -93,14 +90,13 @@ export function BudgetList({ user }: BudgetListProps) {
             columns={columns}
             getRowKey={(budget) => budget.id}
             loading={isLoading}
+            loadingActionsCount={4}
             emptyMessage="Nenhum orçamento encontrado."
             infiniteScroll
             hasNextPage={hasNextPage}
             isFetchingNextPage={isFetchingNextPage}
             onLoadMore={fetchNextPage}
-            actions={(budget) => (
-              <BudgetActions budget={budget} user={user} />
-            )}
+            actions={(budget) => <BudgetActions budget={budget} user={user} />}
           />
           <ScrollBar orientation="horizontal" />
         </ScrollArea>
