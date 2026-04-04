@@ -48,8 +48,12 @@ export async function createPublicBudget(
       };
     }
 
+    const referenceImages = Array.isArray(budget.referenceImages)
+      ? budget.referenceImages
+      : [];
+
     const uploadedUrls = await uploadImages(
-      budget.referenceImages,
+      referenceImages,
       `${studio.id}/budgets`,
     );
     const body: CreateBudgetFirestore = {

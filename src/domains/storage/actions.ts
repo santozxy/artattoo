@@ -57,7 +57,14 @@ export async function uploadImage(base64: string | File, folder: string) {
   return url;
 }
 
-export async function uploadImages(images: (string | File)[], folder: string) {
+export async function uploadImages(
+  images: (string | File)[] | null | undefined,
+  folder: string,
+) {
+  if (!Array.isArray(images) || images.length === 0) {
+    return [];
+  }
+
   const urls: string[] = [];
   for (const image of images) {
     const url = await uploadImage(image, folder);
