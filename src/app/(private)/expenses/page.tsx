@@ -1,4 +1,5 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
+import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { UnlockProExpenses } from "@/components/unlock-pro/expenses";
 import { getUser } from "@/domains/user/server";
 import { redirect } from "next/navigation";
@@ -22,12 +23,23 @@ export default async function Expenses() {
         <p className="text-muted-foreground max-sm:text-center">
           Gerencie e visualize suas despesas cadastradas.
         </p>
-        <SheetForm
-          title="Adicionar despesa"
-          description="Adicione uma nova despesa ao seu sistema."
-          formComponent={CreateExpense}
-          formProps={{ user: user }}
-        />
+        <div className="block sm:hidden">
+          <SheetForm
+            title="Adicionar despesa"
+            description="Adicione uma nova despesa ao seu sistema."
+            formComponent={CreateExpense}
+            formProps={{ user: user }}
+            customButton={<FloatingActionButton />}
+          />
+        </div>
+        <div className="hidden sm:block">
+          <SheetForm
+            title="Adicionar despesa"
+            description="Adicione uma nova despesa ao seu sistema."
+            formComponent={CreateExpense}
+            formProps={{ user: user }}
+          />
+        </div>
       </div>
       <ExpensesList user={user} />
     </>

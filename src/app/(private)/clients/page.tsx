@@ -1,7 +1,7 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
+import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { getUser } from "@/domains/user/server";
-import { Plus } from "lucide-react";
 import { Metadata } from "next";
 import { CreateClient } from "./components/form/create";
 import { ClientList } from "./components/list";
@@ -30,12 +30,7 @@ export default async function Clients() {
             description="Adicione um novo cliente ao seu sistema."
             formComponent={CreateClient}
             formProps={{ studioId: user.studio.id }}
-            customButton={
-              <Plus
-                size={20}
-                className="z-50 fixed bottom-10 right-10 bg-primary rounded-full text-white  w-14 h-14 p-3 "
-              />
-            }
+            customButton={<FloatingActionButton />}
           />
         </div>
         <div className="hidden sm:block">

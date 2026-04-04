@@ -1,4 +1,5 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
+import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { getUser } from "@/domains/user/server";
 import { redirect } from "next/navigation";
 import { CreatePromotion } from "./components/form/create";
@@ -17,12 +18,23 @@ export default async function PromotionsPage() {
         <p className="max-sm:text-center text-muted-foreground">
           Crie e gerencie promoções exibidas no seu catálogo público.
         </p>
-        <SheetForm
-          title="Adicionar promoção"
-          description="Cadastre uma nova promoção para aparecer no seu catálogo"
-          formComponent={CreatePromotion}
-          formProps={{ studioId: user.studio.id }}
-        />
+        <div className="block sm:hidden">
+          <SheetForm
+            title="Adicionar promoção"
+            description="Cadastre uma nova promoção para aparecer no seu catálogo"
+            formComponent={CreatePromotion}
+            formProps={{ studioId: user.studio.id }}
+            customButton={<FloatingActionButton />}
+          />
+        </div>
+        <div className="hidden sm:block">
+          <SheetForm
+            title="Adicionar promoção"
+            description="Cadastre uma nova promoção para aparecer no seu catálogo"
+            formComponent={CreatePromotion}
+            formProps={{ studioId: user.studio.id }}
+          />
+        </div>
       </div>
       <PromotionsList studioId={user.studio.id} />
     </>

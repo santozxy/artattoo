@@ -1,7 +1,7 @@
 import { SheetForm } from "@/components/form/containers/sheet-form";
 import { CardsSubscriptions } from "@/components/subscription/cards/subscriptions";
+import { FloatingActionButton } from "@/components/ui/floating-action-button";
 import { getUser } from "@/domains/user/server";
-import { Plus } from "lucide-react";
 import { Metadata } from "next";
 import { AppointmentCalendar } from "./components/calendar";
 import { AppointmentCreate } from "./components/form/create";
@@ -34,12 +34,7 @@ export default async function Appointments() {
             description="Cadastre um novo agendamento para o cliente."
             formComponent={AppointmentCreate}
             formProps={{ user }}
-            customButton={
-              <Plus
-                size={20}
-                className="z-50 fixed bottom-10 right-10 bg-primary rounded-full text-white w-14 h-14 p-3"
-              />
-            }
+            customButton={<FloatingActionButton />}
           />
         </div>
      
