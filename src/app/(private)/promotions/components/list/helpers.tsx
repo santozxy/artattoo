@@ -41,10 +41,10 @@ export const columns: ColumnDef<Promotion>[] = [
     className: "w-56 max-w-56",
     primary: true,
     render: (value, row) => (
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         <p className="truncate font-medium">{String(value || "-")}</p>
         {row.description && (
-          <p className="truncate text-xs text-muted-foreground">
+          <p className="line-clamp-2 wrap-break-word text-xs text-muted-foreground">
             {row.description}
           </p>
         )}

@@ -56,7 +56,7 @@ export function ClientList({ studioId }: { studioId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-col gap-3 pb-4">
-        <div className="flex flex-row justify-between items-center w-full">
+         <div className="flex flex-col sm:flex-row justify-between sm:items-center w-full gap-4">
           <div className="flex flex-col gap-1">
             <CardTitle>Clientes</CardTitle>
             <CardDescription>

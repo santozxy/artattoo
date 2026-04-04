@@ -51,14 +51,14 @@ export function PromotionsList({ studioId }: PromotionsListProps) {
   return (
     <Card>
       <CardHeader className="pb-4">
-        <div className="flex flex-row justify-between items-center w-full">
+        <div className="flex w-full flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-1">
             <CardTitle>Promoções</CardTitle>
             <CardDescription>
               Gerencie as promoções exibidas no catálogo do seu estúdio.
             </CardDescription>
           </div>
-          <div className="flex gap-2">
+          <div className="flex w-full gap-2 sm:w-auto">
             <Input
               placeholder="Pesquisar promoção"
               value={searchQuery}
