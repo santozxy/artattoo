@@ -28,7 +28,6 @@ export const DEFAULT_APPEARANCE: AppearanceSettings = {
   primaryColor: DEFAULT_CATALOG_PRIMARY_COLOR,
   fontStyle: "modern",
   borderRadius: "large",
-  showPoweredBy: true,
   showParticles: true,
   showGallery: true,
   showReviews: true,

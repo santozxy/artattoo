@@ -95,7 +95,6 @@ export async function updateCatalog(
         borderRadius: isPro
           ? (data.appearance.borderRadius || DEFAULT_APPEARANCE.borderRadius)
           : (currentAppearance?.borderRadius || DEFAULT_APPEARANCE.borderRadius),
-        showPoweredBy: DEFAULT_APPEARANCE.showPoweredBy,
         showParticles:
           typeof data.appearance.showParticles === "boolean"
             ? data.appearance.showParticles

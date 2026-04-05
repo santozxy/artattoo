@@ -24,7 +24,6 @@ export interface AppearanceSettings {
   primaryColor: string;
   fontStyle: "modern" | "classic" | "bold";
   borderRadius: "none" | "small" | "medium" | "large";
-  showPoweredBy: boolean;
   showParticles: boolean;
   showGallery: boolean;
   showReviews: boolean;

@@ -141,16 +141,13 @@ export function CatalogEditor({
         theme: appearance?.theme ?? initialSettings.appearance.theme,
         primaryColor:
           appearance?.primaryColor ?? initialSettings.appearance.primaryColor,
-        fontStyle:
-          proEnabled
-            ? (appearance?.fontStyle ?? initialSettings.appearance.fontStyle)
-            : initialSettings.appearance.fontStyle,
-        borderRadius:
-          proEnabled
-            ? (appearance?.borderRadius ?? initialSettings.appearance.borderRadius)
-            : initialSettings.appearance.borderRadius,
-        showPoweredBy:
-          appearance?.showPoweredBy ?? initialSettings.appearance.showPoweredBy,
+        fontStyle: proEnabled
+          ? (appearance?.fontStyle ?? initialSettings.appearance.fontStyle)
+          : initialSettings.appearance.fontStyle,
+        borderRadius: proEnabled
+          ? (appearance?.borderRadius ??
+            initialSettings.appearance.borderRadius)
+          : initialSettings.appearance.borderRadius,
         showParticles:
           appearance?.showParticles ?? initialSettings.appearance.showParticles,
         showGallery:
@@ -160,10 +157,9 @@ export function CatalogEditor({
       },
       hero: {
         ...initialSettings.hero,
-        backgroundImage:
-          proEnabled
-            ? (previewHeroBackgroundUrl ?? initialSettings.hero.backgroundImage)
-            : initialSettings.hero.backgroundImage,
+        backgroundImage: proEnabled
+          ? (previewHeroBackgroundUrl ?? initialSettings.hero.backgroundImage)
+          : initialSettings.hero.backgroundImage,
         overlayOpacity:
           proEnabled &&
           typeof hero?.overlayOpacity === "number" &&
