@@ -8,7 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
 import {
   DEFAULT_APPEARANCE,
-  DEFAULT_CTA_SETTINGS,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
   DEFAULT_SECTIONS,
@@ -54,7 +53,6 @@ export function CatalogEditor({
           hero: data.data.hero,
           gallery: data.data.gallery,
           workImages: data.data.workImages,
-          cta: data.data.cta,
           seoTitle: data.data.seoTitle,
           seoDescription: data.data.seoDescription,
         });
@@ -76,7 +74,6 @@ export function CatalogEditor({
       hero: initialSettings.hero || DEFAULT_HERO_SETTINGS,
       gallery: initialSettings.gallery || DEFAULT_GALLERY_SETTINGS,
       workImages: initialSettings.workImages || [],
-      cta: initialSettings.cta || DEFAULT_CTA_SETTINGS,
       seoTitle: initialSettings.seoTitle || null,
       seoDescription: initialSettings.seoDescription || null,
     },
@@ -186,7 +183,6 @@ export function CatalogEditor({
           gallery?.showCaptions ?? initialSettings.gallery.showCaptions,
       },
       workImages: previewImages,
-      cta: initialSettings.cta,
       seoTitle: values.seoTitle || null,
       seoDescription: values.seoDescription || null,
     };
@@ -233,7 +229,11 @@ export function CatalogEditor({
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <Card className="border-border/70 shadow-sm">
           <CardContent className="space-y-6">
-            <AppearanceTab control={control} watch={watch} setValue={setValue} />
+            <AppearanceTab
+              control={control}
+              watch={watch}
+              setValue={setValue}
+            />
             <ContentTab control={control} />
             <SeoTab
               control={control}

@@ -94,14 +94,13 @@ export function LandingPage({
           />
         );
       case "cta":
-        return settings.cta.enabled ? (
+        return (
           <CtaSection
             key="cta"
-            ctaSettings={settings.cta}
             slug={owner.studio.slug}
             whatsappPhone={whatsappPhone}
           />
-        ) : null;
+        );
       default:
         return null;
     }
@@ -139,9 +138,7 @@ export function LandingPage({
         </div>
       </div>
 
-      {settings.cta.showWhatsapp && whatsappPhone && (
-        <WhatsappButton phone={whatsappPhone} />
-      )}
+      {whatsappPhone && <WhatsappButton phone={whatsappPhone} />}
     </>
   );
 }

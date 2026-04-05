@@ -2,7 +2,6 @@ import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import {
   DEFAULT_APPEARANCE,
-  DEFAULT_CTA_SETTINGS,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
   DEFAULT_SECTIONS,
@@ -49,10 +48,6 @@ export async function getCatalogSettings(
       ...data.gallery,
     },
     workImages: data.workImages || [],
-    cta: {
-      ...DEFAULT_CTA_SETTINGS,
-      ...data.cta,
-    },
     seoTitle: data.seoTitle || null,
     seoDescription: data.seoDescription || null,
     createdAt: data.createdAt?.toDate() || new Date(),
@@ -89,7 +84,6 @@ export function getDefaultCatalogSettings(
     hero: DEFAULT_HERO_SETTINGS,
     gallery: DEFAULT_GALLERY_SETTINGS,
     workImages: [],
-    cta: DEFAULT_CTA_SETTINGS,
     seoTitle: null,
     seoDescription: null,
     createdAt: new Date(),

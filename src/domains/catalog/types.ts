@@ -25,7 +25,7 @@ export type HeroLayout = "centered" | "split" | "fullwidth";
 
 // Configurações do Hero
 export interface HeroSettings {
-  layout: HeroLayout; 
+  layout: HeroLayout;
   backgroundImage: string | null;
   overlayOpacity: number; // 0-100
   showAvatar: boolean;
@@ -41,15 +41,6 @@ export interface GallerySettings {
   layout: "grid" | "masonry" | "carousel";
   columns: 2 | 3 | 4;
   showCaptions: boolean;
-}
-
-// Configurações do CTA
-export interface CtaSettings {
-  enabled: boolean;
-  title: string | null;
-  description: string | null;
-  buttonText: string | null;
-  showWhatsapp: boolean;
 }
 
 // Configurações de aparência
@@ -81,9 +72,6 @@ export interface CatalogSettings {
   gallery: GallerySettings;
   workImages: string[];
 
-  // CTA
-  cta: CtaSettings;
-
   // SEO
   seoTitle: string | null;
   seoDescription: string | null;
@@ -102,7 +90,6 @@ export interface CatalogSettingsForm {
   };
   gallery: GallerySettings;
   workImages: Array<string | File>;
-  cta: CtaSettings;
   seoTitle: string | null;
   seoDescription: string | null;
 }
@@ -120,12 +107,12 @@ export const DEFAULT_SECTIONS: LandingSection[] = [
 ];
 
 export const DEFAULT_HERO_SETTINGS: HeroSettings = {
-  layout: "centered",
+  layout: "centered", // sempre centrado por padrão
   backgroundImage: null,
   overlayOpacity: 60,
-  showAvatar: true,
-  showRating: true,
-  showBadge: true,
+  showAvatar: true, // nao precisa
+  showRating: true, // nao precisa
+  showBadge: true, // nao precisa
   badgeText: "Catálogo ativo",
   ctaText: "Solicitar orçamento",
   ctaSecondaryText: "Ver trabalhos",
@@ -135,14 +122,6 @@ export const DEFAULT_GALLERY_SETTINGS: GallerySettings = {
   layout: "grid",
   columns: 3,
   showCaptions: false,
-};
-
-export const DEFAULT_CTA_SETTINGS: CtaSettings = {
-  enabled: true,
-  title: "Pronto para sua próxima tattoo?",
-  description: "Entre em contato e vamos transformar sua ideia em arte.",
-  buttonText: "Solicitar orçamento",
-  showWhatsapp: true,
 };
 
 export const DEFAULT_APPEARANCE: AppearanceSettings = {

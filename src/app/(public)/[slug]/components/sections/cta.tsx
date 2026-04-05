@@ -1,25 +1,15 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import type { CtaSettings } from "@/domains/catalog/types";
 import { ArrowRightIcon, MessageCircleIcon } from "lucide-react";
 import Link from "next/link";
 
 interface CtaSectionProps {
-  ctaSettings: CtaSettings;
   slug: string;
   whatsappPhone?: string;
 }
 
-export function CtaSection({
-  ctaSettings,
-  slug,
-  whatsappPhone,
-}: CtaSectionProps) {
-  if (!ctaSettings.enabled) {
-    return null;
-  }
-
+export function CtaSection({ slug, whatsappPhone }: CtaSectionProps) {
   return (
     <section
       id="cta"
@@ -31,33 +21,27 @@ export function CtaSection({
         <div className="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-primary/15 blur-3xl" />
 
         <div className="relative z-10 text-center space-y-6">
-          {ctaSettings.title && (
-            <h2 className="font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {ctaSettings.title}
-            </h2>
-          )}
+          <h2 className="font-(family-name:--font-unbounded) text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Pronto para sua próxima tattoo?
+          </h2>
 
-          {ctaSettings.description && (
-            <p className="mx-auto max-w-xl text-lg text-muted-foreground">
-              {ctaSettings.description}
-            </p>
-          )}
+          <p className="mx-auto max-w-xl text-lg text-muted-foreground">
+            Entre em contato e vamos transformar sua ideia em arte.
+          </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            {ctaSettings.buttonText && (
-              <Button
-                asChild
-                size="lg"
-                className="min-w-50 text-base font-semibold shadow-lg shadow-primary/25"
-              >
-                <Link href={`/${slug}/budget`}>
-                  {ctaSettings.buttonText}
-                  <ArrowRightIcon className="ml-2 size-4" />
-                </Link>
-              </Button>
-            )}
+            <Button
+              asChild
+              size="lg"
+              className="min-w-50 text-base font-semibold shadow-lg shadow-primary/25"
+            >
+              <Link href={`/${slug}/budget`}>
+                Solicitar orçamento
+                <ArrowRightIcon className="ml-2 size-4" />
+              </Link>
+            </Button>
 
-            {ctaSettings.showWhatsapp && whatsappPhone && (
+            {whatsappPhone && (
               <Button
                 asChild
                 variant="outline"

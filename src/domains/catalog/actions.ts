@@ -9,7 +9,6 @@ import { deleteImage, uploadImages } from "../storage/actions";
 import { getCatalogSettings, getDefaultCatalogSettings } from "./server";
 import {
   DEFAULT_APPEARANCE,
-  DEFAULT_CTA_SETTINGS,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
   DEFAULT_SECTIONS,
@@ -140,13 +139,6 @@ export async function updateCatalog(
         showCaptions: DEFAULT_GALLERY_SETTINGS.showCaptions,
       },
       workImages,
-      cta: {
-        enabled: DEFAULT_CTA_SETTINGS.enabled,
-        title: DEFAULT_CTA_SETTINGS.title,
-        description: DEFAULT_CTA_SETTINGS.description,
-        buttonText: DEFAULT_CTA_SETTINGS.buttonText,
-        showWhatsapp: DEFAULT_CTA_SETTINGS.showWhatsapp,
-      },
       seoTitle: data.seoTitle || null,
       seoDescription: data.seoDescription || null,
       updatedAt: firestore.Timestamp.now(),
