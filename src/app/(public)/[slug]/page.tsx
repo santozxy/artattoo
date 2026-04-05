@@ -1,16 +1,47 @@
-import { CatalogPreview } from "@/components/catalog/preview";
+import { getCatalogSettingsBySlug } from "@/domains/catalog/server";
+import { getDefaultCatalogSettings } from "@/domains/catalog/server";
 import { getActivePromotionsByStudioId } from "@/domains/promotions/server";
 import { getReviewsByStudioId } from "@/domains/reviews/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { LandingPage } from "./components/landing-page";
 
-export default async function Catalog({
-  params,
-}: {
+interface PageProps {
   params: Promise<{ slug: string }>;
-}) {
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const owner = await getUserBySlugStudio(slug);
+  const catalogSettings = await getCatalogSettingsBySlug(slug);
+
+  if (!owner) {
+    return {
+      title: "Não encontrado",
+    };
+  }
+
+  return {
+    title: catalogSettings?.seoTitle || `${owner.studio.name} - Tatuador`,
+    description:
+      catalogSettings?.seoDescription ||
+      owner.studio.slogan ||
+      `Conheça os trabalhos de ${owner.name} e solicite um orçamento.`,
+    openGraph: {
+      title: catalogSettings?.seoTitle || owner.studio.name,
+      description:
+        catalogSettings?.seoDescription ||
+        owner.studio.slogan ||
+        `Conheça os trabalhos de ${owner.name}`,
+      type: "website",
+    },
+  };
+}
+
+export default async function CatalogPage({ params }: PageProps) {
   const { slug } = await params;
   const owner = await getUserBySlugStudio(slug);
 
@@ -18,40 +49,40 @@ export default async function Catalog({
     return notFound();
   }
 
-  const promotions = await getActivePromotionsByStudioId(owner.id);
-  const reviews = await getReviewsByStudioId(owner.id);
+  const [catalogSettings, promotions, reviews] = await Promise.all([
+    getCatalogSettingsBySlug(slug),
+    getActivePromotionsByStudioId(owner.id),
+    getReviewsByStudioId(owner.id),
+  ]);
+
+  const settings =
+    catalogSettings || getDefaultCatalogSettings(owner.id, owner.studio.id);
 
   const catalogThemeStyle = getStyleForCatalogColor(
-    owner.catalog?.primaryColor,
-    owner.catalog?.theme,
+    settings.appearance.primaryColor,
+    settings.appearance.theme
   );
 
   return (
     <main
-      className="relative min-h-screen overflow-hidden bg-background p-4"
+      className="relative min-h-screen overflow-hidden bg-background"
       style={catalogThemeStyle}
     >
-      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 top-28 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#00000010_1px,transparent_1px),linear-gradient(to_bottom,#00000010_1px,transparent_1px)] bg-size-[34px_34px] opacity-30" />
-      <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(-18deg,#00000022_0,#00000022_1px,transparent_1px,transparent_20px)] opacity-[0.04]" />
+      {/* Background Elements */}
+      <div className="pointer-events-none fixed inset-0">
+        <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute -right-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute bottom-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/8 blur-3xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-size-[40px_40px]" />
+      </div>
 
-      <div className="relative mx-auto w-full max-w-6xl">
-        <CatalogPreview
-          slug={owner.studio.slug}
-          studioName={owner.studio.name}
-          studioPhone={owner.studio.phone || owner.phone}
-          address={formatAddress(owner.studio.address)}
-          slogan={owner.studio.slogan || null}
-          styles={owner.studio.styles || []}
-          ownerName={owner.name}
-          ownerImageUrl={owner.imageUrl}
-          about={owner.bio}
-          services={owner.services || []}
-          workImages={owner.catalog?.workImages || []}
+      <div className="relative">
+        <LandingPage
+          owner={owner}
+          settings={settings}
           promotions={promotions}
           reviews={reviews.slice(0, 8)}
-          showReviewsSection={owner.catalog?.showReviewsSection ?? true}
+          address={formatAddress(owner.studio.address)}
         />
       </div>
     </main>

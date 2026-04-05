@@ -1,6 +1,7 @@
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { User } from "@/domains/user/types";
+import { getCatalogSettings } from "@/domains/catalog/server";
 
 export async function getTotalAppointments(studioId: string) {
   try {
@@ -30,9 +31,11 @@ export async function getOnboardingStatus(user: User) {
 
     const hasServices = user.services && user.services.length > 0;
 
+    // Buscar configurações do catálogo da nova collection
+    const catalogSettings = await getCatalogSettings(user.id);
     const isCatalogConfigured = !!(
-      user.catalog?.workImages &&
-      user.catalog.workImages.length > 0
+      catalogSettings?.workImages &&
+      catalogSettings.workImages.length > 0
     );
 
     const appointmentsCount = await getTotalAppointments(user.id);

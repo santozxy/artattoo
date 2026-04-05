@@ -1,9 +1,6 @@
 import { Service } from "@/utils/services";
 import { ArtistStyle } from "@/utils/styles";
-import type { CatalogSettings } from "../catalog/types";
 import { Role } from "./enums";
-
-export type { CatalogSettings } from "../catalog/types";
 
 export interface Studio {
   id: string; // ID do estúdio, igual ao ID do usuário
@@ -40,7 +37,6 @@ export interface User {
   updatedAt: Date | null;
   active: boolean;
   services: Service[]; // Serviços oferecidos pelo estúdio
-  catalog: CatalogSettings;
 }
 
 export interface CreateUser
@@ -124,9 +120,6 @@ export interface CatalogUserOption {
   imageUrl: string | null;
   bio: string | null;
   services: Service[];
-  catalog: {
-    workImages: string[];
-  };
 }
 
 export interface UserBySlugStudio {
@@ -137,7 +130,6 @@ export interface UserBySlugStudio {
   imageUrl: string | null;
   bio: string | null;
   services: Service[];
-  catalog?: CatalogSettings;
   studio: Studio;
   subscription: {
     isSubscribed: boolean;

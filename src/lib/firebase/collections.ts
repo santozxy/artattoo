@@ -7,4 +7,5 @@ export enum Collections {
   clients = "clients",
   expenses = "expenses",
   deleted = "deleted",
+  catalog = "catalog",
 }
