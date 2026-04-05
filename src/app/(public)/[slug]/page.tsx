@@ -82,7 +82,10 @@ export default async function CatalogPage({ params }: PageProps) {
   );
 
   return (
-    <CatalogShell style={catalogThemeStyle}>
+    <CatalogShell
+      style={catalogThemeStyle}
+      showParticles={settings.appearance.showParticles}
+    >
       <LandingPage
         owner={owner}
         settings={settings}

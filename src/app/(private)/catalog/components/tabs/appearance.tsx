@@ -2,16 +2,43 @@
 
 import { ControlledCombobox } from "@/components/form/controllers/controlled-combobox";
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
+import { Switch } from "@/components/ui/switch";
 import type { CatalogSettingsForm } from "@/domains/catalog/types";
 import { catalogNamedColorOptions } from "@/utils/colors";
 import { useMemo } from "react";
-import type { Control } from "react-hook-form";
+import type { Control, UseFormSetValue, UseFormWatch } from "react-hook-form";
 
 interface AppearanceTabProps {
   control: Control<CatalogSettingsForm>;
+  watch: UseFormWatch<CatalogSettingsForm>;
+  setValue: UseFormSetValue<CatalogSettingsForm>;
 }
 
-export function AppearanceTab({ control }: AppearanceTabProps) {
+export function AppearanceTab({
+  control,
+  watch,
+  setValue,
+}: AppearanceTabProps) {
+  const sections = watch("sections");
+  const showParticles = Boolean(watch("appearance.showParticles"));
+
+  const showReviews = Boolean(
+    sections.find((section) => section.id === "reviews")?.enabled,
+  );
+  const showGallery = Boolean(
+    sections.find((section) => section.id === "gallery")?.enabled,
+  );
+
+  const updateSectionVisibility = (
+    sectionId: "reviews" | "gallery",
+    enabled: boolean,
+  ) => {
+    const updatedSections = sections.map((section) =>
+      section.id === sectionId ? { ...section, enabled } : section,
+    );
+    setValue("sections", updatedSections, { shouldDirty: true });
+  };
+
   const themeOptions = useMemo(
     () => [
       { id: "dark", name: "Escuro" },
@@ -70,7 +97,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
           label="Tema"
           placeholder="Selecione o tema"
           options={themeOptions}
-          className="max-w-sm w-sm"
+          className="w-full"
         />
 
         <ControlledCombobox
@@ -81,7 +108,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
           searchPlaceholder="Busque por nome (ex: dourado, verde neon)"
           noOptionsMessage="Nenhuma cor encontrada"
           options={colorOptions}
-          className="max-w-sm w-sm"
+          className="w-full"
         />
 
         <ControlledSelect
@@ -90,7 +117,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
           label="Estilo de fonte"
           placeholder="Selecione o estilo"
           options={fontStyleOptions}
-          className="max-w-sm w-sm"
+          className="w-full"
         />
 
         <ControlledSelect
@@ -99,7 +126,54 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
           label="Arredondamento de bordas"
           placeholder="Selecione o estilo"
           options={borderRadiusOptions}
-          className="max-w-sm w-sm"
+          className="w-full"
+        />
+      </div>
+
+      <div className="flex items-center justify-between rounded-md border border-border/70 px-3 py-2">
+        <div>
+          <p className="text-sm font-medium">Exibir galeria</p>
+          <p className="text-xs text-muted-foreground">
+            Mostra ou oculta a seção de galeria no catálogo
+          </p>
+        </div>
+        <Switch
+          checked={showGallery}
+          onCheckedChange={(checked) =>
+            updateSectionVisibility("gallery", checked)
+          }
+        />
+      </div>
+
+      <div className="flex items-center justify-between rounded-md border border-border/70 px-3 py-2">
+        <div>
+          <p className="text-sm font-medium">Exibir avaliações</p>
+          <p className="text-xs text-muted-foreground">
+            Mostra ou oculta a seção de avaliações no catálogo
+          </p>
+        </div>
+        <Switch
+          checked={showReviews}
+          onCheckedChange={(checked) =>
+            updateSectionVisibility("reviews", checked)
+          }
+        />
+      </div>
+
+      <div className="flex items-center justify-between rounded-md border border-border/70 px-3 py-2">
+        <div>
+          <p className="text-sm font-medium">Exibir partículas</p>
+          <p className="text-xs text-muted-foreground">
+            Mostra ou oculta o efeito visual de partículas no fundo
+          </p>
+        </div>
+        <Switch
+          checked={showParticles}
+          onCheckedChange={(checked) =>
+            setValue("appearance.showParticles", checked, {
+              shouldDirty: true,
+            })
+          }
         />
       </div>
     </div>

@@ -110,6 +110,10 @@ export async function updateCatalog(
         borderRadius:
           data.appearance.borderRadius || DEFAULT_APPEARANCE.borderRadius,
         showPoweredBy: DEFAULT_APPEARANCE.showPoweredBy,
+        showParticles:
+          typeof data.appearance.showParticles === "boolean"
+            ? data.appearance.showParticles
+            : DEFAULT_APPEARANCE.showParticles,
       },
       sections: normalizedSections,
       hero: {

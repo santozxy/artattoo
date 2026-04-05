@@ -27,7 +27,7 @@ export default function PoweredBy({ compact = false, className }: PoweredByProps
       <Link href="/" className="flex items-center gap-2 font-medium">
         <span
           className={cn(
-            "font-(family-name:--font-unbounded) font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 to-primary bg-clip-text text-transparent dark:via-yellow-200/80",
+            "font-(family-name:--font-unbounded) font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 to-primary bg-clip-text text-transparent dark:via-yellow-200/80 cursor-pointer",
             compact ? "text-sm" : ""
           )}
         >

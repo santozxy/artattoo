@@ -29,7 +29,7 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative flex min-h-[85vh] items-center justify-center "
+      className="relative flex min-h-screen py-20"
     >
       {/* Background Image */}
       {hero.backgroundImage && (
@@ -43,6 +43,8 @@ export function HeroSection({
             className="absolute inset-0 bg-background"
             style={{ opacity: hero.overlayOpacity / 100 }}
           />
+          <div className="absolute inset-0 bg-linear-to-r from-background/80 via-transparent to-background/80" />
+          <div className="absolute inset-0 bg-linear-to-b from-background/70 via-transparent to-background/90" />
         </div>
       )}
 
@@ -153,7 +155,7 @@ export function HeroSection({
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 animate-fade-in [animation-delay:1s]">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in [animation-delay:1s]">
           <div className="flex flex-col items-center gap-2">
             <span className="text-xs text-muted-foreground">
               Role para baixo

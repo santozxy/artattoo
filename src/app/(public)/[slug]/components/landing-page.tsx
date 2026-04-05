@@ -109,12 +109,34 @@ export function LandingPage({
 
   return (
     <>
-      <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 lg:px-8 relative">
+      <div className="relative pb-6">
         <PoweredBy />
         <div className="space-y-12">
-          {sortedSections.map((section) => renderSection(section.id))}
+          {sortedSections.map((section) => {
+            const sectionContent = renderSection(section.id);
+
+            if (!sectionContent) {
+              return null;
+            }
+
+            if (section.id === "hero") {
+              return <div key={section.id}>{sectionContent}</div>;
+            }
+
+            return (
+              <div
+                key={section.id}
+                className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+              >
+                {sectionContent}
+              </div>
+            );
+          })}
         </div>
-        <LandingFooter socialLinks={settings.socialLinks} />
+
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <LandingFooter socialLinks={settings.socialLinks} />
+        </div>
       </div>
 
       {settings.cta.showWhatsapp && whatsappPhone && (

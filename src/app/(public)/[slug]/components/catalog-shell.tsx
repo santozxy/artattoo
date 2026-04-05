@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Particles } from "@/components/ui/particles";
 import type { CSSProperties, ReactNode } from "react";
 
 interface CatalogShellProps {
@@ -6,6 +7,7 @@ interface CatalogShellProps {
   style?: CSSProperties;
   className?: string;
   embedded?: boolean;
+  showParticles?: boolean;
 }
 
 export function CatalogShell({
@@ -13,6 +15,7 @@ export function CatalogShell({
   style,
   className,
   embedded = false,
+  showParticles = true,
 }: CatalogShellProps) {
   return (
     <main
@@ -33,6 +36,9 @@ export function CatalogShell({
         <div className="absolute -right-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
         <div className="absolute bottom-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/8 blur-3xl" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-size-[40px_40px]" />
+        {showParticles && (
+          <Particles className="absolute inset-0 opacity-50" quantity={48} />
+        )}
       </div>
 
       <div className="relative">{children}</div>

@@ -68,6 +68,7 @@ export interface AppearanceSettings {
   fontStyle: "modern" | "classic" | "bold";
   borderRadius: "none" | "small" | "medium" | "large";
   showPoweredBy: boolean;
+  showParticles: boolean;
 }
 
 // Configuração completa do catálogo/landing page
@@ -171,6 +172,7 @@ export const DEFAULT_APPEARANCE: AppearanceSettings = {
   fontStyle: "modern",
   borderRadius: "large",
   showPoweredBy: true,
+  showParticles: true,
 };
 
 // Labels para exibição

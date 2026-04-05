@@ -168,6 +168,8 @@ export function CatalogEditor({
           appearance?.borderRadius ?? initialSettings.appearance.borderRadius,
         showPoweredBy:
           appearance?.showPoweredBy ?? initialSettings.appearance.showPoweredBy,
+        showParticles:
+          appearance?.showParticles ?? initialSettings.appearance.showParticles,
       },
       sections: normalizedSections,
       hero: {
@@ -242,8 +244,8 @@ export function CatalogEditor({
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <Card className="border-border/70 shadow-sm">
           <CardContent className="space-y-6">
-            <AppearanceTab control={control} />
-            <ContentTab control={control} watch={watch} setValue={setValue} />
+            <AppearanceTab control={control} watch={watch} setValue={setValue} />
+            <ContentTab control={control} />
             <SeoTab
               control={control}
               slug={user.studio.slug}
@@ -262,6 +264,7 @@ export function CatalogEditor({
                 embedded
                 style={previewThemeStyle}
                 className={previewAppearanceClassName}
+                showParticles={previewSettings.appearance.showParticles}
               >
                 <LandingPage
                   owner={previewOwner}
