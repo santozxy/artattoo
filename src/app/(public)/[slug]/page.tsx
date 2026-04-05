@@ -1,6 +1,10 @@
-import { getCatalogSettingsBySlug } from "@/domains/catalog/server";
-import { getDefaultCatalogSettings } from "@/domains/catalog/server";
+import type { CatalogPromotionPreview } from "@/components/catalog/promotions";
+import {
+  getCatalogSettingsBySlug,
+  getDefaultCatalogSettings,
+} from "@/domains/catalog/server";
 import { getActivePromotionsByStudioId } from "@/domains/promotions/server";
+import type { Promotion } from "@/domains/promotions/types";
 import { getReviewsByStudioId } from "@/domains/reviews/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
@@ -8,6 +12,19 @@ import { formatAddress } from "@/utils/location";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LandingPage } from "./components/landing-page";
+
+function mapPromotionToPreview(promotion: Promotion): CatalogPromotionPreview {
+  return {
+    id: promotion.id,
+    title: promotion.title,
+    description: promotion.description,
+    imageUrl: promotion.imageUrl,
+    promotionalPrice: promotion.promotionalPrice,
+    originalPrice: promotion.originalPrice,
+    startsAt: promotion.startsAt,
+    endsAt: promotion.endsAt,
+  };
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -80,7 +97,7 @@ export default async function CatalogPage({ params }: PageProps) {
         <LandingPage
           owner={owner}
           settings={settings}
-          promotions={promotions}
+          promotions={promotions.map(mapPromotionToPreview)}
           reviews={reviews.slice(0, 8)}
           address={formatAddress(owner.studio.address)}
         />
