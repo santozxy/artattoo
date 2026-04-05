@@ -53,6 +53,7 @@ export default async function CatalogPage() {
         initialSettings={catalogSettings}
         initialReviews={reviews.slice(0, 8)}
         initialPromotions={promotions}
+        isPro={user.subscription.isPro}
       />
     </>
   );

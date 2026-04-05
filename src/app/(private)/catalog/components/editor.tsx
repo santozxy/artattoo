@@ -31,6 +31,7 @@ interface CatalogEditorProps {
   initialSettings: CatalogSettings;
   initialReviews: Review[];
   initialPromotions: CatalogPromotionPreview[];
+  isPro: boolean;
 }
 
 export function CatalogEditor({
@@ -38,6 +39,7 @@ export function CatalogEditor({
   initialSettings,
   initialReviews,
   initialPromotions,
+  isPro,
 }: CatalogEditorProps) {
   const { mutateAsync, isPending } = useServerAction<
     CatalogSettingsForm,
@@ -129,6 +131,7 @@ export function CatalogEditor({
     const appearance = values.appearance;
     const gallery = values.gallery;
     const hero = values.hero;
+    const proEnabled = Boolean(isPro);
 
     return {
       ...initialSettings,
@@ -137,9 +140,13 @@ export function CatalogEditor({
         primaryColor:
           appearance?.primaryColor ?? initialSettings.appearance.primaryColor,
         fontStyle:
-          appearance?.fontStyle ?? initialSettings.appearance.fontStyle,
+          proEnabled
+            ? (appearance?.fontStyle ?? initialSettings.appearance.fontStyle)
+            : initialSettings.appearance.fontStyle,
         borderRadius:
-          appearance?.borderRadius ?? initialSettings.appearance.borderRadius,
+          proEnabled
+            ? (appearance?.borderRadius ?? initialSettings.appearance.borderRadius)
+            : initialSettings.appearance.borderRadius,
         showPoweredBy:
           appearance?.showPoweredBy ?? initialSettings.appearance.showPoweredBy,
         showParticles:
@@ -152,22 +159,25 @@ export function CatalogEditor({
       hero: {
         ...initialSettings.hero,
         backgroundImage:
-          previewHeroBackgroundUrl ?? initialSettings.hero.backgroundImage,
+          proEnabled
+            ? (previewHeroBackgroundUrl ?? initialSettings.hero.backgroundImage)
+            : initialSettings.hero.backgroundImage,
         overlayOpacity:
+          proEnabled &&
           typeof hero?.overlayOpacity === "number" &&
           Number.isFinite(hero.overlayOpacity)
             ? Math.min(Math.max(hero.overlayOpacity, 0), 100)
             : initialSettings.hero.overlayOpacity,
         badgeText:
-          typeof hero?.badgeText === "string"
+          proEnabled && typeof hero?.badgeText === "string"
             ? hero.badgeText
             : initialSettings.hero.badgeText,
         ctaText:
-          typeof hero?.ctaText === "string"
+          proEnabled && typeof hero?.ctaText === "string"
             ? hero.ctaText
             : initialSettings.hero.ctaText,
         ctaSecondaryText:
-          typeof hero?.ctaSecondaryText === "string"
+          proEnabled && typeof hero?.ctaSecondaryText === "string"
             ? hero.ctaSecondaryText
             : initialSettings.hero.ctaSecondaryText,
       },
@@ -178,10 +188,12 @@ export function CatalogEditor({
           gallery?.showCaptions ?? initialSettings.gallery.showCaptions,
       },
       workImages: previewImages,
-      seoTitle: values.seoTitle || null,
-      seoDescription: values.seoDescription || null,
+      seoTitle: proEnabled ? values.seoTitle || null : initialSettings.seoTitle,
+      seoDescription: proEnabled
+        ? values.seoDescription || null
+        : initialSettings.seoDescription,
     };
-  }, [initialSettings, previewHeroBackgroundUrl, values]);
+  }, [initialSettings, isPro, previewHeroBackgroundUrl, values]);
 
   const previewThemeStyle = useMemo(
     () =>
@@ -227,12 +239,14 @@ export function CatalogEditor({
             <AppearanceTab
               control={control}
               setValue={setValue}
+              isPro={isPro}
             />
-            <ContentTab control={control} />
+            <ContentTab control={control} isPro={isPro} />
             <SeoTab
               control={control}
               slug={user.studio.slug}
               studioName={user.studio.name}
+              isPro={isPro}
             />
           </CardContent>
         </Card>

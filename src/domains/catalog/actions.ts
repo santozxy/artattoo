@@ -39,6 +39,7 @@ export async function updateCatalog(
 
   try {
     const currentSettings = await getCatalogSettings(user.id);
+    const isPro = Boolean(user.subscription?.isPro);
     const previousWorkImages = currentSettings?.workImages || [];
     // Processar imagens
     const existingUrls = data.workImages.filter(
@@ -76,6 +77,8 @@ export async function updateCatalog(
     const normalizedColor =
       normalizeHexColor(data.appearance.primaryColor) ||
       DEFAULT_APPEARANCE.primaryColor;
+    const currentAppearance = currentSettings?.appearance;
+    const currentHero = currentSettings?.hero;
 
     const catalogData = {
       userId: user.id,
@@ -83,9 +86,12 @@ export async function updateCatalog(
       appearance: {
         theme: normalizedTheme,
         primaryColor: normalizedColor,
-        fontStyle: data.appearance.fontStyle || DEFAULT_APPEARANCE.fontStyle,
-        borderRadius:
-          data.appearance.borderRadius || DEFAULT_APPEARANCE.borderRadius,
+        fontStyle: isPro
+          ? (data.appearance.fontStyle || DEFAULT_APPEARANCE.fontStyle)
+          : (currentAppearance?.fontStyle || DEFAULT_APPEARANCE.fontStyle),
+        borderRadius: isPro
+          ? (data.appearance.borderRadius || DEFAULT_APPEARANCE.borderRadius)
+          : (currentAppearance?.borderRadius || DEFAULT_APPEARANCE.borderRadius),
         showPoweredBy: DEFAULT_APPEARANCE.showPoweredBy,
         showParticles:
           typeof data.appearance.showParticles === "boolean"
@@ -102,19 +108,26 @@ export async function updateCatalog(
       },
       hero: {
         layout: DEFAULT_HERO_SETTINGS.layout,
-        backgroundImage:
-          typeof heroBackgroundImage === "string"
+        backgroundImage: isPro
+          ? typeof heroBackgroundImage === "string"
             ? heroBackgroundImage
-            : DEFAULT_HERO_SETTINGS.backgroundImage,
+            : DEFAULT_HERO_SETTINGS.backgroundImage
+          : (currentHero?.backgroundImage || DEFAULT_HERO_SETTINGS.backgroundImage),
         overlayOpacity:
+          isPro &&
           typeof data.hero.overlayOpacity === "number" &&
           Number.isFinite(data.hero.overlayOpacity)
             ? Math.min(Math.max(data.hero.overlayOpacity, 0), 100)
-            : DEFAULT_HERO_SETTINGS.overlayOpacity,
-        badgeText: data.hero.badgeText || DEFAULT_HERO_SETTINGS.badgeText,
-        ctaText: data.hero.ctaText || DEFAULT_HERO_SETTINGS.ctaText,
-        ctaSecondaryText:
-          data.hero.ctaSecondaryText || DEFAULT_HERO_SETTINGS.ctaSecondaryText,
+            : (currentHero?.overlayOpacity || DEFAULT_HERO_SETTINGS.overlayOpacity),
+        badgeText: isPro
+          ? (data.hero.badgeText || DEFAULT_HERO_SETTINGS.badgeText)
+          : (currentHero?.badgeText || DEFAULT_HERO_SETTINGS.badgeText),
+        ctaText: isPro
+          ? (data.hero.ctaText || DEFAULT_HERO_SETTINGS.ctaText)
+          : (currentHero?.ctaText || DEFAULT_HERO_SETTINGS.ctaText),
+        ctaSecondaryText: isPro
+          ? (data.hero.ctaSecondaryText || DEFAULT_HERO_SETTINGS.ctaSecondaryText)
+          : (currentHero?.ctaSecondaryText || DEFAULT_HERO_SETTINGS.ctaSecondaryText),
       },
       gallery: {
         layout: data.gallery.layout || DEFAULT_GALLERY_SETTINGS.layout,
@@ -122,8 +135,10 @@ export async function updateCatalog(
         showCaptions: DEFAULT_GALLERY_SETTINGS.showCaptions,
       },
       workImages,
-      seoTitle: data.seoTitle || null,
-      seoDescription: data.seoDescription || null,
+      seoTitle: isPro ? data.seoTitle || null : (currentSettings?.seoTitle || null),
+      seoDescription: isPro
+        ? data.seoDescription || null
+        : (currentSettings?.seoDescription || null),
       updatedAt: firestore.Timestamp.now(),
     };
 

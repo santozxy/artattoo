@@ -11,11 +11,13 @@ import { useWatch, type Control, type UseFormSetValue } from "react-hook-form";
 interface AppearanceTabProps {
   control: Control<CatalogSettingsForm>;
   setValue: UseFormSetValue<CatalogSettingsForm>;
+  isPro: boolean;
 }
 
 export function AppearanceTab({
   control,
   setValue,
+  isPro,
 }: AppearanceTabProps) {
   const showParticles = Boolean(
     useWatch({ control, name: "appearance.showParticles" }),
@@ -103,6 +105,7 @@ export function AppearanceTab({
           placeholder="Selecione o estilo"
           options={fontStyleOptions}
           className="w-full"
+          disabled={!isPro}
         />
 
         <ControlledSelect
@@ -112,6 +115,7 @@ export function AppearanceTab({
           placeholder="Selecione o estilo"
           options={borderRadiusOptions}
           className="w-full"
+          disabled={!isPro}
         />
       </div>
 
