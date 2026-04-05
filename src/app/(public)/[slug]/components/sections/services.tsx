@@ -54,7 +54,7 @@ export function ServicesSection({ services, slug }: ServicesSectionProps) {
         <Button
           asChild
           variant="outline"
-          className="bg-card/60 backdrop-blur-sm"
+          className="border-primary/30 bg-background/95 text-foreground shadow-sm hover:border-primary/50 hover:bg-primary/10 hover:text-primary dark:bg-card/60"
         >
           <Link href={`/${slug}/budget`}>
             Solicitar orçamento

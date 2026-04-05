@@ -126,7 +126,7 @@ export function HeroSection({
               <Button
                 asChild
                 size="lg"
-                className="min-w-50 text-base font-semibold shadow-lg shadow-primary/25"
+                className="min-w-50 border border-primary/40 bg-primary text-primary-foreground text-base font-semibold shadow-md shadow-primary/20 hover:bg-primary/90 dark:border-primary/30 dark:shadow-lg dark:shadow-primary/25"
               >
                 <Link href={`/${owner.studio.slug}/budget`}>
                   {hero.ctaText}
@@ -137,7 +137,7 @@ export function HeroSection({
               <Button
                 variant="outline"
                 size="lg"
-                className="min-w-50 text-base font-semibold bg-card/60 backdrop-blur-sm"
+                className="min-w-50 border-primary/30 bg-background/95 text-foreground text-base font-semibold shadow-sm hover:border-primary/50 hover:bg-primary/10 hover:text-primary dark:bg-card/60"
                 onClick={() => {
                   document
                     .getElementById("gallery")

@@ -53,6 +53,45 @@ export function resolveCatalogPrimaryColor(color?: string | null) {
   return normalizeHexColor(color) || DEFAULT_CATALOG_PRIMARY_COLOR;
 }
 
+function hexToRgb(hex: string) {
+  const normalizedHex = hex.replace("#", "");
+  const r = parseInt(normalizedHex.slice(0, 2), 16);
+  const g = parseInt(normalizedHex.slice(2, 4), 16);
+  const b = parseInt(normalizedHex.slice(4, 6), 16);
+  return { r, g, b };
+}
+
+function toLinearRgbChannel(channel: number) {
+  const normalized = channel / 255;
+  return normalized <= 0.03928
+    ? normalized / 12.92
+    : ((normalized + 0.055) / 1.055) ** 2.4;
+}
+
+function relativeLuminance(hex: string) {
+  const { r, g, b } = hexToRgb(hex);
+  const rl = toLinearRgbChannel(r);
+  const gl = toLinearRgbChannel(g);
+  const bl = toLinearRgbChannel(b);
+  return 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
+}
+
+function contrastRatio(colorA: string, colorB: string) {
+  const luminanceA = relativeLuminance(colorA);
+  const luminanceB = relativeLuminance(colorB);
+  const lightest = Math.max(luminanceA, luminanceB);
+  const darkest = Math.min(luminanceA, luminanceB);
+  return (lightest + 0.05) / (darkest + 0.05);
+}
+
+function getAccessibleForeground(primaryHex: string) {
+  const lightText = "#FFFFFF";
+  const darkText = "#111827";
+  const contrastWithLight = contrastRatio(primaryHex, lightText);
+  const contrastWithDark = contrastRatio(primaryHex, darkText);
+  return contrastWithLight >= contrastWithDark ? lightText : darkText;
+}
+
 export const getStyleForCatalogColor = (
   color?: string | null,
   mode?: string | null,
@@ -60,10 +99,12 @@ export const getStyleForCatalogColor = (
   const normalizedColor = resolveCatalogPrimaryColor(color);
   const resolvedMode = resolveCatalogThemeMode(mode);
   const modeVars = resolvedMode === "dark" ? CATALOG_DARK_VARS : CATALOG_LIGHT_VARS;
+  const primaryForeground = getAccessibleForeground(normalizedColor);
 
   return {
     ...modeVars,
     "--primary": normalizedColor,
+    "--primary-foreground": primaryForeground,
     "--ring": normalizedColor,
   } as unknown as CSSProperties;
 };

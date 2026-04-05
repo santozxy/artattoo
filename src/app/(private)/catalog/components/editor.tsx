@@ -241,7 +241,11 @@ export function CatalogEditor({
           <CardContent className="space-y-6">
             <AppearanceTab control={control} />
             <ContentTab control={control} watch={watch} setValue={setValue} />
-            <SeoTab control={control} slug={user.studio.slug} />
+            <SeoTab
+              control={control}
+              slug={user.studio.slug}
+              studioName={user.studio.name}
+            />
           </CardContent>
         </Card>
 

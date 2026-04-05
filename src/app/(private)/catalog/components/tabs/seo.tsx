@@ -5,13 +5,25 @@ import { ControlledTextarea } from "@/components/form/controllers/controlled-tex
 import type { CatalogSettingsForm } from "@/domains/catalog/types";
 import { GlobeIcon } from "lucide-react";
 import type { Control } from "react-hook-form";
+import { useWatch } from "react-hook-form";
 
 interface SeoTabProps {
   control: Control<CatalogSettingsForm>;
   slug: string;
+  studioName: string;
 }
 
-export function SeoTab({ control, slug }: SeoTabProps) {
+export function SeoTab({ control, slug, studioName }: SeoTabProps) {
+  const [seoTitle, seoDescription] = useWatch({
+    control,
+    name: ["seoTitle", "seoDescription"],
+  });
+
+  const previewTitle = seoTitle?.trim() || `${studioName} | Catálogo`;
+  const previewDescription =
+    seoDescription?.trim() ||
+    `Conheça o catálogo de ${studioName}, veja estilos, avaliações e solicite seu orçamento.`;
+
   return (
     <div className="space-y-4 rounded-lg border border-border/70 px-4 py-5">
       <p className="font-medium">SEO</p>
@@ -38,11 +50,10 @@ export function SeoTab({ control, slug }: SeoTabProps) {
             <span>seusite.com/{slug}</span>
           </div>
           <p className="mt-1 text-lg font-medium text-blue-600">
-            Título da sua página
+            {previewTitle}
           </p>
           <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
-            Descrição da sua página que aparecerá nos resultados de busca do
-            Google...
+            {previewDescription}
           </p>
         </div>
       </div>
