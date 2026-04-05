@@ -1,14 +1,36 @@
-import Link from 'next/link';
-import React from 'react'
+import Link from "next/link";
+import React from "react";
+import { cn } from "@/lib/utils";
 
-export default function PoweredBy() {
+interface PoweredByProps {
+  compact?: boolean;
+  className?: string;
+}
+
+export default function PoweredBy({ compact = false, className }: PoweredByProps) {
   return (
-    <div className="flex items-center text-center px-4 py-4 gap-2 justify-center">
-      <p className=" font-semibold uppercase tracking-[0.2em] text-muted-foreground text-xs">
+    <div
+      className={cn(
+        "flex items-center justify-center gap-2 text-center",
+        compact ? "px-2 py-1.5" : "px-4 py-4",
+        className
+      )}
+    >
+      <p
+        className={cn(
+          "font-semibold uppercase tracking-[0.2em] text-muted-foreground",
+          compact ? "text-[10px]" : "text-xs"
+        )}
+      >
         Powered by
       </p>
       <Link href="/" className="flex items-center gap-2 font-medium">
-        <span className="font-(family-name:--font-unbounded)  font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
+        <span
+          className={cn(
+            "font-(family-name:--font-unbounded) font-bold tracking-tight bg-linear-to-r from-primary via-primary/50 to-primary bg-clip-text text-transparent dark:via-yellow-200/80",
+            compact ? "text-sm" : ""
+          )}
+        >
           Artattoo
         </span>
       </Link>

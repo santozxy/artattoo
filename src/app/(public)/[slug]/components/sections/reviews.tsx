@@ -35,7 +35,10 @@ export function ReviewsSection({ reviews }: ReviewsSectionProps) {
     reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
 
   return (
-    <section className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700">
+    <section
+      id="reviews"
+      className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700"
+    >
       <div className="flex items-center justify-between gap-4 mb-8">
         <div className="flex items-center gap-3">
           <div className="h-px w-8 bg-primary" />

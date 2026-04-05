@@ -553,7 +553,7 @@ export async function updateAppointmentStatus(
       const clientName = appointmentData?.client?.name;
 
       if (clientPhone && clientName && user?.studio?.name && user?.studio?.slug) {
-        const appUrl = env.NEXT_PUBLIC_URL.replace(/\/$/, "");
+        const appUrl = env.NEXT_PUBLIC_BASE_URL.replace(/\/$/, "");
         const reviewUrl = `${appUrl}/${user.studio.slug}/review/${encodeURIComponent(appointmentId)}`;
 
         await sendWhatsappMessage({

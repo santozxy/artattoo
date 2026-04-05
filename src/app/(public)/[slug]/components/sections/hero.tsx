@@ -27,7 +27,10 @@ export function HeroSection({
   const hasReviews = reviewsAverage !== null && reviewsCount > 0;
 
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center py-12 sm:py-20">
+    <section
+      id="hero"
+      className="relative flex min-h-[85vh] items-center justify-center "
+    >
       {/* Background Image */}
       {hero.backgroundImage && (
         <div
@@ -123,7 +126,7 @@ export function HeroSection({
               <Button
                 asChild
                 size="lg"
-                className="min-w-[200px] text-base font-semibold shadow-lg shadow-primary/25"
+                className="min-w-50 text-base font-semibold shadow-lg shadow-primary/25"
               >
                 <Link href={`/${owner.studio.slug}/budget`}>
                   {hero.ctaText}
@@ -134,7 +137,7 @@ export function HeroSection({
               <Button
                 variant="outline"
                 size="lg"
-                className="min-w-[200px] text-base font-semibold bg-card/60 backdrop-blur-sm"
+                className="min-w-50 text-base font-semibold bg-card/60 backdrop-blur-sm"
                 onClick={() => {
                   document
                     .getElementById("gallery")

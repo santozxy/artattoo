@@ -1,15 +1,13 @@
 "use client";
 
-import PoweredBy from "@/components/ui/powered-by";
 import type { SocialLinks } from "@/domains/catalog/types";
 import Link from "next/link";
 
 interface LandingFooterProps {
-  showPoweredBy: boolean;
   socialLinks: SocialLinks;
 }
 
-export function LandingFooter({ showPoweredBy, socialLinks }: LandingFooterProps) {
+export function LandingFooter({ socialLinks }: LandingFooterProps) {
   const hasSocialLinks = Object.values(socialLinks).some((link) => link);
 
   return (
@@ -117,13 +115,6 @@ export function LandingFooter({ showPoweredBy, socialLinks }: LandingFooterProps
                 </svg>
               </SocialLink>
             )}
-          </div>
-        )}
-
-        {/* Powered By */}
-        {showPoweredBy && (
-          <div className="opacity-60 hover:opacity-100 transition-opacity">
-            <PoweredBy />
           </div>
         )}
 

@@ -21,7 +21,10 @@ export function CtaSection({
   }
 
   return (
-    <section className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700">
+    <section
+      id="cta"
+      className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700"
+    >
       <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-8 sm:p-12">
         {/* Background decorations */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary/20 blur-3xl" />

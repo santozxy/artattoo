@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const envSchema = z.object({
-  NEXT_PUBLIC_URL: z.string().nonempty("Env NEXT_PUBLIC_URL é obrigatória"),
+  NEXT_PUBLIC_BASE_URL: z.string().nonempty("Env NEXT_PUBLIC_BASE_URL é obrigatória"),
   NEXT_PUBLIC_FIREBASE_API_KEY: z
     .string()
     .nonempty("Env NEXT_PUBLIC_FIREBASE_API_KEY é obrigatória"),

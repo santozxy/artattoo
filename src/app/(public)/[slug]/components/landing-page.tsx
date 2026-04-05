@@ -36,7 +36,7 @@ export function LandingPage({
       [...settings.sections]
         .filter((s) => s.enabled)
         .sort((a, b) => a.order - b.order),
-    [settings.sections]
+    [settings.sections],
   );
 
   const reviewsAverage = useMemo(() => {
@@ -108,15 +108,11 @@ export function LandingPage({
 
   return (
     <>
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="space-y-12 sm:space-y-16">
+      <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 lg:px-8 relative">
+        <div className="space-y-12">
           {sortedSections.map((section) => renderSection(section.id))}
         </div>
-
-        <LandingFooter
-          showPoweredBy={settings.appearance.showPoweredBy}
-          socialLinks={settings.socialLinks}
-        />
+        <LandingFooter socialLinks={settings.socialLinks} />
       </div>
 
       {settings.cta.showWhatsapp && whatsappPhone && (

@@ -31,7 +31,10 @@ export function PromotionsSection({ promotions }: PromotionsSectionProps) {
   }
 
   return (
-    <section className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700">
+    <section
+      id="promotions"
+      className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700"
+    >
       <div className="flex items-center gap-3 mb-8">
         <div className="h-px w-8 bg-primary" />
         <h2 className="font-(family-name:--font-unbounded) text-2xl font-bold uppercase tracking-tight text-foreground sm:text-3xl">
