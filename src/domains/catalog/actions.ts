@@ -4,13 +4,16 @@ import { ResponseServerAction, StatusServer } from "@/api/types";
 import { getUser } from "@/domains/user/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
-import { normalizeHexColor, resolveCatalogThemeMode } from "@/utils/catalog";
-import { deleteImage, uploadImages } from "../storage/actions";
-import { getCatalogSettings, getDefaultCatalogSettings } from "./server";
 import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
+  normalizeHexColor,
+  resolveCatalogThemeMode,
+} from "@/utils/catalog";
+import { deleteImage, uploadImages } from "../storage/actions";
+import { getCatalogSettings, getDefaultCatalogSettings } from "./server";
+import {
   type CatalogSettings,
   type CatalogSettingsForm,
 } from "./types";

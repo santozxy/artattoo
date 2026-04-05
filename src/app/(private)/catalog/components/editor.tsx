@@ -7,16 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
 import {
-  DEFAULT_APPEARANCE,
-  DEFAULT_GALLERY_SETTINGS,
-  DEFAULT_HERO_SETTINGS,
   type CatalogSettings,
   type CatalogSettingsForm,
 } from "@/domains/catalog/types";
 import type { Review } from "@/domains/reviews/types";
 import type { User, UserBySlugStudio } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
-import { getStyleForCatalogColor } from "@/utils/catalog";
+import {
+  DEFAULT_APPEARANCE,
+  DEFAULT_GALLERY_SETTINGS,
+  DEFAULT_HERO_SETTINGS,
+  getStyleForCatalogColor,
+} from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import { cn } from "@/lib/utils";
 import { SaveIcon } from "lucide-react";

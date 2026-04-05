@@ -4,8 +4,8 @@ import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
-  type CatalogSettings,
-} from "./types";
+} from "@/utils/catalog";
+import type { CatalogSettings } from "./types";
 
 const SETTINGS_DOC_ID = "settings";
 

@@ -1,8 +1,38 @@
 import type { CSSProperties } from "react";
+import type {
+  AppearanceSettings,
+  GallerySettings,
+  HeroSettings,
+} from "@/domains/catalog/types";
 
 export const DEFAULT_CATALOG_PRIMARY_COLOR = "#B98A06";
 export type CatalogThemeMode = "light" | "dark";
 export const DEFAULT_CATALOG_THEME_MODE: CatalogThemeMode = "light";
+export const DEFAULT_HERO_SETTINGS: HeroSettings = {
+  layout: "centered",
+  backgroundImage: null,
+  overlayOpacity: 60,
+  badgeText: "Catálogo ativo",
+  ctaText: "Solicitar orçamento",
+  ctaSecondaryText: "Ver trabalhos",
+};
+
+export const DEFAULT_GALLERY_SETTINGS: GallerySettings = {
+  layout: "grid",
+  columns: 3,
+  showCaptions: false,
+};
+
+export const DEFAULT_APPEARANCE: AppearanceSettings = {
+  theme: "dark",
+  primaryColor: DEFAULT_CATALOG_PRIMARY_COLOR,
+  fontStyle: "modern",
+  borderRadius: "large",
+  showPoweredBy: true,
+  showParticles: true,
+  showGallery: true,
+  showReviews: true,
+};
 
 const CATALOG_LIGHT_VARS = {
   "--background": "oklch(97.614% 0.00011 271.152)",

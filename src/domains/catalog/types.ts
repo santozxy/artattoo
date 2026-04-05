@@ -1,5 +1,3 @@
-import type { CatalogThemeMode } from "@/utils/catalog";
-
 // Layout do hero
 export type HeroLayout = "centered" | "split" | "fullwidth";
 
@@ -22,7 +20,7 @@ export interface GallerySettings {
 
 // Configurações de aparência
 export interface AppearanceSettings {
-  theme: CatalogThemeMode;
+  theme: "light" | "dark";
   primaryColor: string;
   fontStyle: "modern" | "classic" | "bold";
   borderRadius: "none" | "small" | "medium" | "large";
@@ -68,29 +66,3 @@ export interface CatalogSettingsForm {
   seoTitle: string | null;
   seoDescription: string | null;
 }
-
-export const DEFAULT_HERO_SETTINGS: HeroSettings = {
-  layout: "centered",
-  backgroundImage: null,
-  overlayOpacity: 60,
-  badgeText: "Catálogo ativo",
-  ctaText: "Solicitar orçamento",
-  ctaSecondaryText: "Ver trabalhos",
-};
-
-export const DEFAULT_GALLERY_SETTINGS: GallerySettings = {
-  layout: "grid",
-  columns: 3,
-  showCaptions: false,
-};
-
-export const DEFAULT_APPEARANCE: AppearanceSettings = {
-  theme: "dark",
-  primaryColor: "#B98A06",
-  fontStyle: "modern",
-  borderRadius: "large",
-  showPoweredBy: true,
-  showParticles: true,
-  showGallery: true,
-  showReviews: true,
-};
