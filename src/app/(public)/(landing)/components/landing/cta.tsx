@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export function CTA() {
   return (
@@ -34,18 +35,28 @@ export function CTA() {
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button
+            asChild
             size="lg"
             className="group h-14 gap-2 rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary/90 hover:shadow-primary/30"
           >
-            Comece Grátis por 15 Dias
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <Link href="/register">
+              Comece Grátis por 15 Dias
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </Button>
           <Button
+            asChild
             variant="outline"
             size="lg"
             className="h-14 gap-2 rounded-xl border-border/60 px-8 text-base text-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5"
           >
-            Falar com um Especialista
+            <Link
+              href={`https://wa.me/5586998480162?text=${encodeURIComponent('Olá 👋, gostaria de falar com um especialista sobre o Artattoo. Pode me ajudar?')}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Falar com um Especialista
+            </Link>
           </Button>
         </div>
 

@@ -118,7 +118,7 @@ export function CatalogPreview({
       ) : null}
       {hasWhatsapp && (
         <Link
-          href={`https://wa.me/${whatsappPhone}`}
+          href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(`Olá, vim do catálogo do ${studioName} no Artattoo e gostaria de mais informações/ver um orçamento.`)}`}
           target="_blank"
           rel="noreferrer"
           className="fixed bottom-4 right-4 z-40 md:bottom-6 md:right-6"

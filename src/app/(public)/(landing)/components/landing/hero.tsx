@@ -57,11 +57,14 @@ export function Hero() {
         {/* CTAs */}
         <div className="flex animate-fade-in-up flex-col items-center justify-center gap-4 sm:flex-row [animation-delay:400ms]">
           <Button
+            asChild
             size="lg"
             className="group h-14 gap-2 rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary/90 hover:shadow-primary/30"
           >
-            Comece Grátis
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <Link href="/register">
+              Comece Grátis
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </Button>
           <Link href="#como-funciona">
             <Button

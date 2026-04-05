@@ -30,33 +30,31 @@ export function CtaSection({ slug, whatsappPhone }: CtaSectionProps) {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Button
-              asChild
-              size="lg"
-              className="min-w-50 text-base font-semibold shadow-lg shadow-primary/25"
-            >
-              <Link href={`/${slug}/budget`}>
+            <Link href={`/${slug}/budget`}>
+              <Button
+                size="lg"
+                className="min-w-50 text-base font-semibold shadow-lg shadow-primary/25"
+              >
                 Solicitar orçamento
                 <ArrowRightIcon className="ml-2 size-4" />
-              </Link>
-            </Button>
+              </Button>
+            </Link>
 
             {whatsappPhone && (
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="min-w-50 border-emerald-500/50 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 hover:text-emerald-700"
+              <Link
+                href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(`Olá 👋, vi sua página no Artattoo e gostaria de mais informações. Você pode me ajudar?`)}`}
+                target="_blank"
+                rel="noreferrer"
               >
-                <Link
-                  href={`https://wa.me/${whatsappPhone}`}
-                  target="_blank"
-                  rel="noreferrer"
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="min-w-50 border-emerald-500/50 bg-emerald-500/20 text-emerald-600 hover:bg-emerald-500/20 hover:text-emerald-700"
                 >
                   <MessageCircleIcon className="mr-2 size-5" />
                   Falar no WhatsApp
-                </Link>
-              </Button>
+                </Button>
+              </Link>
             )}
           </div>
         </div>

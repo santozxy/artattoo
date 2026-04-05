@@ -1,9 +1,12 @@
 "use client";
 
 import type { CatalogPromotionPreview } from "@/components/catalog/promotions";
+import PoweredBy from "@/components/ui/powered-by";
 import type { CatalogSettings } from "@/domains/catalog/types";
 import type { Review } from "@/domains/reviews/types";
 import type { UserBySlugStudio } from "@/domains/user/types";
+import { WhatsappButton } from "@/components/ui/whatsapp-button";
+import { LandingFooter } from "./footer";
 import { AboutSection } from "./sections/about";
 import { CtaSection } from "./sections/cta";
 import { GallerySection } from "./sections/gallery";
@@ -12,9 +15,6 @@ import { LocationSection } from "./sections/location";
 import { PromotionsSection } from "./sections/promotions";
 import { ReviewsSection } from "./sections/reviews";
 import { ServicesSection } from "./sections/services";
-import { WhatsappButton } from "./whatsapp-button";
-import { LandingFooter } from "./footer";
-import PoweredBy from "@/components/ui/powered-by";
 
 interface LandingPageProps {
   owner: UserBySlugStudio;
@@ -138,7 +138,14 @@ export function LandingPage({
         </div>
       </div>
 
-      {whatsappPhone && <WhatsappButton phone={whatsappPhone} />}
+      {whatsappPhone && (
+        <WhatsappButton
+          phone={whatsappPhone}
+          message={
+            `Olá ${owner.studio.name} 👋, vi sua página no Artattoo e gostaria de mais informações. Você pode me ajudar?`
+          }
+        />
+      )}
     </>
   );
 }

@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { plans, plansFeatures } from "@/utils/subscription";
 import { CheckSquareIcon, Sparkles, X } from "lucide-react";
+import Link from "next/link";
 
 interface PlanFeature {
   text: string;
@@ -110,6 +111,7 @@ export function Pricing() {
 
               {/* CTA */}
               <Button
+                asChild
                 className={`mb-8 w-full ${
                   plan.popular
                     ? "bg-primary text-primary-foreground hover:bg-primary/90"
@@ -117,8 +119,10 @@ export function Pricing() {
                 }`}
                 size="lg"
               >
-                {plan.name === "Pro" && <Sparkles className="mr-2 h-4 w-4" />}
-                {plan.cta}
+                <Link href={plan.name === "Starter" ? "/register" : "/login"}>
+                  {plan.name === "Pro" && <Sparkles className="mr-2 h-4 w-4" />}
+                  {plan.cta}
+                </Link>
               </Button>
 
               {/* Features */}
