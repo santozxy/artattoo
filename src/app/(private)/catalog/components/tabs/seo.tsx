@@ -49,7 +49,7 @@ export function SeoTab({ control, slug, studioName }: SeoTabProps) {
             <GlobeIcon className="size-4" />
             <span>seusite.com/{slug}</span>
           </div>
-          <p className="mt-1 text-lg font-medium text-blue-600">
+          <p className="mt-1 text-lg font-medium text-primary">
             {previewTitle}
           </p>
           <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">

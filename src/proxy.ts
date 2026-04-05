@@ -31,13 +31,11 @@ export default async function proxy(request: NextRequest) {
   const isPublicSlugBudgetCandidate =
     segments.length === 2 &&
     segments[1]?.toLowerCase() === "budget" &&
-    !!firstSegment &&
-    !reservedSingleSegments.has(firstSegment);
+    !!firstSegment;
   const isPublicSlugReviewCandidate =
     (segments.length === 2 || segments.length === 3) &&
     segments[1]?.toLowerCase() === "review" &&
-    !!firstSegment &&
-    !reservedSingleSegments.has(firstSegment);
+    !!firstSegment;
 
   const route = routeByPath.get(path);
 

@@ -2,6 +2,7 @@
 
 import { LandingPage } from "@/app/(public)/[slug]/components/landing-page";
 import { CatalogShell } from "@/app/(public)/[slug]/components/catalog-shell";
+import type { CatalogPromotionPreview } from "@/components/catalog/promotions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
@@ -32,12 +33,14 @@ interface CatalogEditorProps {
   user: User;
   initialSettings: CatalogSettings;
   initialReviews: Review[];
+  initialPromotions: CatalogPromotionPreview[];
 }
 
 export function CatalogEditor({
   user,
   initialSettings,
   initialReviews,
+  initialPromotions,
 }: CatalogEditorProps) {
   const { mutateAsync, isPending } = useServerAction<
     CatalogSettingsForm,
@@ -263,7 +266,7 @@ export function CatalogEditor({
                 <LandingPage
                   owner={previewOwner}
                   settings={previewSettings}
-                  promotions={[]}
+                  promotions={initialPromotions}
                   reviews={initialReviews}
                   address={formatAddress(previewOwner.studio.address)}
                 />

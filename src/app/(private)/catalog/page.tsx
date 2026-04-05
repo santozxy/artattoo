@@ -2,13 +2,14 @@ import {
   getCatalogSettings,
   getDefaultCatalogSettings,
 } from "@/domains/catalog/server";
+import { getActivePromotionsByStudioId } from "@/domains/promotions/server";
 import { getReviewsByStudioId } from "@/domains/reviews/server";
 import { getUser } from "@/domains/user/server";
+import { EyeIcon } from "lucide-react";
 import { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CatalogEditor } from "./components/editor";
-import { EyeIcon } from "lucide-react";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Catálogo",
@@ -22,10 +23,13 @@ export default async function CatalogPage() {
     redirect("/login");
   }
 
+  const [catalogSettingsData, reviews, promotions] = await Promise.all([
+    getCatalogSettings(user.id),
+    getReviewsByStudioId(user.id),
+    getActivePromotionsByStudioId(user.id),
+  ]);
   const catalogSettings =
-    (await getCatalogSettings(user.id)) ||
-    getDefaultCatalogSettings(user.id, user.studio.id);
-  const reviews = await getReviewsByStudioId(user.id);
+    catalogSettingsData || getDefaultCatalogSettings(user.id, user.studio.id);
 
   return (
     <>
@@ -48,6 +52,7 @@ export default async function CatalogPage() {
         user={user}
         initialSettings={catalogSettings}
         initialReviews={reviews.slice(0, 8)}
+        initialPromotions={promotions}
       />
     </>
   );
