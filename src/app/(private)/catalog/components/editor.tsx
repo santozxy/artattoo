@@ -248,6 +248,7 @@ export function CatalogEditor({
                 style={previewThemeStyle}
                 className={previewAppearanceClassName}
                 showParticles={previewSettings.appearance.showParticles}
+                particleColor={previewSettings.appearance.primaryColor}
               >
                 <LandingPage
                   owner={previewOwner}

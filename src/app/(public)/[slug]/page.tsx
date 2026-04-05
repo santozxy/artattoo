@@ -85,6 +85,7 @@ export default async function CatalogPage({ params }: PageProps) {
     <CatalogShell
       style={catalogThemeStyle}
       showParticles={settings.appearance.showParticles}
+      particleColor={settings.appearance.primaryColor}
     >
       <LandingPage
         owner={owner}

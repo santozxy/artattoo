@@ -20,7 +20,7 @@ type Particle = {
 
 export function LinearParticles({
   className,
-  color = "rgb(185, 138, 6,",
+  color = "#B98A06",
   quantity = 50,
   maxDistance = 130,
 }: LinearParticlesProps) {
@@ -70,7 +70,8 @@ export function LinearParticles({
 
         context.beginPath();
         context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        context.fillStyle = `${color}${particle.opacity})`;
+        context.fillStyle = color;
+        context.globalAlpha = particle.opacity;
         context.fill();
       }
 
@@ -84,12 +85,15 @@ export function LinearParticles({
             context.beginPath();
             context.moveTo(particles[i].x, particles[i].y);
             context.lineTo(particles[j].x, particles[j].y);
-            context.strokeStyle = `${color}${2 * (1 - distance / maxDistance)})`;
+            context.strokeStyle = color;
+            context.globalAlpha = 2 * (1 - distance / maxDistance);
             context.lineWidth = 0.5;
             context.stroke();
           }
         }
       }
+
+      context.globalAlpha = 1;
 
       animationId = window.requestAnimationFrame(animate);
     };
