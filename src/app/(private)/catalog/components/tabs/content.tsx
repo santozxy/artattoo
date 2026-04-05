@@ -23,32 +23,28 @@ export function ContentTab({ control, watch, setValue }: ContentTabProps) {
       { id: "masonry", name: "Masonry" },
       { id: "carousel", name: "Carrossel" },
     ],
-    []
+    [],
   );
 
   const showReviews = Boolean(
-    sections.find((section) => section.id === "reviews")?.enabled
+    sections.find((section) => section.id === "reviews")?.enabled,
   );
   const showGallery = Boolean(
-    sections.find((section) => section.id === "gallery")?.enabled
+    sections.find((section) => section.id === "gallery")?.enabled,
   );
 
-  const updateSectionVisibility = (sectionId: "reviews" | "gallery", enabled: boolean) => {
+  const updateSectionVisibility = (
+    sectionId: "reviews" | "gallery",
+    enabled: boolean,
+  ) => {
     const updatedSections = sections.map((section) =>
-      section.id === sectionId ? { ...section, enabled } : section
+      section.id === sectionId ? { ...section, enabled } : section,
     );
     setValue("sections", updatedSections, { shouldDirty: true });
   };
 
   return (
     <div className="space-y-6">
-      <div>
-        <h3 className="text-lg font-semibold">Conteúdo</h3>
-        <p className="text-sm text-muted-foreground">
-          Configure apenas as opções essenciais do seu catálogo
-        </p>
-      </div>
-
       <div className="space-y-4 rounded-lg border border-border/70 px-4 py-5">
         <p className="font-medium">Galeria</p>
         <div className="space-y-4">

@@ -13,34 +13,26 @@ interface SeoTabProps {
 
 export function SeoTab({ control, slug }: SeoTabProps) {
   return (
-    <div className="space-y-8">
-      <div>
-        <h3 className="text-lg font-semibold">SEO</h3>
-        <p className="text-sm text-muted-foreground">
-          Otimize sua página para mecanismos de busca
-        </p>
-      </div>
+    <div className="space-y-4 rounded-lg border border-border/70 px-4 py-5">
+      <p className="font-medium">SEO</p>
 
-      <div className="space-y-4">
-        <ControlledInput
-          control={control}
-          name="seoTitle"
-          label="Título da página"
-          placeholder="Ex: João Silva - Tatuador em São Paulo"
-        />
+      <ControlledInput
+        control={control}
+        name="seoTitle"
+        label="Título da página"
+        placeholder="Ex: João Silva - Tatuador em São Paulo"
+      />
 
-        <ControlledTextarea
-          control={control}
-          name="seoDescription"
-          label="Descrição da página"
-          placeholder="Ex: Tatuador especializado em realismo e black work. Mais de 10 anos de experiência. Agende seu orçamento!"
-        />
-      </div>
+      <ControlledTextarea
+        control={control}
+        name="seoDescription"
+        label="Descrição da página"
+        placeholder="Ex: Tatuador especializado em realismo e black work. Mais de 10 anos de experiência. Agende seu orçamento!"
+      />
 
-      {/* Preview */}
-      <div className="space-y-3">
+      <div className="space-y-3 rounded-md border border-border/70 bg-card p-4">
         <p className="text-sm font-medium">Preview no Google</p>
-        <div className="rounded-lg border border-border/70 bg-card p-4">
+        <div className="rounded-lg border border-border/60 bg-background p-4">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <GlobeIcon className="size-4" />
             <span>seusite.com/{slug}</span>
@@ -48,14 +40,14 @@ export function SeoTab({ control, slug }: SeoTabProps) {
           <p className="mt-1 text-lg font-medium text-blue-600">
             Título da sua página
           </p>
-          <p className="mt-0.5 text-sm text-muted-foreground line-clamp-2">
+          <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
             Descrição da sua página que aparecerá nos resultados de busca do
             Google...
           </p>
         </div>
       </div>
 
-      <div className="rounded-lg border border-border/70 bg-muted/30 p-4">
+      <div className="rounded-md border border-border/70 bg-muted/30 p-4">
         <p className="text-sm text-muted-foreground">
           <strong>Dica:</strong> Use palavras-chave relevantes como sua
           especialidade, cidade e tipo de trabalho para melhorar seu

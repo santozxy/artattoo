@@ -17,7 +17,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
       { id: "dark", name: "Escuro" },
       { id: "light", name: "Claro" },
     ],
-    []
+    [],
   );
 
   const fontStyleOptions = useMemo(
@@ -26,7 +26,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
       { id: "classic", name: "Clássico" },
       { id: "bold", name: "Ousado" },
     ],
-    []
+    [],
   );
 
   const borderRadiusOptions = useMemo(
@@ -36,7 +36,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
       { id: "medium", name: "Médio" },
       { id: "large", name: "Grande" },
     ],
-    []
+    [],
   );
 
   const colorOptions = useMemo(
@@ -56,25 +56,21 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
           </div>
         ),
       })),
-    []
+    [],
   );
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h3 className="text-lg font-semibold">Aparência</h3>
-        <p className="text-sm text-muted-foreground">
-          Personalize as cores e o estilo visual do seu catálogo
-        </p>
-      </div>
+    <div className="space-y-4 rounded-lg border border-border/70 px-4 py-5">
+      <p className="font-medium">Aparência</p>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <ControlledSelect
           control={control}
           name="appearance.theme"
           label="Tema"
           placeholder="Selecione o tema"
           options={themeOptions}
+          className="max-w-sm w-sm"
         />
 
         <ControlledCombobox
@@ -85,6 +81,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
           searchPlaceholder="Busque por nome (ex: dourado, verde neon)"
           noOptionsMessage="Nenhuma cor encontrada"
           options={colorOptions}
+          className="max-w-sm w-sm"
         />
 
         <ControlledSelect
@@ -93,6 +90,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
           label="Estilo de fonte"
           placeholder="Selecione o estilo"
           options={fontStyleOptions}
+          className="max-w-sm w-sm"
         />
 
         <ControlledSelect
@@ -101,9 +99,9 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
           label="Arredondamento de bordas"
           placeholder="Selecione o estilo"
           options={borderRadiusOptions}
+          className="max-w-sm w-sm"
         />
       </div>
-
     </div>
   );
 }

@@ -3,10 +3,7 @@
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+  CardContent
 } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
 import {
@@ -21,8 +18,7 @@ import {
 } from "@/domains/catalog/types";
 import type { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
-import { EyeIcon, SaveIcon, Settings2Icon, ShareIcon } from "lucide-react";
-import Link from "next/link";
+import { SaveIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { AppearanceTab } from "./tabs/appearance";
 import { ContentTab } from "./tabs/content";
@@ -77,7 +73,6 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
     },
   });
 
-  const catalogUrl = `/${user.studio.slug}`;
 
   const onSubmit = async (data: CatalogSettingsForm) => {
     await mutateAsync(data);
@@ -85,77 +80,11 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
 
   return (
     <div className="space-y-6">
-      <Card className="border-border/70 shadow-sm">
-        <CardHeader>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1">
-              <CardTitle className="text-xl">Catálogo</CardTitle>
-              <CardDescription>
-                Personalize seu catálogo público com as opções essenciais
-              </CardDescription>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" asChild>
-                <Link href={catalogUrl} target="_blank">
-                  <EyeIcon className="mr-1.5 size-4" />
-                  Visualizar
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  navigator.clipboard.writeText(
-                    `${window.location.origin}${catalogUrl}`
-                  );
-                }}
-              >
-                <ShareIcon className="mr-1.5 size-4" />
-                Copiar link
-              </Button>
-            </div>
-          </div>
-        </CardHeader>
-      </Card>
-
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        <div className="grid gap-6 xl:grid-cols-2">
-          <Card className="border-border/70 shadow-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Settings2Icon className="size-4" />
-                Aparência
-              </CardTitle>
-              <CardDescription>
-                Tema, fonte, cor primária e arredondamento das bordas
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <AppearanceTab control={control} />
-            </CardContent>
-          </Card>
-
-          <Card className="border-border/70 shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-base">Conteúdo</CardTitle>
-              <CardDescription>
-                Controle visibilidade, galeria e redes sociais
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ContentTab control={control} watch={watch} setValue={setValue} />
-            </CardContent>
-          </Card>
-        </div>
-
         <Card className="border-border/70 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-base">SEO</CardTitle>
-            <CardDescription>
-              Configure título e descrição para mecanismos de busca
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-6">
+            <AppearanceTab control={control} />
+            <ContentTab control={control} watch={watch} setValue={setValue} />
             <SeoTab control={control} slug={user.studio.slug} />
           </CardContent>
         </Card>
