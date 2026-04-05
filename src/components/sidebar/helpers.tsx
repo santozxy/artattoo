@@ -46,7 +46,7 @@ export const navItems = [
     href: "/promotions",
   },
   {
-    title: "Landing Page",
+    title: "Catálogo",
     icon: <BookImage />,
     href: "/catalog",
   },
@@ -74,7 +74,7 @@ export const identifierLinks: { [key: string]: string } = {
   "/clients": "Clientes",
   "/expenses": "Despesas",
   "/promotions": "Promoções",
-  "/catalog": "Landing Page",
+  "/catalog": "Catálogo",
   "/reviews": "Avaliações",
   "/whatsapp": "WhatsApp",
   "/reports": "Relatórios",

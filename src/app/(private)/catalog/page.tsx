@@ -5,8 +5,8 @@ import { redirect } from "next/navigation";
 import { CatalogEditor } from "./components/editor";
 
 export const metadata: Metadata = {
-  title: "Landing Page",
-  description: "Configure sua landing page personalizada",
+  title: "Catálogo",
+  description: "Configure seu catálogo personalizado",
 };
 
 export default async function CatalogPage() {

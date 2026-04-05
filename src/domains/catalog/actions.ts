@@ -13,9 +13,8 @@ import {
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
   DEFAULT_SECTIONS,
-  DEFAULT_SOCIAL_LINKS,
   type CatalogSettings,
-  type CatalogSettingsForm,
+  type CatalogSettingsForm
 } from "./types";
 
 const SETTINGS_DOC_ID = "settings";
@@ -43,6 +42,7 @@ export async function updateCatalog(
   try {
     const currentSettings = await getCatalogSettings(user.id);
     const previousWorkImages = currentSettings?.workImages || [];
+    const currentSections = currentSettings?.sections || DEFAULT_SECTIONS;
 
     // Processar imagens
     const existingUrls = data.workImages.filter(
@@ -54,15 +54,24 @@ export async function updateCatalog(
     const uploadedUrls = await uploadImages(newFiles, `${user.id}/catalog`);
     const workImages = [...existingUrls, ...uploadedUrls];
 
-    // Processar imagem de background do hero
-    let heroBackgroundImage = data.hero.backgroundImage;
-    if (heroBackgroundImage instanceof File) {
-      const [uploadedBg] = await uploadImages(
-        [heroBackgroundImage],
-        `${user.id}/catalog/hero`
-      );
-      heroBackgroundImage = uploadedBg;
-    }
+    const isReviewsEnabled =
+      data.sections.find((section) => section.id === "reviews")?.enabled ??
+      currentSections.find((section) => section.id === "reviews")?.enabled ??
+      true;
+    const isGalleryEnabled =
+      data.sections.find((section) => section.id === "gallery")?.enabled ??
+      currentSections.find((section) => section.id === "gallery")?.enabled ??
+      true;
+
+    const normalizedSections = DEFAULT_SECTIONS.map((section) => {
+      if (section.id === "reviews") {
+        return { ...section, enabled: isReviewsEnabled };
+      }
+      if (section.id === "gallery") {
+        return { ...section, enabled: isGalleryEnabled };
+      }
+      return section;
+    });
 
     // Deletar imagens removidas
     const nextImagesSet = new Set(workImages);
@@ -89,33 +98,32 @@ export async function updateCatalog(
         fontStyle: data.appearance.fontStyle || DEFAULT_APPEARANCE.fontStyle,
         borderRadius:
           data.appearance.borderRadius || DEFAULT_APPEARANCE.borderRadius,
-        showPoweredBy: data.appearance.showPoweredBy ?? true,
+        showPoweredBy: DEFAULT_APPEARANCE.showPoweredBy,
       },
-      sections: data.sections || DEFAULT_SECTIONS,
+      sections: normalizedSections,
       hero: {
-        layout: data.hero.layout || DEFAULT_HERO_SETTINGS.layout,
-        backgroundImage: heroBackgroundImage,
-        overlayOpacity: data.hero.overlayOpacity ?? 60,
-        showAvatar: data.hero.showAvatar ?? true,
-        showRating: data.hero.showRating ?? true,
-        showBadge: data.hero.showBadge ?? true,
-        badgeText: data.hero.badgeText || DEFAULT_HERO_SETTINGS.badgeText,
-        ctaText: data.hero.ctaText || DEFAULT_HERO_SETTINGS.ctaText,
-        ctaSecondaryText:
-          data.hero.ctaSecondaryText || DEFAULT_HERO_SETTINGS.ctaSecondaryText,
+        layout: DEFAULT_HERO_SETTINGS.layout,
+        backgroundImage: DEFAULT_HERO_SETTINGS.backgroundImage,
+        overlayOpacity: DEFAULT_HERO_SETTINGS.overlayOpacity,
+        showAvatar: DEFAULT_HERO_SETTINGS.showAvatar,
+        showRating: DEFAULT_HERO_SETTINGS.showRating,
+        showBadge: DEFAULT_HERO_SETTINGS.showBadge,
+        badgeText: DEFAULT_HERO_SETTINGS.badgeText,
+        ctaText: DEFAULT_HERO_SETTINGS.ctaText,
+        ctaSecondaryText: DEFAULT_HERO_SETTINGS.ctaSecondaryText,
       },
       gallery: {
         layout: data.gallery.layout || DEFAULT_GALLERY_SETTINGS.layout,
-        columns: data.gallery.columns || DEFAULT_GALLERY_SETTINGS.columns,
-        showCaptions: data.gallery.showCaptions ?? false,
+        columns: DEFAULT_GALLERY_SETTINGS.columns,
+        showCaptions: DEFAULT_GALLERY_SETTINGS.showCaptions,
       },
       workImages,
       cta: {
-        enabled: data.cta.enabled ?? true,
-        title: data.cta.title || DEFAULT_CTA_SETTINGS.title,
-        description: data.cta.description || DEFAULT_CTA_SETTINGS.description,
-        buttonText: data.cta.buttonText || DEFAULT_CTA_SETTINGS.buttonText,
-        showWhatsapp: data.cta.showWhatsapp ?? true,
+        enabled: DEFAULT_CTA_SETTINGS.enabled,
+        title: DEFAULT_CTA_SETTINGS.title,
+        description: DEFAULT_CTA_SETTINGS.description,
+        buttonText: DEFAULT_CTA_SETTINGS.buttonText,
+        showWhatsapp: DEFAULT_CTA_SETTINGS.showWhatsapp,
       },
       socialLinks: {
         instagram: data.socialLinks.instagram || null,
@@ -145,7 +153,7 @@ export async function updateCatalog(
 
     return {
       status: StatusServer.success,
-      message: "Configurações da landing page atualizadas com sucesso!",
+      message: "Configurações do catálogo atualizadas com sucesso!",
       data: updatedSettings || getDefaultCatalogSettings(user.id, user.studio.id),
     };
   } catch (error) {

@@ -1,5 +1,9 @@
 import { Header } from "@/components/catalog/header";
 import PoweredBy from "@/components/ui/powered-by";
+import {
+  getCatalogSettingsBySlug,
+  getDefaultCatalogSettings,
+} from "@/domains/catalog/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { notFound } from "next/navigation";
@@ -12,14 +16,18 @@ export default async function PublicBudget({
 }) {
   const { slug } = await params;
   const user = await getUserBySlugStudio(slug);
-  const budgetThemeStyle = getStyleForCatalogColor(
-    user?.catalog?.primaryColor,
-    user?.catalog?.theme,
-  );
 
   if (!user) {
     return notFound();
   }
+
+  const catalogSettings = await getCatalogSettingsBySlug(slug);
+  const settings =
+    catalogSettings || getDefaultCatalogSettings(user.id, user.studio.id);
+  const budgetThemeStyle = getStyleForCatalogColor(
+    settings.appearance.primaryColor,
+    settings.appearance.theme,
+  );
 
   if (!user.subscription.isTrial && !user.subscription.isSubscribed) {
     return (

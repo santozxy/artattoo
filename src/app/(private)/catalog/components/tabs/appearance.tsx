@@ -2,7 +2,6 @@
 
 import { ControlledCombobox } from "@/components/form/controllers/controlled-combobox";
 import { ControlledSelect } from "@/components/form/controllers/controlled-select";
-import { ControlledSwitch } from "@/components/form/controllers/controlled-switch";
 import type { CatalogSettingsForm } from "@/domains/catalog/types";
 import { catalogNamedColorOptions } from "@/utils/colors";
 import { useMemo } from "react";
@@ -65,7 +64,7 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
       <div>
         <h3 className="text-lg font-semibold">Aparência</h3>
         <p className="text-sm text-muted-foreground">
-          Personalize as cores e o estilo visual da sua landing page
+          Personalize as cores e o estilo visual do seu catálogo
         </p>
       </div>
 
@@ -105,15 +104,6 @@ export function AppearanceTab({ control }: AppearanceTabProps) {
         />
       </div>
 
-      <div className="space-y-4 rounded-lg border border-border/70 p-4">
-        <h4 className="font-medium">Outras opções</h4>
-        <ControlledSwitch
-          control={control}
-          name="appearance.showPoweredBy"
-          label="Exibir 'Powered by ArtaTTOO'"
-          description="Mostra um selo discreto no rodapé da página"
-        />
-      </div>
     </div>
   );
 }

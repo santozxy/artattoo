@@ -8,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { updateCatalog } from "@/domains/catalog/actions";
 import {
   DEFAULT_APPEARANCE,
@@ -22,20 +21,11 @@ import {
 } from "@/domains/catalog/types";
 import type { User } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
-import {
-  ExternalLinkIcon,
-  EyeIcon,
-  LayoutIcon,
-  PaletteIcon,
-  SaveIcon,
-  Settings2Icon,
-  ShareIcon,
-} from "lucide-react";
+import { EyeIcon, SaveIcon, Settings2Icon, ShareIcon } from "lucide-react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { AppearanceTab } from "./tabs/appearance";
 import { ContentTab } from "./tabs/content";
-import { SectionsTab } from "./tabs/sections";
 import { SeoTab } from "./tabs/seo";
 
 interface CatalogEditorProps {
@@ -95,14 +85,13 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <Card className="border-border/70 shadow-sm">
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <CardTitle className="text-xl">Landing Page</CardTitle>
+              <CardTitle className="text-xl">Catálogo</CardTitle>
               <CardDescription>
-                Configure sua página pública para atrair novos clientes
+                Personalize seu catálogo público com as opções essenciais
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
@@ -129,66 +118,48 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
         </CardHeader>
       </Card>
 
-      {/* Editor */}
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <div className="grid gap-6 xl:grid-cols-2">
+          <Card className="border-border/70 shadow-sm">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Settings2Icon className="size-4" />
+                Aparência
+              </CardTitle>
+              <CardDescription>
+                Tema, fonte, cor primária e arredondamento das bordas
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <AppearanceTab control={control} />
+            </CardContent>
+          </Card>
+
+          <Card className="border-border/70 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-base">Conteúdo</CardTitle>
+              <CardDescription>
+                Controle visibilidade, galeria e redes sociais
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ContentTab control={control} watch={watch} setValue={setValue} />
+            </CardContent>
+          </Card>
+        </div>
+
         <Card className="border-border/70 shadow-sm">
-          <CardContent className="p-0">
-            <Tabs defaultValue="appearance" className="w-full">
-              <div className="border-b border-border/70 px-4 pt-4">
-                <TabsList className="h-auto w-full justify-start gap-1 bg-transparent p-0">
-                  <TabsTrigger
-                    value="appearance"
-                    className="rounded-b-none border-b-2 border-transparent px-4 py-2.5 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none"
-                  >
-                    <PaletteIcon className="mr-1.5 size-4" />
-                    Aparência
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="sections"
-                    className="rounded-b-none border-b-2 border-transparent px-4 py-2.5 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none"
-                  >
-                    <LayoutIcon className="mr-1.5 size-4" />
-                    Seções
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="content"
-                    className="rounded-b-none border-b-2 border-transparent px-4 py-2.5 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none"
-                  >
-                    <Settings2Icon className="mr-1.5 size-4" />
-                    Conteúdo
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="seo"
-                    className="rounded-b-none border-b-2 border-transparent px-4 py-2.5 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none"
-                  >
-                    <ExternalLinkIcon className="mr-1.5 size-4" />
-                    SEO
-                  </TabsTrigger>
-                </TabsList>
-              </div>
-
-              <div className="p-6">
-                <TabsContent value="appearance" className="m-0">
-                  <AppearanceTab control={control} />
-                </TabsContent>
-
-                <TabsContent value="sections" className="m-0">
-                  <SectionsTab control={control} watch={watch} setValue={setValue} />
-                </TabsContent>
-
-                <TabsContent value="content" className="m-0">
-                  <ContentTab control={control} />
-                </TabsContent>
-
-                <TabsContent value="seo" className="m-0">
-                  <SeoTab control={control} slug={user.studio.slug} />
-                </TabsContent>
-              </div>
-            </Tabs>
+          <CardHeader>
+            <CardTitle className="text-base">SEO</CardTitle>
+            <CardDescription>
+              Configure título e descrição para mecanismos de busca
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <SeoTab control={control} slug={user.studio.slug} />
           </CardContent>
         </Card>
 
-        {/* Save Button */}
         {isDirty && (
           <div className="fixed bottom-6 right-6 z-50">
             <Button
@@ -199,7 +170,7 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
               className="shadow-lg"
             >
               <SaveIcon className="mr-2 size-4" />
-              {isSubmitting || isPending ? "Salvando..." : "Salvar alterações"}
+              {isSubmitting || isPending ? "Salvando..." : "Salvar catálogo"}
             </Button>
           </div>
         )}

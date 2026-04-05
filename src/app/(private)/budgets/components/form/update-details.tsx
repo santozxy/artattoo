@@ -19,7 +19,7 @@ import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { bodyPlacements } from "@/utils/budget";
 import { Service, services } from "@/utils/services";
 import { useEffect, useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
 interface BudgetUpdateDetailsProps {
   studioId: string;
@@ -75,7 +75,6 @@ export function BudgetUpdateDetails({
   const {
     control,
     handleSubmit,
-    watch,
     setValue,
     formState: { isDirty },
   } = useForm<BudgetUpdateDetailsForm>({
@@ -89,8 +88,8 @@ export function BudgetUpdateDetails({
     },
   });
 
-  const selectedService = watch("service");
-  const selectedBodyPlacement = watch("bodyPlacement");
+  const selectedService = useWatch({ control, name: "service" });
+  const selectedBodyPlacement = useWatch({ control, name: "bodyPlacement" });
   const isTattooService =
     selectedService === Service.tattoo ||
     selectedService === Service.micropigmentation ||

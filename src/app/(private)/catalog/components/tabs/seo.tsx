@@ -1,7 +1,7 @@
 "use client";
 
 import { ControlledInput } from "@/components/form/controllers/controlled-input";
-import { ControlledTextArea } from "@/components/form/controllers/controlled-text-area";
+import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import type { CatalogSettingsForm } from "@/domains/catalog/types";
 import { GlobeIcon } from "lucide-react";
 import type { Control } from "react-hook-form";
@@ -29,7 +29,7 @@ export function SeoTab({ control, slug }: SeoTabProps) {
           placeholder="Ex: João Silva - Tatuador em São Paulo"
         />
 
-        <ControlledTextArea
+        <ControlledTextarea
           control={control}
           name="seoDescription"
           label="Descrição da página"

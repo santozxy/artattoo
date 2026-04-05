@@ -108,7 +108,9 @@ export interface CatalogSettings {
 export interface CatalogSettingsForm {
   appearance: AppearanceSettings;
   sections: LandingSection[];
-  hero: HeroSettings;
+  hero: Omit<HeroSettings, "backgroundImage"> & {
+    backgroundImage: string | File | null;
+  };
   gallery: GallerySettings;
   workImages: Array<string | File>;
   cta: CtaSettings;
