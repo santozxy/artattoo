@@ -6,13 +6,9 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { auth as authClient } from "@/lib/firebase/firebase";
 import {
-    FirebaseAuthError,
-    handleFirebaseAuthError,
+  FirebaseAuthError,
+  handleFirebaseAuthError,
 } from "@/lib/firebase/handle-firebase-auth-error";
-import {
-    DEFAULT_CATALOG_PRIMARY_COLOR,
-    DEFAULT_CATALOG_THEME_MODE,
-} from "@/utils/catalog";
 import { createSlug } from "@/utils/text";
 import { auth } from "firebase-admin";
 import { signInWithEmailAndPassword } from "firebase/auth";
@@ -32,12 +28,6 @@ export async function createUser(data: CreateUser) {
       ...data,
       role: Role.Admin,
       active: true,
-      catalog: {
-        theme: DEFAULT_CATALOG_THEME_MODE,
-        workImages: [],
-        primaryColor: DEFAULT_CATALOG_PRIMARY_COLOR,
-        showReviewsSection: true,
-      },
       studio: {
         ...data.studio,
         slug: createSlug(data.studio.name),

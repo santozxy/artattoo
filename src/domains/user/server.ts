@@ -5,9 +5,9 @@ import { timestampToDate } from "@/utils/firebase";
 import { redirect } from "next/navigation";
 import { Role } from "./enums";
 import {
+  SocialLinks,
   User,
   UserBySlugStudio,
-  UserSocialLinks,
   WhatsappSettings,
 } from "./types";
 
@@ -26,8 +26,8 @@ function normalizeWhatsappSettings(
 }
 
 function normalizeUserSocialLinks(
-  socialLinks: Partial<UserSocialLinks> | undefined,
-): UserSocialLinks {
+  socialLinks: Partial<SocialLinks> | undefined,
+): SocialLinks {
   return {
     instagram: socialLinks?.instagram ?? null,
     facebook: socialLinks?.facebook ?? null,

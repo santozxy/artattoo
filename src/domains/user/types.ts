@@ -37,11 +37,13 @@ export interface User {
   updatedAt: Date | null;
   active: boolean;
   services: Service[]; // Serviços oferecidos pelo estúdio
-  socialLinks: UserSocialLinks;
+  socialLinks: SocialLinks;
 }
 
-export interface CreateUser
-  extends Omit<User, "id" | "createdAt" | "password"> {
+export interface CreateUser extends Omit<
+  User,
+  "id" | "createdAt" | "password"
+> {
   password: string;
   confirmPassword?: string;
 }
@@ -56,7 +58,7 @@ export interface UpdateProfile {
   bio: string | null;
   birthday: string | null;
   services: Service[];
-  socialLinks: UserSocialLinks;
+  socialLinks: SocialLinks;
 }
 
 export interface UpdateStudioData {
@@ -132,7 +134,7 @@ export interface UserBySlugStudio {
   imageUrl: string | null;
   bio: string | null;
   services: Service[];
-  socialLinks: UserSocialLinks;
+  socialLinks: SocialLinks;
   studio: Studio;
   subscription: {
     isSubscribed: boolean;
@@ -140,7 +142,7 @@ export interface UserBySlugStudio {
   };
 }
 
-export interface UserSocialLinks {
+export interface SocialLinks {
   instagram: string | null;
   facebook: string | null;
   tiktok: string | null;

@@ -1,11 +1,11 @@
 "use client";
 
 import PoweredBy from "@/components/ui/powered-by";
-import type { UserSocialLinks } from "@/domains/user/types";
+import type { SocialLinks } from "@/domains/user/types";
 import Link from "next/link";
 
 interface LandingFooterProps {
-  socialLinks: UserSocialLinks;
+  socialLinks: SocialLinks;
 }
 
 export function LandingFooter({ socialLinks }: LandingFooterProps) {
