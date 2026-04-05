@@ -6,7 +6,7 @@ import type { CatalogSettings } from "@/domains/catalog/types";
 import type { UserBySlugStudio } from "@/domains/user/types";
 import { styleLabel } from "@/utils/styles";
 import { getUserInitials } from "@/utils/text";
-import { ArrowDownIcon, SparklesIcon, StarIcon } from "lucide-react";
+import { SparklesIcon, StarIcon } from "lucide-react";
 import Link from "next/link";
 
 interface HeroSectionProps {
@@ -151,9 +151,14 @@ export function HeroSection({
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden sm:block">
-          <div className="rounded-full border border-border/50 bg-card/60 p-2 backdrop-blur-sm">
-            <ArrowDownIcon className="size-5 text-muted-foreground" />
+        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 animate-fade-in [animation-delay:1s]">
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-xs text-muted-foreground">
+              Role para baixo
+            </span>
+            <div className="h-10 w-6 rounded-full border-2 border-muted-foreground/30 p-1">
+              <div className="mx-auto h-2 w-1.5 animate-bounce rounded-full bg-primary" />
+            </div>
           </div>
         </div>
       </div>

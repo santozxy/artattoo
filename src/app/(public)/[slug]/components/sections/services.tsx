@@ -51,7 +51,11 @@ export function ServicesSection({ services, slug }: ServicesSectionProps) {
           </h2>
         </div>
 
-        <Button asChild variant="outline" className="bg-card/60 backdrop-blur-sm">
+        <Button
+          asChild
+          variant="outline"
+          className="bg-card/60 backdrop-blur-sm"
+        >
           <Link href={`/${slug}/budget`}>
             Solicitar orçamento
             <ArrowRightIcon className="ml-2 size-4" />
@@ -78,7 +82,7 @@ export function ServicesSection({ services, slug }: ServicesSectionProps) {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent md:bg-gradient-to-r" />
+                  <div className="absolute inset-0 bg-linear-to-t from-card via-transparent to-transparent md:bg-linear-to-r" />
                 </div>
 
                 <div className="p-6">

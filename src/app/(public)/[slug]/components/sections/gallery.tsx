@@ -37,6 +37,17 @@ export function GallerySection({ images, gallerySettings }: GallerySectionProps)
     }
   };
 
+  const getMasonryCols = () => {
+    switch (gallerySettings.columns) {
+      case 2:
+        return "columns-2";
+      case 4:
+        return "columns-2 sm:columns-4";
+      default:
+        return "columns-2 sm:columns-3";
+    }
+  };
+
   return (
     <section id="gallery" className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700">
       <div className="flex items-center gap-3 mb-8">
@@ -55,6 +66,58 @@ export function GallerySection({ images, gallerySettings }: GallerySectionProps)
           <p className="text-muted-foreground">
             Nenhum trabalho adicionado ainda.
           </p>
+        </div>
+      ) : gallerySettings.layout === "carousel" ? (
+        <div className="overflow-x-auto pb-2">
+          <div className="flex snap-x snap-mandatory gap-3">
+            {images.map((imageUrl, index) => (
+              <button
+                key={`${imageUrl}-${index}`}
+                type="button"
+                onClick={() => setSelectedIndex(index)}
+                className="group relative aspect-square min-w-[78%] snap-start overflow-hidden rounded-2xl border border-border/50 bg-card/60 transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10 sm:min-w-[44%] lg:min-w-[31%]"
+                aria-label={`Ver imagem ${index + 1}`}
+              >
+                <Image
+                  src={imageUrl}
+                  alt={`Trabalho ${index + 1}`}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 32vw"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+                  Ver em tamanho real
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : gallerySettings.layout === "masonry" ? (
+        <div className={cn("gap-3", getMasonryCols())}>
+          {images.map((imageUrl, index) => (
+            <button
+              key={`${imageUrl}-${index}`}
+              type="button"
+              onClick={() => setSelectedIndex(index)}
+              className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-border/50 bg-card/60 transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
+              aria-label={`Ver imagem ${index + 1}`}
+            >
+              <div className="relative aspect-4/5 w-full">
+                <Image
+                  src={imageUrl}
+                  alt={`Trabalho ${index + 1}`}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+                  Ver em tamanho real
+                </span>
+              </div>
+            </button>
+          ))}
         </div>
       ) : (
         <div className={cn("grid gap-3", getGridCols())}>

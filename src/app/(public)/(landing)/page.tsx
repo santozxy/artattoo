@@ -19,7 +19,6 @@ export default function LandingPage() {
       <AIShowcase />
       <HowItWorks />
       <Pricing />
-      {/* <Testimonials /> */}
       <FAQ />
       <CTA />
       <Footer />

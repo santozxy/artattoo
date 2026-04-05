@@ -25,7 +25,7 @@ export function CtaSection({
       id="cta"
       className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700"
     >
-      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-8 sm:p-12">
+      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-linear-to-br from-primary/10 via-primary/5 to-transparent p-8 sm:p-12">
         {/* Background decorations */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-primary/15 blur-3xl" />
@@ -48,7 +48,7 @@ export function CtaSection({
               <Button
                 asChild
                 size="lg"
-                className="min-w-[200px] text-base font-semibold shadow-lg shadow-primary/25"
+                className="min-w-50 text-base font-semibold shadow-lg shadow-primary/25"
               >
                 <Link href={`/${slug}/budget`}>
                   {ctaSettings.buttonText}
@@ -62,7 +62,7 @@ export function CtaSection({
                 asChild
                 variant="outline"
                 size="lg"
-                className="min-w-[200px] border-emerald-500/50 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 hover:text-emerald-700"
+                className="min-w-50 border-emerald-500/50 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 hover:text-emerald-700"
               >
                 <Link
                   href={`https://wa.me/${whatsappPhone}`}

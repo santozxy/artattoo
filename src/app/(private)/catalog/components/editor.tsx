@@ -1,6 +1,7 @@
 "use client";
 
 import { LandingPage } from "@/app/(public)/[slug]/components/landing-page";
+import { CatalogShell } from "@/app/(public)/[slug]/components/catalog-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
@@ -18,6 +19,7 @@ import type { User, UserBySlugStudio } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
+import { cn } from "@/lib/utils";
 import { SaveIcon } from "lucide-react";
 import { useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -116,7 +118,9 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
         order: watchedSection?.order ?? section.order,
         customTitle: watchedSection?.customTitle ?? section.customTitle ?? null,
         customDescription:
-          watchedSection?.customDescription ?? section.customDescription ?? null,
+          watchedSection?.customDescription ??
+          section.customDescription ??
+          null,
       };
     });
 
@@ -126,7 +130,8 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
         theme: appearance?.theme ?? initialSettings.appearance.theme,
         primaryColor:
           appearance?.primaryColor ?? initialSettings.appearance.primaryColor,
-        fontStyle: appearance?.fontStyle ?? initialSettings.appearance.fontStyle,
+        fontStyle:
+          appearance?.fontStyle ?? initialSettings.appearance.fontStyle,
         borderRadius:
           appearance?.borderRadius ?? initialSettings.appearance.borderRadius,
         showPoweredBy:
@@ -137,12 +142,14 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
       gallery: {
         layout: gallery?.layout ?? initialSettings.gallery.layout,
         columns: gallery?.columns ?? initialSettings.gallery.columns,
-        showCaptions: gallery?.showCaptions ?? initialSettings.gallery.showCaptions,
+        showCaptions:
+          gallery?.showCaptions ?? initialSettings.gallery.showCaptions,
       },
       workImages: previewImages,
       cta: initialSettings.cta,
       socialLinks: {
-        instagram: socialLinks?.instagram ?? initialSettings.socialLinks.instagram,
+        instagram:
+          socialLinks?.instagram ?? initialSettings.socialLinks.instagram,
         facebook: socialLinks?.facebook ?? initialSettings.socialLinks.facebook,
         tiktok: socialLinks?.tiktok ?? initialSettings.socialLinks.tiktok,
         youtube: socialLinks?.youtube ?? initialSettings.socialLinks.youtube,
@@ -161,6 +168,29 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
       ),
     [previewSettings.appearance.primaryColor, previewSettings.appearance.theme],
   );
+
+  const previewAppearanceClassName = useMemo(() => {
+    const fontClass =
+      previewSettings.appearance.fontStyle === "classic"
+        ? "font-serif"
+        : previewSettings.appearance.fontStyle === "bold"
+          ? "font-(family-name:--font-unbounded)"
+          : "font-sans";
+
+    const radiusClass =
+      previewSettings.appearance.borderRadius === "none"
+        ? "[--radius:0rem]"
+        : previewSettings.appearance.borderRadius === "small"
+          ? "[--radius:0.45rem]"
+          : previewSettings.appearance.borderRadius === "medium"
+            ? "[--radius:0.65rem]"
+            : "[--radius:1rem]";
+
+    return cn(fontClass, radiusClass);
+  }, [
+    previewSettings.appearance.borderRadius,
+    previewSettings.appearance.fontStyle,
+  ]);
 
   const onSubmit = async (data: CatalogSettingsForm) => {
     await mutateAsync(data);
@@ -182,17 +212,20 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
             <CardTitle className="text-base">Preview do catálogo</CardTitle>
           </CardHeader>
           <CardContent>
-            <div
-              className="overflow-hidden rounded-xl border border-border/70"
-              style={previewThemeStyle}
-            >
-              <LandingPage
-                owner={previewOwner}
-                settings={previewSettings}
-                promotions={[]}
-                reviews={[]}
-                address={formatAddress(previewOwner.studio.address)}
-              />
+            <div className="overflow-hidden rounded-xl border border-border/70">
+              <CatalogShell
+                embedded
+                style={previewThemeStyle}
+                className={previewAppearanceClassName}
+              >
+                <LandingPage
+                  owner={previewOwner}
+                  settings={previewSettings}
+                  promotions={[]}
+                  reviews={[]}
+                  address={formatAddress(previewOwner.studio.address)}
+                />
+              </CatalogShell>
             </div>
           </CardContent>
         </Card>

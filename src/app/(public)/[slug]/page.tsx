@@ -11,6 +11,7 @@ import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CatalogShell } from "./components/catalog-shell";
 import { LandingPage } from "./components/landing-page";
 
 function mapPromotionToPreview(promotion: Promotion): CatalogPromotionPreview {
@@ -81,27 +82,14 @@ export default async function CatalogPage({ params }: PageProps) {
   );
 
   return (
-    <main
-      className="relative min-h-screen overflow-hidden bg-background"
-      style={catalogThemeStyle}
-    >
-      {/* Background Elements */}
-      <div className="pointer-events-none fixed inset-0">
-        <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-primary/15 blur-3xl" />
-        <div className="absolute -right-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/8 blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-size-[40px_40px]" />
-      </div>
-
-      <div className="relative">
-        <LandingPage
-          owner={owner}
-          settings={settings}
-          promotions={promotions.map(mapPromotionToPreview)}
-          reviews={reviews.slice(0, 8)}
-          address={formatAddress(owner.studio.address)}
-        />
-      </div>
-    </main>
+    <CatalogShell style={catalogThemeStyle}>
+      <LandingPage
+        owner={owner}
+        settings={settings}
+        promotions={promotions.map(mapPromotionToPreview)}
+        reviews={reviews.slice(0, 8)}
+        address={formatAddress(owner.studio.address)}
+      />
+    </CatalogShell>
   );
 }
