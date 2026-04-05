@@ -1,10 +1,8 @@
 "use client";
 
+import { LandingPage } from "@/app/(public)/[slug]/components/landing-page";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { updateCatalog } from "@/domains/catalog/actions";
 import {
   DEFAULT_APPEARANCE,
@@ -16,10 +14,13 @@ import {
   type CatalogSettings,
   type CatalogSettingsForm,
 } from "@/domains/catalog/types";
-import type { User } from "@/domains/user/types";
+import type { User, UserBySlugStudio } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
+import { getStyleForCatalogColor } from "@/utils/catalog";
+import { formatAddress } from "@/utils/location";
 import { SaveIcon } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { useMemo } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { AppearanceTab } from "./tabs/appearance";
 import { ContentTab } from "./tabs/content";
 import { SeoTab } from "./tabs/seo";
@@ -73,6 +74,93 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
     },
   });
 
+  const values = useWatch({ control });
+
+  const previewOwner = useMemo<UserBySlugStudio>(
+    () => ({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      phone: "",
+      imageUrl: user.imageUrl,
+      bio: user.bio,
+      services: user.services,
+      studio: {
+        ...user.studio,
+        phone: "",
+        styles: user.studio.styles || [],
+      },
+      subscription: {
+        isSubscribed: true,
+        isTrial: true,
+      },
+    }),
+    [user],
+  );
+
+  const previewSettings = useMemo<CatalogSettings>(() => {
+    const previewImages = (values.workImages || [])
+      .map((image) => (typeof image === "string" ? image : ""))
+      .filter(Boolean);
+    const appearance = values.appearance;
+    const gallery = values.gallery;
+    const socialLinks = values.socialLinks;
+    const watchedSections = values.sections;
+    const normalizedSections = initialSettings.sections.map((section) => {
+      const watchedSection = watchedSections?.find(
+        (item) => item?.id === section.id,
+      );
+      return {
+        ...section,
+        enabled: watchedSection?.enabled ?? section.enabled,
+        order: watchedSection?.order ?? section.order,
+        customTitle: watchedSection?.customTitle ?? section.customTitle ?? null,
+        customDescription:
+          watchedSection?.customDescription ?? section.customDescription ?? null,
+      };
+    });
+
+    return {
+      ...initialSettings,
+      appearance: {
+        theme: appearance?.theme ?? initialSettings.appearance.theme,
+        primaryColor:
+          appearance?.primaryColor ?? initialSettings.appearance.primaryColor,
+        fontStyle: appearance?.fontStyle ?? initialSettings.appearance.fontStyle,
+        borderRadius:
+          appearance?.borderRadius ?? initialSettings.appearance.borderRadius,
+        showPoweredBy:
+          appearance?.showPoweredBy ?? initialSettings.appearance.showPoweredBy,
+      },
+      sections: normalizedSections,
+      hero: initialSettings.hero,
+      gallery: {
+        layout: gallery?.layout ?? initialSettings.gallery.layout,
+        columns: gallery?.columns ?? initialSettings.gallery.columns,
+        showCaptions: gallery?.showCaptions ?? initialSettings.gallery.showCaptions,
+      },
+      workImages: previewImages,
+      cta: initialSettings.cta,
+      socialLinks: {
+        instagram: socialLinks?.instagram ?? initialSettings.socialLinks.instagram,
+        facebook: socialLinks?.facebook ?? initialSettings.socialLinks.facebook,
+        tiktok: socialLinks?.tiktok ?? initialSettings.socialLinks.tiktok,
+        youtube: socialLinks?.youtube ?? initialSettings.socialLinks.youtube,
+        twitter: socialLinks?.twitter ?? initialSettings.socialLinks.twitter,
+      },
+      seoTitle: values.seoTitle || null,
+      seoDescription: values.seoDescription || null,
+    };
+  }, [initialSettings, values]);
+
+  const previewThemeStyle = useMemo(
+    () =>
+      getStyleForCatalogColor(
+        previewSettings.appearance.primaryColor,
+        previewSettings.appearance.theme,
+      ),
+    [previewSettings.appearance.primaryColor, previewSettings.appearance.theme],
+  );
 
   const onSubmit = async (data: CatalogSettingsForm) => {
     await mutateAsync(data);
@@ -86,6 +174,26 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
             <AppearanceTab control={control} />
             <ContentTab control={control} watch={watch} setValue={setValue} />
             <SeoTab control={control} slug={user.studio.slug} />
+          </CardContent>
+        </Card>
+
+        <Card className="border-border/70 shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-base">Preview do catálogo</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div
+              className="overflow-hidden rounded-xl border border-border/70"
+              style={previewThemeStyle}
+            >
+              <LandingPage
+                owner={previewOwner}
+                settings={previewSettings}
+                promotions={[]}
+                reviews={[]}
+                address={formatAddress(previewOwner.studio.address)}
+              />
+            </div>
           </CardContent>
         </Card>
 
