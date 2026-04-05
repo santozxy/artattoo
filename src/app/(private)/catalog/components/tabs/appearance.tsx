@@ -6,38 +6,23 @@ import { Switch } from "@/components/ui/switch";
 import type { CatalogSettingsForm } from "@/domains/catalog/types";
 import { catalogNamedColorOptions } from "@/utils/colors";
 import { useMemo } from "react";
-import type { Control, UseFormSetValue, UseFormWatch } from "react-hook-form";
+import { useWatch, type Control, type UseFormSetValue } from "react-hook-form";
 
 interface AppearanceTabProps {
   control: Control<CatalogSettingsForm>;
-  watch: UseFormWatch<CatalogSettingsForm>;
   setValue: UseFormSetValue<CatalogSettingsForm>;
 }
 
 export function AppearanceTab({
   control,
-  watch,
   setValue,
 }: AppearanceTabProps) {
-  const sections = watch("sections");
-  const showParticles = Boolean(watch("appearance.showParticles"));
-
-  const showReviews = Boolean(
-    sections.find((section) => section.id === "reviews")?.enabled,
+  const showParticles = Boolean(
+    useWatch({ control, name: "appearance.showParticles" }),
   );
-  const showGallery = Boolean(
-    sections.find((section) => section.id === "gallery")?.enabled,
-  );
+  const showGallery = Boolean(useWatch({ control, name: "appearance.showGallery" }));
+  const showReviews = Boolean(useWatch({ control, name: "appearance.showReviews" }));
 
-  const updateSectionVisibility = (
-    sectionId: "reviews" | "gallery",
-    enabled: boolean,
-  ) => {
-    const updatedSections = sections.map((section) =>
-      section.id === sectionId ? { ...section, enabled } : section,
-    );
-    setValue("sections", updatedSections, { shouldDirty: true });
-  };
 
   const themeOptions = useMemo(
     () => [
@@ -140,7 +125,9 @@ export function AppearanceTab({
         <Switch
           checked={showGallery}
           onCheckedChange={(checked) =>
-            updateSectionVisibility("gallery", checked)
+            setValue("appearance.showGallery", checked, {
+              shouldDirty: true,
+            })
           }
         />
       </div>
@@ -155,7 +142,9 @@ export function AppearanceTab({
         <Switch
           checked={showReviews}
           onCheckedChange={(checked) =>
-            updateSectionVisibility("reviews", checked)
+            setValue("appearance.showReviews", checked, {
+              shouldDirty: true,
+            })
           }
         />
       </div>

@@ -4,7 +4,6 @@ import type { CatalogPromotionPreview } from "@/components/catalog/promotions";
 import type { CatalogSettings } from "@/domains/catalog/types";
 import type { Review } from "@/domains/reviews/types";
 import type { UserBySlugStudio } from "@/domains/user/types";
-import { useMemo } from "react";
 import { AboutSection } from "./sections/about";
 import { CtaSection } from "./sections/cta";
 import { GallerySection } from "./sections/gallery";
@@ -32,18 +31,10 @@ export function LandingPage({
   reviews,
   address,
 }: LandingPageProps) {
-  const sortedSections = useMemo(
-    () =>
-      [...settings.sections]
-        .filter((s) => s.enabled)
-        .sort((a, b) => a.order - b.order),
-    [settings.sections],
-  );
-
-  const reviewsAverage = useMemo(() => {
+  const reviewsAverage = (() => {
     if (!reviews.length) return null;
     return reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
-  }, [reviews]);
+  })();
 
   const whatsappPhone = (owner.studio.phone || owner.phone)?.replace(/\D/g, "");
 
@@ -70,19 +61,19 @@ export function LandingPage({
           />
         );
       case "gallery":
-        return (
+        return settings.appearance.showGallery ? (
           <GallerySection
             key="gallery"
             images={settings.workImages}
             gallerySettings={settings.gallery}
           />
-        );
+        ) : null;
       case "promotions":
         return promotions.length > 0 ? (
           <PromotionsSection key="promotions" promotions={promotions} />
         ) : null;
       case "reviews":
-        return reviews.length > 0 ? (
+        return settings.appearance.showReviews && reviews.length > 0 ? (
           <ReviewsSection key="reviews" reviews={reviews} />
         ) : null;
       case "location":
@@ -111,20 +102,29 @@ export function LandingPage({
       <div className="relative pb-6">
         <PoweredBy />
         <div className="space-y-12">
-          {sortedSections.map((section) => {
-            const sectionContent = renderSection(section.id);
+          {[
+            "hero",
+            "about",
+            "services",
+            "gallery",
+            "promotions",
+            "reviews",
+            "location",
+            "cta",
+          ].map((sectionId) => {
+            const sectionContent = renderSection(sectionId);
 
             if (!sectionContent) {
               return null;
             }
 
-            if (section.id === "hero") {
-              return <div key={section.id}>{sectionContent}</div>;
+            if (sectionId === "hero") {
+              return <div key={sectionId}>{sectionContent}</div>;
             }
 
             return (
               <div
-                key={section.id}
+                key={sectionId}
                 className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
               >
                 {sectionContent}

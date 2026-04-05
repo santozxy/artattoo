@@ -11,7 +11,6 @@ import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
-  DEFAULT_SECTIONS,
   type CatalogSettings,
   type CatalogSettingsForm,
 } from "./types";
@@ -41,8 +40,6 @@ export async function updateCatalog(
   try {
     const currentSettings = await getCatalogSettings(user.id);
     const previousWorkImages = currentSettings?.workImages || [];
-    const currentSections = currentSettings?.sections || DEFAULT_SECTIONS;
-
     // Processar imagens
     const existingUrls = data.workImages.filter(
       (image): image is string => typeof image === "string",
@@ -61,25 +58,6 @@ export async function updateCatalog(
       );
       heroBackgroundImage = uploadedBg || null;
     }
-
-    const isReviewsEnabled =
-      data.sections.find((section) => section.id === "reviews")?.enabled ??
-      currentSections.find((section) => section.id === "reviews")?.enabled ??
-      true;
-    const isGalleryEnabled =
-      data.sections.find((section) => section.id === "gallery")?.enabled ??
-      currentSections.find((section) => section.id === "gallery")?.enabled ??
-      true;
-
-    const normalizedSections = DEFAULT_SECTIONS.map((section) => {
-      if (section.id === "reviews") {
-        return { ...section, enabled: isReviewsEnabled };
-      }
-      if (section.id === "gallery") {
-        return { ...section, enabled: isGalleryEnabled };
-      }
-      return section;
-    });
 
     // Deletar imagens removidas
     const nextImagesSet = new Set(workImages);
@@ -113,8 +91,15 @@ export async function updateCatalog(
           typeof data.appearance.showParticles === "boolean"
             ? data.appearance.showParticles
             : DEFAULT_APPEARANCE.showParticles,
+        showGallery:
+          typeof data.appearance.showGallery === "boolean"
+            ? data.appearance.showGallery
+            : DEFAULT_APPEARANCE.showGallery,
+        showReviews:
+          typeof data.appearance.showReviews === "boolean"
+            ? data.appearance.showReviews
+            : DEFAULT_APPEARANCE.showReviews,
       },
-      sections: normalizedSections,
       hero: {
         layout: DEFAULT_HERO_SETTINGS.layout,
         backgroundImage:
@@ -126,12 +111,10 @@ export async function updateCatalog(
           Number.isFinite(data.hero.overlayOpacity)
             ? Math.min(Math.max(data.hero.overlayOpacity, 0), 100)
             : DEFAULT_HERO_SETTINGS.overlayOpacity,
-        showAvatar: DEFAULT_HERO_SETTINGS.showAvatar,
-        showRating: DEFAULT_HERO_SETTINGS.showRating,
-        showBadge: DEFAULT_HERO_SETTINGS.showBadge,
-        badgeText: DEFAULT_HERO_SETTINGS.badgeText,
-        ctaText: DEFAULT_HERO_SETTINGS.ctaText,
-        ctaSecondaryText: DEFAULT_HERO_SETTINGS.ctaSecondaryText,
+        badgeText: data.hero.badgeText || DEFAULT_HERO_SETTINGS.badgeText,
+        ctaText: data.hero.ctaText || DEFAULT_HERO_SETTINGS.ctaText,
+        ctaSecondaryText:
+          data.hero.ctaSecondaryText || DEFAULT_HERO_SETTINGS.ctaSecondaryText,
       },
       gallery: {
         layout: data.gallery.layout || DEFAULT_GALLERY_SETTINGS.layout,

@@ -4,7 +4,6 @@ import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
-  DEFAULT_SECTIONS,
   type CatalogSettings,
 } from "./types";
 
@@ -38,7 +37,6 @@ export async function getCatalogSettings(
       ...DEFAULT_APPEARANCE,
       ...data.appearance,
     },
-    sections: data.sections || DEFAULT_SECTIONS,
     hero: {
       ...DEFAULT_HERO_SETTINGS,
       ...data.hero,
@@ -80,7 +78,6 @@ export function getDefaultCatalogSettings(
     userId,
     studioId,
     appearance: DEFAULT_APPEARANCE,
-    sections: DEFAULT_SECTIONS,
     hero: DEFAULT_HERO_SETTINGS,
     gallery: DEFAULT_GALLERY_SETTINGS,
     workImages: [],

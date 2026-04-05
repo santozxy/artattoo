@@ -10,7 +10,6 @@ import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
-  DEFAULT_SECTIONS,
   type CatalogSettings,
   type CatalogSettingsForm,
 } from "@/domains/catalog/types";
@@ -49,7 +48,6 @@ export function CatalogEditor({
       if (data.data) {
         reset({
           appearance: data.data.appearance,
-          sections: data.data.sections,
           hero: data.data.hero,
           gallery: data.data.gallery,
           workImages: data.data.workImages,
@@ -64,13 +62,11 @@ export function CatalogEditor({
     control,
     handleSubmit,
     reset,
-    watch,
     setValue,
     formState: { isDirty, isSubmitting },
   } = useForm<CatalogSettingsForm>({
     defaultValues: {
       appearance: initialSettings.appearance || DEFAULT_APPEARANCE,
-      sections: initialSettings.sections || DEFAULT_SECTIONS,
       hero: initialSettings.hero || DEFAULT_HERO_SETTINGS,
       gallery: initialSettings.gallery || DEFAULT_GALLERY_SETTINGS,
       workImages: initialSettings.workImages || [],
@@ -133,22 +129,6 @@ export function CatalogEditor({
     const appearance = values.appearance;
     const gallery = values.gallery;
     const hero = values.hero;
-    const watchedSections = values.sections;
-    const normalizedSections = initialSettings.sections.map((section) => {
-      const watchedSection = watchedSections?.find(
-        (item) => item?.id === section.id,
-      );
-      return {
-        ...section,
-        enabled: watchedSection?.enabled ?? section.enabled,
-        order: watchedSection?.order ?? section.order,
-        customTitle: watchedSection?.customTitle ?? section.customTitle ?? null,
-        customDescription:
-          watchedSection?.customDescription ??
-          section.customDescription ??
-          null,
-      };
-    });
 
     return {
       ...initialSettings,
@@ -164,8 +144,11 @@ export function CatalogEditor({
           appearance?.showPoweredBy ?? initialSettings.appearance.showPoweredBy,
         showParticles:
           appearance?.showParticles ?? initialSettings.appearance.showParticles,
+        showGallery:
+          appearance?.showGallery ?? initialSettings.appearance.showGallery,
+        showReviews:
+          appearance?.showReviews ?? initialSettings.appearance.showReviews,
       },
-      sections: normalizedSections,
       hero: {
         ...initialSettings.hero,
         backgroundImage:
@@ -175,6 +158,18 @@ export function CatalogEditor({
           Number.isFinite(hero.overlayOpacity)
             ? Math.min(Math.max(hero.overlayOpacity, 0), 100)
             : initialSettings.hero.overlayOpacity,
+        badgeText:
+          typeof hero?.badgeText === "string"
+            ? hero.badgeText
+            : initialSettings.hero.badgeText,
+        ctaText:
+          typeof hero?.ctaText === "string"
+            ? hero.ctaText
+            : initialSettings.hero.ctaText,
+        ctaSecondaryText:
+          typeof hero?.ctaSecondaryText === "string"
+            ? hero.ctaSecondaryText
+            : initialSettings.hero.ctaSecondaryText,
       },
       gallery: {
         layout: gallery?.layout ?? initialSettings.gallery.layout,
@@ -231,7 +226,6 @@ export function CatalogEditor({
           <CardContent className="space-y-6">
             <AppearanceTab
               control={control}
-              watch={watch}
               setValue={setValue}
             />
             <ContentTab control={control} />

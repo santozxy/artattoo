@@ -37,7 +37,7 @@ export function CatalogShell({
         <div className="absolute bottom-1/4 left-1/4 h-72 w-72 rounded-full bg-primary/8 blur-3xl" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-size-[40px_40px]" />
         {showParticles && (
-          <Particles className="absolute inset-0 opacity-50" quantity={48} />
+          <Particles className="absolute inset-0 opacity-50" quantity={60} />
         )}
       </div>
 

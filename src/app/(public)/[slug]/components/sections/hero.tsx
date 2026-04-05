@@ -54,14 +54,14 @@ export function HeroSection({
           <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
            
 
-            {hero.showBadge && hero.badgeText && (
+            {hero.badgeText && (
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary backdrop-blur-sm">
                 <SparklesIcon className="size-4" />
                 {hero.badgeText}
               </div>
             )}
 
-            {hero.showRating && hasReviews && (
+            {hasReviews && (
               <div className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-card/80 px-4 py-2 text-sm backdrop-blur-sm">
                 <div className="flex items-center gap-0.5">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -84,18 +84,16 @@ export function HeroSection({
           </div>
 
           {/* Avatar */}
-          {hero.showAvatar && (
-            <div className="flex justify-center mb-6">
-              <Avatar className="size-24 border-4 border-primary/20 shadow-2xl sm:size-32">
-                {owner.imageUrl && (
-                  <AvatarImage src={owner.imageUrl} alt={owner.name} />
-                )}
-                <AvatarFallback className="bg-primary/20 text-2xl font-bold text-primary sm:text-3xl">
-                  {getUserInitials(owner.name || owner.studio.name)}
-                </AvatarFallback>
-              </Avatar>
-            </div>
-          )}
+          <div className="flex justify-center mb-6">
+            <Avatar className="size-24 border-4 border-primary/20 shadow-2xl sm:size-32">
+              {owner.imageUrl && (
+                <AvatarImage src={owner.imageUrl} alt={owner.name} />
+              )}
+              <AvatarFallback className="bg-primary/20 text-2xl font-bold text-primary sm:text-3xl">
+                {getUserInitials(owner.name || owner.studio.name)}
+              </AvatarFallback>
+            </Avatar>
+          </div>
 
           {/* Studio Name */}
           <div className="text-center space-y-4">

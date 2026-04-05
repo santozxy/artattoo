@@ -24,7 +24,7 @@ export function ContentTab({ control }: ContentTabProps) {
   return (
     <div className="space-y-6">
       <div className="space-y-4 rounded-lg border border-border/70 px-4 py-5">
-        <p className="font-medium">Hero</p>
+        <p className="font-medium">Seção Principal</p>
         <ControlledImages
           control={control}
           name="hero.backgroundImage"
@@ -39,6 +39,26 @@ export function ContentTab({ control }: ContentTabProps) {
           type="number"
           min={0}
           max={100}
+        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <ControlledInput
+            control={control}
+            name="hero.badgeText"
+            label="Texto do badge"
+            placeholder="Catálogo ativo"
+          />
+          <ControlledInput
+            control={control}
+            name="hero.ctaText"
+            label="Texto do botão principal"
+            placeholder="Solicitar orçamento"
+          />
+        </div>
+        <ControlledInput
+          control={control}
+          name="hero.ctaSecondaryText"
+          label="Texto do botão secundário"
+          placeholder="Ver trabalhos"
         />
       </div>
 
@@ -62,7 +82,6 @@ export function ContentTab({ control }: ContentTabProps) {
           className="w-full"
         />
       </div>
-
     </div>
   );
 }
