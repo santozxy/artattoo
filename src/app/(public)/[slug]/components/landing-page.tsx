@@ -15,6 +15,7 @@ import { ReviewsSection } from "./sections/reviews";
 import { ServicesSection } from "./sections/services";
 import { WhatsappButton } from "./whatsapp-button";
 import { LandingFooter } from "./footer";
+import PoweredBy from "@/components/ui/powered-by";
 
 interface LandingPageProps {
   owner: UserBySlugStudio;
@@ -109,6 +110,7 @@ export function LandingPage({
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 lg:px-8 relative">
+        <PoweredBy />
         <div className="space-y-12">
           {sortedSections.map((section) => renderSection(section.id))}
         </div>

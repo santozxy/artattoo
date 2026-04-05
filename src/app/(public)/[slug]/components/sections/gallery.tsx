@@ -2,9 +2,9 @@
 
 import type { GallerySettings } from "@/domains/catalog/types";
 import { cn } from "@/lib/shadcn/utils";
-import { ImageIcon, XIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, ImageIcon, XIcon } from "lucide-react";
 import Image from "next/image";
-import { useState, useCallback } from "react";
+import { useCallback, useState } from "react";
 
 interface GallerySectionProps {
   images: string[];
@@ -52,7 +52,7 @@ export function GallerySection({ images, gallerySettings }: GallerySectionProps)
     <section id="gallery" className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700">
       <div className="flex items-center gap-3 mb-8">
         <div className="h-px w-8 bg-primary" />
-        <h2 className="font-(family-name:--font-unbounded) text-2xl font-bold uppercase tracking-tight text-foreground sm:text-3xl">
+        <h2 className="font-(family-name:--font-unbounded) text-xl font-bold uppercase tracking-tight text-foreground sm:text-2xl">
           Galeria
         </h2>
         <span className="rounded-full border border-border/50 bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur-sm">

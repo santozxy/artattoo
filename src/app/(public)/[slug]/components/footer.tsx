@@ -1,5 +1,6 @@
 "use client";
 
+import PoweredBy from "@/components/ui/powered-by";
 import type { SocialLinks } from "@/domains/catalog/types";
 import Link from "next/link";
 
@@ -122,6 +123,8 @@ export function LandingFooter({ socialLinks }: LandingFooterProps) {
         <p className="text-xs text-muted-foreground/60">
           &copy; {new Date().getFullYear()} Todos os direitos reservados
         </p>
+
+        <PoweredBy compact className="pt-0" />
       </div>
     </footer>
   );

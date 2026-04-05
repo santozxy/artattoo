@@ -42,7 +42,7 @@ export function ReviewsSection({ reviews }: ReviewsSectionProps) {
       <div className="flex items-center justify-between gap-4 mb-8">
         <div className="flex items-center gap-3">
           <div className="h-px w-8 bg-primary" />
-          <h2 className="font-(family-name:--font-unbounded) text-2xl font-bold uppercase tracking-tight text-foreground sm:text-3xl">
+          <h2 className="font-(family-name:--font-unbounded) text-xl font-bold uppercase tracking-tight text-foreground sm:text-2xl">
             Avaliações
           </h2>
         </div>

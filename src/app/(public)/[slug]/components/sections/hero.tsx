@@ -50,6 +50,8 @@ export function HeroSection({
         <div className="animate-in fade-in-10 slide-in-from-bottom-4 duration-700">
           {/* Badges */}
           <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
+           
+
             {hero.showBadge && hero.badgeText && (
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary backdrop-blur-sm">
                 <SparklesIcon className="size-4" />
