@@ -63,35 +63,6 @@ export function ContentTab({ control }: ContentTabProps) {
         />
       </div>
 
-      <div className="space-y-4 rounded-lg border border-border/70 px-4 py-5">
-        <p className="font-medium">Redes sociais</p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <ControlledInput
-            control={control}
-            name="socialLinks.instagram"
-            label="Instagram"
-            placeholder="@seuusuario"
-          />
-          <ControlledInput
-            control={control}
-            name="socialLinks.facebook"
-            label="Facebook"
-            placeholder="URL do perfil"
-          />
-          <ControlledInput
-            control={control}
-            name="socialLinks.tiktok"
-            label="TikTok"
-            placeholder="@seuusuario"
-          />
-          <ControlledInput
-            control={control}
-            name="socialLinks.youtube"
-            label="YouTube"
-            placeholder="URL do canal"
-          />
-        </div>
-      </div>
     </div>
   );
 }

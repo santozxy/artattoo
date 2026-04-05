@@ -52,15 +52,6 @@ export interface CtaSettings {
   showWhatsapp: boolean;
 }
 
-// Configurações de redes sociais
-export interface SocialLinks {
-  instagram: string | null;
-  facebook: string | null;
-  tiktok: string | null;
-  youtube: string | null;
-  twitter: string | null;
-}
-
 // Configurações de aparência
 export interface AppearanceSettings {
   theme: CatalogThemeMode;
@@ -93,9 +84,6 @@ export interface CatalogSettings {
   // CTA
   cta: CtaSettings;
 
-  // Redes sociais
-  socialLinks: SocialLinks;
-
   // SEO
   seoTitle: string | null;
   seoDescription: string | null;
@@ -115,7 +103,6 @@ export interface CatalogSettingsForm {
   gallery: GallerySettings;
   workImages: Array<string | File>;
   cta: CtaSettings;
-  socialLinks: SocialLinks;
   seoTitle: string | null;
   seoDescription: string | null;
 }
@@ -156,14 +143,6 @@ export const DEFAULT_CTA_SETTINGS: CtaSettings = {
   description: "Entre em contato e vamos transformar sua ideia em arte.",
   buttonText: "Solicitar orçamento",
   showWhatsapp: true,
-};
-
-export const DEFAULT_SOCIAL_LINKS: SocialLinks = {
-  instagram: null,
-  facebook: null,
-  tiktok: null,
-  youtube: null,
-  twitter: null,
 };
 
 export const DEFAULT_APPEARANCE: AppearanceSettings = {

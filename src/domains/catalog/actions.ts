@@ -147,13 +147,6 @@ export async function updateCatalog(
         buttonText: DEFAULT_CTA_SETTINGS.buttonText,
         showWhatsapp: DEFAULT_CTA_SETTINGS.showWhatsapp,
       },
-      socialLinks: {
-        instagram: data.socialLinks.instagram || null,
-        facebook: data.socialLinks.facebook || null,
-        tiktok: data.socialLinks.tiktok || null,
-        youtube: data.socialLinks.youtube || null,
-        twitter: data.socialLinks.twitter || null,
-      },
       seoTitle: data.seoTitle || null,
       seoDescription: data.seoDescription || null,
       updatedAt: firestore.Timestamp.now(),

@@ -12,7 +12,6 @@ import {
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
   DEFAULT_SECTIONS,
-  DEFAULT_SOCIAL_LINKS,
   type CatalogSettings,
   type CatalogSettingsForm,
 } from "@/domains/catalog/types";
@@ -56,7 +55,6 @@ export function CatalogEditor({
           gallery: data.data.gallery,
           workImages: data.data.workImages,
           cta: data.data.cta,
-          socialLinks: data.data.socialLinks,
           seoTitle: data.data.seoTitle,
           seoDescription: data.data.seoDescription,
         });
@@ -79,7 +77,6 @@ export function CatalogEditor({
       gallery: initialSettings.gallery || DEFAULT_GALLERY_SETTINGS,
       workImages: initialSettings.workImages || [],
       cta: initialSettings.cta || DEFAULT_CTA_SETTINGS,
-      socialLinks: initialSettings.socialLinks || DEFAULT_SOCIAL_LINKS,
       seoTitle: initialSettings.seoTitle || null,
       seoDescription: initialSettings.seoDescription || null,
     },
@@ -96,6 +93,7 @@ export function CatalogEditor({
       imageUrl: user.imageUrl,
       bio: user.bio,
       services: user.services,
+      socialLinks: user.socialLinks,
       studio: {
         ...user.studio,
         phone: "",
@@ -137,7 +135,6 @@ export function CatalogEditor({
       .filter(Boolean);
     const appearance = values.appearance;
     const gallery = values.gallery;
-    const socialLinks = values.socialLinks;
     const hero = values.hero;
     const watchedSections = values.sections;
     const normalizedSections = initialSettings.sections.map((section) => {
@@ -190,14 +187,6 @@ export function CatalogEditor({
       },
       workImages: previewImages,
       cta: initialSettings.cta,
-      socialLinks: {
-        instagram:
-          socialLinks?.instagram ?? initialSettings.socialLinks.instagram,
-        facebook: socialLinks?.facebook ?? initialSettings.socialLinks.facebook,
-        tiktok: socialLinks?.tiktok ?? initialSettings.socialLinks.tiktok,
-        youtube: socialLinks?.youtube ?? initialSettings.socialLinks.youtube,
-        twitter: socialLinks?.twitter ?? initialSettings.socialLinks.twitter,
-      },
       seoTitle: values.seoTitle || null,
       seoDescription: values.seoDescription || null,
     };

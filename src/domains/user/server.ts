@@ -4,7 +4,12 @@ import { getUserSession } from "@/lib/next-auth/auth";
 import { timestampToDate } from "@/utils/firebase";
 import { redirect } from "next/navigation";
 import { Role } from "./enums";
-import { User, UserBySlugStudio, WhatsappSettings } from "./types";
+import {
+  User,
+  UserBySlugStudio,
+  UserSocialLinks,
+  WhatsappSettings,
+} from "./types";
 
 function normalizeWhatsappSettings(
   whatsapp: Partial<WhatsappSettings> | undefined
@@ -17,6 +22,18 @@ function normalizeWhatsappSettings(
     updateAppointment: whatsapp?.updateAppointment ?? false,
     cancelAppointment: whatsapp?.cancelAppointment ?? false,
     appointmentReview: whatsapp?.appointmentReview ?? true,
+  };
+}
+
+function normalizeUserSocialLinks(
+  socialLinks: Partial<UserSocialLinks> | undefined,
+): UserSocialLinks {
+  return {
+    instagram: socialLinks?.instagram ?? null,
+    facebook: socialLinks?.facebook ?? null,
+    tiktok: socialLinks?.tiktok ?? null,
+    youtube: socialLinks?.youtube ?? null,
+    twitter: socialLinks?.twitter ?? null,
   };
 }
 
@@ -35,6 +52,7 @@ export async function getUser() {
   return {
     ...user,
     whatsapp: normalizeWhatsappSettings(user.whatsapp),
+    socialLinks: normalizeUserSocialLinks(user.socialLinks),
     studio: {
       ...user.studio,
       slogan: user.studio?.slogan || null,
@@ -61,6 +79,7 @@ export async function getUserById(userId: string) {
   return {
     ...user,
     whatsapp: normalizeWhatsappSettings(user.whatsapp),
+    socialLinks: normalizeUserSocialLinks(user.socialLinks),
     subscription: {
       ...user.subscription,
       start: timestampToDate(user.subscription?.start),
@@ -102,6 +121,7 @@ export async function getUserBySlugStudio(slug: string) {
       styles: user.studio?.styles || [],
     },
     services: user.services,
+    socialLinks: normalizeUserSocialLinks(user.socialLinks),
     subscription: {
       isSubscribed: user.subscription?.isSubscribed,
       isTrial: user.subscription?.isTrial,

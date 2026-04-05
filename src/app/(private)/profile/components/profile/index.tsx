@@ -6,11 +6,11 @@ import { ControlledInput } from "@/components/form/controllers/controlled-input"
 import { ControlledTextarea } from "@/components/form/controllers/controlled-text-area";
 import { Button } from "@/components/ui/button";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { updateUser } from "@/domains/user/actions";
 import { type UpdateProfile, type User } from "@/domains/user/types";
@@ -34,6 +34,13 @@ export function Profile({ user }: { user: User }) {
       bio: user.bio || null,
       birthday: user.birthday || null,
       services: user.services || [],
+      socialLinks: user.socialLinks || {
+        instagram: null,
+        facebook: null,
+        tiktok: null,
+        youtube: null,
+        twitter: null,
+      },
     },
   });
 
@@ -130,6 +137,33 @@ export function Profile({ user }: { user: User }) {
                   rules={{ required: "A bio é obrigatória" }}
                   limit={260}
                 />
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <ControlledInput
+                    control={control}
+                    name="socialLinks.instagram"
+                    label="Instagram"
+                    placeholder="@seuusuario"
+                  />
+                  <ControlledInput
+                    control={control}
+                    name="socialLinks.facebook"
+                    label="Facebook"
+                    placeholder="URL do perfil"
+                  />
+                  <ControlledInput
+                    control={control}
+                    name="socialLinks.tiktok"
+                    label="TikTok"
+                    placeholder="@seuusuario"
+                  />
+                  <ControlledInput
+                    control={control}
+                    name="socialLinks.youtube"
+                    label="YouTube"
+                    placeholder="URL do canal"
+                  />
+                </div>
 
                 <ControlledCheckbox
                   control={control}

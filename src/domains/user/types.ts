@@ -37,6 +37,7 @@ export interface User {
   updatedAt: Date | null;
   active: boolean;
   services: Service[]; // Serviços oferecidos pelo estúdio
+  socialLinks: UserSocialLinks;
 }
 
 export interface CreateUser
@@ -55,6 +56,7 @@ export interface UpdateProfile {
   bio: string | null;
   birthday: string | null;
   services: Service[];
+  socialLinks: UserSocialLinks;
 }
 
 export interface UpdateStudioData {
@@ -130,9 +132,18 @@ export interface UserBySlugStudio {
   imageUrl: string | null;
   bio: string | null;
   services: Service[];
+  socialLinks: UserSocialLinks;
   studio: Studio;
   subscription: {
     isSubscribed: boolean;
     isTrial: boolean;
   };
+}
+
+export interface UserSocialLinks {
+  instagram: string | null;
+  facebook: string | null;
+  tiktok: string | null;
+  youtube: string | null;
+  twitter: string | null;
 }

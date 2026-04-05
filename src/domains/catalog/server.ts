@@ -6,7 +6,6 @@ import {
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
   DEFAULT_SECTIONS,
-  DEFAULT_SOCIAL_LINKS,
   type CatalogSettings,
 } from "./types";
 
@@ -54,10 +53,6 @@ export async function getCatalogSettings(
       ...DEFAULT_CTA_SETTINGS,
       ...data.cta,
     },
-    socialLinks: {
-      ...DEFAULT_SOCIAL_LINKS,
-      ...data.socialLinks,
-    },
     seoTitle: data.seoTitle || null,
     seoDescription: data.seoDescription || null,
     createdAt: data.createdAt?.toDate() || new Date(),
@@ -95,7 +90,6 @@ export function getDefaultCatalogSettings(
     gallery: DEFAULT_GALLERY_SETTINGS,
     workImages: [],
     cta: DEFAULT_CTA_SETTINGS,
-    socialLinks: DEFAULT_SOCIAL_LINKS,
     seoTitle: null,
     seoDescription: null,
     createdAt: new Date(),

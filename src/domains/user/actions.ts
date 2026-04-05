@@ -65,6 +65,13 @@ export async function createUser(data: CreateUser) {
         cycle: "Modo teste",
         limits: PLAN_LIMITS.trial,
       },
+      socialLinks: {
+        instagram: null,
+        facebook: null,
+        tiktok: null,
+        youtube: null,
+        twitter: null,
+      },
     };
 
     if (body.confirmPassword) {
@@ -134,6 +141,13 @@ export async function updateUser(
       phone: data.phone,
       bio: data.bio,
       services: data.services,
+      socialLinks: {
+        instagram: data.socialLinks.instagram || null,
+        facebook: data.socialLinks.facebook || null,
+        tiktok: data.socialLinks.tiktok || null,
+        youtube: data.socialLinks.youtube || null,
+        twitter: data.socialLinks.twitter || null,
+      },
       imageUrl: imageUrl,
       updatedAt: firestore.Timestamp.now(),
     };
