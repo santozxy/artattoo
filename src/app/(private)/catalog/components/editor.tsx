@@ -15,13 +15,14 @@ import {
   type CatalogSettings,
   type CatalogSettingsForm,
 } from "@/domains/catalog/types";
+import type { Review } from "@/domains/reviews/types";
 import type { User, UserBySlugStudio } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { getStyleForCatalogColor } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import { cn } from "@/lib/utils";
 import { SaveIcon } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { AppearanceTab } from "./tabs/appearance";
 import { ContentTab } from "./tabs/content";
@@ -30,9 +31,14 @@ import { SeoTab } from "./tabs/seo";
 interface CatalogEditorProps {
   user: User;
   initialSettings: CatalogSettings;
+  initialReviews: Review[];
 }
 
-export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
+export function CatalogEditor({
+  user,
+  initialSettings,
+  initialReviews,
+}: CatalogEditorProps) {
   const { mutateAsync, isPending } = useServerAction<
     CatalogSettingsForm,
     CatalogSettings
@@ -100,6 +106,28 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
     [user],
   );
 
+  const previewHeroBackgroundUrl = useMemo<string | null>(() => {
+    const heroBackground = values.hero?.backgroundImage;
+
+    if (heroBackground instanceof File) {
+      return URL.createObjectURL(heroBackground);
+    }
+
+    if (typeof heroBackground === "string") {
+      return heroBackground;
+    }
+
+    return initialSettings.hero.backgroundImage;
+  }, [initialSettings.hero.backgroundImage, values.hero?.backgroundImage]);
+
+  useEffect(() => {
+    return () => {
+      if (previewHeroBackgroundUrl?.startsWith("blob:")) {
+        URL.revokeObjectURL(previewHeroBackgroundUrl);
+      }
+    };
+  }, [previewHeroBackgroundUrl]);
+
   const previewSettings = useMemo<CatalogSettings>(() => {
     const previewImages = (values.workImages || [])
       .map((image) => (typeof image === "string" ? image : ""))
@@ -107,6 +135,7 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
     const appearance = values.appearance;
     const gallery = values.gallery;
     const socialLinks = values.socialLinks;
+    const hero = values.hero;
     const watchedSections = values.sections;
     const normalizedSections = initialSettings.sections.map((section) => {
       const watchedSection = watchedSections?.find(
@@ -138,7 +167,16 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
           appearance?.showPoweredBy ?? initialSettings.appearance.showPoweredBy,
       },
       sections: normalizedSections,
-      hero: initialSettings.hero,
+      hero: {
+        ...initialSettings.hero,
+        backgroundImage:
+          previewHeroBackgroundUrl ?? initialSettings.hero.backgroundImage,
+        overlayOpacity:
+          typeof hero?.overlayOpacity === "number" &&
+          Number.isFinite(hero.overlayOpacity)
+            ? Math.min(Math.max(hero.overlayOpacity, 0), 100)
+            : initialSettings.hero.overlayOpacity,
+      },
       gallery: {
         layout: gallery?.layout ?? initialSettings.gallery.layout,
         columns: gallery?.columns ?? initialSettings.gallery.columns,
@@ -158,7 +196,7 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
       seoTitle: values.seoTitle || null,
       seoDescription: values.seoDescription || null,
     };
-  }, [initialSettings, values]);
+  }, [initialSettings, previewHeroBackgroundUrl, values]);
 
   const previewThemeStyle = useMemo(
     () =>
@@ -222,7 +260,7 @@ export function CatalogEditor({ user, initialSettings }: CatalogEditorProps) {
                   owner={previewOwner}
                   settings={previewSettings}
                   promotions={[]}
-                  reviews={[]}
+                  reviews={initialReviews}
                   address={formatAddress(previewOwner.studio.address)}
                 />
               </CatalogShell>

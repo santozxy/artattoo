@@ -21,7 +21,7 @@ function getCatalogDocRef(userId: string) {
 }
 
 export async function getCatalogSettings(
-  userId: string
+  userId: string,
 ): Promise<CatalogSettings | null> {
   const docRef = getCatalogDocRef(userId);
   const doc = await docRef.get();
@@ -66,9 +66,8 @@ export async function getCatalogSettings(
 }
 
 export async function getCatalogSettingsBySlug(
-  slug: string
+  slug: string,
 ): Promise<CatalogSettings | null> {
-  // Primeiro, encontra o usuário pelo slug
   const usersSnapshot = await db
     .collection(Collections.users)
     .where("studio.slug", "==", slug)
@@ -85,7 +84,7 @@ export async function getCatalogSettingsBySlug(
 
 export function getDefaultCatalogSettings(
   userId: string,
-  studioId: string
+  studioId: string,
 ): CatalogSettings {
   return {
     userId,

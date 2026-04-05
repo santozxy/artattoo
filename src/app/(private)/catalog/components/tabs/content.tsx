@@ -46,6 +46,25 @@ export function ContentTab({ control, watch, setValue }: ContentTabProps) {
   return (
     <div className="space-y-6">
       <div className="space-y-4 rounded-lg border border-border/70 px-4 py-5">
+        <p className="font-medium">Hero</p>
+        <ControlledImages
+          control={control}
+          name="hero.backgroundImage"
+          label="Imagem de fundo"
+          placeholder="Adicione uma imagem de fundo para o topo do catálogo"
+        />
+        <ControlledInput
+          control={control}
+          name="hero.overlayOpacity"
+          label="Opacidade do overlay (%)"
+          placeholder="60"
+          type="number"
+          min={0}
+          max={100}
+        />
+      </div>
+
+      <div className="space-y-4 rounded-lg border border-border/70 px-4 py-5">
         <p className="font-medium">Galeria</p>
         <div className="space-y-4">
           <div className="flex items-center justify-between rounded-md border border-border/70 px-3 py-2">

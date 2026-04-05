@@ -14,7 +14,7 @@ import {
   DEFAULT_HERO_SETTINGS,
   DEFAULT_SECTIONS,
   type CatalogSettings,
-  type CatalogSettingsForm
+  type CatalogSettingsForm,
 } from "./types";
 
 const SETTINGS_DOC_ID = "settings";
@@ -28,7 +28,7 @@ function getCatalogDocRef(userId: string) {
 }
 
 export async function updateCatalog(
-  data: CatalogSettingsForm
+  data: CatalogSettingsForm,
 ): Promise<ResponseServerAction<CatalogSettings>> {
   const user = await getUser();
 
@@ -46,13 +46,22 @@ export async function updateCatalog(
 
     // Processar imagens
     const existingUrls = data.workImages.filter(
-      (image): image is string => typeof image === "string"
+      (image): image is string => typeof image === "string",
     );
     const newFiles = data.workImages.filter(
-      (image): image is File => image instanceof File
+      (image): image is File => image instanceof File,
     );
     const uploadedUrls = await uploadImages(newFiles, `${user.id}/catalog`);
     const workImages = [...existingUrls, ...uploadedUrls];
+
+    let heroBackgroundImage = data.hero.backgroundImage;
+    if (heroBackgroundImage instanceof File) {
+      const [uploadedBg] = await uploadImages(
+        [heroBackgroundImage],
+        `${user.id}/catalog/hero`,
+      );
+      heroBackgroundImage = uploadedBg || null;
+    }
 
     const isReviewsEnabled =
       data.sections.find((section) => section.id === "reviews")?.enabled ??
@@ -76,11 +85,13 @@ export async function updateCatalog(
     // Deletar imagens removidas
     const nextImagesSet = new Set(workImages);
     const imagesToDelete = previousWorkImages.filter(
-      (imageUrl) => imageUrl && !nextImagesSet.has(imageUrl)
+      (imageUrl) => imageUrl && !nextImagesSet.has(imageUrl),
     );
 
     if (imagesToDelete.length > 0) {
-      await Promise.all(imagesToDelete.map((imageUrl) => deleteImage(imageUrl)));
+      await Promise.all(
+        imagesToDelete.map((imageUrl) => deleteImage(imageUrl)),
+      );
     }
 
     // Normalizar dados
@@ -103,8 +114,15 @@ export async function updateCatalog(
       sections: normalizedSections,
       hero: {
         layout: DEFAULT_HERO_SETTINGS.layout,
-        backgroundImage: DEFAULT_HERO_SETTINGS.backgroundImage,
-        overlayOpacity: DEFAULT_HERO_SETTINGS.overlayOpacity,
+        backgroundImage:
+          typeof heroBackgroundImage === "string"
+            ? heroBackgroundImage
+            : DEFAULT_HERO_SETTINGS.backgroundImage,
+        overlayOpacity:
+          typeof data.hero.overlayOpacity === "number" &&
+          Number.isFinite(data.hero.overlayOpacity)
+            ? Math.min(Math.max(data.hero.overlayOpacity, 0), 100)
+            : DEFAULT_HERO_SETTINGS.overlayOpacity,
         showAvatar: DEFAULT_HERO_SETTINGS.showAvatar,
         showRating: DEFAULT_HERO_SETTINGS.showRating,
         showBadge: DEFAULT_HERO_SETTINGS.showBadge,
@@ -154,7 +172,8 @@ export async function updateCatalog(
     return {
       status: StatusServer.success,
       message: "Configurações do catálogo atualizadas com sucesso!",
-      data: updatedSettings || getDefaultCatalogSettings(user.id, user.studio.id),
+      data:
+        updatedSettings || getDefaultCatalogSettings(user.id, user.studio.id),
     };
   } catch (error) {
     console.error("Erro ao atualizar configurações do catálogo:", error);
@@ -162,92 +181,6 @@ export async function updateCatalog(
     return {
       status: StatusServer.error,
       message: err.message || "Erro ao atualizar configurações do catálogo",
-    };
-  }
-}
-
-// Migrar dados antigos do user.catalog para a nova collection
-export async function migrateCatalogData(): Promise<
-  ResponseServerAction<CatalogSettings>
-> {
-  const user = await getUser();
-
-  if (!user) {
-    return {
-      status: StatusServer.error,
-      message: "Usuário não autenticado",
-    };
-  }
-
-  try {
-    // Verificar se já existe na nova collection
-    const existingSettings = await getCatalogSettings(user.id);
-    if (existingSettings) {
-      return {
-        status: StatusServer.success,
-        message: "Dados já migrados",
-        data: existingSettings,
-      };
-    }
-
-    // Buscar dados antigos do documento do usuário
-    const userDoc = await db.collection(Collections.users).doc(user.id).get();
-    const userData = userDoc.data();
-    const oldCatalog = userData?.catalog;
-
-    // Criar nova configuração com dados antigos ou padrões
-    const newSettings: Omit<CatalogSettings, "createdAt" | "updatedAt"> = {
-      userId: user.id,
-      studioId: user.studio.id,
-      appearance: {
-        theme: oldCatalog?.theme || DEFAULT_APPEARANCE.theme,
-        primaryColor: oldCatalog?.primaryColor || DEFAULT_APPEARANCE.primaryColor,
-        fontStyle: DEFAULT_APPEARANCE.fontStyle,
-        borderRadius: DEFAULT_APPEARANCE.borderRadius,
-        showPoweredBy: true,
-      },
-      sections: DEFAULT_SECTIONS.map((section) => ({
-        ...section,
-        enabled:
-          section.id === "reviews"
-            ? oldCatalog?.showReviewsSection ?? true
-            : true,
-      })),
-      hero: DEFAULT_HERO_SETTINGS,
-      gallery: DEFAULT_GALLERY_SETTINGS,
-      workImages: oldCatalog?.workImages || [],
-      cta: DEFAULT_CTA_SETTINGS,
-      socialLinks: {
-        instagram: user.studio.instagram || null,
-        facebook: user.studio.facebook || null,
-        tiktok: null,
-        youtube: null,
-        twitter: null,
-      },
-      seoTitle: null,
-      seoDescription: null,
-    };
-
-    const docRef = getCatalogDocRef(user.id);
-    await docRef.set({
-      ...newSettings,
-      createdAt: firestore.Timestamp.now(),
-      updatedAt: null,
-    });
-
-    const createdSettings = await getCatalogSettings(user.id);
-
-    return {
-      status: StatusServer.success,
-      message: "Dados migrados com sucesso!",
-      data: createdSettings || getDefaultCatalogSettings(user.id, user.studio.id),
-    };
-  } catch (error) {
-    console.error("Erro ao migrar dados do catálogo:", error);
-    const err = error as Error;
-    return {
-      status: StatusServer.error,
-      message: err.message || "Erro ao migrar dados do catálogo",
     };
   }
 }

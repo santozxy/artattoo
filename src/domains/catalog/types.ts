@@ -25,7 +25,7 @@ export type HeroLayout = "centered" | "split" | "fullwidth";
 
 // Configurações do Hero
 export interface HeroSettings {
-  layout: HeroLayout;
+  layout: HeroLayout; 
   backgroundImage: string | null;
   overlayOpacity: number; // 0-100
   showAvatar: boolean;

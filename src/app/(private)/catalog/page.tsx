@@ -2,6 +2,7 @@ import {
   getCatalogSettings,
   getDefaultCatalogSettings,
 } from "@/domains/catalog/server";
+import { getReviewsByStudioId } from "@/domains/reviews/server";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -24,6 +25,7 @@ export default async function CatalogPage() {
   const catalogSettings =
     (await getCatalogSettings(user.id)) ||
     getDefaultCatalogSettings(user.id, user.studio.id);
+  const reviews = await getReviewsByStudioId(user.id);
 
   return (
     <>
@@ -42,7 +44,11 @@ export default async function CatalogPage() {
           </Link>
         </div>
       </div>
-      <CatalogEditor user={user} initialSettings={catalogSettings} />;
+      <CatalogEditor
+        user={user}
+        initialSettings={catalogSettings}
+        initialReviews={reviews.slice(0, 8)}
+      />
     </>
   );
 }
