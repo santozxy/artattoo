@@ -4,19 +4,15 @@ import { getUserSession } from "@/lib/next-auth/auth";
 import { timestampToDate } from "@/utils/firebase";
 import { redirect } from "next/navigation";
 import { Role } from "./enums";
-import {
-  SocialLinks,
-  User,
-  UserBySlugStudio,
-  WhatsappSettings,
-} from "./types";
+import { SocialLinks, User, UserBySlugStudio, WhatsappSettings } from "./types";
 
 function normalizeWhatsappSettings(
-  whatsapp: Partial<WhatsappSettings> | undefined
+  whatsapp: Partial<WhatsappSettings> | undefined,
 ): WhatsappSettings {
   return {
     newAppointment: whatsapp?.newAppointment ?? false,
-    newBudgetCreated: whatsapp?.newBudgetCreated ?? whatsapp?.newBudget ?? false,
+    newBudgetCreated:
+      whatsapp?.newBudgetCreated ?? whatsapp?.newBudget ?? false,
     budgetPriceDefined:
       whatsapp?.budgetPriceDefined ?? whatsapp?.newBudget ?? false,
     cancelBudget: whatsapp?.cancelBudget ?? false,
@@ -103,7 +99,7 @@ export async function getUserBySlugStudio(slug: string) {
 
   const ownerDoc = querySnapshot.docs.find(
     (docItem) =>
-      (docItem.data().studio as { id?: string } | undefined)?.id === docItem.id
+      (docItem.data().studio as { id?: string } | undefined)?.id === docItem.id,
   );
   const userDoc = ownerDoc || querySnapshot.docs[0];
   const user = userDoc.data();
