@@ -61,8 +61,8 @@ export function SubscriptionManagement({ user }: DetailsSignatureProps) {
               <Badge
                 className={
                   subscription?.status === "active"
-                    ? "text-gray-100 bg-emerald-500"
-                    : "bg-red-500 text-gray-100"
+                    ? "text-gray-100 bg-success"
+                    : "bg-destructive text-gray-100"
                 }
               >
                 {subscription?.status === "active" ? "Ativo" : "Cancelado"}
@@ -160,7 +160,7 @@ export function SubscriptionManagement({ user }: DetailsSignatureProps) {
               loadingTitle="Cancelando assinatura..."
               actionTitle="Cancelar"
               actionVariant="destructive"
-              confirmationText="CANCELAR"
+              confirmationText="cancelar"
               messageAlert="O cancelamento será imediato e você perderá o acesso aos recursos do sistema. Se quiser continuar aproveitando os benefícios, pode manter sua assinatura ativa."
               description="Tem certeza de que deseja cancelar sua assinatura?"
               trigger={

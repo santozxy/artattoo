@@ -6,8 +6,8 @@ export async function fetchClientEvolutionApi<T>(
   path: string,
   options?: Omit<RequestInit, "body"> & { body?: object },
 ) {
-  const baseUrl = "https://nextasync-evolution.cloudfy.live";
-  const apiKey = "ECDze0YN2juZ6Qtijb5U89I8H3b7H5XU";
+  const baseUrl = process.env.NEXT_PUBLIC_EVOLUTION_API_URL!;
+  const apiKey = process.env.NEXT_PUBLIC_EVOLUTION_API_KEY!;
 
   const url = `${baseUrl}${path}`;
 
