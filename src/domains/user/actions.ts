@@ -39,6 +39,7 @@ export async function createUser(data: CreateUser) {
         newAppointment: false,
         newBudgetCreated: false,
         budgetPriceDefined: false,
+        cancelBudget: false,
         updateAppointment: false,
         cancelAppointment: false,
         appointmentReview: true,

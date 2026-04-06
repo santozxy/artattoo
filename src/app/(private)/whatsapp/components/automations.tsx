@@ -3,11 +3,11 @@
 import { ControlledSwitch } from "@/components/form/controllers/controlled-switch";
 import { Button } from "@/components/ui/button";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { updateWhatsappAutomationSettings } from "@/domains/evolution-api/actions";
 import { WhatsappAutomationSettings } from "@/domains/evolution-api/types";
@@ -53,8 +53,8 @@ export function Automations({ whatsapp }: AutomationsProps) {
       <CardHeader className="space-y-1">
         <CardTitle>Automações de mensagens</CardTitle>
         <CardDescription>
-          Ative os disparos automáticos para orçamento e confirmação de
-          agendamento.
+          Ative os disparos automáticos para orçamento, cancelamento e
+          confirmação de agendamento.
         </CardDescription>
       </CardHeader>
 
@@ -72,6 +72,13 @@ export function Automations({ whatsapp }: AutomationsProps) {
             name="budgetPriceDefined"
             label="Preço definido no orçamento"
             description="Dispara uma mensagem quando o preço do orçamento é definido."
+          />
+
+          <ControlledSwitch
+            control={control}
+            name="cancelBudget"
+            label="Cancelamento de orçamento"
+            description="Dispara uma mensagem quando um orçamento for cancelado."
           />
 
           <ControlledSwitch

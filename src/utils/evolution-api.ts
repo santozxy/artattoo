@@ -13,6 +13,14 @@ interface BudgetReadyMessageInput {
   price: string;
 }
 
+interface BudgetCancelMessageInput {
+  client: string;
+  studio: string;
+  service: string;
+  bodyPlacement: string;
+  price?: string | null;
+}
+
 interface AppointmentConfirmationMessageInput {
   client: string;
   studio: string;
@@ -102,6 +110,21 @@ export function buildBudgetReadyMessage(input: BudgetReadyMessageInput) {
     `• Valor: ${input.price}`,
     "",
     "Se tiver dúvidas, seguimos o atendimento por aqui 💬",
+  ].join("\n");
+}
+
+export function buildBudgetCancelMessage(input: BudgetCancelMessageInput) {
+  return [
+    `Olá, ${input.client}! 👋`,
+    "",
+    `Seu orçamento no estúdio ${input.studio} foi cancelado.`,
+    "",
+    "📌 Detalhes do orçamento cancelado:",
+    `• Serviço: ${input.service}`,
+    `• Local do corpo: ${input.bodyPlacement}`,
+    ...(input.price ? [`• Valor: ${input.price}`] : []),
+    "",
+    "Se quiser continuar o atendimento, é só chamar por aqui 💬",
   ].join("\n");
 }
 

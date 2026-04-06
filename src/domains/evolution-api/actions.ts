@@ -5,20 +5,20 @@ import { fetchServerEvolutionApi } from "@/lib/evolution-api/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import {
-    getEvolutionErrorMessage,
-    isEvolutionInstanceAlreadyExists,
-    isEvolutionInstanceNotFound,
-    normalizeEvolutionConnectionState,
+  getEvolutionErrorMessage,
+  isEvolutionInstanceAlreadyExists,
+  isEvolutionInstanceNotFound,
+  normalizeEvolutionConnectionState,
 } from "@/utils/evolution-api";
 import { getUser, getUserById } from "../user/server";
 import { connectEvolutionInstance, getEvolutionConnection } from "./server";
 import {
-    EvolutionCreateInstanceResponse,
-    EvolutionSendTextPayload,
-    EvolutionSendTextResponse,
-    SendWhatsappMessageInput,
-    WhatsappAutomationSettings,
-    WhatsappAutomationStatus,
+  EvolutionCreateInstanceResponse,
+  EvolutionSendTextPayload,
+  EvolutionSendTextResponse,
+  SendWhatsappMessageInput,
+  WhatsappAutomationSettings,
+  WhatsappAutomationStatus,
 } from "./types";
 
 const DEFAULT_DELAY = 1000;
@@ -132,6 +132,7 @@ export async function sendWhatsappMessage(payload: SendWhatsappMessageInput) {
       studioUser.whatsapp?.budgetPriceDefined ??
       studioUser.whatsapp?.newBudget ??
       false,
+    cancelBudget: studioUser.whatsapp?.cancelBudget ?? false,
     updateAppointment: studioUser.whatsapp?.updateAppointment ?? false,
     cancelAppointment: studioUser.whatsapp?.cancelAppointment ?? false,
     appointmentReview: studioUser.whatsapp?.appointmentReview ?? true,
@@ -182,6 +183,7 @@ export async function regenerateWhatsappQrCode(): Promise<
         user.whatsapp?.newBudgetCreated ?? user.whatsapp?.newBudget ?? false,
       budgetPriceDefined:
         user.whatsapp?.budgetPriceDefined ?? user.whatsapp?.newBudget ?? false,
+      cancelBudget: user.whatsapp?.cancelBudget ?? false,
       updateAppointment: user.whatsapp?.updateAppointment ?? false,
       cancelAppointment: user.whatsapp?.cancelAppointment ?? false,
       appointmentReview: user.whatsapp?.appointmentReview ?? true,
@@ -264,6 +266,8 @@ export async function updateWhatsappAutomationSettings(
         user.whatsapp?.budgetPriceDefined ??
         user.whatsapp?.newBudget ??
         false,
+      cancelBudget:
+        settings.cancelBudget ?? user.whatsapp?.cancelBudget ?? false,
       updateAppointment:
         settings.updateAppointment ?? user.whatsapp?.updateAppointment ?? false,
       cancelAppointment:

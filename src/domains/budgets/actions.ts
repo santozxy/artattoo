@@ -6,8 +6,9 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getBodyPlacementLabel } from "@/utils/budget";
 import {
-  buildBudgetReadyMessage,
-  buildPublicBudgetReceivedMessage,
+    buildBudgetCancelMessage,
+    buildBudgetReadyMessage,
+    buildPublicBudgetReceivedMessage,
 } from "@/utils/evolution-api";
 import { serviceLabel } from "@/utils/services";
 import { formatCurrency } from "@/utils/text";
@@ -17,12 +18,38 @@ import { sendWhatsappMessage } from "../evolution-api/actions";
 import { uploadImages } from "../storage/actions";
 import { Studio } from "../user/types";
 import {
-  Budget,
-  BudgetStatus,
-  CreateBudgetFirestore,
-  CreateBudgetForm,
-  UpdateBudget,
+    Budget,
+    BudgetStatus,
+    CreateBudgetFirestore,
+    CreateBudgetForm,
+    UpdateBudget,
 } from "./types";
+
+async function sendBudgetCancelWhatsappMessage(
+  userId: string,
+  budget: Budget,
+) {
+  const studioDoc = await db.collection(Collections.users).doc(userId).get();
+  const studioName = studioDoc.data()?.studio?.name;
+
+  if (!studioName || !budget.client.phone || !budget.client.name) {
+    return;
+  }
+
+  await sendWhatsappMessage({
+    studioId: userId,
+    automation: "cancelBudget",
+    number: budget.client.phone,
+    text: buildBudgetCancelMessage({
+      client: budget.client.name,
+      studio: studioName,
+      service: serviceLabel[budget.service] || "Serviço",
+      bodyPlacement:
+        getBodyPlacementLabel(budget.bodyPlacement) || "Não informado",
+      price: budget.price ? formatCurrency(budget.price) : null,
+    }),
+  });
+}
 
 export async function createPublicBudget(
   studio: Studio,
@@ -260,15 +287,28 @@ export async function cancelBudget(
   budgetId: string,
 ): Promise<ResponseServerAction> {
   try {
-    await db
+    const budgetRef = db
       .collection(Collections.users)
       .doc(userId)
       .collection(Collections.budgets)
-      .doc(budgetId)
-      .update({
-        status: "canceled",
-        updatedAt: firestore.Timestamp.now(),
-      });
+      .doc(budgetId);
+
+    const budgetDoc = await budgetRef.get();
+    if (!budgetDoc.exists) {
+      return {
+        status: StatusServer.error,
+        message: "Orçamento não encontrado",
+      };
+    }
+
+    const budget = budgetDoc.data() as Budget;
+
+    await budgetRef.update({
+      status: "canceled",
+      updatedAt: firestore.Timestamp.now(),
+    });
+
+    await sendBudgetCancelWhatsappMessage(userId, budget);
 
     return {
       status: StatusServer.success,
@@ -291,15 +331,30 @@ export async function updateBudgetStatus(
   status: BudgetStatus,
 ): Promise<ResponseServerAction> {
   try {
-    await db
+    const budgetRef = db
       .collection(Collections.users)
       .doc(userId)
       .collection(Collections.budgets)
-      .doc(budgetId)
-      .update({
-        status,
-        updatedAt: firestore.Timestamp.now(),
-      });
+      .doc(budgetId);
+
+    const budgetDoc = await budgetRef.get();
+    if (!budgetDoc.exists) {
+      return {
+        status: StatusServer.error,
+        message: "Orçamento não encontrado",
+      };
+    }
+
+    const budget = budgetDoc.data() as Budget;
+
+    await budgetRef.update({
+      status,
+      updatedAt: firestore.Timestamp.now(),
+    });
+
+    if (status === "canceled") {
+      await sendBudgetCancelWhatsappMessage(userId, budget);
+    }
 
     return {
       status: StatusServer.success,

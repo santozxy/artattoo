@@ -19,6 +19,7 @@ function normalizeWhatsappSettings(
     newBudgetCreated: whatsapp?.newBudgetCreated ?? whatsapp?.newBudget ?? false,
     budgetPriceDefined:
       whatsapp?.budgetPriceDefined ?? whatsapp?.newBudget ?? false,
+    cancelBudget: whatsapp?.cancelBudget ?? false,
     updateAppointment: whatsapp?.updateAppointment ?? false,
     cancelAppointment: whatsapp?.cancelAppointment ?? false,
     appointmentReview: whatsapp?.appointmentReview ?? true,

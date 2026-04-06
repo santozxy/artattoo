@@ -113,6 +113,7 @@ export interface WhatsappSettings {
   newBudget?: boolean; // legado
   newBudgetCreated: boolean;
   budgetPriceDefined: boolean;
+  cancelBudget: boolean;
   updateAppointment: boolean;
   cancelAppointment: boolean;
   appointmentReview: boolean;
