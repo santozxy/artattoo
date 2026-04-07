@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { LinearParticles } from "@/components/ui/linear-particles";
 import { ArrowRight, Play } from "lucide-react";
@@ -26,9 +27,7 @@ export function Hero() {
         <h1 className="animate-fade-in-up font-(family-name:--font-unbounded) text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-7xl lg:text-[5.5rem]">
           <span className="block text-balance">Sua arte merece</span>
           <span className="relative inline-block">
-            <span className="bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent font-(family-name:--font-irish-grover)">
-              Artattoo
-            </span>
+            <Logo className="sm:w-110 w-50 lg:w-125"/>
             <svg
               className="absolute -bottom-2 left-0 w-full opacity-40"
               height="8"

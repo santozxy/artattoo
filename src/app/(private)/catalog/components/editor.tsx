@@ -235,7 +235,7 @@ export function CatalogEditor({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 relative">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <Card className="border-border/70 shadow-sm">
           <CardContent className="space-y-6">
@@ -280,17 +280,29 @@ export function CatalogEditor({
         </Card>
 
         {isDirty && (
-          <div className="fixed bottom-6 right-6 z-50">
-            <Button
-              type="submit"
-              size="lg"
-              loading={isSubmitting || isPending}
-              disabled={isSubmitting || isPending}
-              className="shadow-lg"
+          <div className="sticky bottom-0 left-0 z-50 w-full flex justify-center items-center pb-6 pt-4 bg-linear-to-t from-background/95 via-background/80 to-transparent">
+            <div
+              className="flex gap-4 w-full max-w-md px-4 sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl sm:justify-center
+              flex-col-reverse sm:flex-row"
             >
-              <SaveIcon className="mr-2 size-4" />
-              {isSubmitting || isPending ? "Salvando..." : "Salvar catálogo"}
-            </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="lg"
+                onClick={() => reset()}
+              >
+                Cancelar
+              </Button>
+              <Button
+                type="submit"
+                size="lg"
+                loading={isSubmitting || isPending}
+                disabled={isSubmitting || isPending}
+              >
+                <SaveIcon className="mr-2 size-4" />
+                {isSubmitting || isPending ? "Salvando..." : "Salvar catálogo"}
+              </Button>
+            </div>
           </div>
         )}
       </form>
