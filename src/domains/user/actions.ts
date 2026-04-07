@@ -51,10 +51,11 @@ export async function createUser(data: CreateUser) {
         status: "active",
         nextCharge: 0,
         price: 0,
-        start: new Date(),
+        start: firestore.Timestamp.now(),
         plan: "Teste",
         cycle: "Modo teste",
         limits: PLAN_LIMITS.trial,
+        updatedAt: null,
       },
       socialLinks: {
         instagram: null,
@@ -67,7 +68,7 @@ export async function createUser(data: CreateUser) {
 
     if (body.confirmPassword) {
       delete body.confirmPassword;
-      delete (body as Partial<CreateUser>).password;
+      delete (body as unknown as Partial<CreateUser>).password;
     }
     await db
       .collection(Collections.users)

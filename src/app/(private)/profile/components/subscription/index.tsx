@@ -129,7 +129,7 @@ export function SubscriptionManagement({ user }: DetailsSignatureProps) {
           </CardContent>
           <CardFooter>
             <Link
-              href="billing.stripe.com/p/login/3cs2algELeox11uaEE"
+              href={process.env.NEXT_PUBLIC_STRIPE_PORTAL_CLIENT!}
               className="w-full flex items-center justify-center rounded gap-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground p-2 text-center"
             >
               <CreditCard className="w-4 h-4" />

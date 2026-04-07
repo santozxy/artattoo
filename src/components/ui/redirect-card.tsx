@@ -49,27 +49,26 @@ export function RedirectCard({
     return () => clearInterval(timer);
   }, [progress, redirect, router]);
 
-
   const secondsRemaining = Math.ceil(progress / 10);
 
   return (
-    <div className="fixed inset-0 bg-linear-to-br from-gray-900/80 to-black/80 backdrop-blur-sm z-40 flex items-center justify-center">
+    <div className="fixed inset-0 bg-linear-to-br from-primary/5 via-background to-background backdrop-blur-sm z-40 flex items-center justify-center">
       <Card className="w-full max-w-lg border shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl z-99">
         <CardHeader className="justify-center flex flex-col gap-4">
-          <div className="relative flex justify-center">
+          <div className="relative flex justify-center items-center mx-auto">
             {status === "success" ? (
               <>
-                <CheckCircle className="w-16 h-16 text-green-500" />
+                <CheckCircle className="w-16 h-16 text-success" />
                 <div className="absolute w-14 h-16 rounded-full bg-green-100 animate-ping opacity-10" />
               </>
             ) : (
               <>
-                <XCircle className="w-16 h-16 text-red-500" />
+                <XCircle className="w-16 h-16 text-destructive" />
                 <div className="absolute w-14 h-16 rounded-full bg-red-100 animate-ping opacity-10" />
               </>
             )}
           </div>
-          <CardTitle className="text-center">{title}</CardTitle>
+          <CardTitle className="text-center w-full">{title}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-center text-muted-foreground">{description}</p>

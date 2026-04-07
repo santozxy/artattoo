@@ -58,6 +58,7 @@ export async function getUser() {
     subscription: {
       ...user.subscription,
       start: timestampToDate(user.subscription?.start),
+      updatedAt: timestampToDate(user.subscription?.updatedAt),
     },
     createdAt: timestampToDate(user.createdAt),
     updatedAt: timestampToDate(user.updatedAt),
@@ -80,6 +81,7 @@ export async function getUserById(userId: string) {
     subscription: {
       ...user.subscription,
       start: timestampToDate(user.subscription?.start),
+      updatedAt: timestampToDate(user.subscription?.updatedAt),
     },
     createdAt: timestampToDate(user.createdAt),
     updatedAt: timestampToDate(user.updatedAt, timestampToDate(user.createdAt)),

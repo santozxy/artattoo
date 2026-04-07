@@ -1,4 +1,4 @@
-import { db } from "@/lib/firebase/admin";
+import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { differenceInDays } from "date-fns";
 import { revalidatePath } from "next/cache";
@@ -58,8 +58,9 @@ export async function updateSubscription({
       "subscription.id": subscription.id,
       "subscription.cycle": "Mensal",
       "subscription.limits": limits,
-      "subscription.updatedAt": new Date(),
+      "subscription.updatedAt": firestore.Timestamp.now(),
     });
+    revalidatePath("/dashboard", "layout");
   } catch (error) {
     console.error("Erro ao atualizar assinatura:", error);
     throw new Error("Erro ao atualizar assinatura");

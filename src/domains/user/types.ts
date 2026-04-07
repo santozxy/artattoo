@@ -106,6 +106,7 @@ export interface Subscription {
     ai: boolean;
     whatsapp: boolean;
   };
+  updatedAt: Date | null;
 }
 
 export interface WhatsappSettings {

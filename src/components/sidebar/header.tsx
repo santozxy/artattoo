@@ -31,7 +31,7 @@ export function Header({ children, user }: HeaderProps) {
       </div>
       <div className="flex items-center justify-end gap-4">
         {children}
-        {user.subscription.isTrial && (
+        {!user.subscription.isSubscribed && (
           <Link href={"/upgrade"}>
             <Button variant="outline" size="sm" className="w-full">
               Faça upgrade!

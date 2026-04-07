@@ -35,7 +35,7 @@ export  function ButtonUpdate({
       loadingTitle="Atualizando..."
       actionTitle="Atualizar"
       actionVariant="success"
-      confirmationText="ATUALIZAR"
+      confirmationText="Atualizar"
       description="Tem certeza de que deseja atualizar sua assinatura?"
       trigger={
         <Button
