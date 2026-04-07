@@ -110,7 +110,7 @@ export function SubscriptionManagement({ user }: DetailsSignatureProps) {
           </div>
         </CardContent>
       </Card>
-      {subscription?.id && !isTrial && (
+      {subscription?.id && !isTrial && subscription.isSubscribed && (
         <Card>
           <CardHeader>
             <CardTitle>Método de Pagamento</CardTitle>
