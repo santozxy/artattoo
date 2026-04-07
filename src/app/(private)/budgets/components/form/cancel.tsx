@@ -38,7 +38,7 @@ export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
   });
 
   const handleCancel = async () => {
-    await mutateAsync(undefined);
+    await mutateAsync();
   };
 
   return (

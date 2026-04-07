@@ -1,7 +1,7 @@
 "use client";
 
-import { LandingPage } from "@/app/(public)/[slug]/components/landing-page";
 import { CatalogShell } from "@/app/(public)/[slug]/components/catalog-shell";
+import { LandingPage } from "@/app/(public)/[slug]/components/landing-page";
 import type { CatalogPromotionPreview } from "@/components/catalog/promotions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +13,7 @@ import {
 import type { Review } from "@/domains/reviews/types";
 import type { User, UserBySlugStudio } from "@/domains/user/types";
 import { useServerAction } from "@/hooks/use-server-action";
+import { cn } from "@/lib/utils";
 import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
@@ -20,7 +21,6 @@ import {
   getStyleForCatalogColor,
 } from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
-import { cn } from "@/lib/utils";
 import { SaveIcon } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -107,6 +107,11 @@ export function CatalogEditor({
   const previewHeroBackgroundUrl = useMemo<string | null>(() => {
     const heroBackground = values.hero?.backgroundImage;
 
+    // Se o campo foi removido, retorna null (sem imagem)
+    if (!heroBackground) {
+      return null;
+    }
+
     if (heroBackground instanceof File) {
       return URL.createObjectURL(heroBackground);
     }
@@ -115,8 +120,8 @@ export function CatalogEditor({
       return heroBackground;
     }
 
-    return initialSettings.hero.backgroundImage;
-  }, [initialSettings.hero.backgroundImage, values.hero?.backgroundImage]);
+    return null;
+  }, [values.hero?.backgroundImage]);
 
   useEffect(() => {
     return () => {
