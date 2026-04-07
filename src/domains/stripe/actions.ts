@@ -30,7 +30,6 @@ export async function createCheckoutSession(origin: string, priceId: string) {
         name: user.name || "Sem nome",
         metadata: { userId: user.id },
       });
-
       customerId = customer.id;
       await userRef.update({ customerId });
     }
@@ -52,7 +51,7 @@ export async function createCheckoutSession(origin: string, priceId: string) {
       custom_text: {
         terms_of_service_acceptance: {
           message:
-            "Eu declaro que estou de acordo com [termos de serviço](https://artattoo.com/terms) e [política de privacidade](https://artattoo.com/policy-and-privacy).",
+            "Eu declaro que estou de acordo com [termos de serviço](https://artattoo.pro/terms) e [política de privacidade](https://artattoo.pro/policy-and-privacy).",
         },
       },
     });

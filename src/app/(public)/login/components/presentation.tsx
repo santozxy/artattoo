@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/logo";
 import { useEffect, useRef } from "react";
 
 export function Presentation() {
@@ -189,9 +190,7 @@ export function Presentation() {
           <span className="text-balance">Sua arte merece</span>
           <br />
           <span className="relative mt-2 inline-block">
-            <span className="bg-linear-to-r from-primary via-primary/50 dark:via-yellow-200/80 to-primary bg-clip-text text-transparent">
-              Artattoo
-            </span>
+            <Logo className="  md:w-60 lg:w-80" />
             <svg
               className="absolute -bottom-2 left-0 w-full opacity-40"
               height="8"
