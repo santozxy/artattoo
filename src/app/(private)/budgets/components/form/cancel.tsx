@@ -18,12 +18,18 @@ import { refetchQuery } from "@/lib/tanstack-query/methods";
 import { Ban } from "lucide-react";
 import { useState } from "react";
 
+
 interface CancelBudgetProps {
   budget: Budget;
   studioId: string;
+  disabled?: boolean;
 }
 
-export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
+export function CancelBudget({
+  budget,
+  studioId,
+  disabled,
+}: CancelBudgetProps) {
   const [open, setOpen] = useState(false);
 
   const { mutateAsync, isPending } = useServerAction({
@@ -49,6 +55,7 @@ export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
           variant="outline"
           className="h-8 w-8 sm:hover:bg-transparent"
           title="Cancelar orçamento"
+           disabled={!!disabled}
         >
           <Ban className="h-4 w-4 text-destructive" />
         </Button>
@@ -57,7 +64,8 @@ export function CancelBudget({ budget, studioId }: CancelBudgetProps) {
         <AlertDialogHeader>
           <AlertDialogTitle>Cancelar orçamento</AlertDialogTitle>
           <AlertDialogDescription>
-            Tem certeza que deseja cancelar o orçamento de {budget.client.name}? O orçamento será mantido no histórico com status cancelado.
+            Tem certeza que deseja cancelar o orçamento de {budget.client.name}?
+            O orçamento será mantido no histórico com status cancelado.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

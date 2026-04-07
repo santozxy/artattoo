@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -16,6 +17,7 @@ import { Budget } from "@/domains/budgets/types";
 import { User } from "@/domains/user/types";
 import { usePaginatedFirebaseList } from "@/hooks/use-paginated-firebase-list";
 import { queryKeys } from "@/lib/tanstack-query/keys";
+import { budgetStatusLabel, budgetStatusVariant } from "@/utils/budget";
 import { serviceLabel } from "@/utils/services";
 import { DocumentSnapshot } from "firebase/firestore";
 import { Search } from "lucide-react";
@@ -29,6 +31,7 @@ interface BudgetListProps {
 
 export function BudgetList({ user }: BudgetListProps) {
   const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
 
   const {
     data: budgets,
@@ -44,26 +47,29 @@ export function BudgetList({ user }: BudgetListProps) {
   });
 
   const filteredBudgets = useMemo(() => {
+    let result = budgets;
     const searchLower = search.toLowerCase().trim();
 
-    if (!searchLower) {
-      return budgets;
+    if (statusFilter !== "all") {
+      result = result.filter((budget) => budget.status === statusFilter);
     }
 
-    return budgets.filter((budget) => {
-      const service = serviceLabel[budget.service]?.toLowerCase() || "";
-
-      return (
-        budget.client.name.toLowerCase().includes(searchLower) ||
-        service.includes(searchLower)
-      );
-    });
-  }, [budgets, search]);
+    if (searchLower) {
+      result = result.filter((budget) => {
+        const service = serviceLabel[budget.service]?.toLowerCase() || "";
+        return (
+          budget.client.name.toLowerCase().includes(searchLower) ||
+          service.includes(searchLower)
+        );
+      });
+    }
+    return result;
+  }, [budgets, search, statusFilter]);
 
   return (
     <Card>
-      <CardHeader className="flex flex-col gap-3 pb-4">
-         <div className="flex flex-col sm:flex-row justify-between sm:items-center w-full gap-4">
+      <CardHeader className="flex flex-col gap-3">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center w-full gap-4">
           <div className="flex flex-col gap-1">
             <CardTitle>Orçamentos</CardTitle>
             <CardDescription>
@@ -80,6 +86,30 @@ export function BudgetList({ user }: BudgetListProps) {
             />
             <RefreshButton onRefresh={refetch} isRefreshing={isRefetching} />
           </div>
+        </div>
+        {/* Badges de filtro por status */}
+        <div className="flex flex-wrap gap-2">
+          <Badge
+            variant={statusFilter === "all" ? "default" : "outline"}
+            onClick={() => setStatusFilter("all")}
+            className="cursor-pointer select-none"
+          >
+            Todos
+          </Badge>
+          {Object.entries(budgetStatusLabel).map(([key, label]) => (
+            <Badge
+              key={key}
+              variant={
+                statusFilter === key
+                  ? budgetStatusVariant[key as keyof typeof budgetStatusVariant]
+                  : "outline"
+              }
+              onClick={() => setStatusFilter(key)}
+              className="cursor-pointer select-none"
+            >
+              {label}
+            </Badge>
+          ))}
         </div>
       </CardHeader>
 

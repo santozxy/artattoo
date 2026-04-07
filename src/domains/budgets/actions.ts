@@ -6,9 +6,9 @@ import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getBodyPlacementLabel } from "@/utils/budget";
 import {
-    buildBudgetCancelMessage,
-    buildBudgetReadyMessage,
-    buildPublicBudgetReceivedMessage,
+  buildBudgetCancelMessage,
+  buildBudgetReadyMessage,
+  buildPublicBudgetReceivedMessage,
 } from "@/utils/evolution-api";
 import { serviceLabel } from "@/utils/services";
 import { formatCurrency } from "@/utils/text";
@@ -18,17 +18,14 @@ import { sendWhatsappMessage } from "../evolution-api/actions";
 import { uploadImages } from "../storage/actions";
 import { Studio } from "../user/types";
 import {
-    Budget,
-    BudgetStatus,
-    CreateBudgetFirestore,
-    CreateBudgetForm,
-    UpdateBudget,
+  Budget,
+  BudgetStatus,
+  CreateBudgetFirestore,
+  CreateBudgetForm,
+  UpdateBudget,
 } from "./types";
 
-async function sendBudgetCancelWhatsappMessage(
-  userId: string,
-  budget: Budget,
-) {
+async function sendBudgetCancelWhatsappMessage(userId: string, budget: Budget) {
   const studioDoc = await db.collection(Collections.users).doc(userId).get();
   const studioName = studioDoc.data()?.studio?.name;
 

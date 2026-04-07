@@ -16,6 +16,9 @@ interface BudgetActionsProps {
 }
 
 export function BudgetActions({ budget, user }: BudgetActionsProps) {
+  // Orçamentos finalizados ou cancelados não podem ser editados, reenviados ou cancelados
+  const isDisabled = budget.status === "completed" || budget.status === "canceled";
+
   return (
     <>
       <BudgetViewDialog budget={budget} user={user} />
@@ -33,15 +36,16 @@ export function BudgetActions({ budget, user }: BudgetActionsProps) {
             variant="outline"
             className="h-8 w-8 sm:hover:bg-transparent"
             title="Editar orçamento"
+            disabled={isDisabled}
           >
             <Pencil className="h-4 w-4 text-info" />
           </Button>
         }
       />
 
-      <BudgetWhatsappButton studioId={user.studio.id} budget={budget} />
+      <BudgetWhatsappButton studioId={user.studio.id} budget={budget} disabled={isDisabled} />
 
-      <CancelBudget budget={budget} studioId={user.studio.id} />
+      <CancelBudget budget={budget} studioId={user.studio.id} disabled={isDisabled} />
     </>
   );
 }

@@ -82,7 +82,7 @@ export async function getBudgetsPaginated(
       constraints.push(where("status", "==", status));
     }
 
-    constraints.push(orderBy("createdAt", "desc"));
+    constraints.push(orderBy("createdAt", "asc")); 
     constraints.push(limit(pageSize));
 
     if (pageParam) {

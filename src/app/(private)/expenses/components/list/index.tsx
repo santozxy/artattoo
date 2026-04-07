@@ -1,11 +1,11 @@
 "use client";
 
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
@@ -78,7 +78,7 @@ export function ExpensesList({ user }: ExpensesListProps) {
       </div>
       <Overview expenses={items || []} isLoading={isLoading} />
       <Card>
-        <CardHeader className="flex flex-col gap-3 pb-4">
+        <CardHeader className="flex flex-col gap-3">
            <div className="flex flex-col sm:flex-row justify-between sm:items-center w-full gap-4">
             <div className="flex flex-col gap-1">
               <CardTitle>Despesas</CardTitle>

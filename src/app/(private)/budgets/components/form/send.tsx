@@ -9,14 +9,16 @@ import { MessageCircle } from "lucide-react";
 interface BudgetWhatsappButtonProps {
   studioId: string;
   budget: Budget;
+  disabled?: boolean;
 }
 
 export function BudgetWhatsappButton({
   studioId,
   budget,
+  disabled,
 }: BudgetWhatsappButtonProps) {
   const hasPhone = Boolean(budget.client.phone);
-  const hasPrice = typeof budget.price === "number" && budget.price > 0;
+  const hasPrice = budget.price && budget.price > 0;
   const canSend = hasPhone && hasPrice;
 
   const { mutateAsync, isPending } = useServerAction({
@@ -36,11 +38,11 @@ export function BudgetWhatsappButton({
             ? "Defina o preço antes de enviar"
             : "Cliente sem telefone para WhatsApp"
       }
-      disabled={!canSend || isPending}
+      disabled={!canSend || isPending || !!disabled}
       loading={isPending}
       loadingTitle="Enviando..."
       onClick={async () => {
-        if (!canSend) return;
+        if (!canSend || !!disabled) return;
         await mutateAsync(undefined);
       }}
     >
