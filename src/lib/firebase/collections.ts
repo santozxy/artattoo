@@ -10,7 +10,7 @@ export enum Collections {
   configurations = "configurations",
 }
 
-export enum Subcollections {
+export enum Documents {
   catalog = "catalog",
   whatsapp = "whatsapp",
 }
