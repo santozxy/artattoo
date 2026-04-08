@@ -6,7 +6,7 @@ export async function fetchClientEvolutionApi<T>(
   path: string,
   options?: Omit<RequestInit, "body"> & { body?: object },
 ) {
-  const baseUrl = process.env.NEXT_PUBLIC_EVOLUTION_API_URL!;
+  const baseUrl = process.env.NEXT_PUBLIC_EVOLUTION_API_BASE_URL!;
   const apiKey = process.env.NEXT_PUBLIC_EVOLUTION_API_KEY!;
 
   const url = `${baseUrl}${path}`;
