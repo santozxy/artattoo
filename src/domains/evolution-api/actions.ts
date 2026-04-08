@@ -2,8 +2,6 @@
 
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { fetchServerEvolutionApi } from "@/lib/evolution-api/server";
-import { db, firestore } from "@/lib/firebase/admin";
-import { Collections } from "@/lib/firebase/collections";
 import {
   getEvolutionErrorMessage,
   isEvolutionInstanceAlreadyExists,
@@ -11,13 +9,13 @@ import {
   normalizeEvolutionConnectionState,
 } from "@/utils/evolution-api";
 import { getUser, getUserById } from "../user/server";
+import { getWhatsappConfig } from "../whatsapp-config/server";
 import { connectEvolutionInstance, getEvolutionConnection } from "./server";
 import {
   EvolutionCreateInstanceResponse,
   EvolutionSendTextPayload,
   EvolutionSendTextResponse,
   SendWhatsappMessageInput,
-  WhatsappAutomationSettings,
   WhatsappAutomationStatus,
 } from "./types";
 
@@ -122,21 +120,7 @@ export async function sendWhatsappMessage(payload: SendWhatsappMessageInput) {
     };
   }
   const instance = studioUser.instance;
-  const settings: WhatsappAutomationSettings = {
-    newAppointment: studioUser.whatsapp?.newAppointment ?? false,
-    newBudgetCreated:
-      studioUser.whatsapp?.newBudgetCreated ??
-      studioUser.whatsapp?.newBudget ??
-      false,
-    budgetPriceDefined:
-      studioUser.whatsapp?.budgetPriceDefined ??
-      studioUser.whatsapp?.newBudget ??
-      false,
-    cancelBudget: studioUser.whatsapp?.cancelBudget ?? false,
-    updateAppointment: studioUser.whatsapp?.updateAppointment ?? false,
-    cancelAppointment: studioUser.whatsapp?.cancelAppointment ?? false,
-    appointmentReview: studioUser.whatsapp?.appointmentReview ?? true,
-  };
+  const settings = await getWhatsappConfig(studioUser.id);
 
   if (!studioUser.subscription.limits.whatsapp) {
     return {
@@ -176,18 +160,7 @@ export async function regenerateWhatsappQrCode(): Promise<
 
   try {
     const instance = user.instance;
-
-    const settings: WhatsappAutomationSettings = {
-      newAppointment: user.whatsapp?.newAppointment ?? false,
-      newBudgetCreated:
-        user.whatsapp?.newBudgetCreated ?? user.whatsapp?.newBudget ?? false,
-      budgetPriceDefined:
-        user.whatsapp?.budgetPriceDefined ?? user.whatsapp?.newBudget ?? false,
-      cancelBudget: user.whatsapp?.cancelBudget ?? false,
-      updateAppointment: user.whatsapp?.updateAppointment ?? false,
-      cancelAppointment: user.whatsapp?.cancelAppointment ?? false,
-      appointmentReview: user.whatsapp?.appointmentReview ?? true,
-    };
+    const settings = await getWhatsappConfig(user.id);
 
     await ensureEvolutionInstanceExists(instance);
 
@@ -226,68 +199,6 @@ export async function regenerateWhatsappQrCode(): Promise<
       },
     };
   } catch (error) {
-    return {
-      status: StatusServer.error,
-      message: getEvolutionErrorMessage(error),
-    };
-  }
-}
-
-export async function updateWhatsappAutomationSettings(
-  settings: Partial<WhatsappAutomationSettings>,
-): Promise<ResponseServerAction<WhatsappAutomationSettings>> {
-  const user = await getUser();
-
-  if (!user) {
-    return {
-      status: StatusServer.error,
-      message: "Usuário não autenticado",
-    };
-  }
-
-  if (!user.subscription.limits.whatsapp) {
-    return {
-      status: StatusServer.error,
-      message: "Recurso disponível apenas para assinantes Pro.",
-    };
-  }
-
-  try {
-    const nextSettings: WhatsappAutomationSettings = {
-      newAppointment:
-        settings.newAppointment ?? user.whatsapp?.newAppointment ?? false,
-      newBudgetCreated:
-        settings.newBudgetCreated ??
-        user.whatsapp?.newBudgetCreated ??
-        user.whatsapp?.newBudget ??
-        false,
-      budgetPriceDefined:
-        settings.budgetPriceDefined ??
-        user.whatsapp?.budgetPriceDefined ??
-        user.whatsapp?.newBudget ??
-        false,
-      cancelBudget:
-        settings.cancelBudget ?? user.whatsapp?.cancelBudget ?? false,
-      updateAppointment:
-        settings.updateAppointment ?? user.whatsapp?.updateAppointment ?? false,
-      cancelAppointment:
-        settings.cancelAppointment ?? user.whatsapp?.cancelAppointment ?? false,
-      appointmentReview:
-        settings.appointmentReview ?? user.whatsapp?.appointmentReview ?? true,
-    };
-
-    await db.collection(Collections.users).doc(user.id).update({
-      whatsapp: nextSettings,
-      updatedAt: firestore.Timestamp.now(),
-    });
-
-    return {
-      status: StatusServer.success,
-      message: "Configurações do WhatsApp atualizadas",
-      data: nextSettings,
-    };
-  } catch (error) {
-    console.error("Error updating WhatsApp settings", error);
     return {
       status: StatusServer.error,
       message: getEvolutionErrorMessage(error),

@@ -37,17 +37,9 @@ export interface EvolutionSendTextResponse {
   [key: string]: unknown;
 }
 
-export interface WhatsappAutomationSettings {
-  newAppointment: boolean;
-  newBudgetCreated: boolean;
-  budgetPriceDefined: boolean;
-  cancelBudget: boolean;
-  updateAppointment: boolean;
-  cancelAppointment: boolean;
-  appointmentReview: boolean;
-}
+import { WhatsappConfig } from "../whatsapp-config/types";
 
-export type WhatsappAutomationKey = keyof WhatsappAutomationSettings;
+export type WhatsappAutomationKey = keyof WhatsappConfig;
 
 export interface WhatsappAutomationStatus {
   instance: string;
@@ -55,7 +47,7 @@ export interface WhatsappAutomationStatus {
   connected: boolean;
   qrCode: string | null;
   pairingCode: string | null;
-  settings: WhatsappAutomationSettings;
+  settings: WhatsappConfig;
 }
 
 export interface SendWhatsappMessageInput {

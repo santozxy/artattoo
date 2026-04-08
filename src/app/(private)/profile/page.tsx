@@ -1,4 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getCustomerInvoices } from "@/domains/stripe/actions";
 import { getUser } from "@/domains/user/server";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -21,6 +22,8 @@ export default async function ProfilePage() {
     redirect("/login");
   }
 
+  const invoices = await getCustomerInvoices();
+
   return (
     <>
       <Tabs defaultValue="profile">
@@ -38,7 +41,7 @@ export default async function ProfilePage() {
           <Studio user={user} />
         </TabsContent>
         <TabsContent value="subscription">
-          <SubscriptionManagement user={user} />
+          <SubscriptionManagement user={user} invoices={invoices} />
         </TabsContent>
         <TabsContent value="limits">
           <Limits user={user} />

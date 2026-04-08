@@ -9,14 +9,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { updateWhatsappAutomationSettings } from "@/domains/evolution-api/actions";
-import { WhatsappAutomationSettings } from "@/domains/evolution-api/types";
-import { WhatsappSettings } from "@/domains/user/types";
+import { updateWhatsappConfig } from "@/domains/whatsapp-config/actions";
+import { WhatsappConfig } from "@/domains/whatsapp-config/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { useForm } from "react-hook-form";
 
 interface AutomationsProps {
-  whatsapp: WhatsappSettings;
+  whatsapp: WhatsappConfig;
 }
 
 export function Automations({ whatsapp }: AutomationsProps) {
@@ -25,7 +24,7 @@ export function Automations({ whatsapp }: AutomationsProps) {
     handleSubmit,
     reset,
     formState: { isDirty },
-  } = useForm<WhatsappAutomationSettings>({
+  } = useForm<WhatsappConfig>({
     defaultValues: {
       ...whatsapp,
       appointmentReview: whatsapp.appointmentReview ?? true,
@@ -33,10 +32,10 @@ export function Automations({ whatsapp }: AutomationsProps) {
   });
 
   const { mutateAsync, isPending: isSavingSettings } = useServerAction<
-    WhatsappAutomationSettings,
-    WhatsappAutomationSettings
+    WhatsappConfig,
+    WhatsappConfig
   >({
-    mutationFn: async (data) => updateWhatsappAutomationSettings(data),
+    mutationFn: async (data) => updateWhatsappConfig(data),
     onSuccess: (response) => {
       const settings = response.data;
       if (!settings) return;
@@ -44,7 +43,7 @@ export function Automations({ whatsapp }: AutomationsProps) {
     },
   });
 
-  const onSubmit = async (data: WhatsappAutomationSettings) => {
+  const onSubmit = async (data: WhatsappConfig) => {
     await mutateAsync(data);
   };
 

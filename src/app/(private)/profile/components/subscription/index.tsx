@@ -1,4 +1,5 @@
 "use client";
+
 import { SecurityDialog } from "@/components/security-dialog/security-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -7,22 +8,30 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { cancelSubscription } from "@/domains/stripe/actions";
+import { cancelSubscription, StripeInvoice } from "@/domains/stripe/actions";
 import { User } from "@/domains/user/types";
 import { formatCurrency } from "@/utils/text";
 import { format, fromUnixTime } from "date-fns";
-import { AlertCircle, Calendar, CreditCard, X } from "lucide-react";
+import {
+  AlertCircle,
+  Calendar,
+  CreditCard,
+  Receipt,
+  Sparkles,
+  X,
+} from "lucide-react";
 import Link from "next/link";
+import { InvoicesTable } from "./invoices-table";
 
 interface DetailsSignatureProps {
   user: User;
+  invoices: StripeInvoice[];
 }
 
-export function SubscriptionManagement({ user }: DetailsSignatureProps) {
+export function SubscriptionManagement({ user, invoices }: DetailsSignatureProps) {
   const { subscription } = user;
 
   const nextCharge =
@@ -35,180 +44,222 @@ export function SubscriptionManagement({ user }: DetailsSignatureProps) {
       : subscription?.start;
 
   const isTrial = subscription?.isTrial;
+  const isActive = subscription?.status === "active";
+  const isPaid = subscription?.isSubscribed && !isTrial;
+
   return (
     <div className="flex flex-col gap-6">
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle>Detalhes da Assinatura</CardTitle>
-              <CardDescription>Informações sobre seu plano</CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-6">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <h3 className="text-sm font-medium text-muted-foreground">
-                Plano
-              </h3>
-              <p className="text-base font-medium">{subscription?.plan}</p>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-muted-foreground">
-                Status
-              </h3>
+      {/* Header do plano atual */}
+      <Card className="overflow-hidden">
+        <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent">
+          <CardHeader className="pb-4">
+            <div className="flex items-start justify-between">
+              <div className="space-y-1">
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <Sparkles className="h-5 w-5 text-primary" />
+                  {subscription?.plan || "Plano"}
+                </CardTitle>
+                <CardDescription>
+                  {isTrial
+                    ? "Você está no período de teste gratuito"
+                    : isActive
+                      ? "Sua assinatura está ativa"
+                      : "Sua assinatura foi cancelada"}
+                </CardDescription>
+              </div>
               <Badge
                 className={
-                  subscription?.status === "active"
-                    ? "text-gray-100 bg-success"
-                    : "bg-destructive text-gray-100"
+                  isActive
+                    ? "bg-success text-success-foreground hover:bg-success/80"
+                    : "bg-destructive text-destructive-foreground"
                 }
               >
-                {subscription?.status === "active" ? "Ativo" : "Cancelado"}
+                {isActive ? "Ativo" : "Cancelado"}
               </Badge>
             </div>
-            <div>
-              <h3 className="text-sm font-medium text-muted-foreground">
-                Valor
-              </h3>
-              <p className="text-base">
-                {formatCurrency(subscription?.price || 0)}
-              </p>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-muted-foreground">
-                Ciclo da assinatura
-              </h3>
-              <p className="text-base">Mensal</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 pt-4">
-            {subscription?.start && (
-              <div className="flex items-start space-x-4">
-                <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
-                <div>
-                  <p className="font-medium">Início da assinatura</p>
-                  <p className="text-sm text-muted-foreground">
-                    {format(startDate, "dd/MM/yyyy") || "Não informado"}
-                  </p>
-                </div>
-              </div>
-            )}
-            {(isTrial === false || subscription.status === "canceled") && (
-              <div className="flex items-start space-x-4">
-                <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
-                <div>
-                  <p className="font-medium">Próxima cobrança</p>
-                  <p className="text-sm text-muted-foreground">
-                    {format(nextCharge, "dd/MM/yyyy") || "Não informado"}
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-      {subscription?.id && !isTrial && subscription.isSubscribed && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Método de Pagamento</CardTitle>
-            <CardDescription>Gerencie seu cartão de crédito</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex items-start space-x-4">
-              <CreditCard className="h-5 w-5 text-muted-foreground mt-0.5" />
-              <div>
-                <p className="font-medium">Informações do cartão</p>
-                <p className="text-sm text-muted-foreground">
-                  Atualize seu método de pagamento
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="space-y-1">
+                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Valor mensal
+                </p>
+                <p className="text-2xl font-bold">
+                  {formatCurrency(subscription?.price || 0)}
                 </p>
               </div>
+
+              <div className="space-y-1">
+                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Ciclo
+                </p>
+                <p className="text-lg font-medium">Mensal</p>
+              </div>
+
+              {subscription?.start && (
+                <div className="space-y-1">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    Início
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-muted-foreground" />
+                    <span className="font-medium">
+                      {format(startDate, "dd/MM/yyyy")}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {!isTrial && subscription?.nextCharge && (
+                <div className="space-y-1">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    Próxima cobrança
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-muted-foreground" />
+                    <span className="font-medium">
+                      {format(nextCharge, "dd/MM/yyyy")}
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </CardContent>
-          <CardFooter>
-            <Link
-              href={process.env.NEXT_PUBLIC_STRIPE_PORTAL_CLIENT!}
-              className="w-full flex items-center justify-center rounded gap-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground p-2 text-center"
-            >
-              <CreditCard className="w-4 h-4" />
-              <span>Atualizar método de pagamento</span>
-            </Link>
-          </CardFooter>
-        </Card>
-      )}
-      {subscription?.isSubscribed && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Cancelar Assinatura</CardTitle>
-            <CardDescription>Cancele sua assinatura atual</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Alert variant="destructive">
-              <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Atenção</AlertTitle>
-              <AlertDescription>
-                O cancelamento será imediato e você perderá o acesso aos
-                recursos do sistema.
-              </AlertDescription>
-            </Alert>
-          </CardContent>
-          <CardFooter>
-            <SecurityDialog
-              action={async () => cancelSubscription(subscription.id)}
-              loadingTitle="Cancelando assinatura..."
-              actionTitle="Cancelar"
-              actionVariant="destructive"
-              confirmationText="cancelar"
-              messageAlert="O cancelamento será imediato e você perderá o acesso aos recursos do sistema. Se quiser continuar aproveitando os benefícios, pode manter sua assinatura ativa."
-              description="Tem certeza de que deseja cancelar sua assinatura?"
-              trigger={
-                <Button
-                  variant="destructive"
-                  className="w-full flex items-center justify-center gap-2"
+        </div>
+      </Card>
+
+      {/* Grid de ações */}
+      <div className="grid gap-6 md:grid-cols-2">
+        {/* Método de pagamento */}
+        {isPaid && subscription?.id && (
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <CreditCard className="h-4 w-4 text-primary" />
+                Método de Pagamento
+              </CardTitle>
+              <CardDescription className="text-sm">
+                Atualize seu cartão de crédito
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button variant="outline" className="w-full" asChild>
+                <Link
+                  href={process.env.NEXT_PUBLIC_STRIPE_PORTAL_CLIENT!}
+                  target="_blank"
                 >
-                  <X className="w-4 h-4 border border-destructive-foreground rounded-full" />
-                  <span>Cancelar assinatura</span>
-                </Button>
-              }
-            />
-          </CardFooter>
-        </Card>
-      )}
-      {subscription?.status === "canceled" && !isTrial && (
+                  <CreditCard className="mr-2 h-4 w-4" />
+                  Gerenciar pagamento
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Upgrade de plano (trial) */}
+        {isTrial && (
+          <Card className="border-primary/30 bg-primary/5">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Sparkles className="h-4 w-4 text-primary" />
+                Faça Upgrade
+              </CardTitle>
+              <CardDescription className="text-sm">
+                Assine para ter acesso completo
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Alert className="mb-4 border-primary/20 bg-primary/5">
+                <AlertCircle className="h-4 w-4 text-primary" />
+                <AlertTitle className="text-sm">Período de teste</AlertTitle>
+                <AlertDescription className="text-xs">
+                  Experimente todos os recursos gratuitamente por 15 dias.
+                </AlertDescription>
+              </Alert>
+              <Button className="w-full" asChild>
+                <Link href="/upgrade">
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Ver planos
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Cancelar assinatura */}
+        {subscription?.isSubscribed && !isTrial && (
+          <Card className="border-destructive/20">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base text-destructive">
+                <X className="h-4 w-4" />
+                Cancelar Assinatura
+              </CardTitle>
+              <CardDescription className="text-sm">
+                O cancelamento é imediato
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Alert variant="destructive" className="mb-4">
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription className="text-xs">
+                  Você perderá acesso a todos os recursos premium.
+                </AlertDescription>
+              </Alert>
+              <SecurityDialog
+                action={async () => cancelSubscription(subscription.id)}
+                loadingTitle="Cancelando assinatura..."
+                actionTitle="Cancelar"
+                actionVariant="destructive"
+                confirmationText="cancelar"
+                messageAlert="O cancelamento será imediato e você perderá o acesso aos recursos do sistema."
+                description="Tem certeza de que deseja cancelar sua assinatura?"
+                trigger={
+                  <Button variant="destructive" className="w-full">
+                    <X className="mr-2 h-4 w-4" />
+                    Cancelar assinatura
+                  </Button>
+                }
+              />
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Assinatura cancelada - reativar */}
+        {subscription?.status === "canceled" && !isTrial && (
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base">Reativar Assinatura</CardTitle>
+              <CardDescription className="text-sm">
+                Volte a ter acesso aos recursos
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full" asChild>
+                <Link href="/upgrade">
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Ver planos
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+
+      {/* Histórico de faturas */}
+      {invoices.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Assinatura cancelada</CardTitle>
-            <CardDescription>Sua assinatura foi cancelada.</CardDescription>
-          </CardHeader>
-        </Card>
-      )}
-      {isTrial && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Upgrade de plano</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+              <Receipt className="h-5 w-5 text-primary" />
+              Histórico de Faturas
+            </CardTitle>
             <CardDescription>
-              Atualize seu plano para ter acesso a mais recursos
+              Visualize e baixe suas faturas anteriores
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <Alert>
-              <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Experimente grátis</AlertTitle>
-              <AlertDescription>
-                Experimente nosso plano premium gratuitamente por 15 dias.
-              </AlertDescription>
-            </Alert>
+          <CardContent className="p-0 sm:p-6 sm:pt-0">
+            <InvoicesTable invoices={invoices} />
           </CardContent>
-          <CardFooter>
-            <Link
-              href={"/upgrade"}
-              className="w-full flex items-center justify-center rounded gap-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground p-2 text-center"
-            >
-              <span>Upgrade de plano</span>
-            </Link>
-          </CardFooter>
         </Card>
       )}
     </div>
