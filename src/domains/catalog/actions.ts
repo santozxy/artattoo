@@ -3,7 +3,7 @@
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { getUser } from "@/domains/user/server";
 import { db, firestore } from "@/lib/firebase/admin";
-import { Collections } from "@/lib/firebase/collections";
+import { Collections, Subcollections } from "@/lib/firebase/collections";
 import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
@@ -13,19 +13,14 @@ import {
 } from "@/utils/catalog";
 import { deleteImage, uploadImages } from "../storage/actions";
 import { getCatalogSettings, getDefaultCatalogSettings } from "./server";
-import {
-  type CatalogSettings,
-  type CatalogSettingsForm,
-} from "./types";
-
-const SETTINGS_DOC_ID = "settings";
+import { type CatalogSettings, type CatalogSettingsForm } from "./types";
 
 function getCatalogDocRef(userId: string) {
   return db
     .collection(Collections.users)
     .doc(userId)
-    .collection(Collections.catalog)
-    .doc(SETTINGS_DOC_ID);
+    .collection(Collections.configurations)
+    .doc(Subcollections.catalog);
 }
 
 export async function updateCatalog(
@@ -90,11 +85,11 @@ export async function updateCatalog(
         theme: normalizedTheme,
         primaryColor: normalizedColor,
         fontStyle: isPro
-          ? (data.appearance.fontStyle || DEFAULT_APPEARANCE.fontStyle)
-          : (currentAppearance?.fontStyle || DEFAULT_APPEARANCE.fontStyle),
+          ? data.appearance.fontStyle || DEFAULT_APPEARANCE.fontStyle
+          : currentAppearance?.fontStyle || DEFAULT_APPEARANCE.fontStyle,
         borderRadius: isPro
-          ? (data.appearance.borderRadius || DEFAULT_APPEARANCE.borderRadius)
-          : (currentAppearance?.borderRadius || DEFAULT_APPEARANCE.borderRadius),
+          ? data.appearance.borderRadius || DEFAULT_APPEARANCE.borderRadius
+          : currentAppearance?.borderRadius || DEFAULT_APPEARANCE.borderRadius,
         showParticles:
           typeof data.appearance.showParticles === "boolean"
             ? data.appearance.showParticles
@@ -114,22 +109,25 @@ export async function updateCatalog(
           ? typeof heroBackgroundImage === "string"
             ? heroBackgroundImage
             : DEFAULT_HERO_SETTINGS.backgroundImage
-          : (currentHero?.backgroundImage || DEFAULT_HERO_SETTINGS.backgroundImage),
+          : currentHero?.backgroundImage ||
+            DEFAULT_HERO_SETTINGS.backgroundImage,
         overlayOpacity:
           isPro &&
           typeof data.hero.overlayOpacity === "number" &&
           Number.isFinite(data.hero.overlayOpacity)
             ? Math.min(Math.max(data.hero.overlayOpacity, 0), 100)
-            : (currentHero?.overlayOpacity || DEFAULT_HERO_SETTINGS.overlayOpacity),
+            : currentHero?.overlayOpacity ||
+              DEFAULT_HERO_SETTINGS.overlayOpacity,
         badgeText: isPro
-          ? (data.hero.badgeText || DEFAULT_HERO_SETTINGS.badgeText)
-          : (currentHero?.badgeText || DEFAULT_HERO_SETTINGS.badgeText),
+          ? data.hero.badgeText || DEFAULT_HERO_SETTINGS.badgeText
+          : currentHero?.badgeText || DEFAULT_HERO_SETTINGS.badgeText,
         ctaText: isPro
-          ? (data.hero.ctaText || DEFAULT_HERO_SETTINGS.ctaText)
-          : (currentHero?.ctaText || DEFAULT_HERO_SETTINGS.ctaText),
+          ? data.hero.ctaText || DEFAULT_HERO_SETTINGS.ctaText
+          : currentHero?.ctaText || DEFAULT_HERO_SETTINGS.ctaText,
         ctaSecondaryText: isPro
-          ? (data.hero.ctaSecondaryText || DEFAULT_HERO_SETTINGS.ctaSecondaryText)
-          : (currentHero?.ctaSecondaryText || DEFAULT_HERO_SETTINGS.ctaSecondaryText),
+          ? data.hero.ctaSecondaryText || DEFAULT_HERO_SETTINGS.ctaSecondaryText
+          : currentHero?.ctaSecondaryText ||
+            DEFAULT_HERO_SETTINGS.ctaSecondaryText,
       },
       gallery: {
         layout: data.gallery.layout || DEFAULT_GALLERY_SETTINGS.layout,
@@ -137,10 +135,12 @@ export async function updateCatalog(
         showCaptions: DEFAULT_GALLERY_SETTINGS.showCaptions,
       },
       workImages,
-      seoTitle: isPro ? data.seoTitle || null : (currentSettings?.seoTitle || null),
+      seoTitle: isPro
+        ? data.seoTitle || null
+        : currentSettings?.seoTitle || null,
       seoDescription: isPro
         ? data.seoDescription || null
-        : (currentSettings?.seoDescription || null),
+        : currentSettings?.seoDescription || null,
       updatedAt: firestore.Timestamp.now(),
     };
 

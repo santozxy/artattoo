@@ -7,5 +7,10 @@ export enum Collections {
   clients = "clients",
   expenses = "expenses",
   deleted = "deleted",
+  configurations = "configurations",
+}
+
+export enum Subcollections {
   catalog = "catalog",
+  whatsapp = "whatsapp",
 }

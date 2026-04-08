@@ -1,5 +1,5 @@
 import { db } from "@/lib/firebase/admin";
-import { Collections } from "@/lib/firebase/collections";
+import { Collections, Subcollections } from "@/lib/firebase/collections";
 import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
@@ -7,14 +7,12 @@ import {
 } from "@/utils/catalog";
 import type { CatalogSettings } from "./types";
 
-const SETTINGS_DOC_ID = "settings";
-
 function getCatalogDocRef(userId: string) {
   return db
     .collection(Collections.users)
     .doc(userId)
-    .collection(Collections.catalog)
-    .doc(SETTINGS_DOC_ID);
+    .collection(Collections.configurations)
+    .doc(Subcollections.catalog);
 }
 
 export async function getCatalogSettings(
