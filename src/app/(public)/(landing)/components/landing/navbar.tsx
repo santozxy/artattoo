@@ -33,7 +33,7 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-        <Logo className="sm:w-36 w-28" />
+        <Logo />
 
         <div className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => (

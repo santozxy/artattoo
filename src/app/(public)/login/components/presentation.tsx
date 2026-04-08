@@ -190,7 +190,7 @@ export function Presentation() {
           <span className="text-balance">Sua arte merece</span>
           <br />
           <span className="relative mt-2 inline-block">
-            <Logo className="  md:w-60 lg:w-80" />
+            <Logo />
             <svg
               className="absolute -bottom-2 left-0 w-full opacity-40"
               height="8"

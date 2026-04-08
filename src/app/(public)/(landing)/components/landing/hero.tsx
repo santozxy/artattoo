@@ -27,7 +27,7 @@ export function Hero() {
         <h1 className="animate-fade-in-up font-(family-name:--font-unbounded) text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-7xl lg:text-[5.5rem]">
           <span className="block text-balance">Sua arte merece</span>
           <span className="relative inline-block">
-            <Logo className="sm:w-110 w-50 lg:w-125"/>
+            <Logo/>
             <svg
               className="absolute -bottom-2 left-0 w-full opacity-40"
               height="8"
