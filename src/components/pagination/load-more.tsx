@@ -1,7 +1,7 @@
 "use client";
 
 import { Spinner } from "@/components/ui/spinner";
-import { TableCell } from "@/components/ui/table";
+import { TableCell, TableRow } from "@/components/ui/table";
 import { useInView } from "react-intersection-observer";
 
 interface LoadMoreProps {
@@ -31,7 +31,7 @@ export function LoadMore({
   }
 
   return (
-    <div ref={ref} className="hover:bg-transparent">
+    <TableRow ref={ref} className="hover:bg-transparent">
       <TableCell colSpan={colSpan} className="h-20 text-center">
         <div className="flex items-center justify-center gap-2">
           <span className="text-muted-foreground text-sm">
@@ -42,6 +42,6 @@ export function LoadMore({
           {isFetchingNextPage && <Spinner className="text-primary h-5 w-5" />}
         </div>
       </TableCell>
-    </div>
+    </TableRow>
   );
 }
