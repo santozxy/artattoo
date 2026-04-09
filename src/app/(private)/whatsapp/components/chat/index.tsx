@@ -6,10 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { fetchClientEvolutionApi } from "@/lib/evolution/client";
+import {
+  getEvolutionChats,
+  getEvolutionMessages,
+  sendEvolutionTextMessage,
+} from "@/domains/evolution/client";
+
 import { cn } from "@/lib/utils";
 import { queryKeys } from "@/lib/tanstack-query/keys";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
@@ -23,7 +28,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
-import { ChatMessage, Conversation, EvolutionChat, EvolutionMessage } from "./types";
+import { ChatMessage, Conversation } from "./types";
 
 interface ChatProps {
   instance: string;
@@ -34,44 +39,32 @@ export function Chat({ instance, isConnected }: ChatProps) {
   const [selectedChat, setSelectedChat] = useState<Conversation | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [messageInput, setMessageInput] = useState("");
-  const [isSending, setIsSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const queryClient = useQueryClient();
 
   const { data: chats, isLoading: isLoadingChats } = useQuery({
     queryKey: queryKeys.whatsapp.chats({ instance }),
-    queryFn: async () => {
-      const response = await fetchClientEvolutionApi<EvolutionChat[]>(
-        `/chat/findChats/${instance}`,
-        { method: "POST", body: {} }
-      );
-      return response || [];
-    },
+    queryFn: () => getEvolutionChats(instance),
     enabled: isConnected,
     refetchInterval: 30000,
   });
 
-  const { data: messages, refetch: refetchMessages } = useQuery({
+  const { data: messages } = useQuery({
     queryKey: queryKeys.whatsapp.messages({ instance, chatId: selectedChat?.id || "" }),
-    queryFn: async () => {
-      if (!selectedChat) return [];
-      const response = await fetchClientEvolutionApi<{ messages: EvolutionMessage[] }>(
-        `/chat/findMessages/${instance}`,
-        {
-          method: "POST",
-          body: {
-            where: {
-              key: {
-                remoteJid: selectedChat.id,
-              },
-            },
-            limit: 50,
-          },
-        }
-      );
-      return response?.messages || [];
-    },
+    queryFn: () => getEvolutionMessages(instance, selectedChat!.id),
     enabled: isConnected && !!selectedChat,
     refetchInterval: 5000,
+  });
+
+  const sendMessageMutation = useMutation({
+    mutationFn: ({ number, text }: { number: string; text: string }) =>
+      sendEvolutionTextMessage(instance, number, text),
+    onSuccess: () => {
+      setMessageInput("");
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.whatsapp.messages({ instance, chatId: selectedChat?.id || "" }),
+      });
+    },
   });
 
   const conversations: Conversation[] = (chats || []).map((chat) => ({
@@ -90,40 +83,30 @@ export function Chat({ instance, isConnected }: ChatProps) {
       conv.phone.includes(searchQuery)
   );
 
-  const chatMessages: ChatMessage[] = (messages || []).map((msg) => ({
-    id: msg.key.id,
-    content: msg.message?.conversation || msg.message?.extendedTextMessage?.text || "",
-    timestamp: new Date(msg.messageTimestamp * 1000),
-    isFromMe: msg.key.fromMe,
-    status: msg.status,
-  })).sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
+  const chatMessages: ChatMessage[] = (messages || []).map((msg) => {
+    const timestamp = typeof msg.messageTimestamp === "string" 
+      ? parseInt(msg.messageTimestamp, 10) 
+      : msg.messageTimestamp || 0;
+    return {
+      id: msg.key.id,
+      content: msg.message?.conversation || msg.message?.extendedTextMessage?.text || "",
+      timestamp: new Date(timestamp * 1000),
+      isFromMe: msg.key.fromMe,
+      status: msg.status,
+    };
+  }).sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [chatMessages]);
 
-  const handleSendMessage = async () => {
-    if (!messageInput.trim() || !selectedChat || isSending) return;
-
-    setIsSending(true);
-    try {
-      await fetchClientEvolutionApi(
-        `/message/sendText/${instance}`,
-        {
-          method: "POST",
-          body: {
-            number: selectedChat.phone,
-            text: messageInput,
-          },
-        }
-      );
-      setMessageInput("");
-      refetchMessages();
-    } catch (error) {
-      console.error("Error sending message:", error);
-    } finally {
-      setIsSending(false);
-    }
+  const handleSendMessage = () => {
+    if (!messageInput.trim() || !selectedChat || sendMessageMutation.isPending) return;
+    
+    sendMessageMutation.mutate({
+      number: selectedChat.phone,
+      text: messageInput,
+    });
   };
 
   if (!isConnected) {
@@ -343,7 +326,7 @@ export function Chat({ instance, isConnected }: ChatProps) {
                 />
                 <Button
                   onClick={handleSendMessage}
-                  disabled={!messageInput.trim() || isSending}
+                  disabled={!messageInput.trim() || sendMessageMutation.isPending}
                   className="shrink-0"
                 >
                   <Send className="h-4 w-4" />
