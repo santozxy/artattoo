@@ -3,12 +3,11 @@ import { getUser } from "@/domains/user/server";
 import { getWhatsappConfig } from "@/domains/whatsapp/server";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Automations } from "./components/automations";
-import { Connection } from "./components/connection";
+import { WhatsappTabs } from "./components/whatsapp-tabs";
 
 export const metadata: Metadata = {
   title: "WhatsApp",
-  description: "Gerencie conexão e automações do WhatsApp",
+  description: "Gerencie conexão, conversas e automações do WhatsApp",
 };
 
 export default async function WhatsappPage() {
@@ -25,9 +24,9 @@ export default async function WhatsappPage() {
   const whatsappConfig = await getWhatsappConfig(user.id);
 
   return (
-    <div className="flex flex-col gap-6">
-      <Connection instance={user.instance} />
-      <Automations whatsapp={whatsappConfig} />
-    </div>
+    <WhatsappTabs
+      instance={user.instance}
+      whatsappConfig={whatsappConfig}
+    />
   );
 }

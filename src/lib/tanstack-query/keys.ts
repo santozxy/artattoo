@@ -72,6 +72,8 @@ const dashboardKeys = {
 const whatsappKeys = {
   all: ["whatsapp"] as const,
   status: (params?: Params) => [...whatsappKeys.all, "status", params ?? {}] as const,
+  chats: (params?: Params) => [...whatsappKeys.all, "chats", params ?? {}] as const,
+  messages: (params?: Params) => [...whatsappKeys.all, "messages", params ?? {}] as const,
 };
 
 export const queryKeys = {
