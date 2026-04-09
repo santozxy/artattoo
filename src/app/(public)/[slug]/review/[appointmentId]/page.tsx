@@ -1,11 +1,11 @@
 import { Header } from "@/components/catalog/header";
 import PoweredBy from "@/components/ui/powered-by";
-import {
-  getCatalogSettingsBySlug,
-  getDefaultCatalogSettings,
-} from "@/domains/catalog/server";
+import { getCatalogSettingsBySlug } from "@/domains/catalog/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
-import { getStyleForCatalogColor } from "@/utils/catalog";
+import {
+  getDefaultCatalogSettings,
+  getStyleForCatalogColor,
+} from "@/utils/catalog";
 import { buildReviewCookieName } from "@/utils/reviews";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -27,8 +27,7 @@ export default async function PublicReviewById({
   }
 
   const catalogSettings = await getCatalogSettingsBySlug(slug);
-  const settings =
-    catalogSettings || getDefaultCatalogSettings(user.id, user.studio.id);
+  const settings = catalogSettings || getDefaultCatalogSettings();
   const reviewThemeStyle = getStyleForCatalogColor(
     settings.appearance.primaryColor,
     settings.appearance.theme,

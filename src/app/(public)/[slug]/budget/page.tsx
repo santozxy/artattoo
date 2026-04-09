@@ -1,11 +1,11 @@
 import { Header } from "@/components/catalog/header";
 import PoweredBy from "@/components/ui/powered-by";
-import {
-  getCatalogSettingsBySlug,
-  getDefaultCatalogSettings,
-} from "@/domains/catalog/server";
+import { getCatalogSettingsBySlug } from "@/domains/catalog/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
-import { getStyleForCatalogColor } from "@/utils/catalog";
+import {
+  getDefaultCatalogSettings,
+  getStyleForCatalogColor,
+} from "@/utils/catalog";
 import { notFound } from "next/navigation";
 import { CreatePublicBudget } from "./components/form/create";
 
@@ -22,8 +22,7 @@ export default async function PublicBudget({
   }
 
   const catalogSettings = await getCatalogSettingsBySlug(slug);
-  const settings =
-    catalogSettings || getDefaultCatalogSettings(user.id, user.studio.id);
+  const settings = catalogSettings || getDefaultCatalogSettings();
   const budgetThemeStyle = getStyleForCatalogColor(
     settings.appearance.primaryColor,
     settings.appearance.theme,

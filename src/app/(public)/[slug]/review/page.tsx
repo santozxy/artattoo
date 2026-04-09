@@ -1,11 +1,11 @@
 import { Header } from "@/components/catalog/header";
 import PoweredBy from "@/components/ui/powered-by";
-import {
-  getCatalogSettingsBySlug,
-  getDefaultCatalogSettings,
-} from "@/domains/catalog/server";
+import { getCatalogSettingsBySlug } from "@/domains/catalog/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
-import { getStyleForCatalogColor } from "@/utils/catalog";
+import {
+  getDefaultCatalogSettings,
+  getStyleForCatalogColor,
+} from "@/utils/catalog";
 import { notFound } from "next/navigation";
 import { PublicReviewForm } from "./components/form";
 
@@ -13,9 +13,7 @@ interface PublicReviewPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export default async function PublicReview({
-  params,
-}: PublicReviewPageProps) {
+export default async function PublicReview({ params }: PublicReviewPageProps) {
   const { slug } = await params;
 
   const user = await getUserBySlugStudio(slug);
@@ -25,8 +23,7 @@ export default async function PublicReview({
   }
 
   const catalogSettings = await getCatalogSettingsBySlug(slug);
-  const settings =
-    catalogSettings || getDefaultCatalogSettings(user.id, user.studio.id);
+  const settings = catalogSettings || getDefaultCatalogSettings();
   const reviewThemeStyle = getStyleForCatalogColor(
     settings.appearance.primaryColor,
     settings.appearance.theme,
@@ -67,7 +64,11 @@ export default async function PublicReview({
         />
 
         <div className="overflow-hidden rounded-2xl border border-border/50 bg-card shadow-sm">
-          <PublicReviewForm slug={slug} appointmentId="" alreadyReviewed={false} />
+          <PublicReviewForm
+            slug={slug}
+            appointmentId=""
+            alreadyReviewed={false}
+          />
         </div>
       </div>
     </main>
