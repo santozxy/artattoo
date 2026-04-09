@@ -2,17 +2,18 @@
 
 import { ResponseServerAction, StatusServer } from "@/api/types";
 import { getUser } from "@/domains/user/server";
-import { db, firestore } from "@/lib/firebase/admin";
+import { db } from "@/lib/firebase/admin";
 import { Collections, Documents } from "@/lib/firebase/collections";
 import {
   DEFAULT_APPEARANCE,
   DEFAULT_GALLERY_SETTINGS,
   DEFAULT_HERO_SETTINGS,
+  getDefaultCatalogSettings,
   normalizeHexColor,
   resolveCatalogThemeMode,
 } from "@/utils/catalog";
 import { deleteImage, uploadImages } from "../storage/actions";
-import { getCatalogSettings, getDefaultCatalogSettings } from "./server";
+import { getCatalogSettings } from "./server";
 import { type CatalogSettings, type CatalogSettingsForm } from "./types";
 
 function getCatalogDocRef(userId: string) {
@@ -21,6 +22,15 @@ function getCatalogDocRef(userId: string) {
     .doc(userId)
     .collection(Collections.configurations)
     .doc(Documents.catalog);
+}
+
+export async function createCatalogConfig(userId: string) {
+  await db
+    .collection(Collections.users)
+    .doc(userId)
+    .collection(Collections.configurations)
+    .doc(Documents.catalog)
+    .set(getDefaultCatalogSettings());
 }
 
 export async function updateCatalog(
@@ -37,7 +47,7 @@ export async function updateCatalog(
 
   try {
     const currentSettings = await getCatalogSettings(user.id);
-    const isPro = Boolean(user.subscription?.isPro);
+    const isPro = user.subscription?.isPro;
     const previousWorkImages = currentSettings?.workImages || [];
     // Processar imagens
     const existingUrls = data.workImages.filter(
@@ -79,8 +89,6 @@ export async function updateCatalog(
     const currentHero = currentSettings?.hero;
 
     const catalogData = {
-      userId: user.id,
-      studioId: user.studio.id,
       appearance: {
         theme: normalizedTheme,
         primaryColor: normalizedColor,
@@ -91,17 +99,11 @@ export async function updateCatalog(
           ? data.appearance.borderRadius || DEFAULT_APPEARANCE.borderRadius
           : currentAppearance?.borderRadius || DEFAULT_APPEARANCE.borderRadius,
         showParticles:
-          typeof data.appearance.showParticles === "boolean"
-            ? data.appearance.showParticles
-            : DEFAULT_APPEARANCE.showParticles,
+          data.appearance.showParticles || DEFAULT_APPEARANCE.showParticles,
         showGallery:
-          typeof data.appearance.showGallery === "boolean"
-            ? data.appearance.showGallery
-            : DEFAULT_APPEARANCE.showGallery,
+          data.appearance.showGallery || DEFAULT_APPEARANCE.showGallery,
         showReviews:
-          typeof data.appearance.showReviews === "boolean"
-            ? data.appearance.showReviews
-            : DEFAULT_APPEARANCE.showReviews,
+          data.appearance.showReviews || DEFAULT_APPEARANCE.showReviews,
       },
       hero: {
         layout: DEFAULT_HERO_SETTINGS.layout,
@@ -112,9 +114,7 @@ export async function updateCatalog(
           : currentHero?.backgroundImage ||
             DEFAULT_HERO_SETTINGS.backgroundImage,
         overlayOpacity:
-          isPro &&
-          typeof data.hero.overlayOpacity === "number" &&
-          Number.isFinite(data.hero.overlayOpacity)
+          isPro && Number.isFinite(data.hero.overlayOpacity)
             ? Math.min(Math.max(data.hero.overlayOpacity, 0), 100)
             : currentHero?.overlayOpacity ||
               DEFAULT_HERO_SETTINGS.overlayOpacity,
@@ -141,7 +141,6 @@ export async function updateCatalog(
       seoDescription: isPro
         ? data.seoDescription || null
         : currentSettings?.seoDescription || null,
-      updatedAt: firestore.Timestamp.now(),
     };
 
     const docRef = getCatalogDocRef(user.id);
@@ -152,7 +151,6 @@ export async function updateCatalog(
     } else {
       await docRef.set({
         ...catalogData,
-        createdAt: firestore.Timestamp.now(),
       });
     }
 
@@ -161,8 +159,7 @@ export async function updateCatalog(
     return {
       status: StatusServer.success,
       message: "Configurações do catálogo atualizadas com sucesso!",
-      data:
-        updatedSettings || getDefaultCatalogSettings(user.id, user.studio.id),
+      data: updatedSettings || getDefaultCatalogSettings(),
     };
   } catch (error) {
     console.error("Erro ao atualizar configurações do catálogo:", error);

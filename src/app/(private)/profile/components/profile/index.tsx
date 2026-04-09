@@ -10,7 +10,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { updateUser } from "@/domains/user/actions";
 import { type UpdateProfile, type User } from "@/domains/user/types";
@@ -55,9 +54,9 @@ export function Profile({ user }: { user: User }) {
 
   return (
     <div className="w-full">
-      <Card className="w-full border-border/70 shadow-sm">
-        <CardHeader className="space-y-1">
-          <CardTitle>Editar perfil</CardTitle>
+      <Card className="border-primary/20 bg-linear-to-br from-primary/5 via-background to-background">
+        <CardHeader className="flex flex-col gap-2">
+          <h2 className="text-xl font-bold tracking-tight">Editar perfil</h2>
           <CardDescription>
             Atualize seus dados pessoais e de apresentação.
           </CardDescription>

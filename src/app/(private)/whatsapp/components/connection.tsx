@@ -9,9 +9,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { regenerateWhatsappQrCode } from "@/domains/evolution-api/actions";
-import { getEvolutionConnection } from "@/domains/evolution-api/client";
-import { WhatsappAutomationStatus } from "@/domains/evolution-api/types";
+import { regenerateWhatsappQrCode } from "@/domains/evolution/actions";
+import { getEvolutionConnection } from "@/domains/evolution/client";
+import { WhatsappAutomationStatus } from "@/domains/evolution/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { queryKeys } from "@/lib/tanstack-query/keys";
 import { useQuery } from "@tanstack/react-query";

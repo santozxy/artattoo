@@ -1,4 +1,4 @@
-import { WhatsappAutomationStatus } from "@/domains/evolution-api/types";
+import { WhatsappAutomationStatus } from "@/domains/evolution/types";
 
 export function getConnectionLabel(state: WhatsappAutomationStatus["state"]) {
   if (state === "open") return "Conectado";

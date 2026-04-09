@@ -1,13 +1,13 @@
 import type { CatalogPromotionPreview } from "@/components/catalog/promotions";
-import {
-  getCatalogSettingsBySlug,
-  getDefaultCatalogSettings,
-} from "@/domains/catalog/server";
+import { getCatalogSettingsBySlug } from "@/domains/catalog/server";
 import { getActivePromotionsByStudioId } from "@/domains/promotions/server";
 import type { Promotion } from "@/domains/promotions/types";
 import { getReviewsByStudioId } from "@/domains/reviews/server";
 import { getUserBySlugStudio } from "@/domains/user/server";
-import { getStyleForCatalogColor } from "@/utils/catalog";
+import {
+  getDefaultCatalogSettings,
+  getStyleForCatalogColor,
+} from "@/utils/catalog";
 import { formatAddress } from "@/utils/location";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -31,7 +31,9 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const owner = await getUserBySlugStudio(slug);
   const catalogSettings = await getCatalogSettingsBySlug(slug);
@@ -49,6 +51,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       owner.studio.slogan ||
       `Conheça os trabalhos de ${owner.name} e solicite um orçamento.`,
     openGraph: {
+      images: owner.imageUrl
+        ? {
+            url: owner.imageUrl,
+            width: 1200,
+            height: 630,
+          }
+        : catalogSettings?.hero.backgroundImage
+          ? {
+              url: catalogSettings?.hero.backgroundImage,
+              width: 1200,
+              height: 630,
+            }
+          : {
+              url: "https://artattoo.pro/og.png",
+              width: 1200,
+              height: 630,
+            },
       title: catalogSettings?.seoTitle || owner.studio.name,
       description:
         catalogSettings?.seoDescription ||
@@ -73,12 +92,11 @@ export default async function CatalogPage({ params }: PageProps) {
     getReviewsByStudioId(owner.id),
   ]);
 
-  const settings =
-    catalogSettings || getDefaultCatalogSettings(owner.id, owner.studio.id);
+  const settings = catalogSettings || getDefaultCatalogSettings();
 
   const catalogThemeStyle = getStyleForCatalogColor(
     settings.appearance.primaryColor,
-    settings.appearance.theme
+    settings.appearance.theme,
   );
 
   return (

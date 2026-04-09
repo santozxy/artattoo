@@ -1,15 +1,15 @@
 "use server";
 
 import { ResponseServerAction, StatusServer } from "@/api/types";
-import { fetchServerEvolutionApi } from "@/lib/evolution-api/server";
+import { fetchServerEvolutionApi } from "@/lib/evolution/server";
 import {
   getEvolutionErrorMessage,
   isEvolutionInstanceAlreadyExists,
   isEvolutionInstanceNotFound,
   normalizeEvolutionConnectionState,
-} from "@/utils/evolution-api";
+} from "@/utils/whatsapp";
 import { getUser, getUserById } from "../user/server";
-import { getWhatsappConfig } from "../whatsapp-config/server";
+import { getWhatsappConfig } from "../whatsapp/server";
 import { connectEvolutionInstance, getEvolutionConnection } from "./server";
 import {
   EvolutionCreateInstanceResponse,

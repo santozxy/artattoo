@@ -1,6 +1,6 @@
 import { UnlockProWhatsapp } from "@/components/unlock-pro/whatsapp";
 import { getUser } from "@/domains/user/server";
-import { getWhatsappConfig } from "@/domains/whatsapp-config/server";
+import { getWhatsappConfig } from "@/domains/whatsapp/server";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Automations } from "./components/automations";

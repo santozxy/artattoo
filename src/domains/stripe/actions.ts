@@ -7,18 +7,7 @@ import { getUser } from "@/domains/user/server";
 import { db } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 
-export interface StripeInvoice {
-  id: string;
-  number: string | null;
-  status: string | null;
-  amount: number;
-  currency: string;
-  created: number;
-  pdfUrl: string | null;
-  hostedInvoiceUrl: string | null;
-}
-
-export async function getCustomerInvoices(): Promise<StripeInvoice[]> {
+export async function getCustomerInvoices() {
   const user = await getUser();
   if (!user?.customerId) return [];
 
@@ -35,7 +24,6 @@ export async function getCustomerInvoices(): Promise<StripeInvoice[]> {
       amount: invoice.amount_paid || invoice.amount_due || 0,
       currency: invoice.currency,
       created: invoice.created,
-      pdfUrl: invoice.invoice_pdf,
       hostedInvoiceUrl: invoice.hosted_invoice_url,
     }));
   } catch (error) {

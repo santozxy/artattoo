@@ -9,8 +9,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { updateWhatsappConfig } from "@/domains/whatsapp-config/actions";
-import { WhatsappConfig } from "@/domains/whatsapp-config/types";
+import { updateWhatsappConfig } from "@/domains/whatsapp/actions";
+import { WhatsappConfig } from "@/domains/whatsapp/types";
 import { useServerAction } from "@/hooks/use-server-action";
 import { useForm } from "react-hook-form";
 
@@ -27,7 +27,6 @@ export function Automations({ whatsapp }: AutomationsProps) {
   } = useForm<WhatsappConfig>({
     defaultValues: {
       ...whatsapp,
-      appointmentReview: whatsapp.appointmentReview ?? true,
     },
   });
 

@@ -241,6 +241,11 @@ function Sidebar({
         )}
         {...props}
       >
+        {/* <div
+          data-sidebar="sidebar"
+          data-slot="sidebar-inner"
+          className="bg-sidebar border-primary/20 dark:bg-linear-to-br from-primary/5 via-background to-background group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+        > */}
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"

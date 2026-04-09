@@ -36,7 +36,7 @@ export function ChangePassword({ user }: { user: User }) {
   };
 
   return (
-    <Card className="w-full p-6">
+    <Card className="w-full p-6 bg-transparent">
       <h2 className="font-semibold  flex items-center gap-2">
         <KeyIcon className="w-5 h-5 text-primary" />
         Alterar senha

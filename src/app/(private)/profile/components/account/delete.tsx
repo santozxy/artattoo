@@ -23,7 +23,7 @@ export function DeleteAccount({ user }: { user: User }) {
   };
 
   return (
-    <Card className="p-6">
+    <Card className="p-6 bg-transparent">
       <h2 className="font-semibold  flex items-center gap-2">
         <Trash2 className="w-5 h-5 text-destructive" />
         Excluir Conta

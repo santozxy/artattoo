@@ -20,7 +20,7 @@ export interface EvolutionConnectQrCode {
   count: number;
 }
 
-export interface EvolutionConnection{
+export interface EvolutionConnection {
   instance: {
     instanceName: string;
     state: EvolutionConnectionState;
@@ -37,7 +37,7 @@ export interface EvolutionSendTextResponse {
   [key: string]: unknown;
 }
 
-import { WhatsappConfig } from "../whatsapp-config/types";
+import { WhatsappConfig } from "../whatsapp/types";
 
 export type WhatsappAutomationKey = keyof WhatsappConfig;
 

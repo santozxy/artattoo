@@ -44,7 +44,7 @@ export function StudioForm() {
       <ControlledInput
         control={control}
         name="studio.email"
-        label="Email de contato"
+        label="Email"
         rules={{ required: "Email é obrigatório" }}
         placeholder="Email"
         type="email"

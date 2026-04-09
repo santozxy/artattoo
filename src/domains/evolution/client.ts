@@ -1,6 +1,6 @@
 "use client";
 
-import { fetchClientEvolutionApi } from "@/lib/evolution-api/client";
+import { fetchClientEvolutionApi } from "@/lib/evolution/client";
 import { EvolutionConnection } from "./types";
 
 export async function getEvolutionConnection(instanceName: string) {

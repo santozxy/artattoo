@@ -56,6 +56,7 @@ export function UserForm() {
         <ControlledInput
           control={control}
           name="birthday"
+          autoComplete="bday-day"
           label="Data de nascimento"
           maskType="date"
           placeholder="DD/MM/AAAA"

@@ -31,27 +31,16 @@ export interface AppearanceSettings {
 
 // Configuração completa do catálogo/landing page
 export interface CatalogSettings {
-  // Identificação
-  userId: string;
-  studioId: string;
-
   // Aparência
   appearance: AppearanceSettings;
-
   // Hero
   hero: HeroSettings;
-
   // Galeria
   gallery: GallerySettings;
   workImages: string[];
-
   // SEO
   seoTitle: string | null;
   seoDescription: string | null;
-
-  // Timestamps
-  createdAt: Date;
-  updatedAt: Date | null;
 }
 
 // Formulário para atualização do catálogo

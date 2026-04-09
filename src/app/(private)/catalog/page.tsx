@@ -1,7 +1,4 @@
-import {
-  getCatalogSettings,
-  getDefaultCatalogSettings,
-} from "@/domains/catalog/server";
+import { getCatalogSettings } from "@/domains/catalog/server";
 import { getActivePromotionsByStudioId } from "@/domains/promotions/server";
 import { getReviewsByStudioId } from "@/domains/reviews/server";
 import { getUser } from "@/domains/user/server";
@@ -10,6 +7,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CatalogEditor } from "./components/editor";
+import { getDefaultCatalogSettings } from "@/utils/catalog";
 
 export const metadata: Metadata = {
   title: "Catálogo",
@@ -28,8 +26,7 @@ export default async function CatalogPage() {
     getReviewsByStudioId(user.id),
     getActivePromotionsByStudioId(user.id),
   ]);
-  const catalogSettings =
-    catalogSettingsData || getDefaultCatalogSettings(user.id, user.studio.id);
+  const catalogSettings = catalogSettingsData || getDefaultCatalogSettings();
 
   return (
     <>

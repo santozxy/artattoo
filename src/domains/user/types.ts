@@ -32,7 +32,6 @@ export interface User {
   subscription: Subscription;
   link: string; // Link público para orçamentos
   instance: string;
-  whatsapp: WhatsappSettings;
   createdAt: Date;
   updatedAt: Date | null;
   active: boolean;
@@ -107,25 +106,6 @@ export interface Subscription {
     whatsapp: boolean;
   };
   updatedAt: Date | null;
-}
-
-export interface WhatsappSettings {
-  newAppointment: boolean;
-  newBudget?: boolean; // legado
-  newBudgetCreated: boolean;
-  budgetPriceDefined: boolean;
-  cancelBudget: boolean;
-  updateAppointment: boolean;
-  cancelAppointment: boolean;
-  appointmentReview: boolean;
-}
-
-export interface CatalogUserOption {
-  id: string;
-  name: string;
-  imageUrl: string | null;
-  bio: string | null;
-  services: Service[];
 }
 
 export interface UserBySlugStudio {

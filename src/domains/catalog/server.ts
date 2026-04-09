@@ -29,8 +29,6 @@ export async function getCatalogSettings(
   if (!data) return null;
 
   return {
-    userId: data.userId,
-    studioId: data.studioId,
     appearance: {
       ...DEFAULT_APPEARANCE,
       ...data.appearance,
@@ -46,8 +44,6 @@ export async function getCatalogSettings(
     workImages: data.workImages || [],
     seoTitle: data.seoTitle || null,
     seoDescription: data.seoDescription || null,
-    createdAt: data.createdAt?.toDate() || new Date(),
-    updatedAt: data.updatedAt?.toDate() || null,
   } as CatalogSettings;
 }
 
@@ -66,22 +62,4 @@ export async function getCatalogSettingsBySlug(
 
   const userId = usersSnapshot.docs[0].id;
   return getCatalogSettings(userId);
-}
-
-export function getDefaultCatalogSettings(
-  userId: string,
-  studioId: string,
-): CatalogSettings {
-  return {
-    userId,
-    studioId,
-    appearance: DEFAULT_APPEARANCE,
-    hero: DEFAULT_HERO_SETTINGS,
-    gallery: DEFAULT_GALLERY_SETTINGS,
-    workImages: [],
-    seoTitle: null,
-    seoDescription: null,
-    createdAt: new Date(),
-    updatedAt: null,
-  };
 }

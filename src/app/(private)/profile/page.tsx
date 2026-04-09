@@ -41,10 +41,13 @@ export default async function ProfilePage() {
           <Studio user={user} />
         </TabsContent>
         <TabsContent value="subscription">
-          <SubscriptionManagement user={user} invoices={invoices} />
+          <SubscriptionManagement
+            subscription={user.subscription}
+            invoices={invoices}
+          />
         </TabsContent>
         <TabsContent value="limits">
-          <Limits user={user} />
+          <Limits studioId={user.studio.id} />
         </TabsContent>
         <TabsContent value="account">
           <Account user={user} />

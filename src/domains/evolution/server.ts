@@ -1,4 +1,4 @@
-import { fetchServerEvolutionApi } from "@/lib/evolution-api/server";
+import { fetchServerEvolutionApi } from "@/lib/evolution/server";
 import { EvolutionConnectQrCode, EvolutionConnection } from "./types";
 
 export async function connectEvolutionInstance(instanceName: string) {

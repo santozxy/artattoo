@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type {
   AppearanceSettings,
+  CatalogSettings,
   GallerySettings,
   HeroSettings,
 } from "@/domains/catalog/types";
@@ -67,6 +68,17 @@ const CATALOG_DARK_VARS = {
   "--input": "oklch(1 0 0 / 15%)",
 } as const;
 
+export function getDefaultCatalogSettings(): CatalogSettings {
+  return {
+    appearance: DEFAULT_APPEARANCE,
+    hero: DEFAULT_HERO_SETTINGS,
+    gallery: DEFAULT_GALLERY_SETTINGS,
+    workImages: [],
+    seoTitle: null,
+    seoDescription: null,
+  };
+}
+
 export function normalizeHexColor(color?: string | null) {
   if (!color) return null;
   return /^#[0-9A-Fa-f]{6}$/.test(color) ? color.toUpperCase() : null;
@@ -127,7 +139,8 @@ export const getStyleForCatalogColor = (
 ) => {
   const normalizedColor = resolveCatalogPrimaryColor(color);
   const resolvedMode = resolveCatalogThemeMode(mode);
-  const modeVars = resolvedMode === "dark" ? CATALOG_DARK_VARS : CATALOG_LIGHT_VARS;
+  const modeVars =
+    resolvedMode === "dark" ? CATALOG_DARK_VARS : CATALOG_LIGHT_VARS;
   const primaryForeground = getAccessibleForeground(normalizedColor);
 
   return {

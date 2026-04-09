@@ -4,23 +4,7 @@ import { getUserSession } from "@/lib/next-auth/auth";
 import { timestampToDate } from "@/utils/firebase";
 import { redirect } from "next/navigation";
 import { Role } from "./enums";
-import { SocialLinks, User, UserBySlugStudio, WhatsappSettings } from "./types";
-
-function normalizeWhatsappSettings(
-  whatsapp: Partial<WhatsappSettings> | undefined,
-): WhatsappSettings {
-  return {
-    newAppointment: whatsapp?.newAppointment ?? false,
-    newBudgetCreated:
-      whatsapp?.newBudgetCreated ?? whatsapp?.newBudget ?? false,
-    budgetPriceDefined:
-      whatsapp?.budgetPriceDefined ?? whatsapp?.newBudget ?? false,
-    cancelBudget: whatsapp?.cancelBudget ?? false,
-    updateAppointment: whatsapp?.updateAppointment ?? false,
-    cancelAppointment: whatsapp?.cancelAppointment ?? false,
-    appointmentReview: whatsapp?.appointmentReview ?? true,
-  };
-}
+import { SocialLinks, User, UserBySlugStudio } from "./types";
 
 function normalizeUserSocialLinks(
   socialLinks: Partial<SocialLinks> | undefined,
@@ -48,7 +32,6 @@ export async function getUser() {
 
   return {
     ...user,
-    whatsapp: normalizeWhatsappSettings(user.whatsapp),
     socialLinks: normalizeUserSocialLinks(user.socialLinks),
     studio: {
       ...user.studio,
@@ -76,7 +59,6 @@ export async function getUserById(userId: string) {
 
   return {
     ...user,
-    whatsapp: normalizeWhatsappSettings(user.whatsapp),
     socialLinks: normalizeUserSocialLinks(user.socialLinks),
     subscription: {
       ...user.subscription,

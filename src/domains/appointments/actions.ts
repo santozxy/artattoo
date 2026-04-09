@@ -6,17 +6,17 @@ import { env } from "@/env";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { formatDate } from "@/utils/date";
+import { timestampToDate } from "@/utils/firebase";
+import { Service, serviceLabel } from "@/utils/services";
 import {
   buildAppointmentCancelMessage,
   buildAppointmentConfirmationMessage,
   buildAppointmentReviewRequestMessage,
   buildAppointmentUpdateMessage,
-} from "@/utils/evolution-api";
-import { timestampToDate } from "@/utils/firebase";
-import { Service, serviceLabel } from "@/utils/services";
+} from "@/utils/whatsapp";
 import { getClientById } from "../clients/server";
 import { Client } from "../clients/types";
-import { sendWhatsappMessage } from "../evolution-api/actions";
+import { sendWhatsappMessage } from "../evolution/actions";
 import { getUser } from "../user/server";
 import {
   Appointment,

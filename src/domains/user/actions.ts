@@ -12,8 +12,10 @@ import {
 import { createSlug } from "@/utils/text";
 import { auth } from "firebase-admin";
 import { signInWithEmailAndPassword } from "firebase/auth";
+import { createCatalogConfig } from "../catalog/actions";
 import { PLAN_LIMITS } from "../limits/types";
 import { deleteImage, uploadImage } from "../storage/actions";
+import { createWhatsappConfig } from "../whatsapp/actions";
 import { Role } from "./enums";
 import { CreateUser, UpdateProfile, UpdateStudioData } from "./types";
 
@@ -26,24 +28,17 @@ export async function createUser(data: CreateUser) {
 
     const body = {
       ...data,
+      id: create.uid,
       role: Role.Admin,
       active: true,
       studio: {
         ...data.studio,
+        id: create.uid,
         slug: createSlug(data.studio.name),
         slogan: data.studio?.slogan || null,
         styles: data.studio?.styles || [],
       },
       instance: `artattoo-${create.uid}`,
-      whatsapp: {
-        newAppointment: false,
-        newBudgetCreated: false,
-        budgetPriceDefined: false,
-        cancelBudget: false,
-        updateAppointment: false,
-        cancelAppointment: false,
-        appointmentReview: true,
-      },
       subscription: {
         isTrial: true,
         isPro: false,
@@ -64,24 +59,17 @@ export async function createUser(data: CreateUser) {
         youtube: null,
         twitter: null,
       },
+      createdAt: firestore.Timestamp.now(),
     };
 
     if (body.confirmPassword) {
       delete body.confirmPassword;
       delete (body as unknown as Partial<CreateUser>).password;
     }
-    await db
-      .collection(Collections.users)
-      .doc(create.uid)
-      .set({
-        ...body,
-        studio: {
-          ...body.studio,
-          id: create.uid,
-        },
-        id: create.uid,
-        createdAt: firestore.Timestamp.now(),
-      });
+    await db.collection(Collections.users).doc(create.uid).set(body);
+    await createWhatsappConfig(create.uid);
+    await createCatalogConfig(create.uid);
+
     return {
       status: StatusServer.success,
       message: "Usuário criado com sucesso",

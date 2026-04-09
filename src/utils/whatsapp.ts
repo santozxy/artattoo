@@ -1,4 +1,5 @@
-import { EvolutionConnectionState } from "@/domains/evolution-api/types";
+import { EvolutionConnectionState } from "@/domains/evolution/types";
+import { WhatsappConfig } from "@/domains/whatsapp/types";
 
 interface PublicBudgetMessageInput {
   clientName: string;
@@ -191,4 +192,26 @@ export function buildAppointmentReviewRequestMessage(
     "",
     "Obrigado pela confiança! 🖤",
   ].join("\n");
+}
+
+export const whatsappDefaultConfig: WhatsappConfig = {
+  newAppointment: false,
+  newBudgetCreated: false,
+  budgetPriceDefined: false,
+  cancelBudget: false,
+  updateAppointment: false,
+  cancelAppointment: false,
+  appointmentReview: true,
+};
+
+export function getDefaultWhatsappConfig(): WhatsappConfig {
+  return {
+    newAppointment: false,
+    newBudgetCreated: false,
+    budgetPriceDefined: false,
+    cancelBudget: false,
+    updateAppointment: false,
+    cancelAppointment: false,
+    appointmentReview: true,
+  };
 }

@@ -5,16 +5,16 @@ import { validateMonthlyLimit } from "@/domains/limits/server";
 import { db, firestore } from "@/lib/firebase/admin";
 import { Collections } from "@/lib/firebase/collections";
 import { getBodyPlacementLabel } from "@/utils/budget";
+import { serviceLabel } from "@/utils/services";
+import { formatCurrency } from "@/utils/text";
 import {
   buildBudgetCancelMessage,
   buildBudgetReadyMessage,
   buildPublicBudgetReceivedMessage,
-} from "@/utils/evolution-api";
-import { serviceLabel } from "@/utils/services";
-import { formatCurrency } from "@/utils/text";
+} from "@/utils/whatsapp";
 import { createClientPublic } from "../clients/actions";
 import { getClientById } from "../clients/server";
-import { sendWhatsappMessage } from "../evolution-api/actions";
+import { sendWhatsappMessage } from "../evolution/actions";
 import { uploadImages } from "../storage/actions";
 import { Studio } from "../user/types";
 import {
